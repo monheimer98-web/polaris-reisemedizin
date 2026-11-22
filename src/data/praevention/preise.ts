@@ -155,8 +155,8 @@ export const labor = {
   maennerMax: 140,
   /** Gewicht: Blutfette, HbA1c, Kreatinin, Leberwerte, kleines Blutbild */
   gewichtStart: 36,
-  /** dasselbe ab BMI 30 mit TSH; Laborpaket der Praxissoftware 55,63 € (Stand 21.11.2026) */
-  gewichtStartMitTsh: 56,
+  /** dasselbe ab BMI 30 mit TSH; Laborpaket 52,95 € (medizin-labor.md 4.4, ohne GGT; Stand 22.11.2026) */
+  gewichtStartMitTsh: 53,
   /** erstes Jahr: Start, nach 3 und nach 12 Monaten */
   gewichtJahrVon: 92,
   gewichtJahrBis: 109,
