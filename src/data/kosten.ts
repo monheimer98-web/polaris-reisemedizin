@@ -344,10 +344,18 @@ export const kostenPage: KostenPage = {
           price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
         },
         {
+          service: { de: 'Meningokokken-Impfung ACWY mit Nachweis', en: 'Meningococcal ACWY vaccination with proof' },
+          detail: {
+            de: 'Zum Beispiel für Umra und Hadsch: Aufklärung, kurze Impf-Untersuchung, Impfung und Eintrag in den internationalen Impfausweis mit Angabe des Impfstoffs. Den Impfstoff berechnen wir zum Einkaufspreis, derzeit ca. 64 €. Insgesamt also rund 100 €.',
+            en: 'For Umrah and Hajj, for example: information, a brief pre-vaccination check, the vaccination and an entry in the international vaccination record stating the vaccine. We charge the vaccine at cost price, currently approx. €64. That comes to around €100 in total.',
+          },
+          price: { de: 'ca. 38 € + Impfstoff', en: 'approx. €38 + vaccine' },
+        },
+        {
           service: { de: 'Pilgerreise', en: 'Pilgrimage' },
           detail: {
-            de: 'Wie die Reiseberatung: ca. 28 € für ein Land in Europa, ca. 38 € für andere Ziele oder mehrere Länder.',
-            en: 'As for a travel consultation: approx. €28 for one country in Europe, approx. €38 for other destinations or several countries.',
+            de: 'Wie die Reiseberatung: ca. 28 € für ein Land in Europa, ca. 38 € für andere Ziele oder mehrere Länder. Fehlt nur die Meningokokken-Impfung, gilt die Zeile darüber.',
+            en: 'As for a travel consultation: approx. €28 for one country in Europe, approx. €38 for other destinations or several countries. If only the meningococcal vaccination is missing, the row above applies.',
           },
           price: { de: 'ca. 28 oder 38 €', en: 'approx. €28 or €38' },
         },

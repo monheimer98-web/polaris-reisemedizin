@@ -5,7 +5,7 @@
  * Termin-Links führen zur allgemeinen Reiseberatung, ohne Anlass in der URL.
  */
 import type { ClinicalPage } from '../types';
-import { KEINE_FORMULARE, KOSTEN_HINWEIS, PILGER_BUCHEN } from './fach-texte';
+import { KEINE_FORMULARE, PILGER_BUCHEN } from './fach-texte';
 import { AUSLAND_GEPRUEFT, NACHWEISE_IM_ANGEBOT } from './stand';
 import { linkAaReisehinweise } from './reisehinweise';
 
@@ -279,9 +279,8 @@ export const pilgerUmraHadsch: ClinicalPage = {
   ],
   termine: [
     { label: PILGER_BUCHEN, art: 'vollberatung' },
-    ...(NACHWEISE_IM_ANGEBOT
-      ? [{ label: { de: 'Nur die Impfung: Impftermin mit Nachweis', en: 'Vaccination only: appointment with certificate' }, art: 'impfung-nachweis' }]
-      : []),
+    // Eigener Termin der Praxissoftware seit 02.12.2026, benannt nach der Impfung.
+    { label: { de: 'Nur die Impfung: Meningokokken-Impfung mit Nachweis', en: 'Vaccination only: meningococcal vaccination with certificate' }, art: 'meningokokken' },
   ],
   faq: [
     {
@@ -332,13 +331,16 @@ export const pilgerUmraHadsch: ClinicalPage = {
     },
     {
       q: { de: 'Was kostet die Beratung oder die Impfung?', en: 'How much do the consultation and the vaccination cost?' },
-      a: KOSTEN_HINWEIS,
+      a: {
+        de: 'Die Meningokokken-Impfung mit Nachweis kostet ca. 38 € ärztliches Honorar nach der Gebührenordnung für Ärzte. Dazu kommt der Impfstoff zum Einkaufspreis, derzeit ca. 64 €. Zusammen sind das rund 100 € je Person. Eine Reiseberatung kostet ca. 38 €. Alle Richtwerte finden Sie auf unserer Kostenseite.',
+        en: 'The meningococcal vaccination with certificate costs approx. €38 in medical fees under the German medical fee schedule. The vaccine is added at cost price, currently approx. €64. That comes to around €100 per person. A travel consultation costs approx. €38. You will find all guide prices on our fees page.',
+      },
     },
     {
       q: { de: 'Muss ich bei der Buchung sagen, dass es um Umra oder Hadsch geht?', en: 'Do I have to say when booking that the trip is for Umrah or Hajj?' },
       a: {
-        de: 'Nein. Buchen Sie eine Reiseberatung, den Anlass müssen Sie bei der Buchung nicht angeben. Im Gespräch klären wir Reiseziel, Reisedatum und das, was medizinisch wichtig ist.',
-        en: 'No. Book a travel consultation; you do not need to state the reason when booking. In the consultation we clarify destination, travel dates and what is medically important.',
+        de: 'Nein. Buchen Sie eine Reiseberatung oder, wenn nur die Impfung fehlt, die Meningokokken-Impfung mit Nachweis. Den Anlass müssen Sie bei der Buchung nicht angeben. Im Gespräch klären wir Reiseziel, Reisedatum und das, was medizinisch wichtig ist.',
+        en: 'No. Book a travel consultation or, if only the vaccination is missing, the meningococcal vaccination with certificate. You do not need to state the reason when booking. In the appointment we clarify destination, travel dates and what is medically important.',
       },
     },
   ],
