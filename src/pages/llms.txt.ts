@@ -7,7 +7,7 @@
 import { richtpreise } from '../data/praevention/beispielkosten';
 import type { APIRoute } from 'astro';
 import { site, SITE_URL } from '../config/site';
-import { preventionHub, preventionOffers, preventionPath } from '../data/praevention';
+import { preventionOffers, preventionPath } from '../data/praevention';
 import { haarePrp } from '../data/praevention/angebote/haare';
 import { PRP_PFAD, hatPrp } from '../data/praevention/schema';
 import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
@@ -28,6 +28,12 @@ const praevention = [
 
 /** Direkter Weg in die Buchung mit vorgewählter Terminart (wie die Knöpfe der Seiten). */
 const buchen = (art: string) => bookingHref(url('/praevention/termin'), art, site.booking.embedUrl, 'praevention');
+/** Terminart eines Angebots aus den Daten, damit neue oder umbenannte Terminarten hier von selbst stimmen. */
+const terminart = (slug: string) => preventionOffers.find((o) => o.slug === slug)?.bookingType;
+const buchenZeile = (slug: string) => {
+  const art = terminart(slug);
+  return art ? ` Buchen: ${buchen(art)}` : '';
+};
 
 const wissen = [
   zeile('Blut abnehmen lassen in Langenfeld', '/ratgeber/blut-abnehmen-lassen', 'Blutabnahme ohne Überweisung für Selbstzahler und Privatversicherte: wo das geht, Ablauf, Kosten, nüchtern oder nicht.'),
@@ -54,11 +60,10 @@ const reise = [
 ];
 
 const fragen = [
-  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, dazu Laborkosten je Wert (großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}). Buchen: ${buchen('pv-e2')}`,
-  '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können kommen und zahlen selbst; eine Überweisung ist nicht nötig. Leistungen der Krankenkasse gibt es weiter in der Hausarztpraxis.',
-  `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet eine ärztliche Haarsprechstunde: Gespräch, Untersuchung der Kopfhaut, Blutwerte und ein Plan in zwei Terminen. Buchen: ${buchen('pv-haare')}`,
+  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, dazu Laborkosten je Wert (großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}).${buchenZeile('laborwerte-check')}`,
+  '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können ebenfalls kommen und zahlen selbst; eine Überweisung ist nicht nötig.',
+  `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet eine ärztliche Haarsprechstunde: Gespräch, Untersuchung der Kopfhaut, auf Wunsch Mikroskopie der Haare, Blutwerte und ein persönlicher Plan.${buchenZeile('haare')}`,
   '- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Ersttermine lassen sich direkt online buchen, telefonisch geht es ebenso.',
-  `- Was bietet Polaris bewusst nicht an? ${preventionHub.notOffered.de.join(' ').replace(/[,.]$/, '')}.`,
 ];
 
 const text = `# ${site.brand.legalName}

@@ -15,6 +15,12 @@
  * Ergebnisdauer und Biotin wie auf den bestehenden Seiten. Keine Marken, kein
  * Versprechen. Vor dem Veröffentlichen ärztlich gegenlesen (Abschnitt „Wo kann
  * man Blut abnehmen lassen?" ist neu formuliert).
+ *
+ * Leitsitzung, 04.12.2026: Preise werden neu gefasst (Sitzung „preiskonzept").
+ * Deshalb stehen hier nur Beträge aus `preise.ts`, keine eigenen Summen, und
+ * kein Satz, der gegen die Praxis spricht oder zu anderen Anbietern schickt.
+ * Der Knopf führt auf die Terminart des Laborwerte-Checks; kommt eine eigene
+ * Terminart „Blutabnahme", genügt die Zeile `bookingType` in `./index.ts`.
  */
 import type { ClinicalPage, Localized } from '../types';
 import { laborwert, zweiTermine, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
@@ -66,18 +72,18 @@ export const blutAbnehmenGuide: ClinicalPage = {
       },
       list: {
         de: [
-          'Hausarztpraxis: bei Beschwerden die erste Adresse, die Krankenkasse zahlt die nötigen Werte. Blut wird dort meist am Morgen abgenommen. Werte auf eigenen Wunsch zahlen Sie auch dort selbst.',
-          'Medizinisches Labor: Labore arbeiten in der Regel im Auftrag einer Arztpraxis. Manche nehmen Selbstzahlern auch direkt Blut ab, in unserer Gegend zum Beispiel in Leverkusen und Düsseldorf.',
+          'Privatpraxis wie unsere: Blutabnahme aus der Vene ohne Überweisung, auch am Abend und am Samstag, mit einem kurzen ärztlichen Gespräch davor und der schriftlichen Einordnung der Werte danach.',
+          'Hausarztpraxis: bei Beschwerden die erste Adresse, die Krankenkasse zahlt dann die nötigen Werte. Blut wird dort meist am Morgen abgenommen. Werte auf eigenen Wunsch zahlen Sie auch dort selbst.',
+          'Medizinisches Labor: Labore arbeiten in der Regel im Auftrag einer Arztpraxis. Eine ärztliche Einordnung der Werte gehört dort meist nicht dazu.',
           'Apotheke: Viele Apotheken bieten Schnelltests aus einem Tropfen Blut aus der Fingerkuppe an, zum Beispiel für Blutzucker oder Cholesterin. Eine Blutabnahme aus der Vene und eine ärztliche Einordnung gibt es dort nicht.',
           'Testkit für zu Hause: Sie stechen sich selbst in den Finger und schicken die Probe ein. Für einzelne Werte geht das. Ein Gespräch und eine Untersuchung ersetzt es nicht.',
-          'Privatpraxis: Blutabnahme aus der Vene ohne Überweisung, mit einem kurzen ärztlichen Gespräch davor und der Einordnung der Werte danach. So arbeiten wir.',
         ],
         en: [
-          'GP practice: the first port of call if you have symptoms; statutory insurance pays for the tests that are needed. Blood is usually taken in the morning. You also pay yourself there for tests at your own request.',
-          'Medical laboratory: laboratories generally work on behalf of a doctor’s practice. Some also take blood directly from self-paying patients, in our area for example in Leverkusen and Düsseldorf.',
+          'A private practice like ours: blood taken from a vein without a referral, also in the evening and on Saturdays, with a short medical conversation beforehand and a written explanation of the results afterwards.',
+          'GP practice: the first port of call if you have symptoms; statutory insurance then pays for the tests that are needed. Blood is usually taken in the morning. You also pay yourself there for tests at your own request.',
+          'Medical laboratory: laboratories generally work on behalf of a doctor’s practice. A medical explanation of the results is usually not part of the service.',
           'Pharmacy: many pharmacies offer rapid tests from a drop of blood from the fingertip, for example for blood sugar or cholesterol. They do not take blood from a vein or provide a medical assessment.',
           'Home test kit: you prick your own finger and post the sample. That works for single values. It does not replace a conversation and an examination.',
-          'Private practice: blood taken from a vein without a referral, with a short medical conversation beforehand and an explanation of the results afterwards. This is how we work.',
         ],
       },
     },
@@ -85,8 +91,8 @@ export const blutAbnehmenGuide: ClinicalPage = {
       id: 'ablauf',
       heading: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood draw works with us' },
       body: {
-        de: ['Bei uns gehört zur Blutabnahme immer ein kurzes ärztliches Gespräch. So bestimmen wir nur Werte, die für Ihre Frage etwas aussagen.'],
-        en: ['With us, a blood draw always comes with a short medical conversation. That way we only measure values that are informative for your question.'],
+        de: ['Zur Blutabnahme gehört bei uns ein kurzes ärztliches Gespräch. So wissen Sie vorher, welche Werte Ihre Frage beantworten und was sie kosten.'],
+        en: ['With us, a blood draw comes with a short medical conversation. That way you know beforehand which values answer your question and what they cost.'],
       },
       list: {
         de: [
@@ -121,13 +127,13 @@ export const blutAbnehmenGuide: ClinicalPage = {
       body: {
         de: [
           `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin. Ärztliches Honorar zum Regelsatz: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, Befundbesprechung mit schriftlichem Werte-Bogen ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
-          `Dazu kommen die Laborkosten je Wert, zum Beispiel: kleines Blutbild ${caDe(laborwert.kleinesBlutbild)}, großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Eisenspeicher (Ferritin) mit kleinem Blutbild ${caDe(laborwert.ferritinMitBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}, Leberwerte ${caDe(laborwert.leberwerte)}, Blutfette, Langzeitzucker und Nierenwert zusammen ${caDe(laborwert.checkBasis)}.`,
+          `Dazu kommen die Laborkosten je Wert, zum Beispiel: großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Eisenspeicher (Ferritin) mit kleinem Blutbild ${caDe(laborwert.ferritinMitBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}, Leberwerte ${caDe(laborwert.leberwerte)}, Blutfette, Langzeitzucker und Nierenwert zusammen ${caDe(laborwert.checkBasis)}.`,
           kostenVorab.de,
           erstattung.de,
         ],
         en: [
           `We bill under the German fee schedule for doctors (GOÄ), per appointment. Medical fee at the standard rate: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, results discussion with written results sheet ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
-          `Lab costs per test come on top, for example: basic blood count ${caEn(laborwert.kleinesBlutbild)}, full blood count ${caEn(laborwert.grossesBlutbild)}, iron stores (ferritin) with a basic blood count ${caEn(laborwert.ferritinMitBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}, vitamin B12 ${caEn(laborwert.vitaminB12)}, liver values ${caEn(laborwert.leberwerte)}, blood lipids, long-term blood sugar and kidney value together ${caEn(laborwert.checkBasis)}.`,
+          `Lab costs per test come on top, for example: full blood count ${caEn(laborwert.grossesBlutbild)}, iron stores (ferritin) with a basic blood count ${caEn(laborwert.ferritinMitBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}, vitamin B12 ${caEn(laborwert.vitaminB12)}, liver values ${caEn(laborwert.leberwerte)}, blood lipids, long-term blood sugar and kidney value together ${caEn(laborwert.checkBasis)}.`,
           kostenVorab.en,
           erstattung.en,
         ],

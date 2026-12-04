@@ -34,8 +34,8 @@ export const werteEinordnen: PreventionOffer = {
       en: `Under the GOÄ. Typically for both appointments together: ${caEn(zweiTermineWeg.werte)}.`,
     },
     lab: {
-      de: `je nach Wert, zum Beispiel kleines Blutbild ${caDe(laborwert.kleinesBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}; auf unserer Rechnung oder vom Labor`,
-      en: `depending on the test, for example basic blood count ${caEn(laborwert.kleinesBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}; on our invoice or from the laboratory`,
+      de: 'kommen je nach Wert zum ärztlichen Honorar dazu, auf unserer Rechnung oder vom Labor; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich',
+      en: 'are added to the medical fee depending on the test, on our invoice or from the laboratory; you receive the expected costs in writing before any blood is taken',
     },
   },
   steps: [
@@ -64,14 +64,14 @@ export const werteEinordnen: PreventionOffer = {
   costs: {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, Befundbesprechung mit schriftlichem Werte-Bogen ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
-      `Dazu kommen die Laborkosten je Wert, zum Beispiel: kleines Blutbild ${caDe(laborwert.kleinesBlutbild)}, großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Eisenspeicher (Ferritin) mit kleinem Blutbild ${caDe(laborwert.ferritinMitBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}, Leberwerte ${caDe(laborwert.leberwerte)}, Blutfette, Langzeitzucker und Nierenwert zusammen ${caDe(laborwert.checkBasis)}.`,
+      `Dazu kommen die Laborkosten je Wert, zum Beispiel: großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Eisenspeicher (Ferritin) mit kleinem Blutbild ${caDe(laborwert.ferritinMitBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}, Leberwerte ${caDe(laborwert.leberwerte)}, Blutfette, Langzeitzucker und Nierenwert zusammen ${caDe(laborwert.checkBasis)}.`,
       'Zeigt sich im Ersttermin, dass ein Wert für Sie nichts ändert, nehmen wir kein Blut ab. Dann zahlen Sie nur die Beratung.',
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, results discussion with written results sheet ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
-      `Lab costs per test come on top, for example: basic blood count ${caEn(laborwert.kleinesBlutbild)}, full blood count ${caEn(laborwert.grossesBlutbild)}, iron stores (ferritin) with a basic blood count ${caEn(laborwert.ferritinMitBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}, vitamin B12 ${caEn(laborwert.vitaminB12)}, liver values ${caEn(laborwert.leberwerte)}, blood lipids, long-term blood sugar and kidney value together ${caEn(laborwert.checkBasis)}.`,
+      `Lab costs per test come on top, for example: full blood count ${caEn(laborwert.grossesBlutbild)}, iron stores (ferritin) with a basic blood count ${caEn(laborwert.ferritinMitBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}, vitamin B12 ${caEn(laborwert.vitaminB12)}, liver values ${caEn(laborwert.leberwerte)}, blood lipids, long-term blood sugar and kidney value together ${caEn(laborwert.checkBasis)}.`,
       'If the first appointment shows that a test would not change anything for you, we do not take blood. You then only pay for the advice.',
       kostenVorab.en,
       erstattung.en,

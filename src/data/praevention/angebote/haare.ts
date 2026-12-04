@@ -12,6 +12,11 @@
  * Rezeptpflichtige Tabletten („für Männer, auf Rezept“) nicht genannt, weil
  * der Wirkstoff daraus erkennbar wäre (§ 10 HWG, BGH I ZR 74/25); es bleibt
  * „ein Mittel zum Auftragen“ oder „eine andere Behandlung“.
+ *
+ * Nicki, 04.12.2026 (über die Leitsitzung): Auf der Seite steht nicht mehr, dass wir
+ * „keinen Haartest“ machen. Stattdessen: ärztliche Untersuchung und auf Wunsch
+ * Mikroskopie der Haare. Preis der Mikroskopie kommt mit dem Preiskonzept
+ * (Sitzung „preiskonzept“); bis dahin steht hier kein Betrag.
  */
 import type { ClinicalPage } from '../../types';
 import type { PreventionOffer } from '../types';
@@ -68,8 +73,8 @@ export const haare: PreventionOffer = {
     {
       title: { de: 'Untersuchung, Fotos und Blutabnahme', en: 'Examination, photos and blood sample' },
       text: {
-        de: 'Wir untersuchen Kopfhaut, Haare und Nägel. Mit einem leichten Zug an den Haaren prüfen wir, wie fest sie sitzen. Wir machen Fotos von Scheitel, Stirn und Schläfen, immer mit gleichem Licht, damit sich der Verlauf später vergleichen lässt. Dann nehmen wir Blut ab.',
-        en: 'We examine your scalp, hair and nails. With a gentle pull on the hair we check how firmly it is anchored. We take photos of the parting, forehead and temples, always in the same light, so that changes can be compared later. Then we take a blood sample.',
+        de: 'Wir untersuchen Kopfhaut, Haare und Nägel. Mit einem leichten Zug an den Haaren prüfen wir, wie fest sie sitzen. Wir machen Fotos von Scheitel, Stirn und Schläfen, immer mit gleichem Licht, damit sich der Verlauf später vergleichen lässt. Auf Wunsch sehen wir uns Haare unter dem Mikroskop an. Dann nehmen wir Blut ab.',
+        en: 'We examine your scalp, hair and nails. With a gentle pull on the hair we check how firmly it is anchored. We take photos of the parting, forehead and temples, always in the same light, so that changes can be compared later. On request we look at hairs under the microscope. Then we take a blood sample.',
       },
     },
     {
@@ -129,13 +134,13 @@ export const haare: PreventionOffer = {
       },
       {
         id: 'untersuchung',
-        heading: { de: 'Eine ärztliche Untersuchung, kein Haartest', en: 'A medical examination, not a hair test' },
+        heading: { de: 'Ärztliche Untersuchung, auf Wunsch mit Mikroskopie der Haare', en: 'A medical examination, with hair microscopy on request' },
         body: {
           de: [
-            'In der Haarsprechstunde untersuchen wir Sie ärztlich: Kopfhaut, Haare und Nägel, dazu Blutwerte. Einen Mineraltest an abgeschnittenen Haaren, wie ihn manche Labore anbieten, machen wir nicht.',
+            'In der Haarsprechstunde untersuchen wir Sie ärztlich: Kopfhaut, Haare und Nägel, dazu Blutwerte. Auf Wunsch sehen wir uns Ihre Haare zusätzlich unter dem Mikroskop an. Die Kosten dafür nennen wir Ihnen vorher.',
           ],
           en: [
-            'In the hair consultation we examine you medically: scalp, hair and nails, plus blood tests. We do not do a mineral test on cut hair, as some laboratories offer.',
+            'In the hair consultation we examine you medically: scalp, hair and nails, plus blood tests. On request we also look at your hair under the microscope. We tell you the cost beforehand.',
           ],
         },
       },
