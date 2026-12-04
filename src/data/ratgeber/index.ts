@@ -89,14 +89,14 @@ export const guides: Guide[] = [
           summary: haarausfallUrsachenSummary,
           page: haarausfallUrsachenGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare',
+          bookingType: 'pv-haare-erst',
         },
         {
           slug: 'haarausfall-welcher-arzt',
           summary: haarausfallArztSummary,
           page: haarausfallArztGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare',
+          bookingType: 'pv-haare-erst',
         },
       ]
     : []),

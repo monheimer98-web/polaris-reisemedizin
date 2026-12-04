@@ -9,6 +9,10 @@
  * und gleich mit der Website live; die ersten freien PRP-Termine liegen ab
  * 04.12. (PRP_AB, steuert die Praxissoftware). PRP ca. 260 € je Sitzung mit
  * Röhrchen (Honorarvereinbarung nach § 2 GOÄ, `prpPreis` in preise.ts).
+ * Nicki 04.12.2026: eigenes „Erstgespräch Haarausfall“ (15 Min., nur Gespräch,
+ * ca. 20 €, sofort buchbar, `pv-haare-erst`); die Haarsprechstunde dauert 30 Min.
+ * mit Mikroskopie (Nr. 1 + 7 + 750 + 250) und ist online für Termine ab 10.12.
+ * buchbar. Nicht mehr schreiben, dass wir „keinen Haartest“ machen.
  * Rezeptpflichtige Tabletten („für Männer, auf Rezept“) nicht genannt, weil
  * der Wirkstoff daraus erkennbar wäre (§ 10 HWG, BGH I ZR 74/25); es bleibt
  * „ein Mittel zum Auftragen“ oder „eine andere Behandlung“.
@@ -22,9 +26,9 @@ const beideTermine = haarPreis.sprechstunde + haarPreis.befund;
 
 export const haare: PreventionOffer = {
   slug: 'haare',
-  bookingType: 'pv-haare',
-  bookingLabel: { de: 'Haarsprechstunde buchen', en: 'Book a hair consultation' },
-  secondaryBooking: { type: 'pv-prp-erst', label: { de: 'PRP-Termin buchen', en: 'Book a PRP appointment' } },
+  bookingType: 'pv-haare-erst',
+  bookingLabel: { de: 'Erstgespräch Haarausfall buchen', en: 'Book a first consultation on hair loss' },
+  secondaryBooking: { type: 'pv-haare', label: { de: 'Haarsprechstunde mit Untersuchung buchen', en: 'Book the hair consultation with examination' } },
   group: 'begleitung',
   stage: 1,
   shortName: { de: 'Haarsprechstunde', en: 'Hair consultation' },
@@ -38,12 +42,12 @@ export const haare: PreventionOffer = {
       en: 'Women and men whose hair is slowly getting thinner or who have noticeably more hair falling out for some weeks.',
     },
     appointments: {
-      de: 'Haarsprechstunde ca. 20 Min. in der Praxis; etwa eine Woche später Befund und Plan ca. 15 Min., in der Praxis oder am Telefon.',
-      en: 'Hair consultation approx. 20 min at the practice; about a week later results and plan approx. 15 min, at the practice or by phone.',
+      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 10.12.2026; etwa eine Woche später Befund und Plan ca. 15 Min., in der Praxis oder am Telefon.',
+      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 10 December 2026; about a week later results and plan approx. 15 min, at the practice or by phone.',
     },
     fee: {
-      de: `Nach GOÄ. Typisch für beide Termine zusammen: ${caDe(beideTermine)}; ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}.`,
-      en: `Under the GOÄ. Typically for both appointments together: ${caEn(beideTermine)}; a later follow-up ${caEn(haarPreis.verlauf)}.`,
+      de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde, typisch für beide Termine zusammen: ${caDe(beideTermine)}; ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}.`,
+      en: `Under the GOÄ. First consultation ${caEn(haarPreis.erstgespraech)}. Hair consultation, typically for both appointments together: ${caEn(beideTermine)}; a later follow-up ${caEn(haarPreis.verlauf)}.`,
     },
     lab: {
       de: `${caDe(haarPreis.labor)} für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor`,
@@ -61,15 +65,15 @@ export const haare: PreventionOffer = {
     {
       title: { de: 'Haarsprechstunde: Gespräch', en: 'Hair consultation: conversation' },
       text: {
-        de: 'Etwa 20 Minuten in der Praxis. Wir sprechen über Ihren Verlauf, über Haarausfall in der Familie, über Medikamente, Ernährung, Stress und Infekte der letzten Monate. Bei Frauen sprechen wir auch über Zyklus, Schwangerschaften und Wechseljahre.',
-        en: 'About 20 minutes at the practice. We talk about how things have developed, hair loss in your family, medication, diet, stress and infections in recent months. With women we also talk about the menstrual cycle, pregnancies and menopause.',
+        de: 'Etwa 30 Minuten in der Praxis. Wir sprechen über Ihren Verlauf, über Haarausfall in der Familie, über Medikamente, Ernährung, Stress und Infekte der letzten Monate. Bei Frauen sprechen wir auch über Zyklus, Schwangerschaften und Wechseljahre.',
+        en: 'About 30 minutes at the practice. We talk about how things have developed, hair loss in your family, medication, diet, stress and infections in recent months. With women we also talk about the menstrual cycle, pregnancies and menopause.',
       },
     },
     {
-      title: { de: 'Untersuchung, Fotos und Blutabnahme', en: 'Examination, photos and blood sample' },
+      title: { de: 'Untersuchung, Mikroskopie, Fotos und Blutabnahme', en: 'Examination, microscopy, photos and blood sample' },
       text: {
-        de: 'Wir untersuchen Kopfhaut, Haare und Nägel. Mit einem leichten Zug an den Haaren prüfen wir, wie fest sie sitzen. Wir machen Fotos von Scheitel, Stirn und Schläfen, immer mit gleichem Licht, damit sich der Verlauf später vergleichen lässt. Dann nehmen wir Blut ab.',
-        en: 'We examine your scalp, hair and nails. With a gentle pull on the hair we check how firmly it is anchored. We take photos of the parting, forehead and temples, always in the same light, so that changes can be compared later. Then we take a blood sample.',
+        de: 'Wir untersuchen Kopfhaut, Haare und Nägel. Mit einem leichten Zug an den Haaren prüfen wir, wie fest sie sitzen, und mit dem Auflichtmikroskop sehen wir uns Kopfhaut und Haare vergrößert an. Wir machen Fotos von Scheitel, Stirn und Schläfen, immer mit gleichem Licht, damit sich der Verlauf später vergleichen lässt. Dann nehmen wir Blut ab.',
+        en: 'We examine your scalp, hair and nails. With a gentle pull on the hair we check how firmly it is anchored, and with a dermatoscope we look at scalp and hair under magnification. We take photos of the parting, forehead and temples, always in the same light, so that changes can be compared later. Then we take a blood sample.',
       },
     },
     {
@@ -82,13 +86,13 @@ export const haare: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Ärztliches Honorar zum Regelsatz, je Termin: Haarsprechstunde mit Untersuchung und Blutabnahme ${caDe(haarPreis.sprechstunde)}, Befund und Plan ${caDe(haarPreis.befund)}, ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Ärztliches Honorar zum Regelsatz, je Termin: Erstgespräch Haarausfall, nur das Gespräch, ${caDe(haarPreis.erstgespraech)}; Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme ${caDe(haarPreis.sprechstunde)}, Befund und Plan ${caDe(haarPreis.befund)}, ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
       `Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH, ${caDe(haarPreis.labor)}. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.`,
       `PRP rechnen wir anders ab: ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
       kostenVorab.de,
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ). Medical fee at the standard rate, per appointment: hair consultation with examination and blood sample ${caEn(haarPreis.sprechstunde)}, results and plan ${caEn(haarPreis.befund)}, a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ). Medical fee at the standard rate, per appointment: first consultation on hair loss, conversation only, ${caEn(haarPreis.erstgespraech)}; hair consultation with examination, microscopy and blood sample ${caEn(haarPreis.sprechstunde)}, results and plan ${caEn(haarPreis.befund)}, a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
       `Lab costs for ferritin, basic blood count and TSH come on top, ${caEn(haarPreis.labor)}. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.`,
       `PRP is billed differently: ${caEn(prpPreis.sitzung)} per session, tubes included. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
       kostenVorab.en,
@@ -108,6 +112,20 @@ export const haare: PreventionOffer = {
       },
     },
     sections: [
+      {
+        id: 'erstgespraech',
+        heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
+        body: {
+          de: [
+            `Sie möchten zuerst wissen, was bei Haarausfall überhaupt möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für das Gespräch, ${caDe(haarPreis.erstgespraech)}. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.`,
+            'Im Erstgespräch untersuchen wir noch nicht und nehmen kein Blut ab. Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten.',
+          ],
+          en: [
+            `Would you first like to know what is possible at all for hair loss? That is what the first consultation is for: 15 minutes for the conversation only, ${caEn(haarPreis.erstgespraech)}. We discuss which causes may apply to you, what can be examined and which treatments exist.`,
+            'In the first consultation we do not examine you yet and do not take blood. If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows.',
+          ],
+        },
+      },
       {
         id: 'fuer-wen',
         heading: { de: 'Für wen die Haarsprechstunde passt', en: 'Who the hair consultation is for' },
@@ -129,13 +147,13 @@ export const haare: PreventionOffer = {
       },
       {
         id: 'untersuchung',
-        heading: { de: 'Eine ärztliche Untersuchung, kein Haartest', en: 'A medical examination, not a hair test' },
+        heading: { de: 'Ärztliche Untersuchung mit Mikroskopie', en: 'A medical examination with microscopy' },
         body: {
           de: [
-            'In der Haarsprechstunde untersuchen wir Sie ärztlich: Kopfhaut, Haare und Nägel, dazu Blutwerte. Einen Mineraltest an abgeschnittenen Haaren, wie ihn manche Labore anbieten, machen wir nicht.',
+            'In der Haarsprechstunde untersuchen wir Sie ärztlich: Kopfhaut, Haare und Nägel, dazu Blutwerte. Mit dem Auflichtmikroskop sehen wir uns Kopfhaut und Haare vergrößert an und zeigen Ihnen, was wir sehen.',
           ],
           en: [
-            'In the hair consultation we examine you medically: scalp, hair and nails, plus blood tests. We do not do a mineral test on cut hair, as some laboratories offer.',
+            'In the hair consultation we examine you medically: scalp, hair and nails, plus blood tests. With a dermatoscope we look at scalp and hair under magnification and show you what we see.',
           ],
         },
       },

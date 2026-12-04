@@ -64,9 +64,15 @@ const faq = de
       { q: 'Can I send results in advance?', a: 'Please bring existing results to the appointment. Please do not send health data by e-mail.' },
       { q: 'Can I book by phone?', a: 'Yes. Call us and we will find a suitable appointment together.' },
     ];
+// Preis einer Zeile: Hat ein Angebot zwei buchbare Termine (Haare: Erstgespräch und Haarsprechstunde,
+// Nicki 04.12.2026), stehen beide mit Namen da.
+const preisText = (...typen: (string | undefined)[]) => {
+  const preise = typen.map((typ) => (typ ? richtpreise[typ] : undefined)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  return preise.length > 1 ? preise.map((p) => `${p.name[lang]}: ${p.lang[lang]}`).join(' · ') : preise[0]?.lang[lang];
+};
 // Angebote mit Preis; PRP als eigener Termin ohne Haarsprechstunde (Nicki 21.11.2026).
 const zeilen = [
-  ...preventionOffers.map((o) => ({ name: o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: richtpreise[o.bookingType]?.lang[lang] })),
+  ...preventionOffers.map((o) => ({ name: o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: preisText(o.bookingType, o.secondaryBooking?.type) })),
   ...(preventionOffers.some((o) => o.slug === 'haare')
     ? [
         {
