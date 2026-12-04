@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { SITE_URL } from './src/config/site';
 
 // Pfade der Themenwelt Prävention (Unterpfad und ihre Ratgeber).
-const PRAEVENTION_URL = /\/(en\/)?(praevention(\/|$)|ratgeber\/(blut-abnehmen-lassen|blutwerte-erklaert|grosses-blutbild-kosten|vitamin-d-test-beim-arzt|haarausfall-ursachen|haarausfall-welcher-arzt)\/)/;
+const PRAEVENTION_URL = /\/(en\/)?(praevention(\/|$)|ratgeber\/(blut-abnehmen-lassen|blutwerte-erklaert|grosses-blutbild-kosten|vitamin-d-test-beim-arzt|haarausfall-was-tun|haarausfall-ursachen|haarausfall-welcher-arzt)\/)/;
 
 // Deployment-Ziel über Umgebungsvariablen steuerbar, ohne Code zu ändern:
 // - Standard (lokaler Build / Custom-Domain): Root-Pfad „/" + echte Domain.

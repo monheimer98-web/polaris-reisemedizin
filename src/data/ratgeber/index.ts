@@ -14,6 +14,7 @@ import { blutwerteGuide, blutwerteSummary } from './blutwerte-erklaert';
 import { blutAbnehmenGuide, blutAbnehmenSummary } from './blut-abnehmen-lassen';
 import { haarausfallUrsachenGuide, haarausfallUrsachenSummary } from './haarausfall-ursachen';
 import { haarausfallArztGuide, haarausfallArztSummary } from './haarausfall-welcher-arzt';
+import { haarausfallWasTunGuide, haarausfallWasTunSummary } from './haarausfall-was-tun';
 import { preventionOffers } from '../praevention/index';
 
 /** Die Haarausfall-Ratgeber verweisen auf die Haarsprechstunde; ohne sie gibt es sie nicht. */
@@ -92,6 +93,13 @@ export const guides: Guide[] = [
   },
   ...(hatHaare
     ? [
+        {
+          slug: 'haarausfall-was-tun',
+          summary: haarausfallWasTunSummary,
+          page: haarausfallWasTunGuide,
+          area: 'praevention' as const,
+          bookingType: 'pv-haare-erst',
+        },
         {
           slug: 'haarausfall-ursachen',
           summary: haarausfallUrsachenSummary,

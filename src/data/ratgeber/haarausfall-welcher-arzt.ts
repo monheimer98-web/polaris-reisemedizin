@@ -161,6 +161,7 @@ export const haarausfallArztGuide: ClinicalPage = {
   },
   related: [
     { label: { de: 'Haarsprechstunde', en: 'Hair consultation' }, path: '/praevention/haare' },
+    { label: { de: 'Haarausfall: Was tun? Alle Möglichkeiten', en: 'Hair loss: what to do? All options' }, path: '/ratgeber/haarausfall-was-tun' },
     { label: { de: 'Haarausfall: Ursachen', en: 'Hair loss: causes' }, path: '/ratgeber/haarausfall-ursachen' },
     { label: { de: 'PRP bei Haarausfall', en: 'PRP for hair loss' }, path: '/praevention/haare/prp' },
     { label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' },

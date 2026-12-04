@@ -198,6 +198,7 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
         { labelKey: 'nav.pvVitaminD', path: '/ratgeber/vitamin-d-test-beim-arzt' },
         ...(hatHaare
           ? [
+              { labelKey: 'nav.pvHairWhatToDo', path: '/ratgeber/haarausfall-was-tun' },
               { labelKey: 'nav.pvHairCauses', path: '/ratgeber/haarausfall-ursachen' },
               { labelKey: 'nav.pvHairDoctor', path: '/ratgeber/haarausfall-welcher-arzt' },
             ]

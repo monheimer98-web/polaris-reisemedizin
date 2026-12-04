@@ -260,6 +260,11 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Vitamin-D-Test beim Arzt: Kosten & Nutzen | Polaris Langenfeld',
     en: 'Vitamin D Test at the Doctor: Cost & Benefit | Polaris',
   },
+  // 04.12.2026: Überblick zu „was tun bei haarausfall“, „haarausfall behandlung“, „haarausfall untersuchung“.
+  '/ratgeber/haarausfall-was-tun': {
+    de: 'Haarausfall: Was tun? Ursachen, Untersuchung, Behandlung | Polaris',
+    en: 'Hair Loss: What to Do? Causes, Tests, Treatments | Polaris',
+  },
   '/ratgeber/haarausfall-ursachen': {
     de: 'Haarausfall: Ursachen und was Sie tun können | Polaris',
     en: 'Hair Loss: Causes and What You Can Do | Polaris',
