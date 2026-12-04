@@ -105,7 +105,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     slug: 'haare',
     title: { de: 'Haarsprechstunde', en: 'Hair consultation' },
     posten: [
-      { label: { de: 'Haarsprechstunde: Gespräch, Untersuchung, Fotos, Blutabnahme', en: 'Hair consultation: consultation, examination, photos, blood sample' }, betrag: haarPreis.sprechstunde },
+      { label: { de: 'Haarsprechstunde: Gespräch, Untersuchung, Mikroskopie, Fotos, Blutabnahme', en: 'Hair consultation: consultation, examination, microscopy, photos, blood sample' }, betrag: haarPreis.sprechstunde },
       { label: { de: 'Befund und Plan, in der Praxis oder am Telefon', en: 'Results and plan, at the practice or by phone' }, betrag: haarPreis.befund },
     ],
     praxis: zweiTermineWeg.haare,
@@ -346,6 +346,11 @@ export const richtpreise: Record<string, Richtpreis> = {
       de: `ca. ${r(zweiTermineWeg.gewicht)} € für beide Termine, dazu Labor ca. ${labor.gewichtStart} bis ${labor.gewichtStartMitTsh} €`,
       en: `approx. €${r(zweiTermineWeg.gewicht)} for both appointments, plus lab approx. €${labor.gewichtStart} to ${labor.gewichtStartMitTsh}`,
     },
+  },
+  'pv-haare-erst': {
+    name: { de: 'Erstgespräch Haarausfall', en: 'First consultation on hair loss' },
+    kurz: { de: caDe(haarPreis.erstgespraech), en: caEn(haarPreis.erstgespraech) },
+    lang: { de: `${caDe(haarPreis.erstgespraech)}, nur das Gespräch`, en: `${caEn(haarPreis.erstgespraech)}, conversation only` },
   },
   'pv-haare': {
     name: { de: 'Haarsprechstunde', en: 'Hair consultation' },

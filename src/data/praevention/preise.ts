@@ -68,8 +68,10 @@ export const zweiTermine = {
  * Haarsprechstunde“, Variante ohne Auflichtgerät, [OFFEN: 1]).
  */
 export const haarPreis = {
-  /** Nr. 1 + 5 + 250 – Haarsprechstunde mit Untersuchung und Blutabnahme */
-  sprechstunde: 25.64,
+  /** Nr. 3 – Erstgespräch Haarausfall, nur Gespräch (Nicki 04.12.2026) */
+  erstgespraech: 20.11,
+  /** Nr. 1 + 7 + 750 + 250 – Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme (Nicki 04.12.2026: 30 Minuten; Preiskonzept folgt) */
+  sprechstunde: 52.46,
   /** Nr. 3 – Befund und Plan, auch am Telefon */
   befund: 20.11,
   /** Nr. 1 + 5 – späterer Verlaufstermin */
