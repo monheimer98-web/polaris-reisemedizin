@@ -53,8 +53,21 @@ export const blutabnahmeTerminart: string | undefined = undefined;
 /** Terminart für „erst besprechen, was sinnvoll ist“: der Ersttermin des Laborwerte-Checks. */
 export const beratungTerminart = preventionOffers.find((o) => o.slug === 'laborwerte-check')?.bookingType;
 
+/**
+ * Abschnitt der GOÄ, zu dem ein Laborwert gehört. Nicki, 04.12.2026: „Preise müssen
+ * unternehmerisch Sinn machen und so zusammengestellt sein, dass wir auch verdienen“ –
+ * verdient wird nur an Werten aus M II (Basislabor über die Laborgemeinschaft, steht auf
+ * der Praxisrechnung), nicht an M III (Speziallabor, das Labor rechnet selbst ab).
+ * Deshalb trägt jeder Wert seinen Abschnitt; `anteilEigenlabor` zeigt je Profil, wie viel
+ * davon bei der Praxis bleibt. Laborgebühren selbst sind fest und lassen sich nicht
+ * aufschlagen; der zweite Ertrag ist das ärztliche Honorar.
+ */
+export type LaborAbschnitt = 'M II' | 'M III';
+
 export interface LaborWert {
   name: Localized;
+  /** GOÄ-Abschnitt: 'M II' = eigene Abrechnung über die Laborgemeinschaft, 'M III' = Fremdlabor. */
+  abschnitt: LaborAbschnitt;
   /** Ein Satz: was der Wert zeigt. */
   wofuer: Localized;
   /** Laborkosten des Werts als Richtwert; Betrag aus `praevention/preise.ts` (`laborwert`). */
@@ -182,6 +195,18 @@ export const laborProfile: LaborProfil[] = [
 
 export function laborProfilPfad(slug: string): string {
   return `${LABOR_PFAD}/${slug}`;
+}
+
+/**
+ * Wie viel der Laborkosten eines Profils auf Werte aus M II entfällt (0 bis 1).
+ * Hilft beim Zusammenstellen: Ein Profil nur aus M-III-Werten bringt der Praxis
+ * außer dem Honorar nichts. Werte ohne Kostenangabe zählen nicht mit.
+ */
+export function anteilEigenlabor(p: LaborProfil): number | undefined {
+  const mitKosten = p.werte.filter((w) => typeof w.kosten === 'number');
+  const gesamt = mitKosten.reduce((s, w) => s + (w.kosten ?? 0), 0);
+  if (!gesamt) return undefined;
+  return mitKosten.filter((w) => w.abschnitt === 'M II').reduce((s, w) => s + (w.kosten ?? 0), 0) / gesamt;
 }
 
 /** Ein Profil ist fertig, sobald Werte und Kosten aus dem Preiskonzept eingetragen sind. */
