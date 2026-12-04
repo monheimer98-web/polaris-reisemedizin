@@ -31,8 +31,8 @@ export const schlafUndJetlag: PreventionOffer = {
       en: `Sleep consultation ${euroEn(honorar.bilanz)}, follow-up ${euroEn(honorar.gespraech)}, jet-lag plan ${euroEn(honorar.planTermin)} (GOÄ)`,
     },
     lab: {
-      de: `Schlaf und Jetlag keins; bei anhaltender Müdigkeit ca. ${euroDe(labor.muedigkeit)}, direkt vom Labor`,
-      en: `none for sleep and jet lag; approx. ${euroEn(labor.muedigkeit)} for persistent tiredness, billed directly by the laboratory`,
+      de: 'Schlaf und Jetlag keins; bei anhaltender Müdigkeit zzgl. Laborkosten, direkt vom Labor',
+      en: 'none for sleep and jet lag; plus lab costs for persistent tiredness, billed directly by the laboratory',
     },
   },
   steps: [
@@ -61,12 +61,12 @@ export const schlafUndJetlag: PreventionOffer = {
   costs: {
     de: [
       `Abrechnung je Termin nach GOÄ (Regelsatz): Gespräch bei Schlafproblemen mit Untersuchung und schriftlichem Plan ${euroDe(honorar.bilanz)}, Folgegespräch ${euroDe(honorar.gespraech)}.`,
-      `Abklärung anhaltender Müdigkeit: ${euroDe(honorar.abklaerung)} mit Untersuchung und Blutentnahme, Befundgespräch ${euroDe(honorar.gespraech)}, zzgl. Labor ca. ${euroDe(labor.muedigkeit)} direkt vom Labor.`,
+      `Abklärung anhaltender Müdigkeit: ${euroDe(honorar.abklaerung)} mit Untersuchung und Blutentnahme, Befundgespräch ${euroDe(honorar.gespraech)}, zzgl. Laborkosten direkt vom Labor.`,
       `Jetlag-Plan für Ihre Fernreise: ${euroDe(honorar.planTermin)}. In der Reiseberatung ist der Jetlag-Plan Teil Ihres Reiseplans.`,
     ],
     en: [
       `Billed per appointment under the GOÄ (standard rate): consultation for sleep problems with examination and written plan ${euroEn(honorar.bilanz)}, follow-up ${euroEn(honorar.gespraech)}.`,
-      `Assessment of persistent tiredness: ${euroEn(honorar.abklaerung)} with examination and blood draw, results consultation ${euroEn(honorar.gespraech)}, plus approx. ${euroEn(labor.muedigkeit)} billed directly by the laboratory.`,
+      `Assessment of persistent tiredness: ${euroEn(honorar.abklaerung)} with examination and blood draw, results consultation ${euroEn(honorar.gespraech)}, plus lab costs billed directly by the laboratory.`,
       `Jet-lag plan for your long-haul trip: ${euroEn(honorar.planTermin)}. In a travel health consultation the jet-lag plan is part of your travel plan.`,
     ],
   },

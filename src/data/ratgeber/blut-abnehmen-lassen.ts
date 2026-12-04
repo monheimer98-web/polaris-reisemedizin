@@ -23,7 +23,7 @@
  * Terminart „Blutabnahme", genügt die Zeile `bookingType` in `./index.ts`.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, zweiTermine, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 import { biotinHinweis, erstattung, kostenVorab } from '../praevention/angebote/zwei-termine';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
@@ -127,13 +127,13 @@ export const blutAbnehmenGuide: ClinicalPage = {
       body: {
         de: [
           `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin. Ärztliches Honorar zum Regelsatz: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, Befundbesprechung mit schriftlichem Werte-Bogen ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
-          `Dazu kommen die Laborkosten je Wert, zum Beispiel: großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Eisenspeicher (Ferritin) mit kleinem Blutbild ${caDe(laborwert.ferritinMitBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}, Leberwerte ${caDe(laborwert.leberwerte)}, Blutfette, Langzeitzucker und Nierenwert zusammen ${caDe(laborwert.checkBasis)}.`,
+          'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
           kostenVorab.de,
           erstattung.de,
         ],
         en: [
           `We bill under the German fee schedule for doctors (GOÄ), per appointment. Medical fee at the standard rate: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, results discussion with written results sheet ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
-          `Lab costs per test come on top, for example: full blood count ${caEn(laborwert.grossesBlutbild)}, iron stores (ferritin) with a basic blood count ${caEn(laborwert.ferritinMitBlutbild)}, vitamin D ${caEn(laborwert.vitaminD)}, vitamin B12 ${caEn(laborwert.vitaminB12)}, liver values ${caEn(laborwert.leberwerte)}, blood lipids, long-term blood sugar and kidney value together ${caEn(laborwert.checkBasis)}.`,
+          'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
           kostenVorab.en,
           erstattung.en,
         ],
@@ -206,8 +206,8 @@ export const blutAbnehmenGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet eine Blutabnahme als Selbstzahler?', en: 'What does a blood draw cost as a self-paying patient?' },
       a: {
-        de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung beträgt zusammen ${caDe(zweiTermineWeg.werte)}. Dazu kommen die Laborkosten je Wert, zum Beispiel großes Blutbild ${caDe(laborwert.grossesBlutbild)} oder Vitamin D ${caDe(laborwert.vitaminD)}. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The medical fee for the first appointment with blood sample and the results discussion is ${caEn(zweiTermineWeg.werte)} in total. Lab costs per test come on top, for example full blood count ${caEn(laborwert.grossesBlutbild)} or vitamin D ${caEn(laborwert.vitaminD)}. You receive the expected costs in writing beforehand.`,
+        de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung beträgt zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The medical fee for the first appointment with blood sample and the results discussion is ${caEn(zweiTermineWeg.werte)} in total, plus lab costs depending on the test. You receive the expected costs in writing beforehand.`,
       },
     },
     {
@@ -234,8 +234,8 @@ export const blutAbnehmenGuide: ClinicalPage = {
     {
       q: { de: 'Kann ich ein großes Blutbild machen lassen?', en: 'Can I have a full blood count done?' },
       a: {
-        de: `Ja. Das große Blutbild selbst kostet beim Labor ${caDe(laborwert.grossesBlutbild)}. Viele meinen damit auch Blutfette, Zucker, Leber- und Nierenwerte; diese Werte bestimmen wir auf Wunsch dazu.`,
-        en: `Yes. The full blood count itself costs ${caEn(laborwert.grossesBlutbild)} at the laboratory. Many people also mean blood lipids, sugar, liver and kidney values; we measure these as well on request.`,
+        de: 'Ja. Viele meinen mit dem großen Blutbild auch Blutfette, Zucker, Leber- und Nierenwerte; diese Werte bestimmen wir auf Wunsch dazu. Zum ärztlichen Honorar kommen die Laborkosten je nach Wert.',
+        en: 'Yes. Many people also mean blood lipids, sugar, liver and kidney values by a full blood count; we measure these as well on request. Lab costs depending on the values are added to the medical fee.',
       },
     },
   ],

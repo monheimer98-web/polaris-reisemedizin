@@ -12,8 +12,7 @@
  * ärztlich gegenlesen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, caDe, caEn } from '../praevention/preise';
-import { individuell, kostenAbsaetze } from './werte-bausteine';
+import { individuell, kostenAbsaetze, kostenAntwort } from './werte-bausteine';
 
 export const blutfetteSummary: Localized = {
   de: 'Was LDL, HDL und Triglyzeride zeigen, für wen die Blutfette wichtig sind, was ein Ergebnis bedeutet und was die Messung kostet.',
@@ -22,8 +21,8 @@ export const blutfetteSummary: Localized = {
 
 const kosten = kostenAbsaetze(
   {
-    de: `Gesamtcholesterin, LDL, HDL und Triglyzeride kosten beim Labor zusammen ${caDe(laborwert.blutfette)}. Nüchtern müssen Sie meist nicht sein.`,
-    en: `Total cholesterol, LDL, HDL and triglycerides together cost ${caEn(laborwert.blutfette)} at the laboratory. You usually do not need to fast.`,
+    de: 'Zu den Blutfetten gehören Gesamtcholesterin, LDL, HDL und Triglyzeride. Nüchtern müssen Sie meist nicht sein.',
+    en: 'The blood lipids comprise total cholesterol, LDL, HDL and triglycerides. You usually do not need to fast.',
   },
   'check',
 );
@@ -164,8 +163,8 @@ export const blutfetteGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet der Cholesterintest?', en: 'What does the cholesterol test cost?' },
       a: {
-        de: `Die vier Blutfett-Werte kosten beim Labor zusammen ${caDe(laborwert.blutfette)}. Dazu kommt das ärztliche Honorar für den Termin. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The four lipid values together cost ${caEn(laborwert.blutfette)} at the laboratory. The medical fee for the appointment is added. You receive the expected costs in writing beforehand.`,
+        de: kostenAntwort.de,
+        en: kostenAntwort.en,
       },
     },
   ],

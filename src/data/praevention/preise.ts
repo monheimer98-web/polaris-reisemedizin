@@ -145,6 +145,13 @@ export const weg = {
   einzelwerte: summe(termin.kurzMitBlut, honorar.gespraech),
 } as const;
 
+/*
+ * LABORKOSTEN AUF DER WEBSITE (Nicki, 04.12.2026): Öffentlich steht nur „zzgl. Laborkosten“,
+ * keine genauen Laborbeträge, weil sich Laborpreise ändern können. `labor`, `laborwert` und
+ * `haarPreis.labor` bleiben interne Richtwerte (dieselben Zahlen wie in der Praxissoftware unter
+ * Verwaltung → „Labor und Untersuchungen“) und werden auf öffentlichen Seiten nicht ausgegeben.
+ */
+
 /** Richtwerte Labor (Faktor 1,15), gerundet (medizin-labor.md 4). M II rechnet die Praxis über die Laborgemeinschaft ab, M III das Labor. */
 export const labor = {
   /** Blutfette, HbA1c, Kreatinin */

@@ -12,8 +12,7 @@
  * Stand entspricht. Betrag `laborwert.lpa` mit dem Labor abgleichen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, caDe, caEn } from '../praevention/preise';
-import { individuell, kostenAbsaetze } from './werte-bausteine';
+import { individuell, kostenAbsaetze, kostenAntwort } from './werte-bausteine';
 
 export const lipoproteinASummary: Localized = {
   de: 'Was Lp(a) ist, warum ein einziger Test im Leben reicht, was ein hoher Wert bedeutet und was die Messung kostet.',
@@ -22,8 +21,8 @@ export const lipoproteinASummary: Localized = {
 
 const kosten = kostenAbsaetze(
   {
-    de: `Die Lp(a)-Messung kostet beim Labor ${caDe(laborwert.lpa)}. Sie müssen dafür nicht nüchtern sein.`,
-    en: `The Lp(a) test costs ${caEn(laborwert.lpa)} at the laboratory. You do not need to fast.`,
+    de: 'Für die Lp(a)-Messung müssen Sie nicht nüchtern sein.',
+    en: 'You do not need to fast for the Lp(a) test.',
   },
   'check',
 );
@@ -174,8 +173,8 @@ export const lipoproteinAGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet der Lp(a)-Test?', en: 'What does the Lp(a) test cost?' },
       a: {
-        de: `Beim Labor ${caDe(laborwert.lpa)}. Dazu kommt das ärztliche Honorar für den Termin. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `${caEn(laborwert.lpa)} at the laboratory. The medical fee for the appointment is added. You receive the expected costs in writing beforehand.`,
+        de: kostenAntwort.de,
+        en: kostenAntwort.en,
       },
     },
   ],

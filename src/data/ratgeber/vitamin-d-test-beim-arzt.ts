@@ -11,9 +11,8 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import type { Source } from '../sources';
-import { laborwert, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 
-const laborAlleDrei = laborwert.vitaminD + laborwert.vitaminB12 + laborwert.ferritinMitBlutbild;
 
 /** Neue Quellen dieses Ratgebers – in `sources.ts` eingemischt. */
 export const vitaminTestQuellen = {
@@ -161,24 +160,12 @@ export const vitaminTestGuide: ClinicalPage = {
       heading: { de: 'Was es bei uns kostet', en: 'What it costs with us' },
       body: {
         de: [
-          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}: Ersttermin mit Blutabnahme und Befundtermin mit schriftlichem Werte-Bogen. Dazu kommen die Laborkosten, je nach Wert auf unserer Rechnung oder vom Labor:`,
+          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}: Ersttermin mit Blutabnahme und Befundtermin mit schriftlichem Werte-Bogen. Dazu kommen die Laborkosten, je nach Wert auf unserer Rechnung oder vom Labor.`,
+          'Vitamin D, Vitamin B12 und den Eisenspeicher (Ferritin) bestimmen wir einzeln oder alle drei aus einer Blutabnahme. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.',
         ],
         en: [
-          `We bill under the German fee schedule for doctors (GOÄ). The medical fee for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)}: first appointment with blood sample and results appointment with a written summary. Lab costs come on top, on our invoice or from the laboratory depending on the test:`,
-        ],
-      },
-      list: {
-        de: [
-          `Vitamin D: Labor ${caDe(laborwert.vitaminD)}, mit Honorar zusammen ${caDe(zweiTermineWeg.werte + laborwert.vitaminD)}.`,
-          `Vitamin B12: Labor ${caDe(laborwert.vitaminB12)}, mit Honorar zusammen ${caDe(zweiTermineWeg.werte + laborwert.vitaminB12)}.`,
-          `Eisenspeicher (Ferritin) mit kleinem Blutbild: Labor ${caDe(laborwert.ferritinMitBlutbild)}, mit Honorar zusammen ${caDe(zweiTermineWeg.werte + laborwert.ferritinMitBlutbild)}.`,
-          `Alle drei in einer Blutabnahme: Labor ${caDe(laborAlleDrei)}, mit Honorar zusammen ${caDe(zweiTermineWeg.werte + laborAlleDrei)}.`,
-        ],
-        en: [
-          `Vitamin D: laboratory ${caEn(laborwert.vitaminD)}, together with the medical fee ${caEn(zweiTermineWeg.werte + laborwert.vitaminD)}.`,
-          `Vitamin B12: laboratory ${caEn(laborwert.vitaminB12)}, together with the medical fee ${caEn(zweiTermineWeg.werte + laborwert.vitaminB12)}.`,
-          `Iron stores (ferritin) with a basic blood count: laboratory ${caEn(laborwert.ferritinMitBlutbild)}, together with the medical fee ${caEn(zweiTermineWeg.werte + laborwert.ferritinMitBlutbild)}.`,
-          `All three from one blood sample: laboratory ${caEn(laborAlleDrei)}, together with the medical fee ${caEn(zweiTermineWeg.werte + laborAlleDrei)}.`,
+          `We bill under the German fee schedule for doctors (GOÄ). The medical fee for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)}: first appointment with blood sample and results appointment with a written summary. Lab costs come on top, on our invoice or from the laboratory depending on the test.`,
+          'We measure vitamin D, vitamin B12 and iron stores (ferritin) individually or all three from one blood sample. You receive the expected costs in writing beforehand.',
         ],
       },
       links: [
@@ -226,8 +213,8 @@ export const vitaminTestGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Beim Labor ${caDe(laborwert.vitaminD)}. Dazu kommt das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks, bei uns ${caDe(zweiTermineWeg.werte)}. Zusammen sind es ${caDe(zweiTermineWeg.werte + laborwert.vitaminD)}.`,
-        en: `${caEn(laborwert.vitaminD)} at the laboratory. In addition there is the medical fee under the GOÄ for both appointments of the lab value check, with us ${caEn(zweiTermineWeg.werte)}. Together that is ${caEn(zweiTermineWeg.werte + laborwert.vitaminD)}.`,
+        de: `Das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten für den Vitamin-D-Wert. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The medical fee under the GOÄ for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs for the vitamin D value. You receive the expected costs in writing beforehand.`,
       },
     },
     {

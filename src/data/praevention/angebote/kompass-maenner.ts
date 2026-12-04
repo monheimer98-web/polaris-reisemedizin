@@ -25,8 +25,8 @@ export const kompassMaenner: PreventionOffer = {
     appointments: termineDreischritt('45'),
     fee: honorarDreischritt,
     lab: {
-      de: `ca. ${euroDe(labor.maenner)} mit einmaliger Lp(a)-Bestimmung, direkt vom Labor; weitere Werte nur nach Beratung`,
-      en: `approx. ${euroEn(labor.maenner)} including a one-off Lp(a) test, billed directly by the laboratory; further tests only after advice`,
+      de: 'zzgl. Laborkosten, mit einmaliger Lp(a)-Bestimmung, direkt vom Labor; weitere Werte nur nach Beratung',
+      en: 'plus lab costs, including a one-off Lp(a) test, billed directly by the laboratory; further tests only after advice',
     },
   },
   steps: [
@@ -49,12 +49,12 @@ export const kompassMaenner: PreventionOffer = {
   costs: {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Kurztermin ${euroDe(termin.kurz)}, Blutabnahme ${euroDe(termin.blutabnahme)}, Befundtermin mit Untersuchung, Risikoeinschätzung, Beratung und schriftlichem Plan ${euroDe(termin.befundCheck)}. Zusammen ${euroDe(weg.check)}.`,
-      `Dazu kommen die Laborkosten von ca. ${euroDe(labor.maenner)}, eigene Rechnung vom Labor. Weitere Werte nur, wenn wir sie im Kurztermin gemeinsam für sinnvoll halten; mit allen Zusatzwerten höchstens ca. ${euroDe(labor.maennerMax)}. Braucht ein Wert eine zweite Blutabnahme, kostet sie nochmals ${euroDe(termin.blutabnahme)}.`,
+      `Dazu kommen die Laborkosten, eigene Rechnung vom Labor. Weitere Werte nur, wenn wir sie im Kurztermin gemeinsam für sinnvoll halten. Braucht ein Wert eine zweite Blutabnahme, kostet sie nochmals ${euroDe(termin.blutabnahme)}.`,
       bezahlenAbsatz.de,
     ],
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: short appointment ${euroEn(termin.kurz)}, blood sample ${euroEn(termin.blutabnahme)}, results appointment with examination, risk assessment, advice and a written plan ${euroEn(termin.befundCheck)}. Together ${euroEn(weg.check)}.`,
-      `Lab costs of approx. ${euroEn(labor.maenner)} come on top, with a separate invoice from the laboratory. Further tests only if we agree in the short appointment that they make sense; with all additional tests at most approx. ${euroEn(labor.maennerMax)}. If a test needs a second blood sample, it costs another ${euroEn(termin.blutabnahme)}.`,
+      `Lab costs come on top, with a separate invoice from the laboratory. Further tests only if we agree in the short appointment that they make sense. If a test needs a second blood sample, it costs another ${euroEn(termin.blutabnahme)}.`,
       bezahlenAbsatz.en,
     ],
   },

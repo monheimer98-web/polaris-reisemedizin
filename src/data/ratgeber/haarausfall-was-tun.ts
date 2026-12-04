@@ -184,12 +184,12 @@ export const haarausfallWasTunGuide: ClinicalPage = {
       body: {
         de: [
           `Im Erstgespräch nehmen wir uns etwa 15 Minuten nur für Ihre Fragen. Sie schildern, was Sie beobachten. Wir ordnen ein, welche Form von Haarausfall wahrscheinlich ist, welche Untersuchung sich für Sie lohnt und welche Behandlungen in Frage kommen. Ärztliches Honorar nach GOÄ: ${caDe(haarPreis.erstgespraech)}.`,
-          `Sie möchten es gleich genau wissen? Dann buchen Sie die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme. Ärztliches Honorar für Sprechstunde und Befundtermin zusammen ${caDe(zweiTermineWeg.haare)}, dazu Laborkosten ${caDe(haarPreis.labor)}. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung.`,
+          `Sie möchten es gleich genau wissen? Dann buchen Sie die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme. Ärztliches Honorar für Sprechstunde und Befundtermin zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung.`,
           kostenVorab.de,
         ],
         en: [
           `In the first consultation we take about 15 minutes just for your questions. You describe what you have noticed. We assess which type of hair loss is likely, which examination is worthwhile for you and which treatments may be suitable. Medical fee under the GOÄ: ${caEn(haarPreis.erstgespraech)}.`,
-          `Would you like to know exactly straight away? Then book the hair consultation with examination, microscopy and blood sample. Medical fee for the consultation and the results appointment together ${caEn(zweiTermineWeg.haare)}, plus lab costs ${caEn(haarPreis.labor)}. PRP costs ${caEn(prpPreis.sitzung)} per session.`,
+          `Would you like to know exactly straight away? Then book the hair consultation with examination, microscopy and blood sample. Medical fee for the consultation and the results appointment together ${caEn(zweiTermineWeg.haare)}, plus lab costs. PRP costs ${caEn(prpPreis.sitzung)} per session.`,
           kostenVorab.en,
         ],
       },

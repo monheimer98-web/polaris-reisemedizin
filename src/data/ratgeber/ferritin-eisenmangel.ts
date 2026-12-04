@@ -12,8 +12,7 @@
  * Zahlen. Vor dem Veröffentlichen ärztlich gegenlesen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, caDe, caEn } from '../praevention/preise';
-import { individuell, kostenAbsaetze } from './werte-bausteine';
+import { individuell, kostenAbsaetze, kostenAntwort } from './werte-bausteine';
 
 export const ferritinSummary: Localized = {
   de: 'Was Ferritin über Ihren Eisenspeicher sagt, für wen der Wert wichtig ist, was ein niedriges Ergebnis bedeutet und was die Messung kostet.',
@@ -22,8 +21,8 @@ export const ferritinSummary: Localized = {
 
 const kosten = kostenAbsaetze(
   {
-    de: `Ferritin mit kleinem Blutbild kostet beim Labor ${caDe(laborwert.ferritinMitBlutbild)}. Sie müssen dafür nicht nüchtern sein.`,
-    en: `Ferritin with a basic blood count costs ${caEn(laborwert.ferritinMitBlutbild)} at the laboratory. You do not need to fast.`,
+    de: 'Ferritin bestimmen wir zusammen mit einem kleinen Blutbild. Sie müssen dafür nicht nüchtern sein.',
+    en: 'We measure ferritin together with a basic blood count. You do not need to fast.',
   },
   'werte',
 );
@@ -178,8 +177,8 @@ export const ferritinGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet der Ferritin-Test?', en: 'What does the ferritin test cost?' },
       a: {
-        de: `Ferritin mit kleinem Blutbild kostet beim Labor ${caDe(laborwert.ferritinMitBlutbild)}. Dazu kommt das ärztliche Honorar für den Termin. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `Ferritin with a basic blood count costs ${caEn(laborwert.ferritinMitBlutbild)} at the laboratory. The medical fee for the appointment is added. You receive the expected costs in writing beforehand.`,
+        de: kostenAntwort.de,
+        en: kostenAntwort.en,
       },
     },
   ],

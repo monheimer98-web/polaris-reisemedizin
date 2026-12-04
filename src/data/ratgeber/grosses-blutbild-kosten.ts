@@ -9,9 +9,8 @@
  * dem Labor abgleichen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { labor, laborwert, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 
-const laborPaket = laborwert.grossesBlutbild + laborwert.checkBasis + laborwert.leberwerte;
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const grossesBlutbildSummary: Localized = {
@@ -31,8 +30,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     },
     eyebrow: { de: 'Ratgeber Prävention', en: 'Prevention guide' },
     lead: {
-      de: `Das große Blutbild selbst kostet beim Labor ${caDe(laborwert.grossesBlutbild)}. Viele meinen mit dem Begriff aber mehr: Blutfette, Zucker, Leber und Niere. Hier lesen Sie, was wirklich dazugehört, was die Krankenkasse übernimmt und was es bei uns kostet.`,
-      en: `The full blood count itself costs ${caEn(laborwert.grossesBlutbild)} at the laboratory. Many people mean more by the term, though: blood lipids, sugar, liver and kidney values. Here you can read what it really includes, what statutory insurance covers and what it costs with us.`,
+      de: 'Viele meinen mit „großem Blutbild“ mehr als das Blutbild selbst: Blutfette, Zucker, Leber und Niere. Hier lesen Sie, was wirklich dazugehört, was die Krankenkasse übernimmt und was es bei uns kostet.',
+      en: 'Many people mean more by “full blood count” than the blood count itself: blood lipids, sugar, liver and kidney values. Here you can read what it really includes, what statutory insurance covers and what it costs with us.',
     },
   },
   sections: [
@@ -85,22 +84,22 @@ export const grossesBlutbildGuide: ClinicalPage = {
       heading: { de: 'Was es bei uns kostet', en: 'What it costs with us' },
       body: {
         de: [
-          'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin und nur für das, was stattfindet. Das Blutbild und andere einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Wir nennen Honorar und Labor getrennt. Drei Beispiele zum Regelsatz:',
+          'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin und nur für das, was stattfindet. Das Blutbild und andere einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Das ärztliche Honorar nennen wir mit Betrag, die Laborkosten kommen je nach Wert dazu. Drei Beispiele zum Regelsatz:',
         ],
         en: [
-          'We bill under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The blood count and other simple values appear on our invoice via our laboratory association; the laboratory bills the others itself. We show medical fees and lab costs separately. Three examples at the standard rate:',
+          'We bill under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The blood count and other simple values appear on our invoice via our laboratory association; the laboratory bills the others itself. We state the medical fee as an amount; lab costs are added depending on the values. Three examples at the standard rate:',
         ],
       },
       list: {
         de: [
-          `Nur das große Blutbild: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine des Laborwerte-Checks, Labor ${caDe(laborwert.grossesBlutbild)}. Zusammen ${caDe(zweiTermineWeg.werte + laborwert.grossesBlutbild)}.`,
-          `Großes Blutbild mit Blutfetten, Langzeitzucker, Nieren- und Leberwerten: ärztliches Honorar ebenfalls ${caDe(zweiTermineWeg.werte)}, Labor ${caDe(laborPaket)}. Zusammen ${caDe(zweiTermineWeg.werte + laborPaket)}.`,
-          `Gesundheitscheck mit Untersuchung, Risikoeinschätzung und Befundbericht: ärztliches Honorar ${caDe(zweiTermineWeg.check)} für zwei Termine, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}, Labor ca. ${labor.check} bis ${labor.checkMitLpa} €.`,
+          `Nur das große Blutbild: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine des Laborwerte-Checks, zzgl. Laborkosten.`,
+          `Großes Blutbild mit Blutfetten, Langzeitzucker, Nieren- und Leberwerten: ärztliches Honorar ebenfalls ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten.`,
+          `Gesundheitscheck mit Untersuchung, Risikoeinschätzung und Befundbericht: ärztliches Honorar ${caDe(zweiTermineWeg.check)} für zwei Termine, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}, zzgl. Laborkosten.`,
         ],
         en: [
-          `Full blood count only: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments of the lab value check, laboratory ${caEn(laborwert.grossesBlutbild)}. Together ${caEn(zweiTermineWeg.werte + laborwert.grossesBlutbild)}.`,
-          `Full blood count with blood lipids, long-term blood sugar, kidney and liver values: medical fee also ${caEn(zweiTermineWeg.werte)}, laboratory ${caEn(laborPaket)}. Together ${caEn(zweiTermineWeg.werte + laborPaket)}.`,
-          `Health check-up with examination, risk assessment and written report: medical fee ${caEn(zweiTermineWeg.check)} for two appointments, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}, laboratory approx. €${labor.check} to ${labor.checkMitLpa}.`,
+          `Full blood count only: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments of the lab value check, plus lab costs.`,
+          `Full blood count with blood lipids, long-term blood sugar, kidney and liver values: medical fee also ${caEn(zweiTermineWeg.werte)}, plus lab costs.`,
+          `Health check-up with examination, risk assessment and written report: medical fee ${caEn(zweiTermineWeg.check)} for two appointments, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}, plus lab costs.`,
         ],
       },
       links: [
@@ -161,8 +160,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet ein großes Blutbild?', en: 'What does a full blood count cost?' },
       a: {
-        de: `Beim Labor ${caDe(laborwert.grossesBlutbild)}. Dazu kommt das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks, bei uns ${caDe(zweiTermineWeg.werte)}. Zusammen sind es ${caDe(zweiTermineWeg.werte + laborwert.grossesBlutbild)}. Weitere Werte wie Blutfette oder Leberwerte kosten zusätzlich.`,
-        en: `${caEn(laborwert.grossesBlutbild)} at the laboratory. In addition there is the medical fee under the GOÄ for both appointments of the lab value check, with us ${caEn(zweiTermineWeg.werte)}. Together that is ${caEn(zweiTermineWeg.werte + laborwert.grossesBlutbild)}. Further values such as blood lipids or liver values cost extra.`,
+        de: `Das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten. Weitere Werte wie Blutfette oder Leberwerte kommen nur dazu, wenn Sie sie bestimmen lassen. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The medical fee under the GOÄ for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs. Further values such as blood lipids or liver values are only added if you have them measured. You receive the expected costs in writing beforehand.`,
       },
     },
     {

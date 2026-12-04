@@ -10,8 +10,7 @@
  * Zahlen, keine Arzneimittel. Vor dem Veröffentlichen ärztlich gegenlesen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, caDe, caEn } from '../praevention/preise';
-import { individuell, kostenAbsaetze } from './werte-bausteine';
+import { individuell, kostenAbsaetze, kostenAntwort } from './werte-bausteine';
 
 export const hba1cSummary: Localized = {
   de: 'Was der Langzeitzucker HbA1c zeigt, für wen er wichtig ist, was ein erhöhter Wert bedeutet und was die Messung kostet.',
@@ -20,8 +19,8 @@ export const hba1cSummary: Localized = {
 
 const kosten = kostenAbsaetze(
   {
-    de: `Der Langzeitzucker HbA1c kostet beim Labor ${caDe(laborwert.hba1c)}. Sie müssen dafür nicht nüchtern sein.`,
-    en: `The long-term blood sugar value HbA1c costs ${caEn(laborwert.hba1c)} at the laboratory. You do not need to fast.`,
+    de: 'Für den Langzeitzucker HbA1c müssen Sie nicht nüchtern sein.',
+    en: 'You do not need to fast for the long-term blood sugar value HbA1c.',
   },
   'werte',
 );
@@ -149,8 +148,8 @@ export const hba1cGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet der HbA1c-Test?', en: 'What does the HbA1c test cost?' },
       a: {
-        de: `Der Langzeitzucker kostet beim Labor ${caDe(laborwert.hba1c)}. Dazu kommt das ärztliche Honorar für den Termin. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `Long-term blood sugar costs ${caEn(laborwert.hba1c)} at the laboratory. The medical fee for the appointment is added. You receive the expected costs in writing beforehand.`,
+        de: kostenAntwort.de,
+        en: kostenAntwort.en,
       },
     },
   ],

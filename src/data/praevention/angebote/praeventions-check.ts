@@ -37,8 +37,8 @@ export const praeventionsCheck: PreventionOffer = {
       en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.check)}, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}.`,
     },
     lab: {
-      de: `${caDe(labor.check)}, mit einmaliger Lp(a)-Bestimmung ${caDe(labor.checkMitLpa)}`,
-      en: `${caEn(labor.check)}, with a one-off Lp(a) test ${caEn(labor.checkMitLpa)}`,
+      de: 'zzgl. Laborkosten für das Basislabor, auf Wunsch mit einmaliger Lp(a)-Bestimmung',
+      en: 'plus lab costs for the basic panel, with a one-off Lp(a) test if you wish',
     },
   },
   steps: [
@@ -74,14 +74,14 @@ export const praeventionsCheck: PreventionOffer = {
   costs: {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${caDe(zweiTermine.checkErst)}, Ruhe-EKG auf Wunsch ${caDe(zweiTermine.ekg)}; Termin 2, ausführliche Besprechung aller Werte mit Befundbericht, ${caDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}.`,
-      `Dazu kommen die Laborkosten für das Basislabor, ${caDe(labor.check)}, mit einmaliger Lp(a)-Bestimmung ${caDe(labor.checkMitLpa)}. Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
+      `Dazu kommen die Laborkosten für das Basislabor, auf Wunsch mit einmaliger Lp(a)-Bestimmung. Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
       `Eine Impfung im selben Termin wird zusätzlich nach GOÄ berechnet, ${caDe(honorar.impfung)}, dazu kommt der Impfstoff.`,
       kostenVorab.de,
       'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif, häufig in den Abständen der gesetzlichen Gesundheitsuntersuchung (ab 35 Jahren alle drei Jahre). Bitte klären Sie die Erstattung vorab.',
     ],
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${caEn(zweiTermine.checkErst)}, resting ECG on request ${caEn(zweiTermine.ekg)}; appointment 2, detailed discussion of all results with written report, ${caEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}.`,
-      `Lab costs for the basic panel come on top, ${caEn(labor.check)}, with a one-off Lp(a) test ${caEn(labor.checkMitLpa)}. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
+      `Lab costs for the basic panel come on top, with a one-off Lp(a) test if you wish. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
       `A vaccination in the same appointment is billed additionally under the GOÄ, ${caEn(honorar.impfung)}, plus the vaccine.`,
       kostenVorab.en,
       'Private health insurers and civil-service allowances (Beihilfe) reimburse health check-ups depending on the tariff, often at the intervals of the statutory check-up (every three years from age 35). Please check reimbursement in advance.',

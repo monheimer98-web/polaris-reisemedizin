@@ -62,15 +62,15 @@ export const beratungTerminart = preventionOffers.find((o) => o.slug === 'laborw
  * davon bei der Praxis bleibt. Laborgebühren selbst sind fest und lassen sich nicht
  * aufschlagen; der zweite Ertrag ist das ärztliche Honorar.
  */
-export type LaborAbschnitt = 'M II' | 'M III';
+export type LaborAbschnitt = 'M I' | 'M II' | 'M III';
 
 export interface LaborWert {
   name: Localized;
-  /** GOÄ-Abschnitt: 'M II' = eigene Abrechnung über die Laborgemeinschaft, 'M III' = Fremdlabor. */
+  /** GOÄ-Abschnitt: 'M I' (z. B. BSG, Urin) und 'M II' = eigene Praxisrechnung, 'M III' = Fremdlabor. */
   abschnitt: LaborAbschnitt;
   /** Ein Satz: was der Wert zeigt. */
   wofuer: Localized;
-  /** Laborkosten des Werts als Richtwert; Betrag aus `praevention/preise.ts` (`laborwert`). */
+  /** Laborkosten des Werts als interner Richtwert (`praevention/preise.ts`, `laborwert`); öffentlich nicht angezeigt. */
   kosten?: number;
   /** Braucht dieser Wert Nüchternheit? */
   nuechtern?: boolean;
@@ -89,7 +89,8 @@ export interface LaborProfil {
   /** Werte des Profils – kommen aus dem Preiskonzept. */
   werte: LaborWert[];
   /** Richtwerte aus `praevention/preise.ts`: ärztliches Honorar und Labor getrennt. */
-  kosten?: { honorar: number; labor: number };
+  /** Öffentlich nur das Honorar; `labor` bleibt intern (Nicki 04.12.2026: „zzgl. Laborkosten“ ohne Betrag). */
+  kosten?: { honorar: number; labor?: number };
   /** Passende Ratgeberseiten. */
   ratgeber: { label: Localized; path: string }[];
   /** Suchbefund, auf den sich das Profil stützt (nur intern, wird nicht angezeigt). */
@@ -206,7 +207,7 @@ export function anteilEigenlabor(p: LaborProfil): number | undefined {
   const mitKosten = p.werte.filter((w) => typeof w.kosten === 'number');
   const gesamt = mitKosten.reduce((s, w) => s + (w.kosten ?? 0), 0);
   if (!gesamt) return undefined;
-  return mitKosten.filter((w) => w.abschnitt === 'M II').reduce((s, w) => s + (w.kosten ?? 0), 0) / gesamt;
+  return mitKosten.filter((w) => w.abschnitt !== 'M III').reduce((s, w) => s + (w.kosten ?? 0), 0) / gesamt;
 }
 
 /** Ein Profil ist fertig, sobald Werte und Kosten aus dem Preiskonzept eingetragen sind. */

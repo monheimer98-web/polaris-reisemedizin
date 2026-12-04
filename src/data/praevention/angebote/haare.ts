@@ -50,8 +50,8 @@ export const haare: PreventionOffer = {
       en: `Under the GOÄ. First consultation ${caEn(haarPreis.erstgespraech)}. Hair consultation, typically for both appointments together: ${caEn(beideTermine)}; a later follow-up ${caEn(haarPreis.verlauf)}.`,
     },
     lab: {
-      de: `${caDe(haarPreis.labor)} für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor`,
-      en: `${caEn(haarPreis.labor)} for ferritin, basic blood count and TSH, on our invoice or from the laboratory, depending on the test`,
+      de: 'zzgl. Laborkosten für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor',
+      en: 'plus lab costs for ferritin, basic blood count and TSH, on our invoice or from the laboratory, depending on the test',
     },
   },
   steps: [
@@ -87,13 +87,13 @@ export const haare: PreventionOffer = {
   costs: {
     de: [
       `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Ärztliches Honorar zum Regelsatz, je Termin: Erstgespräch Haarausfall, nur das Gespräch, ${caDe(haarPreis.erstgespraech)}; Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme ${caDe(haarPreis.sprechstunde)}, Befund und Plan ${caDe(haarPreis.befund)}, ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
-      `Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH, ${caDe(haarPreis.labor)}. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.`,
+      `Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.`,
       `PRP rechnen wir anders ab: ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
       kostenVorab.de,
     ],
     en: [
       `We are a private practice and bill under the German fee schedule for doctors (GOÄ). Medical fee at the standard rate, per appointment: first consultation on hair loss, conversation only, ${caEn(haarPreis.erstgespraech)}; hair consultation with examination, microscopy and blood sample ${caEn(haarPreis.sprechstunde)}, results and plan ${caEn(haarPreis.befund)}, a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
-      `Lab costs for ferritin, basic blood count and TSH come on top, ${caEn(haarPreis.labor)}. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.`,
+      `Lab costs for ferritin, basic blood count and TSH come on top. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.`,
       `PRP is billed differently: ${caEn(prpPreis.sitzung)} per session, tubes included. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
       kostenVorab.en,
     ],

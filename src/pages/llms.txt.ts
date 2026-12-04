@@ -12,7 +12,7 @@ import { haarePrp } from '../data/praevention/angebote/haare';
 import { PRP_PFAD, hatPrp } from '../data/praevention/schema';
 import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
 import { bookingHref } from '../config/nav';
-import { laborwert, zweiTermineWeg, caDe } from '../data/praevention/preise';
+import { zweiTermineWeg, caDe } from '../data/praevention/preise';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
 const zeile = (name: string, pfad: string, text: string) => `- [${name}](${url(pfad)}): ${text}`;
@@ -66,7 +66,7 @@ const reise = [
 ];
 
 const fragen = [
-  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, dazu Laborkosten je Wert (großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}).${buchenZeile('laborwerte-check')}`,
+  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert.${buchenZeile('laborwerte-check')}`,
   '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können ebenfalls kommen und zahlen selbst; eine Überweisung ist nicht nötig.',
   `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet zwei Wege: ein Erstgespräch Haarausfall (etwa 15 Minuten, nur das Gespräch) als ersten Schritt und die Haarsprechstunde mit Untersuchung, Mikroskopie von Kopfhaut und Haaren, Blutwerten und persönlichem Plan.${buchenZeile('haare')}`,
   '- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Ersttermine lassen sich direkt online buchen, telefonisch geht es ebenso.',

@@ -28,8 +28,8 @@ export const kompass60Plus: PreventionOffer = {
     },
     fee: honorarDreischritt,
     lab: {
-      de: `ca. ${euroDe(labor.check)}, mit einmaliger Lp(a)-Bestimmung ca. ${euroDe(labor.checkMitLpa)}, direkt vom Labor; weitere Werte nur bei Anlass`,
-      en: `approx. ${euroEn(labor.check)}, with a one-off Lp(a) test approx. ${euroEn(labor.checkMitLpa)}, billed directly by the laboratory; further tests only if there is a reason`,
+      de: 'zzgl. Laborkosten, auf Wunsch mit einmaliger Lp(a)-Bestimmung, direkt vom Labor; weitere Werte nur bei Anlass',
+      en: 'plus lab costs, with a one-off Lp(a) test if you wish, billed directly by the laboratory; further tests only if there is a reason',
     },
   },
   steps: [
@@ -59,12 +59,12 @@ export const kompass60Plus: PreventionOffer = {
   costs: {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Kurztermin ${euroDe(termin.kurz)}, Blutabnahme ${euroDe(termin.blutabnahme)}, Befundtermin mit Untersuchung, Funktionstests und schriftlichem Plan ${euroDe(termin.befundCheck)}. Zusammen ${euroDe(weg.check)}. Impfungen im Befundtermin ${euroDe(honorar.impfung)} (jede weitere ${euroDe(honorar.weitereImpfung)}) zzgl. Impfstoff.`,
-      `Dazu kommen die Laborkosten von ca. ${euroDe(labor.check)}, mit einmaliger Lp(a)-Bestimmung ca. ${euroDe(labor.checkMitLpa)}, eigene Rechnung vom Labor. Gesetzlich Versicherte erhalten die von der STIKO empfohlenen Impfungen in der Regel ohne Zuzahlung in ihrer Hausarztpraxis.`,
+      'Dazu kommen die Laborkosten, auf Wunsch mit einmaliger Lp(a)-Bestimmung, eigene Rechnung vom Labor. Gesetzlich Versicherte erhalten die von der STIKO empfohlenen Impfungen in der Regel ohne Zuzahlung in ihrer Hausarztpraxis.',
       bezahlenAbsatz.de,
     ],
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: short appointment ${euroEn(termin.kurz)}, blood sample ${euroEn(termin.blutabnahme)}, results appointment with examination, function tests and a written plan ${euroEn(termin.befundCheck)}. Together ${euroEn(weg.check)}. Vaccinations in the results appointment ${euroEn(honorar.impfung)} (each further one ${euroEn(honorar.weitereImpfung)}) plus vaccine.`,
-      `Lab costs of approx. ${euroEn(labor.check)}, with a one-off Lp(a) test approx. ${euroEn(labor.checkMitLpa)}, come on top, with a separate invoice from the laboratory. People with statutory insurance usually receive STIKO-recommended vaccinations without co-payment from their GP.`,
+      'Lab costs come on top, with a one-off Lp(a) test if you wish, with a separate invoice from the laboratory. People with statutory insurance usually receive STIKO-recommended vaccinations without co-payment from their GP.',
       bezahlenAbsatz.en,
     ],
   },

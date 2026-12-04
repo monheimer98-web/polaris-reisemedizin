@@ -11,9 +11,8 @@
  * Veröffentlichen ärztlich gegenlesen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { laborwert, caDe, caEn } from '../praevention/preise';
 import { biotinHinweis } from '../praevention/angebote/zwei-termine';
-import { individuell, kostenAbsaetze } from './werte-bausteine';
+import { individuell, kostenAbsaetze, kostenAntwort } from './werte-bausteine';
 
 export const tshSummary: Localized = {
   de: 'Was der Schilddrüsenwert TSH zeigt, bei welchen Beschwerden er weiterhilft, was ein auffälliges Ergebnis bedeutet und was die Messung kostet.',
@@ -22,8 +21,8 @@ export const tshSummary: Localized = {
 
 const kosten = kostenAbsaetze(
   {
-    de: `Der Schilddrüsenwert TSH kostet beim Labor ${caDe(laborwert.tsh)}. Sie müssen dafür nicht nüchtern sein.`,
-    en: `The thyroid value TSH costs ${caEn(laborwert.tsh)} at the laboratory. You do not need to fast.`,
+    de: 'Für den Schilddrüsenwert TSH müssen Sie nicht nüchtern sein.',
+    en: 'You do not need to fast for the thyroid value TSH.',
   },
   'werte',
 );
@@ -168,8 +167,8 @@ export const tshGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet der Schilddrüsentest?', en: 'What does the thyroid test cost?' },
       a: {
-        de: `Der TSH-Wert kostet beim Labor ${caDe(laborwert.tsh)}. Dazu kommt das ärztliche Honorar für den Termin. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The TSH value costs ${caEn(laborwert.tsh)} at the laboratory. The medical fee for the appointment is added. You receive the expected costs in writing beforehand.`,
+        de: kostenAntwort.de,
+        en: kostenAntwort.en,
       },
     },
   ],
