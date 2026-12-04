@@ -1,0 +1,222 @@
+---
+/**
+ * „Bluttest & Labor“: Übersicht der Laborprofile (/bluttest/) und Seite eines
+ * Profils (/bluttest/<slug>/). Inhalt, Schalter und Buchungsadressen stehen in
+ * `src/data/labor/profile.ts`; Werte und Preise kommen aus dem Preiskonzept.
+ * Solange sie fehlen, zeigt die Seite keine Beträge und trägt „noindex“.
+ * Sprache aus der URL; DE und EN nutzen dieselbe Komponente.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
+import { SITE_URL } from '../config/site';
+import { PREVENTION_BOOKING_PATH } from '../data/praevention';
+import { caDe, caEn } from '../data/praevention/preise';
+import { kostenVorab } from '../data/praevention/angebote/zwei-termine';
+import { LABOR_PFAD, beratungHref, laborBereich, laborHub as hub, laborProfilPfad, laborProfile, profilBuchungsHref, profilFertig } from '../data/labor/profile';
+
+interface Props {
+  /** Slug des Profils; ohne Angabe die Übersicht. */
+  slug?: string;
+}
+
+const { slug } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const de = lang === 'de';
+const ca = de ? caDe : caEn;
+const profil = slug ? laborProfile.find((p) => p.slug === slug) : undefined;
+const terminPfad = getLocalizedPath(PREVENTION_BOOKING_PATH, lang);
+const beraten = beratungHref(terminPfad);
+const voll = (pfad: string) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href;
+const noindex = profil ? !profilFertig(profil) : !laborProfile.every(profilFertig);
+
+const title = profil ? `${profil.name[lang]}: ${de ? 'Bluttest in Langenfeld' : 'blood test in Langenfeld'}` : hub.meta.title[lang];
+const description = profil ? `${profil.kurz[lang]} ${profil.fuerWen[lang]}` : hub.meta.description[lang];
+const crumbs = [
+  { label: t('nav.home'), path: getLocalizedPath('/', lang) },
+  ...(profil ? [{ label: laborBereich[lang], path: getLocalizedPath(LABOR_PFAD, lang) }, { label: profil.name[lang] }] : [{ label: laborBereich[lang] }]),
+];
+
+const testKnoten = (p: (typeof laborProfile)[number]) => ({
+  '@type': 'MedicalTest',
+  name: p.name[lang],
+  description: p.kurz[lang],
+  url: voll(laborProfilPfad(p.slug)),
+});
+const schema = profil
+  ? { '@context': 'https://schema.org', ...testKnoten(profil) }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: hub.profileTitle[lang],
+      itemListElement: laborProfile.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: testKnoten(p) })),
+    };
+const karte = 'flex flex-col rounded-2xl border border-petrol-100 bg-white p-6 shadow-[var(--shadow-soft)]';
+---
+
+<BaseLayout title={title} description={description} schema={schema} noindex={noindex} welt="praevention">
+  <div class="theme-praevention">
+    <PageHero eyebrow={profil ? laborBereich[lang] : hub.meta.eyebrow[lang]} title={profil ? profil.name[lang] : hub.meta.title[lang]} lead={profil ? profil.kurz[lang] : hub.meta.lead[lang]}>
+      <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
+    </PageHero>
+
+    <div class="u-container py-14 sm:py-16">
+      {
+        profil ? (
+          <>
+            <section class="max-w-3xl rich-text" aria-labelledby="fuer-wen">
+              <h2 id="fuer-wen">{de ? 'Für wen dieses Profil passt' : 'Who this profile is for'}</h2>
+              <p>{profil.fuerWen[lang]}</p>
+
+              <h2 id="werte">{de ? 'Diese Werte gehören dazu' : 'These values are included'}</h2>
+              {profil.werte.length > 0 ? (
+                <ul>
+                  {profil.werte.map((w) => (
+                    <li>
+                      <strong>{w.name[lang]}</strong>: {w.wofuer[lang]}
+                      {w.nuechtern && (de ? ' (nüchtern)' : ' (fasting)')}
+                      {w.ratgeber && (
+                        <>
+                          {' '}
+                          <a href={getLocalizedPath(w.ratgeber, lang)}>{de ? 'Mehr dazu' : 'Read more'}</a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{de ? 'Die Werte dieses Profils stellen wir gerade zusammen.' : 'We are currently putting together the values of this profile.'}</p>
+              )}
+              <p>{de ? 'Sie können das Profil um einzelne Werte ergänzen oder mit einem zweiten Profil kombinieren.' : 'You can add single values to the profile or combine it with a second profile.'}</p>
+
+              <h2 id="kosten">{de ? 'Kosten' : 'Costs'}</h2>
+              {profil.kosten && (
+                <p>
+                  {de
+                    ? `Ärztliches Honorar ${ca(profil.kosten.honorar)}, dazu Laborkosten ${ca(profil.kosten.labor)}. Die Laborkosten kommen zum Honorar dazu.`
+                    : `Medical fee ${ca(profil.kosten.honorar)}, plus lab costs ${ca(profil.kosten.labor)}. Lab costs are added to the medical fee.`}
+                </p>
+              )}
+              <p>{kostenVorab[lang]}</p>
+
+              <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
+              <p>{hub.nuechtern[lang]}</p>
+            </section>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              {profilBuchungsHref(terminPfad, profil.slug) && (
+                <a href={profilBuchungsHref(terminPfad, profil.slug)} class="btn-primary">{hub.wege.selbst.knopf[lang]}</a>
+              )}
+              <a href={beraten} class={profilBuchungsHref(terminPfad, profil.slug) ? 'btn-ghost' : 'btn-primary'}>{hub.wege.beraten.knopf[lang]}</a>
+            </div>
+
+            <section class="mt-12 max-w-3xl rich-text sm:mt-14" aria-labelledby="mehr">
+              <h2 id="mehr">{de ? 'Mehr dazu' : 'Read more'}</h2>
+              <ul>
+                {profil.ratgeber.map((r) => (
+                  <li>
+                    <a href={getLocalizedPath(r.path, lang)}>{r.label[lang]}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href={getLocalizedPath(LABOR_PFAD, lang)}>{de ? 'Alle Profile im Überblick' : 'All profiles at a glance'}</a>
+                </li>
+              </ul>
+            </section>
+          </>
+        ) : (
+          <>
+            <section aria-labelledby="wege">
+              <div class="rich-text">
+                <h2 id="wege">{hub.wegeTitle[lang]}</h2>
+              </div>
+              <ul class="mt-6 grid gap-5 lg:grid-cols-2">
+                <li class={karte}>
+                  <h3 class="text-xl">{hub.wege.selbst.title[lang]}</h3>
+                  <p class="mt-3 text-ink-soft">{hub.wege.selbst.text[lang]}</p>
+                  <p class="mt-auto pt-5">
+                    <a href="#profile" class="btn-primary">{de ? 'Profile ansehen' : 'View profiles'}</a>
+                  </p>
+                </li>
+                <li class={karte}>
+                  <h3 class="text-xl">{hub.wege.beraten.title[lang]}</h3>
+                  <p class="mt-3 text-ink-soft">{hub.wege.beraten.text[lang]}</p>
+                  <p class="mt-auto pt-5">
+                    <a href={beraten} class="btn-ghost">{hub.wege.beraten.knopf[lang]}</a>
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <section id="profile" class="mt-12 scroll-mt-32 sm:mt-14" aria-labelledby="profile-titel">
+              <div class="max-w-3xl rich-text">
+                <h2 id="profile-titel">{hub.profileTitle[lang]}</h2>
+                <p>{hub.profileLead[lang]}</p>
+              </div>
+              <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {
+                  laborProfile.map((p) => (
+                    <li class={karte}>
+                      <h3 class="text-xl">
+                        <a href={getLocalizedPath(laborProfilPfad(p.slug), lang)} class="underline decoration-gold-400/50 underline-offset-4">
+                          {p.name[lang]}
+                        </a>
+                      </h3>
+                      <p class="mt-3 text-ink-soft">{p.kurz[lang]}</p>
+                      {p.kosten && (
+                        <p class="mt-3 text-[15px] font-medium text-petrol-800">
+                          {de ? `Honorar ${ca(p.kosten.honorar)}, Labor ${ca(p.kosten.labor)}` : `Fee ${ca(p.kosten.honorar)}, lab ${ca(p.kosten.labor)}`}
+                        </p>
+                      )}
+                      <p class="mt-auto pt-5">
+                        <a href={getLocalizedPath(laborProfilPfad(p.slug), lang)} class="font-semibold text-petrol-800 underline decoration-gold-400/50 underline-offset-4">
+                          {de ? 'Werte und Kosten ansehen' : 'View values and costs'}
+                        </a>
+                      </p>
+                    </li>
+                  ))
+                }
+              </ul>
+            </section>
+
+            <section class="mt-12 max-w-3xl rich-text sm:mt-14" aria-labelledby="ablauf">
+              <h2 id="ablauf">{hub.ablaufTitle[lang]}</h2>
+              <ol>
+                {hub.ablauf[lang].map((schritt) => <li>{schritt}</li>)}
+              </ol>
+              <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
+              <p>{hub.nuechtern[lang]}</p>
+              <p>{kostenVorab[lang]}</p>
+              <p>
+                <a href={getLocalizedPath('/ratgeber/blut-abnehmen-lassen', lang)}>{de ? 'Blut abnehmen lassen: Ablauf und Kosten' : 'Having blood taken: how it works and costs'}</a>
+              </p>
+            </section>
+
+            <section id="fragen" class="mt-12 max-w-3xl scroll-mt-32 sm:mt-14">
+              <div class="rich-text">
+                <h2>{t('content.faqHeading')}</h2>
+              </div>
+              <div class="mt-4 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+                {
+                  hub.faq.map((item) => (
+                    <details class="group px-5 py-4">
+                      <summary class="cursor-pointer list-none font-semibold text-petrol-900 marker:hidden">
+                        <span class="flex items-start justify-between gap-4">
+                          {item.q[lang]}
+                          <span class="mt-0.5 text-gold-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                        </span>
+                      </summary>
+                      <p class="mt-3 text-ink-soft">{item.a[lang]}</p>
+                    </details>
+                  ))
+                }
+              </div>
+            </section>
+          </>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+/**
+ * „Bluttest & Labor“ (Deutsch): Übersicht /bluttest/ und je Profil /bluttest/<slug>/.
+ * Die Seiten entstehen nur mit `PUBLIC_LABORPROFILE=an` (siehe src/data/labor/profile.ts);
+ * ohne den Schalter liefert `getStaticPaths` nichts, es wird also keine Seite gebaut.
+ */
+import type { GetStaticPaths } from 'astro';
+import LaborProfile from '../../components/LaborProfile.astro';
+import { laborProfile, laborprofileSichtbar } from '../../data/labor/profile';
+
+export const getStaticPaths = (() =>
+  laborprofileSichtbar
+    ? [{ params: { pfad: undefined }, props: { slug: undefined } }, ...laborProfile.map((p) => ({ params: { pfad: p.slug }, props: { slug: p.slug } }))]
+    : []) satisfies GetStaticPaths;
+
+interface Props {
+  slug?: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<LaborProfile slug={slug} />

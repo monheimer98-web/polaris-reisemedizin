@@ -59,6 +59,11 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Gesund älter werden: Check-up 60+ in Langenfeld | Polaris',
     en: 'Health Check-up 60+ in Langenfeld | Polaris',
   },
+  // Laborprofile (Seiten entstehen erst mit PUBLIC_LABORPROFILE=an, siehe src/data/labor/profile.ts)
+  '/bluttest': {
+    de: 'Bluttest in Langenfeld: Profil wählen, Blutabnahme buchen | Polaris',
+    en: 'Blood Tests in Langenfeld: Choose a Profile | Polaris',
+  },
   '/praevention/kosten': {
     de: 'Kosten Gesundheitscheck & Prävention nach GOÄ | Polaris',
     en: 'Preventive Care: Example Fees under the GOÄ | Polaris',
