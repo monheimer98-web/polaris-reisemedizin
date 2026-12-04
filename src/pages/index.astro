@@ -15,7 +15,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t('home.heroTitle')} description={t('home.heroLead')}>
+<BaseLayout title={t('home.heroTitle')} description={t('home.metaDescription')}>
   <Hero />
   <TrustBar />
   <ServicesOverview />
