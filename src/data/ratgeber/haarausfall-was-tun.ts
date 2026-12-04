@@ -78,6 +78,10 @@ export const haarausfallWasTunGuide: ClinicalPage = {
     {
       id: 'situation',
       heading: { de: 'Was tun in Ihrer Situation?', en: 'What to do in your situation?' },
+      body: {
+        de: ['Je nach Auslöser sieht der sinnvolle erste Schritt anders aus:'],
+        en: ['Depending on the trigger, the sensible first step looks different:'],
+      },
       list: {
         de: [
           'Nach Schwangerschaft und Geburt: Vermehrter Haarausfall zwei bis drei Monate nach der Geburt ist häufig und geht meist von allein zurück. Sinnvoll ist ein Blick auf den Eisenspeicher.',
