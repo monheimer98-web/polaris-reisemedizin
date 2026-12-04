@@ -12,6 +12,12 @@ import { grossesBlutbildGuide, grossesBlutbildSummary } from './grosses-blutbild
 import { vitaminTestGuide, vitaminTestSummary } from './vitamin-d-test-beim-arzt';
 import { blutwerteGuide, blutwerteSummary } from './blutwerte-erklaert';
 import { blutAbnehmenGuide, blutAbnehmenSummary } from './blut-abnehmen-lassen';
+import { lipoproteinAGuide, lipoproteinASummary } from './lipoprotein-a';
+import { ferritinGuide, ferritinSummary } from './ferritin-eisenmangel';
+import { tshGuide, tshSummary } from './schilddruesenwert-tsh';
+import { blutfetteGuide, blutfetteSummary } from './cholesterin-blutfette';
+import { hba1cGuide, hba1cSummary } from './langzeitzucker-hba1c';
+import { terminart } from './werte-bausteine';
 import { haarausfallUrsachenGuide, haarausfallUrsachenSummary } from './haarausfall-ursachen';
 import { haarausfallArztGuide, haarausfallArztSummary } from './haarausfall-welcher-arzt';
 import { haarausfallWasTunGuide, haarausfallWasTunSummary } from './haarausfall-was-tun';
@@ -29,6 +35,8 @@ export interface Guide {
   area?: 'praevention';
   /** Terminart-ID, die der Buchungsknopf vorbelegt (`?art=`). */
   bookingType?: string;
+  /** Seite über einen einzelnen Blutwert: Name und Satz für die strukturierten Daten (`about` = MedicalTest). */
+  test?: { name: Localized; description: Localized };
 }
 
 export const guides: Guide[] = [
@@ -90,6 +98,48 @@ export const guides: Guide[] = [
     page: blutwerteGuide,
     area: 'praevention',
     bookingType: 'pv-e2',
+  },
+  // Ratgeberreihe zu einzelnen Blutwerten (04.12.2026). Terminart aus den Angebotsdaten:
+  // Werte fürs Herz führen in den Gesundheitscheck, die übrigen in den Laborwerte-Check.
+  {
+    slug: 'lipoprotein-a',
+    summary: lipoproteinASummary,
+    page: lipoproteinAGuide,
+    area: 'praevention',
+    bookingType: terminart('gesundheitscheck'),
+    test: { name: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, description: lipoproteinASummary },
+  },
+  {
+    slug: 'ferritin-eisenmangel',
+    summary: ferritinSummary,
+    page: ferritinGuide,
+    area: 'praevention',
+    bookingType: terminart('laborwerte-check'),
+    test: { name: { de: 'Ferritin (Eisenspeicher)', en: 'Ferritin (iron stores)' }, description: ferritinSummary },
+  },
+  {
+    slug: 'schilddruesenwert-tsh',
+    summary: tshSummary,
+    page: tshGuide,
+    area: 'praevention',
+    bookingType: terminart('laborwerte-check'),
+    test: { name: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, description: tshSummary },
+  },
+  {
+    slug: 'cholesterin-blutfette',
+    summary: blutfetteSummary,
+    page: blutfetteGuide,
+    area: 'praevention',
+    bookingType: terminart('gesundheitscheck'),
+    test: { name: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, description: blutfetteSummary },
+  },
+  {
+    slug: 'langzeitzucker-hba1c',
+    summary: hba1cSummary,
+    page: hba1cGuide,
+    area: 'praevention',
+    bookingType: terminart('laborwerte-check'),
+    test: { name: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, description: hba1cSummary },
   },
   ...(hatHaare
     ? [

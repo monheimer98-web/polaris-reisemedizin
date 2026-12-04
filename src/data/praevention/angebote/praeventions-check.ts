@@ -192,6 +192,9 @@ export const praeventionsCheck: PreventionOffer = {
         },
         links: [
           { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
+      { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+      { label: { de: 'Lipoprotein(a): einmal im Leben messen', en: 'Lipoprotein(a): measure once in a lifetime' }, path: '/ratgeber/lipoprotein-a' },
+      { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
           { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
         ],
       },

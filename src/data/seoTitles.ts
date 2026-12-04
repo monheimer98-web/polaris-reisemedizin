@@ -257,6 +257,27 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Tollwutimpfung vor der Reise: Schema & Kosten | Polaris',
     en: 'Rabies Vaccination Before Travel | Polaris Langenfeld',
   },
+  // Ratgeberreihe zu einzelnen Blutwerten (04.12.2026)
+  '/ratgeber/lipoprotein-a': {
+    de: 'Lipoprotein(a): einmal im Leben messen? Kosten | Polaris',
+    en: 'Lipoprotein(a): Test Once in a Lifetime? Costs | Polaris',
+  },
+  '/ratgeber/ferritin-eisenmangel': {
+    de: 'Eisenmangel testen lassen: Ferritin & Kosten | Polaris Langenfeld',
+    en: 'Iron Deficiency Test: Ferritin & Costs | Polaris Langenfeld',
+  },
+  '/ratgeber/schilddruesenwert-tsh': {
+    de: 'Schilddrüse testen lassen: TSH-Wert & Kosten | Polaris Langenfeld',
+    en: 'Thyroid Test: TSH Value & Costs | Polaris Langenfeld',
+  },
+  '/ratgeber/cholesterin-blutfette': {
+    de: 'Cholesterin testen lassen: LDL, HDL & Kosten | Polaris Langenfeld',
+    en: 'Cholesterol Test: LDL, HDL & Costs | Polaris Langenfeld',
+  },
+  '/ratgeber/langzeitzucker-hba1c': {
+    de: 'HbA1c testen lassen: Langzeitzucker & Kosten | Polaris Langenfeld',
+    en: 'HbA1c Test: Long-term Blood Sugar & Costs | Polaris',
+  },
   '/ratgeber/grosses-blutbild-kosten': {
     de: 'Großes Blutbild: Kosten als Selbstzahler | Polaris Langenfeld',
     en: 'Full Blood Count: Costs for Self-Payers | Polaris Langenfeld',

@@ -11,6 +11,7 @@ import { getLangFromUrl, getLocalizedPath } from '../../../i18n/utils';
 import { getSources } from '../../../data/sources';
 import { guides, type Guide } from '../../../data/ratgeber';
 import { preventionHub } from '../../../data/praevention';
+import { SITE_URL } from '../../../config/site';
 
 export const getStaticPaths = (() =>
   guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }))) satisfies GetStaticPaths;
@@ -29,6 +30,10 @@ const praevention = guide.area === 'praevention';
 const cta = praevention
   ? { title: preventionHub.ctaTitle[lang], lead: preventionHub.ctaLead[lang], note: preventionHub.ctaNote[lang] }
   : undefined;
+// Seiten über einen einzelnen Blutwert beschreiben ihn in den strukturierten Daten als Test.
+const about = guide.test
+  ? { '@type': 'MedicalTest', name: guide.test.name[lang], description: guide.test.description[lang], url: new URL(getLocalizedPath(`/ratgeber/${guide.slug}`, lang), SITE_URL).href }
+  : undefined;
 ---
 
 <ContentLayout
@@ -42,6 +47,7 @@ const cta = praevention
   faq={faq}
   bookingType={guide.bookingType}
   area={guide.area}
+  about={about}
   areaCurrent={praevention ? 'ratgeber' : undefined}
   cta={cta}
 >

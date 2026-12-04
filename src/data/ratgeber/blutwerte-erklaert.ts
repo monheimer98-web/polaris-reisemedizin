@@ -88,6 +88,7 @@ export const blutwerteGuide: ClinicalPage = {
     {
       id: 'ferritin',
       heading: { de: 'Ferritin: der Eisenspeicher', en: 'Ferritin: your iron stores' },
+      links: [{ label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' }],
       body: {
         de: [
           'Ferritin zeigt, wie gut die Eisenspeicher gefüllt sind. Das ist aussagekräftiger als das Eisen im Blut, das über den Tag stark schwankt. Wir bestimmen Ferritin zusammen mit einem kleinen Blutbild.',
@@ -157,6 +158,7 @@ export const blutwerteGuide: ClinicalPage = {
     {
       id: 'tsh',
       heading: { de: 'TSH: der Schilddrüsenwert', en: 'TSH: the thyroid value' },
+      links: [{ label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' }],
       body: {
         de: [
           'TSH ist das Hormon, mit dem die Hirnanhangdrüse die Schilddrüse steuert. Ein hoher Wert kann auf eine Unterfunktion hinweisen, ein niedriger auf eine Überfunktion. Ist TSH auffällig, folgen weitere Schilddrüsenwerte.',
@@ -179,6 +181,7 @@ export const blutwerteGuide: ClinicalPage = {
     {
       id: 'zucker',
       heading: { de: 'Nüchternzucker und HbA1c', en: 'Fasting blood sugar and HbA1c' },
+      links: [{ label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' }],
       body: {
         de: [
           'Der Nüchternzucker ist eine Momentaufnahme nach mindestens acht Stunden ohne Essen. Der HbA1c, auch Langzeitzucker genannt, zeigt den durchschnittlichen Blutzucker der letzten etwa acht bis zwölf Wochen und braucht keine Nüchternheit.',
@@ -201,6 +204,7 @@ export const blutwerteGuide: ClinicalPage = {
     {
       id: 'blutfette',
       heading: { de: 'Blutfette: LDL, HDL und Triglyzeride', en: 'Blood lipids: LDL, HDL and triglycerides' },
+      links: [{ label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' }],
       body: {
         de: [
           'LDL-Cholesterin lagert sich in den Gefäßwänden ab und ist der wichtigste Blutfett-Wert für das Herz-Kreislauf-Risiko. HDL-Cholesterin wird oft als „gutes“ Cholesterin bezeichnet. Triglyzeride steigen nach dem Essen und nach Alkohol an.',
@@ -225,6 +229,7 @@ export const blutwerteGuide: ClinicalPage = {
     {
       id: 'lpa',
       heading: { de: 'Lp(a): einmal im Leben', en: 'Lp(a): once in a lifetime' },
+      links: [{ label: { de: 'Lipoprotein(a): einmal im Leben messen', en: 'Lipoprotein(a): measure once in a lifetime' }, path: '/ratgeber/lipoprotein-a' }],
       body: {
         de: [
           'Lipoprotein(a), kurz Lp(a), ist ein Blutfett, dessen Höhe vor allem vererbt ist. Ein hoher Wert erhöht das Risiko für Herz-Kreislauf-Erkrankungen, auch wenn die übrigen Blutfette unauffällig sind.',

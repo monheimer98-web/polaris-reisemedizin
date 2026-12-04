@@ -188,6 +188,14 @@ export const laborwert = {
   vitaminB12: 16.76,
   /** Nr. 3742 + 3550 – Ferritin mit kleinem Blutbild */
   ferritinMitBlutbild: 20.78,
+  /** Nr. 3562.H1 bis 3565.H1 – Blutfette: Gesamtcholesterin, HDL, LDL, Triglyzeride (medizin-labor.md 5; Ratgeber Cholesterin, 04.12.2026) */
+  blutfette: 10.72,
+  /** Nr. 3561 – Langzeitzucker HbA1c */
+  hba1c: 13.41,
+  /** Nr. 4030 – Schilddrüsenwert TSH */
+  tsh: 16.76,
+  /** Nr. 3730 – Lipoprotein(a), einmal im Leben */
+  lpa: 20.11,
 } as const;
 
 /** „80,62 €" */

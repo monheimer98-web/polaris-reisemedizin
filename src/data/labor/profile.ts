@@ -116,7 +116,10 @@ export const laborProfile: LaborProfil[] = [
       en: 'For anyone who wants to know how well supplied they are, for example in winter, with a special diet or before taking supplements.',
     },
     werte: [],
-    ratgeber: [{ label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' }],
+    ratgeber: [
+      { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
+      { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
+    ],
     suche: ['vitamin d testen lassen kosten', 'bluttest vitamine', 'blutwerte vitamine und mineralstoffe kosten', 'eisenmangel testen lassen'],
   },
   {
@@ -124,11 +127,11 @@ export const laborProfile: LaborProfil[] = [
     name: { de: 'Schilddrüse', en: 'Thyroid' },
     kurz: { de: 'Der Schilddrüsenwert, wenn Sie Klarheit möchten.', en: 'The thyroid value, when you want clarity.' },
     fuerWen: {
-      de: 'Für alle, die ihren Schilddrüsenwert kennen möchten, zum Beispiel bei Schilddrüsenerkrankungen in der Familie.',
-      en: 'For anyone who wants to know their thyroid value, for example with thyroid conditions in the family.',
+      de: 'Für alle, die ihren Schilddrüsenwert kennen möchten, zum Beispiel bei anhaltender Müdigkeit, Haarausfall oder Kinderwunsch.',
+      en: 'For anyone who wants to know their thyroid value, for example with persistent tiredness, hair loss or when trying to conceive.',
     },
     werte: [],
-    ratgeber: [{ label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' }],
+    ratgeber: [{ label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' }],
     suche: ['schilddrüse testen lassen kosten', 'blutuntersuchung schilddrüse'],
   },
   {
@@ -140,7 +143,12 @@ export const laborProfile: LaborProfil[] = [
       en: 'For anyone who wants to know their cardiovascular risk, especially with heart attacks or strokes in the family.',
     },
     werte: [],
-    ratgeber: [{ label: { de: 'Gesundheitscheck mit Untersuchung', en: 'Health check-up with examination' }, path: '/praevention/gesundheitscheck' }],
+    ratgeber: [
+      { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+      { label: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, path: '/ratgeber/lipoprotein-a' },
+      { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
+      { label: { de: 'Gesundheitscheck mit Untersuchung', en: 'Health check-up with examination' }, path: '/praevention/gesundheitscheck' },
+    ],
     suche: ['cholesterin testen lassen', 'lipoprotein a testen lassen kosten', 'bluttest herzinfarkt'],
   },
   {

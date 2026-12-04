@@ -40,6 +40,11 @@ const wissen = [
   zeile('Welche Blutwerte wofür?', '/ratgeber/blutwerte-erklaert', 'Die wichtigsten Blutwerte verständlich erklärt.'),
   zeile('Großes Blutbild: Kosten', '/ratgeber/grosses-blutbild-kosten', 'Was ein großes Blutbild zeigt und was es als Selbstzahlerleistung kostet.'),
   zeile('Vitamin-D-Test beim Arzt', '/ratgeber/vitamin-d-test-beim-arzt', 'Wann eine Messung etwas ändert und was sie kostet.'),
+  zeile('Lipoprotein(a)', '/ratgeber/lipoprotein-a', 'Vererbtes Blutfett: warum ein Test im Leben reicht, was ein hoher Wert bedeutet, Kosten.'),
+  zeile('Ferritin und Eisenmangel', '/ratgeber/ferritin-eisenmangel', 'Was der Eisenspeicher zeigt, für wen der Wert wichtig ist, Kosten.'),
+  zeile('Schilddrüsenwert TSH', '/ratgeber/schilddruesenwert-tsh', 'Wann ein Schilddrüsentest sinnvoll ist, was das Ergebnis bedeutet, Kosten.'),
+  zeile('Cholesterin und Blutfette', '/ratgeber/cholesterin-blutfette', 'LDL, HDL und Triglyzeride verstehen, persönliches Risiko, Kosten.'),
+  zeile('Langzeitzucker HbA1c', '/ratgeber/langzeitzucker-hba1c', 'Was der Langzeitzucker zeigt, ohne nüchtern zu sein, Kosten.'),
   ...(hatPrp
     ? [
         zeile('Haarausfall: Was tun?', '/ratgeber/haarausfall-was-tun', 'Alle Möglichkeiten im Überblick: Arten von Haarausfall, Untersuchungen, Blutwerte und Behandlungen; nächster Schritt ist das Erstgespräch Haarausfall.'),
