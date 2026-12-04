@@ -11,6 +11,7 @@ import { malariaRezeptGuide, malariaRezeptSummary } from './malaria-rezept';
 import { grossesBlutbildGuide, grossesBlutbildSummary } from './grosses-blutbild-kosten';
 import { vitaminTestGuide, vitaminTestSummary } from './vitamin-d-test-beim-arzt';
 import { blutwerteGuide, blutwerteSummary } from './blutwerte-erklaert';
+import { blutAbnehmenGuide, blutAbnehmenSummary } from './blut-abnehmen-lassen';
 import { haarausfallUrsachenGuide, haarausfallUrsachenSummary } from './haarausfall-ursachen';
 import { haarausfallArztGuide, haarausfallArztSummary } from './haarausfall-welcher-arzt';
 import { preventionOffers } from '../praevention/index';
@@ -60,6 +61,13 @@ export const guides: Guide[] = [
     slug: 'malaria-tabletten-rezept',
     summary: malariaRezeptSummary,
     page: malariaRezeptGuide,
+  },
+  {
+    slug: 'blut-abnehmen-lassen',
+    summary: blutAbnehmenSummary,
+    page: blutAbnehmenGuide,
+    area: 'praevention',
+    bookingType: 'pv-e2',
   },
   {
     slug: 'grosses-blutbild-kosten',

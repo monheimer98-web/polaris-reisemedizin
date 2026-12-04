@@ -80,12 +80,12 @@ export const werteEinordnen: PreventionOffer = {
   page: {
     meta: {
       title: {
-        de: 'Laborwerte-Check: Blutwerte auf Wunsch bestimmen',
-        en: 'Blood test check: blood values on request',
+        de: 'Blutuntersuchung auf Wunsch: Laborwerte-Check in Langenfeld',
+        en: 'Blood tests on request: lab value check in Langenfeld',
       },
       description: {
-        de: 'Blutwerte privat untersuchen lassen in Langenfeld bei Düsseldorf: welche Werte etwas aussagen, Blutabnahme und schriftliche Einordnung. Kosten nach GOÄ.',
-        en: 'Private blood tests in Langenfeld near Düsseldorf: which values are informative, a blood sample and a written explanation of each result. Fees under the GOÄ.',
+        de: 'Blutuntersuchung als Selbstzahler in Langenfeld bei Düsseldorf: Blutbild, Vitamin D, Eisen und mehr, ohne Überweisung. Blutabnahme auch abends und samstags.',
+        en: 'Self-pay blood tests in Langenfeld near Düsseldorf: blood count, vitamin D, iron and more, no referral needed. Blood samples also evenings and Saturdays.',
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       lead: {
@@ -214,12 +214,20 @@ export const werteEinordnen: PreventionOffer = {
     lastReviewed: new Date('2026-11-20'),
     related: [
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
+      { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
       { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
       { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
       { label: { de: 'Kosten & Abrechnung', en: 'Fees & billing' }, path: '/kosten' },
     ],
     faq: [
+      {
+        q: { de: 'Brauche ich eine Überweisung für die Blutuntersuchung?', en: 'Do I need a referral for the blood tests?' },
+        a: {
+          de: 'Nein. Sie buchen den Ersttermin direkt, auch wenn Sie gesetzlich versichert sind. Sie kommen dann als Selbstzahlerin oder Selbstzahler.',
+          en: 'No. You book the first appointment directly, even if you have statutory health insurance. You then come as a self-paying patient.',
+        },
+      },
       {
         q: { de: 'Kann ich die Werte selbst auswählen?', en: 'Can I choose the tests myself?' },
         a: {

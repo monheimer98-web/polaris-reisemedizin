@@ -7,10 +7,12 @@
 import { richtpreise } from '../data/praevention/beispielkosten';
 import type { APIRoute } from 'astro';
 import { site, SITE_URL } from '../config/site';
-import { preventionOffers, preventionPath } from '../data/praevention';
+import { preventionHub, preventionOffers, preventionPath } from '../data/praevention';
 import { haarePrp } from '../data/praevention/angebote/haare';
 import { PRP_PFAD, hatPrp } from '../data/praevention/schema';
 import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
+import { bookingHref } from '../config/nav';
+import { laborwert, zweiTermineWeg, caDe } from '../data/praevention/preise';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
 const zeile = (name: string, pfad: string, text: string) => `- [${name}](${url(pfad)}): ${text}`;
@@ -24,7 +26,11 @@ const praevention = [
   zeile('Termin Prävention', '/praevention/termin', 'Ersttermine direkt über die Website buchen, auch am Abend und am Samstag.'),
 ];
 
+/** Direkter Weg in die Buchung mit vorgewählter Terminart (wie die Knöpfe der Seiten). */
+const buchen = (art: string) => bookingHref(url('/praevention/termin'), art, site.booking.embedUrl, 'praevention');
+
 const wissen = [
+  zeile('Blut abnehmen lassen in Langenfeld', '/ratgeber/blut-abnehmen-lassen', 'Blutabnahme ohne Überweisung für Selbstzahler und Privatversicherte: wo das geht, Ablauf, Kosten, nüchtern oder nicht.'),
   zeile('Welche Blutwerte wofür?', '/ratgeber/blutwerte-erklaert', 'Die wichtigsten Blutwerte verständlich erklärt.'),
   zeile('Großes Blutbild: Kosten', '/ratgeber/grosses-blutbild-kosten', 'Was ein großes Blutbild zeigt und was es als Selbstzahlerleistung kostet.'),
   zeile('Vitamin-D-Test beim Arzt', '/ratgeber/vitamin-d-test-beim-arzt', 'Wann eine Messung etwas ändert und was sie kostet.'),
@@ -47,9 +53,17 @@ const reise = [
   zeile('Termin Reisemedizin und Impfungen', '/termin', 'Termine direkt über die Website buchen.'),
 ];
 
+const fragen = [
+  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, dazu Laborkosten je Wert (großes Blutbild ${caDe(laborwert.grossesBlutbild)}, Vitamin D ${caDe(laborwert.vitaminD)}, Vitamin B12 ${caDe(laborwert.vitaminB12)}). Buchen: ${buchen('pv-e2')}`,
+  '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können kommen und zahlen selbst; eine Überweisung ist nicht nötig. Leistungen der Krankenkasse gibt es weiter in der Hausarztpraxis.',
+  `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet eine ärztliche Haarsprechstunde: Gespräch, Untersuchung der Kopfhaut, Blutwerte und ein Plan in zwei Terminen. Buchen: ${buchen('pv-haare')}`,
+  '- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Ersttermine lassen sich direkt online buchen, telefonisch geht es ebenso.',
+  `- Was bietet Polaris bewusst nicht an? ${preventionHub.notOffered.de.join(' ').replace(/[,.]$/, '')}.`,
+];
+
 const text = `# ${site.brand.legalName}
 
-> Ärztliche Privatpraxis in ${site.contact.city} bei Düsseldorf für Prävention, Reisemedizin und Impfungen. Gesundheitscheck, Blutwerte, Sprechstunde Ernährung, Gewicht und Stoffwechsel mit ärztlicher Beratung zu Ernährung, Haarsprechstunde${hatPrp ? ' und PRP bei Haarausfall' : ''}; dazu reisemedizinische Beratung und Reiseimpfungen als staatlich zugelassene Gelbfieberimpfstelle. Termine lassen sich direkt über die Website buchen.
+> Ärztliche Privatpraxis in ${site.contact.city} bei Düsseldorf für Prävention, Reisemedizin und Impfungen. Gesundheitscheck, Blutabnahme und Blutuntersuchung ohne Überweisung (Blutbild, Vitamin D, Eisen und weitere Blutwerte), Sprechstunde Ernährung, Gewicht und Stoffwechsel mit ärztlicher Beratung zu Ernährung, Haarsprechstunde bei Haarausfall${hatPrp ? ' und PRP' : ''}; dazu reisemedizinische Beratung und Reiseimpfungen als staatlich zugelassene Gelbfieberimpfstelle. Für Selbstzahler und Privatversicherte. Termine lassen sich direkt über die Website buchen, auch am Abend und am Samstag.
 
 - Adresse: ${site.contact.street}, ${site.contact.zip} ${site.contact.city}
 - Telefon: ${site.contact.phone}
@@ -62,9 +76,13 @@ const text = `# ${site.brand.legalName}
 
 ${praevention.join('\n')}
 
-## Wissen zu Blutwerten
+## Wissen zu Blutabnahme, Blutwerten und Haarausfall
 
 ${wissen.join('\n')}
+
+## Häufige Fragen
+
+${fragen.join('\n')}
 
 ## Reisemedizin und Impfungen
 

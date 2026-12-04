@@ -61,6 +61,15 @@ export function praeventionLeistungen(lang: Locale, zuUrl: (pfad: string) => str
   const tests: Knoten[] = [
     {
       '@type': 'MedicalTest',
+      name: lang === 'de' ? 'Blutabnahme und Blutuntersuchung ohne Überweisung' : 'Blood draw and blood tests without a referral',
+      description:
+        lang === 'de'
+          ? 'Blutabnahme für Selbstzahler und Privatversicherte, auch am Abend und am Samstag, mit Blutuntersuchung im Labor und ärztlicher Einordnung der Werte.'
+          : 'Blood draw for self-paying and privately insured patients, also in the evening and on Saturdays, with laboratory tests and a medical explanation of the results.',
+      url: zuUrl('/ratgeber/blut-abnehmen-lassen'),
+    },
+    {
+      '@type': 'MedicalTest',
       name: lang === 'de' ? 'Vitamin-D-Test' : 'Vitamin D test',
       description:
         lang === 'de'
@@ -99,6 +108,8 @@ export function praxisThemen(lang: Locale): string[] {
         'Prävention',
         'Gesundheitscheck',
         'Blutwerte',
+        'Blutabnahme',
+        'Blutuntersuchung für Selbstzahler',
         'Laboruntersuchung',
         'Vitamin D',
         'Ferritin',
@@ -107,6 +118,7 @@ export function praxisThemen(lang: Locale): string[] {
         'Ernährung',
         'Gesund älter werden',
         'Haarausfall',
+        'Haarsprechstunde',
         ...(hatPrp ? ['PRP bei Haarausfall'] : []),
         'Reisemedizin',
         'Reiseimpfungen',
@@ -118,6 +130,8 @@ export function praxisThemen(lang: Locale): string[] {
         'Prevention',
         'Health check-up',
         'Blood tests',
+        'Blood draw',
+        'Self-pay blood tests',
         'Laboratory tests',
         'Vitamin D',
         'Ferritin',
@@ -126,6 +140,7 @@ export function praxisThemen(lang: Locale): string[] {
         'Nutrition',
         'Healthy ageing',
         'Hair loss',
+        'Hair loss consultation',
         ...(hatPrp ? ['PRP for hair loss'] : []),
         'Travel medicine',
         'Travel vaccinations',
@@ -133,4 +148,16 @@ export function praxisThemen(lang: Locale): string[] {
         'Malaria prevention',
         'Adult vaccinations',
       ];
+}
+
+/**
+ * Beschreibung der Praxis im Praxis-Knoten (JSON-LD), auf jeder Seite gleich.
+ * Vorher stand dort der Kurztext der jeweiligen Seite, auf der Startseite also
+ * nur Reisemedizin. Suchmaschinen und KI-Dienste lesen hier, was die Praxis
+ * insgesamt anbietet (Sichtbarkeit, 04.12.2026).
+ */
+export function praxisBeschreibung(lang: Locale): string {
+  return lang === 'de'
+    ? `Ärztliche Privatpraxis in Langenfeld (Rheinland) bei Düsseldorf: Gesundheitscheck, Blutabnahme und Blutuntersuchung ohne Überweisung, Sprechstunde Ernährung, Gewicht und Stoffwechsel, Haarsprechstunde bei Haarausfall${hatPrp ? ' und PRP' : ''}; dazu Reisemedizin, Reiseimpfungen und staatlich zugelassene Gelbfieberimpfstelle. Für Selbstzahler und Privatversicherte, Termine online, auch am Abend und am Samstag.`
+    : `Private medical practice in Langenfeld (Rhineland) near Düsseldorf: health check-ups, blood draws and blood tests without a referral, nutrition, weight and metabolism consultations, a hair loss consultation${hatPrp ? ' and PRP' : ''}; plus travel medicine, travel vaccinations and a state-approved yellow fever vaccination centre. For self-paying and privately insured patients, online booking, also evenings and Saturdays.`;
 }

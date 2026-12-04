@@ -21,9 +21,15 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Blutuntersuchung privat in Langenfeld bei Düsseldorf | Polaris',
     en: 'Private Blood Tests in Langenfeld near Düsseldorf | Polaris',
   },
+  // 04.12.2026: Gesucht wird „haarausfall arzt“, kaum „haarsprechstunde“; beides steht jetzt vorn.
   '/praevention/haare': {
-    de: 'Haarsprechstunde in Langenfeld bei Düsseldorf | Polaris',
-    en: 'Hair Consultation in Langenfeld near Düsseldorf | Polaris',
+    de: 'Haarausfall: Haarsprechstunde, Langenfeld bei Düsseldorf | Polaris',
+    en: 'Hair Loss Consultation in Langenfeld near Düsseldorf | Polaris',
+  },
+  // 04.12.2026: „blutabnahme“ und „blut abnehmen lassen“ standen in keinem Titel.
+  '/ratgeber/blut-abnehmen-lassen': {
+    de: 'Blutabnahme in Langenfeld: ohne Überweisung, auch abends | Polaris',
+    en: 'Blood Draw in Langenfeld near Düsseldorf, No Referral | Polaris',
   },
   '/praevention/haare/prp': {
     de: 'PRP bei Haarausfall, Langenfeld bei Düsseldorf: Kosten | Polaris',

@@ -192,6 +192,7 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
       labelKey: 'nav.pvKnowledge',
       path: '/ratgeber/blutwerte-erklaert',
       children: [
+        { labelKey: 'nav.pvBloodDraw', path: '/ratgeber/blut-abnehmen-lassen' },
         { labelKey: 'nav.pvBloodValues', path: '/ratgeber/blutwerte-erklaert' },
         { labelKey: 'nav.pvBloodCount', path: '/ratgeber/grosses-blutbild-kosten' },
         { labelKey: 'nav.pvVitaminD', path: '/ratgeber/vitamin-d-test-beim-arzt' },

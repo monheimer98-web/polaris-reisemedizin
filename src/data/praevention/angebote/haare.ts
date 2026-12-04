@@ -96,7 +96,7 @@ export const haare: PreventionOffer = {
   },
   page: {
     meta: {
-      title: { de: 'Haarsprechstunde', en: 'Hair consultation' },
+      title: { de: 'Haarsprechstunde in Langenfeld: Haarausfall ärztlich abklären', en: 'Hair consultation in Langenfeld: hair loss assessed by a doctor' },
       description: {
         de: 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Gespräch, Untersuchung der Kopfhaut, Blutwerte und ein klarer Plan in zwei Terminen.',
         en: 'Hair loss assessed by a doctor in Langenfeld near Düsseldorf: conversation, scalp examination, blood tests and a clear plan in two appointments.',

@@ -3,7 +3,7 @@
  * Zentrale SEO-Komponente: Title, Description, Canonical, hreflang-Alternates,
  * OpenGraph/Twitter sowie JSON-LD (MedicalClinic) aus der Praxis-Konfiguration.
  */
-import { praeventionLeistungen, praxisThemen } from '../data/praevention/schema';
+import { praeventionLeistungen, praxisThemen, praxisBeschreibung } from '../data/praevention/schema';
 import { site, SITE_URL, DEFAULT_LOCALE, type Locale } from '../config/site';
 import { getAlternateLanguages, getLocalizedPath, getLogicalPath, withBase, HREFLANG } from '../i18n/utils';
 import { seoTitles } from '../data/seoTitles';
@@ -75,7 +75,7 @@ const clinicSchema = {
   '@id': `${homeUrl}#practice`,
   name: site.brand.legalName,
   alternateName: site.brand.name,
-  description,
+  description: praxisBeschreibung(lang),
   url: homeUrl,
   logo: new URL(withBase('/favicon.svg'), origin).href,
   image: ogImage,

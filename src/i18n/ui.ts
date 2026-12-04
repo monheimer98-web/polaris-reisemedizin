@@ -22,6 +22,7 @@ export const ui = {
     'nav.servicesPrevention': 'Leistungen der Prävention',
     'nav.servicesTravel': 'Leistungen der Reisemedizin',
     'nav.pvKnowledge': 'Blutwerte',
+    'nav.pvBloodDraw': 'Blut abnehmen lassen',
     'nav.pvBloodValues': 'Welche Blutwerte wofür?',
     'nav.pvBloodCount': 'Großes Blutbild: Kosten',
     'nav.pvVitaminD': 'Vitamin D, B12 und Eisen',
@@ -127,6 +128,9 @@ export const ui = {
     'home.heroTitle': 'Gut vorbereitet reisen.',
     'home.heroLead':
       'Ihre reisemedizinische Privatpraxis in Langenfeld: persönliche Beratung, Reiseimpfungen und Vorsorge – ärztlich fundiert und auf dem aktuellen Stand der Wissenschaft.',
+    // Kurztext für Suchmaschinen (04.12.2026): nennt beide Bereiche; der sichtbare Text im Kopf bleibt.
+    'home.metaDescription':
+      'Privatpraxis in Langenfeld: Reisemedizin und Reiseimpfungen, dazu Gesundheitscheck, Blutuntersuchung ohne Überweisung und Haarsprechstunde. Termine online.',
     'home.badgeYellowFever': 'Staatlich zugelassene Gelbfieberimpfstelle',
 
     // Startseite — Vertrauensleiste
@@ -322,6 +326,7 @@ export const ui = {
     'nav.servicesPrevention': 'Prevention services',
     'nav.servicesTravel': 'Travel medicine services',
     'nav.pvKnowledge': 'Blood values',
+    'nav.pvBloodDraw': 'Having blood taken',
     'nav.pvBloodValues': 'Which blood values for what?',
     'nav.pvBloodCount': 'Full blood count: costs',
     'nav.pvVitaminD': 'Vitamin D, B12 and iron',
@@ -427,6 +432,8 @@ export const ui = {
     'home.heroTitle': 'Travel well prepared.',
     'home.heroLead':
       'Your travel-medicine private practice in Langenfeld: personal advice, travel vaccinations and prevention – medically grounded and based on the current state of science.',
+    'home.metaDescription':
+      'Private practice in Langenfeld near Düsseldorf: travel medicine and vaccinations, plus health check-ups, blood tests without a referral and a hair loss clinic.',
     'home.badgeYellowFever': 'State-authorised yellow fever vaccination centre',
 
     // Home — trust bar
