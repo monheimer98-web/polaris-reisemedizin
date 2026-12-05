@@ -94,14 +94,14 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Gespräch, Messung, Untersuchung von Kopf bis Fuß und Blutabnahme ${caDe(zweiTermine.gewichtErst)}, Befund und Plan mit schriftlichem Plan ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.gewicht)}. Ein persönlicher Ernährungsplan wird auf Wunsch zusätzlich nach GOÄ berechnet.`,
+      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Gespräch, Messung, Untersuchung von Kopf bis Fuß und Blutabnahme ${caDe(zweiTermine.gewichtErst)}, Befund und Plan mit eingehender Besprechung, schriftlichem Befundbericht und persönlichem Ernährungsplan ${caDe(zweiTermine.gewichtBefund)}. Zusammen ${caDe(zweiTermineWeg.gewicht)}.`,
       `Jeder weitere Termin ist freiwillig. Ein Verlaufstermin kostet ${caDe(honorar.verlauf)}.`,
       `Dazu kommen die Laborkosten, je nachdem, welche Werte wir gemeinsam auswählen. Kontrollen im Verlauf bestimmen wir nur, wenn sie für Ihren Plan etwas ändern.`,
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: first appointment with conversation, measurements, head-to-toe examination and blood sample ${caEn(zweiTermine.gewichtErst)}, results and plan with a written plan ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.gewicht)}. A personal nutrition plan, if you would like one, is billed additionally under the GOÄ.`,
+      `Medical fee under the GOÄ (standard rate), per appointment: first appointment with conversation, measurements, head-to-toe examination and blood sample ${caEn(zweiTermine.gewichtErst)}, results and plan with a detailed discussion, a written report and a personal nutrition plan ${caEn(zweiTermine.gewichtBefund)}. Together ${caEn(zweiTermineWeg.gewicht)}.`,
       `Every further appointment is optional. A follow-up costs ${caEn(honorar.verlauf)}.`,
       `Lab costs come on top, depending on which tests we choose together. We only recheck values later if this changes something in your plan.`,
       kostenVorab.en,

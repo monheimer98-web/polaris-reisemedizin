@@ -68,7 +68,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     title: { de: 'Laborwerte-Check', en: 'Lab value check' },
     posten: [
       { label: { de: 'Ersttermin: welche Werte, Blutabnahme', en: 'First appointment: which values, blood sample' }, betrag: zweiTermine.werteErst },
-      { label: { de: 'Befundtermin mit schriftlichem Werte-Bogen', en: 'Results appointment with written summary' }, betrag: zweiTermine.befund },
+      { label: { de: 'Befundtermin: eingehende Besprechung mit schriftlichem Befundbericht', en: 'Results appointment: detailed discussion with written report' }, betrag: zweiTermine.befund },
     ],
     praxis: zweiTermineWeg.werte,
     labor: {
@@ -85,7 +85,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     title: { de: 'Ernährung, Gewicht und Stoffwechsel, Start', en: 'Nutrition, weight and metabolism, start' },
     posten: [
       { label: { de: 'Ersttermin: Gespräch, Messung, Untersuchung, Blutabnahme', en: 'First appointment: consultation, measurements, examination, blood sample' }, betrag: zweiTermine.gewichtErst },
-      { label: { de: 'Befund und persönlicher Plan', en: 'Results and personal plan' }, betrag: zweiTermine.befund },
+      { label: { de: 'Befund und Plan: eingehende Besprechung, schriftlicher Befundbericht und persönlicher Ernährungsplan', en: 'Results and plan: detailed discussion, written report and personal nutrition plan' }, betrag: zweiTermine.gewichtBefund },
     ],
     praxis: zweiTermineWeg.gewicht,
     labor: {

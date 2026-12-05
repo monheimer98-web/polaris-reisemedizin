@@ -126,13 +126,13 @@ export const blutAbnehmenGuide: ClinicalPage = {
       heading: { de: 'Was kostet Blut abnehmen lassen als Selbstzahler?', en: 'What does a blood draw cost as a self-paying patient?' },
       body: {
         de: [
-          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin. Ärztliches Honorar zum Regelsatz: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, Befundbesprechung mit schriftlichem Werte-Bogen ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
+          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin. Ärztliches Honorar zum Regelsatz: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, eingehende Befundbesprechung mit schriftlichem Befundbericht ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
           'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
           kostenVorab.de,
           erstattung.de,
         ],
         en: [
-          `We bill under the German fee schedule for doctors (GOÄ), per appointment. Medical fee at the standard rate: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, results discussion with written results sheet ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
+          `We bill under the German fee schedule for doctors (GOÄ), per appointment. Medical fee at the standard rate: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, detailed results discussion with written report ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
           'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
           kostenVorab.en,
           erstattung.en,

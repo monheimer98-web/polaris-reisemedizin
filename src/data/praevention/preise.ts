@@ -51,12 +51,14 @@ export const zweiTermine = {
    * Neben Nr. 29 keine Nr. 1 bis 8 am selben Tag.
    */
   checkErst: 63.19,
-  /** Termin 2 Nr. 3 (2,3) allein – Befundbesprechung; Befundbericht ohne eigene Ziffer (Nr. 75 nicht neben Nr. 3) */
-  checkBefund: 20.11,
+  /** Termin 2 Nr. 3 + 75 – eingehende Befundbesprechung mit schriftlichem Befundbericht (Nicki 05.12.2026: immer normaler Faktor) */
+  checkBefund: 37.54,
   /** Nr. 651 (1,8) – Ruhe-EKG auf Wunsch im Termin 1 (Gerät in der Praxis vorhanden) */
   ekg: 26.54,
-  /** Nr. 1 + 75 – Befundbesprechung mit schriftlichem Befundbericht (Laborwerte-Check, Gewicht) */
-  befund: 28.15,
+  /** Nr. 3 + 75 – eingehende Befundbesprechung mit schriftlichem Befundbericht (Laborwerte-Check; Nicki 05.12.2026) */
+  befund: 37.54,
+  /** Nr. 3 + 75 + 76 – eingehende Besprechung mit Befundbericht und persönlichem Ernährungsplan (Gewicht; Nicki 05.12.2026) */
+  gewichtBefund: 46.92,
   /** Nr. 1 + 250 – Laborwerte-Check, Ersttermin: welche Werte, warum, Blutabnahme */
   werteErst: 14.92,
   /** Nr. 1 + 8 + 250 – Gewicht und Stoffwechsel, Ersttermin mit Ganzkörperstatus und Blutabnahme */
@@ -100,7 +102,7 @@ export const zweiTermineWeg = {
   check: summe(zweiTermine.checkErst, zweiTermine.checkBefund),
   checkMitEkg: summe(zweiTermine.checkErst, zweiTermine.checkBefund, zweiTermine.ekg),
   werte: summe(zweiTermine.werteErst, zweiTermine.befund),
-  gewicht: summe(zweiTermine.gewichtErst, zweiTermine.befund),
+  gewicht: summe(zweiTermine.gewichtErst, zweiTermine.gewichtBefund),
   haare: summe(haarPreis.sprechstunde, haarPreis.befund),
 } as const;
 
