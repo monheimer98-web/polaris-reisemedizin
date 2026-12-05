@@ -186,12 +186,12 @@ export const haarausfallUrsachenGuide: ClinicalPage = {
         de: [
           'Beim kreisrunden Haarausfall entstehen plötzlich runde, kahle Stellen, oft so groß wie eine Münze. Das Immunsystem richtet sich dabei gegen die Haarwurzeln. Manchmal fallen auch Haare an Bart, Augenbrauen oder Wimpern aus.',
           'Straffe Zöpfe, Dutts, Haarverlängerungen oder häufiges Glätten mit großer Hitze können vor allem am Haaransatz zu Haarausfall führen. Bleibt der Zug über Jahre, kann der Verlust dauerhaft werden.',
-          'Ein Pilzbefall (vor allem bei Kindern), Schuppenflechte oder eine starke Entzündung der Kopfhaut können Haare ausfallen lassen. Selten vernarbt die Kopfhaut. Dann wachsen an dieser Stelle keine Haare mehr nach. Diese Formen gehören in die Hautarztpraxis.',
+          'Ein Pilzbefall (vor allem bei Kindern), Schuppenflechte oder eine starke Entzündung der Kopfhaut können Haare ausfallen lassen. Selten vernarbt die Kopfhaut. Dann wachsen an dieser Stelle keine Haare mehr nach. Diese Formen behandelt die Hautarztpraxis; fällt uns so etwas auf, bekommen Sie einen kurzen Bericht mit.',
         ],
         en: [
           'In patchy hair loss (alopecia areata), round bald patches suddenly appear, often the size of a coin. The immune system turns against the hair roots. Sometimes hair is also lost from the beard, eyebrows or eyelashes.',
           'Tight braids, buns, hair extensions or frequent straightening with high heat can cause hair loss, especially along the hairline. If the pulling continues for years, the loss can become permanent.',
-          'A fungal infection (especially in children), psoriasis or a severe inflammation of the scalp can make hair fall out. Rarely, the scalp scars. Hair then no longer grows back in that area. These forms belong with a dermatologist.',
+          'A fungal infection (especially in children), psoriasis or a severe inflammation of the scalp can make hair fall out. Rarely, the scalp scars. Hair then no longer grows back in that area. These forms are treated by a dermatologist; if we notice anything like this, we give you a short report to take along.',
         ],
       },
     },
@@ -245,14 +245,14 @@ export const haarausfallUrsachenGuide: ClinicalPage = {
           'Bei Haarausfall nach einer Belastung braucht es meist nur Geduld.',
           'Beim erblich bedingten Haarausfall gibt es Mittel zum Auftragen auf die Kopfhaut und weitere ärztliche Behandlungen, die wir im Gespräch besprechen. Möglich sind auch eine Behandlung mit Plasma aus dem eigenen Blut (PRP) und eine Haartransplantation. Für PRP ist der Nutzen weniger gut belegt.',
           'Alle Behandlungen des erblich bedingten Haarausfalls wirken nur, solange man sie fortsetzt. Ein Ergebnis zeigt sich frühestens nach einigen Monaten.',
-          'Kreisrunder Haarausfall und Erkrankungen der Kopfhaut gehören in die Hautarztpraxis.',
+          'Kreisrunden Haarausfall und Erkrankungen der Kopfhaut behandelt die Hautarztpraxis.',
         ],
         en: [
           'A deficiency is corrected. A thyroid condition is treated.',
           'Hair loss after a strain on the body usually only needs patience.',
           'For inherited hair loss there are treatments applied to the scalp and other medical treatments, which we discuss with you. Treatment with plasma from your own blood (PRP) and hair transplantation are also possible. The benefit of PRP is less well established.',
           'All treatments for inherited hair loss only work as long as you continue them. Results show after a few months at the earliest.',
-          'Patchy hair loss and scalp diseases belong with a dermatologist.',
+          'Patchy hair loss and scalp diseases are treated by a dermatologist.',
         ],
       },
       links: [
@@ -298,12 +298,12 @@ export const haarausfallUrsachenGuide: ClinicalPage = {
       heading: { de: 'Was es kostet', en: 'What it costs' },
       body: {
         de: [
-          'Die Abklärung in einer Kassenpraxis zahlt die gesetzliche Krankenkasse. Mittel gegen erblich bedingten Haarausfall und PRP zahlen Sie in der Regel selbst.',
           `In unserer Privatpraxis rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab. Die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten für die Blutwerte. Ob eine private Krankenversicherung zahlt, hängt von Ihrem Vertrag ab.`,
+          'Gut zu wissen: Bei Beschwerden übernimmt die gesetzliche Krankenkasse die Abklärung in einer Kassenpraxis. Mittel gegen erblich bedingten Haarausfall und PRP zahlen Sie in der Regel überall selbst.',
         ],
         en: [
-          'Statutory health insurance pays for the investigation at a practice that bills the insurer. You usually pay for treatments for inherited hair loss and for PRP yourself.',
           `In our private practice we bill under the German fee schedule for doctors (GOÄ). The hair consultation with examination, microscopy and blood sample and the appointment for results and treatment plan cost ${caEn(zweiTermineWeg.haare)} together, plus lab costs for the blood tests. Whether private health insurance pays depends on your policy.`,
+          'Good to know: if you have symptoms, statutory health insurance covers the investigation at a practice that bills the insurer. You usually pay for treatments for inherited hair loss and for PRP yourself everywhere.',
         ],
       },
     },
