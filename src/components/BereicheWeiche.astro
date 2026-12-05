@@ -36,12 +36,13 @@ const bereiche = [
     theme: 'theme-praevention',
     title: de ? 'Prävention' : 'Prevention',
     kurz: de
-      ? `Gesundheitscheck, Blutuntersuchung, Ernährung${hatHaare ? ', Haarausfall' : ''}`
-      : `Health check-up, blood tests, nutrition${hatHaare ? ', hair loss' : ''}`,
+      ? `Blutabnahme, Gesundheitscheck, Ernährung${hatHaare ? ', Haarausfall' : ''}`
+      : `Blood tests, health check-up, nutrition${hatHaare ? ', hair loss' : ''}`,
     text: de
       ? `Gesundheitscheck mit Befundbericht, Blutabnahme und Blutuntersuchung ohne Überweisung, Sprechstunde Ernährung, Gewicht und Stoffwechsel${hatHaare ? ', Haarsprechstunde bei Haarausfall' : ''} – mit Ihrem Ergebnis schwarz auf weiß.`
       : `Health check-up with a written report, blood draws and blood tests without a referral, a nutrition, weight and metabolism consultation${hatHaare ? ', a hair loss consultation' : ''} – with your results in writing.`,
-    links: preventionOffers.slice(0, 4).map((o) => ({ label: o.shortName[lang], path: preventionPath(o.slug) })),
+    // Der Laborwerte-Check steht hier unter dem Wort, nach dem gesucht wird (wie im Menü).
+    links: preventionOffers.slice(0, 4).map((o) => ({ label: o.slug === 'laborwerte-check' ? t('nav.pvLab') : o.shortName[lang], path: preventionPath(o.slug) })),
     cta: de ? 'Zur Prävention' : 'Go to prevention',
     path: PREVENTION_PATH,
   },

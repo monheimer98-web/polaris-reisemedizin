@@ -129,26 +129,26 @@ export const ui = {
     'home.eyebrow': 'Privatpraxis für Prävention, Reisemedizin & Impfungen',
     'home.heroTitle': 'Gut vorbereitet reisen.',
     'home.heroLead':
-      'Ihre reisemedizinische Privatpraxis in Langenfeld: persönliche Beratung, Reiseimpfungen und Vorsorge – ärztlich fundiert und auf dem aktuellen Stand der Wissenschaft.',
+      'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine auch abends und samstags, online buchbar.',
     // Kurztext für Suchmaschinen (04.12.2026): nennt beide Bereiche; der sichtbare Text im Kopf bleibt.
     'home.metaDescription':
       'Privatpraxis in Langenfeld: Reisemedizin und Reiseimpfungen, dazu Gesundheitscheck, Blutuntersuchung ohne Überweisung und Haarsprechstunde. Termine online.',
     'home.badgeYellowFever': 'Staatlich zugelassene Gelbfieberimpfstelle',
 
     // Startseite — Vertrauensleiste
-    'trust.ariaLabel': 'Vertrauen und Qualität',
-    'trust.authorizedTitle': 'Zugelassene Gelbfieberimpfstelle',
+    'trust.ariaLabel': 'Was Sie bei uns bekommen',
+    'trust.authorizedTitle': 'Zeit für das Gespräch',
     'trust.authorizedText':
-      'Staatlich zugelassen für die Gelbfieberimpfung – inklusive international gültigem Eintrag im Impfausweis.',
-    'trust.specialistTitle': 'Ärztlich fundiert',
+      'Jeder Termin hat eine feste Dauer, und die gehört Ihnen. Wir erklären, was wir empfehlen und warum, und beantworten Ihre Fragen in Ruhe.',
+    'trust.specialistTitle': 'Alles Wichtige schriftlich',
     'trust.specialistText':
-      'Beratung und Impfung in ärztlicher Verantwortung – individuell auf Ihre Reise abgestimmt.',
-    'trust.sourcesTitle': 'Gesicherte Fachquellen',
+      'Impf- und Reiseplan, Befundbericht oder Behandlungsplan: Was wir besprechen, nehmen Sie schwarz auf weiß mit nach Hause.',
+    'trust.sourcesTitle': 'Termine abends und samstags',
     'trust.sourcesText':
-      'Unsere Empfehlungen orientieren sich an RKI/STIKO, WHO und Paul-Ehrlich-Institut – mit Angabe des Stands.',
-    'trust.personalTitle': 'Persönlich & planbar',
+      'Sie buchen online, wann es Ihnen passt. Befunde besprechen wir auf Wunsch am Telefon, dann kommen Sie nur einmal in die Praxis.',
+    'trust.personalTitle': 'Kosten, die Sie vorher kennen',
     'trust.personalText':
-      'Feste Ansprechpersonen, klare Abläufe und persönlich vergebene Termine.',
+      'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Was ein Termin voraussichtlich kostet, erfahren Sie, bevor er stattfindet.',
 
     // Startseite — Leistungs-Überblick
     'home.servicesEyebrow': 'Unsere Leistungen',
@@ -205,9 +205,9 @@ export const ui = {
     'cta.serviceDetail': 'Zur Leistung',
 
     // Startseite — Abschluss-CTA
-    'home.ctaTitle': 'Planen Sie Ihren Impftermin',
+    'home.ctaTitle': 'Ihr Termin bei uns',
     'home.ctaLead':
-      'Vereinbaren Sie Ihren Termin zur reisemedizinischen Beratung und Impfung – wir nehmen uns die Zeit, die eine sorgfältige Aufklärung braucht.',
+      'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an.',
     'home.ctaNote':
       'Bitte beachten Sie für die Gelbfieberimpfung eine Frist von mindestens 10 Tagen vor Abreise.',
 
@@ -435,25 +435,25 @@ export const ui = {
     'home.eyebrow': 'Private practice for prevention, travel medicine & vaccinations',
     'home.heroTitle': 'Travel well prepared.',
     'home.heroLead':
-      'Your travel-medicine private practice in Langenfeld: personal advice, travel vaccinations and prevention – medically grounded and based on the current state of science.',
+      'We advise you before you travel and vaccinate, including against yellow fever. We take blood samples, explain your values and assess hair loss medically. Appointments also in the evening and on Saturdays, bookable online.',
     'home.metaDescription':
       'Private practice in Langenfeld near Düsseldorf: travel medicine and vaccinations, plus health check-ups, blood tests without a referral and a hair loss clinic.',
     'home.badgeYellowFever': 'State-authorised yellow fever vaccination centre',
 
     // Home — trust bar
-    'trust.ariaLabel': 'Trust and quality',
-    'trust.authorizedTitle': 'Authorised yellow fever centre',
+    'trust.ariaLabel': 'What you get with us',
+    'trust.authorizedTitle': 'Time to talk',
     'trust.authorizedText':
-      'State-approved for the yellow fever vaccination – including the internationally valid entry in your vaccination certificate.',
-    'trust.specialistTitle': 'Physician-led',
+      'Every appointment has a fixed length, and that time is yours. We explain what we recommend and why, and answer your questions without hurry.',
+    'trust.specialistTitle': 'Everything important in writing',
     'trust.specialistText':
-      'Advice and vaccination under medical responsibility – tailored individually to your trip.',
-    'trust.sourcesTitle': 'Trusted expert sources',
+      'Vaccination and travel plan, results report or treatment plan: what we discuss, you take home in black and white.',
+    'trust.sourcesTitle': 'Evening and Saturday appointments',
     'trust.sourcesText':
-      'Our recommendations follow RKI/STIKO, WHO and the Paul-Ehrlich-Institut – with the review date stated.',
-    'trust.personalTitle': 'Personal & plannable',
+      'You book online whenever it suits you. If you prefer, we discuss results by phone, so you only need to come in once.',
+    'trust.personalTitle': 'Costs you know in advance',
     'trust.personalText':
-      'Consistent contacts, clear processes and personally arranged appointments.',
+      'We bill under the German fee schedule for doctors (GOÄ). You learn what an appointment is expected to cost before it takes place.',
 
     // Home — services overview
     'home.servicesEyebrow': 'Our services',
@@ -510,9 +510,9 @@ export const ui = {
     'cta.serviceDetail': 'View service',
 
     // Home — closing CTA
-    'home.ctaTitle': 'Plan your vaccination appointment',
+    'home.ctaTitle': 'Your appointment with us',
     'home.ctaLead':
-      'Arrange your appointment for travel-medicine advice and vaccination – we take the time that careful counselling requires.',
+      'Book the day and time that suit you online. If you are unsure which appointment is right, give us a call.',
     'home.ctaNote':
       'For the yellow fever vaccination, please allow at least 10 days before departure.',
 

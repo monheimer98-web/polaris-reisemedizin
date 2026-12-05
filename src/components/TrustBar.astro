@@ -1,16 +1,21 @@
 ---
 /**
- * Vertrauensleiste: vier sachliche Belege für Kompetenz & Seriosität der
- * Praxis (zugelassene Impfstelle, ärztliche Leitung, gesicherte Quellen,
- * persönliche Betreuung). Sprache aus der URL; Texte aus dem i18n-Wörterbuch.
+ * „Was Sie bei uns bekommen“ (Startseite, direkt unter dem Kopf): vier konkrete
+ * Zusagen der Privatpraxis statt allgemeiner Behauptungen (Zeit, alles schriftlich,
+ * Termine abends und samstags, Kosten vorher bekannt) und darunter der Weg in die
+ * Buchung. Nicki, 05.12.2026: zuerst der Nutzen und wie gut man betreut wird.
+ * Sprache aus der URL; Texte aus dem i18n-Wörterbuch (Schlüssel `trust.*`).
  */
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { BOOKING_PATH } from '../config/nav';
+import { site } from '../config/site';
 import type { UiKey } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const de = lang === 'de';
 
-type IconName = 'shield' | 'cap' | 'book' | 'calendar';
+type IconName = 'clock' | 'document' | 'calendar' | 'receipt';
 interface Item {
   icon: IconName;
   titleKey: UiKey;
@@ -18,37 +23,38 @@ interface Item {
 }
 
 const items: Item[] = [
-  { icon: 'shield', titleKey: 'trust.authorizedTitle', textKey: 'trust.authorizedText' },
-  { icon: 'cap', titleKey: 'trust.specialistTitle', textKey: 'trust.specialistText' },
-  { icon: 'book', titleKey: 'trust.sourcesTitle', textKey: 'trust.sourcesText' },
-  { icon: 'calendar', titleKey: 'trust.personalTitle', textKey: 'trust.personalText' },
+  { icon: 'clock', titleKey: 'trust.authorizedTitle', textKey: 'trust.authorizedText' },
+  { icon: 'document', titleKey: 'trust.specialistTitle', textKey: 'trust.specialistText' },
+  { icon: 'calendar', titleKey: 'trust.sourcesTitle', textKey: 'trust.sourcesText' },
+  { icon: 'receipt', titleKey: 'trust.personalTitle', textKey: 'trust.personalText' },
 ];
 ---
 
-<section aria-label={t('trust.ariaLabel')} class="border-y border-line bg-sand/70">
+<section aria-labelledby="bekommen" class="border-y border-line bg-sand/70">
   <div class="u-container py-14 sm:py-16">
-    <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="max-w-2xl">
+      <h2 id="bekommen" class="text-3xl sm:text-4xl">{t('trust.ariaLabel')}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-soft">
+        {de
+          ? 'Polaris ist eine Privatpraxis. Das heißt vor allem: Wir haben Zeit für Sie, und Sie wissen, woran Sie sind.'
+          : 'Polaris is a private practice. Above all that means: we have time for you, and you know where you stand.'}
+      </p>
+    </div>
+    <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {
         items.map((item) => (
           <li class="flex flex-col gap-3">
             <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-petrol-50 to-petrol-100 text-petrol-700 ring-1 ring-inset ring-petrol-100">
-              {item.icon === 'shield' && (
+              {item.icon === 'clock' && (
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M12 3l7 2.5v5.5c0 4.6-3.1 8.2-7 9.2-3.9-1-7-4.6-7-9.2V5.5L12 3z" stroke-linejoin="round" />
-                  <path d="M9 12l2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               )}
-              {item.icon === 'cap' && (
+              {item.icon === 'document' && (
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z" stroke-linejoin="round" />
-                  <path d="M6.5 10.8v4.4c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.4" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M21.5 8.5v5" stroke-linecap="round" />
-                </svg>
-              )}
-              {item.icon === 'book' && (
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M12 6.5C10.3 5.2 8 4.5 5 4.7v13c3-.2 5.3.5 7 1.8 1.7-1.3 4-2 7-1.8v-13c-3-.2-5.3.5-7 1.8Z" stroke-linejoin="round" />
-                  <path d="M12 6.5v12.8" stroke-linecap="round" />
+                  <path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V3.5Z" stroke-linejoin="round" />
+                  <path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               )}
               {item.icon === 'calendar' && (
@@ -58,6 +64,12 @@ const items: Item[] = [
                   <path d="M9 14.2l1.8 1.8 3.4-3.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               )}
+              {item.icon === 'receipt' && (
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z" stroke-linejoin="round" />
+                  <path d="M9 8.5h6M9 12h6M9 15.5h3.5" stroke-linecap="round" />
+                </svg>
+              )}
             </span>
             <h3 class="text-base font-semibold text-petrol-900">{t(item.titleKey)}</h3>
             <p class="text-sm leading-relaxed text-ink-soft">{t(item.textKey)}</p>
@@ -65,5 +77,12 @@ const items: Item[] = [
         ))
       }
     </ul>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href={getLocalizedPath(BOOKING_PATH, lang)} class="btn-gold">{de ? 'Termin online buchen' : 'Book an appointment online'}</a>
+      <p class="text-sm text-ink-soft">
+        {de ? 'oder telefonisch:' : 'or by phone:'}{' '}
+        <a href={site.contact.phoneHref} class="font-semibold text-petrol-800 underline decoration-gold-400/50 underline-offset-4">{site.contact.phone}</a>
+      </p>
+    </div>
   </div>
 </section>
