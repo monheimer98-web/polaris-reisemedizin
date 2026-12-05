@@ -190,19 +190,23 @@ export const preventionHub = {
       },
     ],
   },
-  notOfferedTitle: { de: 'Was wir bewusst nicht anbieten', en: 'What we deliberately do not offer' },
+  // 05.12.2026 (Nicki: Nutzen zuerst, nichts kleinreden): Die Feldnamen bleiben, der Abschnitt
+  // sagt jetzt, worauf man sich verlassen kann, statt aufzuzählen, was es nicht gibt.
+  notOfferedTitle: { de: 'Darauf können Sie sich verlassen', en: 'What you can rely on' },
   notOffered: {
     de: [
-      '„Komplettlabor", Profile zur „Langlebigkeit" und Tests auf ein „biologisches Alter",',
-      'Infusionen, Vitamin-Kuren und den Verkauf von Präparaten,',
-      'Hormonbehandlungen zur „Optimierung",',
-      'Diagnosen per Online-Fragebogen – jede Behandlung beginnt mit einem persönlichen Termin.',
+      'Jede Behandlung beginnt mit einem persönlichen ärztlichen Termin.',
+      'Wir wählen mit Ihnen die Untersuchungen aus, die Ihre Frage beantworten, und sagen Ihnen vorher, was sie kosten.',
+      'Jedes Ergebnis erklären wir Ihnen im Gespräch, und Sie erhalten es schriftlich.',
+      'Wir empfehlen nur, was zu Ihrem Befund passt.',
+      'Abgerechnet wird nach der Gebührenordnung für Ärzte, je Termin und nur für das, was stattfindet.',
     ],
     en: [
-      '“full blood panels”, longevity profiles and tests for a “biological age”,',
-      'infusions, vitamin cures and the sale of supplements,',
-      'hormone treatments for “optimisation”,',
-      'diagnoses via online questionnaire – every treatment starts with an in-person appointment.',
+      'Every treatment starts with a personal appointment with a doctor.',
+      'Together with you we choose the tests that answer your question, and tell you beforehand what they cost.',
+      'We explain every result to you in person, and you receive it in writing.',
+      'We only recommend what fits your findings.',
+      'We bill under the German fee schedule for doctors, per appointment and only for what takes place.',
     ],
   },
   ctaTitle: { de: 'Ihr Ersttermin in der Prävention', en: 'Your first prevention appointment' },
