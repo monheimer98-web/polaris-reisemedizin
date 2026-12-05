@@ -61,6 +61,13 @@ export interface ContentSection {
   links?: RelatedLink[];
   /** Optionaler hervorgehobener Hinweis am Abschnittsende. */
   callout?: SectionCallout;
+  /**
+   * Optionale Unterpunkte mit eigener kleiner Überschrift (ruhige Seitenvorlage 12/2026),
+   * z. B. je Blutwert ein kurzer Absatz mit Verweis auf den passenden Ratgeber.
+   */
+  punkte?: { titel: Localized; text: Localized; link?: RelatedLink }[];
+  /** Optionaler Schlussabsatz nach Liste und Unterpunkten (ruhige Seitenvorlage). */
+  nachsatz?: Localized;
 }
 
 /**

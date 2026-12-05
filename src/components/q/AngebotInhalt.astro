@@ -1,0 +1,149 @@
+---
+/**
+ * Lesetext einer Angebotsseite in der ruhigen Seitenvorlage (12/2026):
+ * Abschnitte als Fließtext mit feiner Linie, Unterpunkte mit kleiner Überschrift,
+ * Hinweise mit linker Linie statt Kasten, Ablauf als nummerierte Zeilen,
+ * Kosten, Anfahrt und zuletzt die häufigen Fragen. Jeder Abschnitt ist eine
+ * <section id> mit <h2>, damit die Sprungmarken der Vorlage sie finden.
+ */
+import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
+import { PREVENTION_COSTS_PATH } from '../../data/praevention';
+import type { PreventionOffer } from '../../data/praevention/types';
+
+interface Props {
+  offer: PreventionOffer;
+}
+
+const { offer } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const page = offer.page;
+const istExtern = (path: string) => path.startsWith('https://') || path.endsWith('.pdf');
+const ziel = (path: string) => (path.startsWith('https://') ? path : path.endsWith('.pdf') ? withBase(path) : getLocalizedPath(path, lang));
+const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
+const befundAmTelefon = offer.slug === 'laborwerte-check' || offer.slug === 'haare';
+---
+
+{
+  page.sections.map((section, i) => (
+    <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
+      <h2 class="q-h2">{section.heading[lang]}</h2>
+      <div class="q-text mt-5">
+        {section.body[lang].map((p) => (
+          <p>{p}</p>
+        ))}
+        {section.list && (
+          <ul>
+            {section.list[lang].map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {section.punkte && (
+        <dl class="mt-7 max-w-[42rem] space-y-6">
+          {section.punkte.map((punkt) => (
+            <div>
+              <dt class="q-h3">{punkt.titel[lang]}</dt>
+              <dd class="mt-2 text-[1.0625rem] leading-[1.75] text-ink-soft">
+                {punkt.text[lang]}
+                {punkt.link && (
+                  <>
+                    {' '}
+                    <a href={ziel(punkt.link.path)} class="q-link whitespace-nowrap">
+                      {punkt.link.label[lang]}
+                    </a>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {section.nachsatz && (
+        <div class="q-text mt-6">
+          <p>{section.nachsatz[lang]}</p>
+        </div>
+      )}
+      {section.callout && (
+        <p class="q-hinweis">
+          {section.callout.title && <strong>{section.callout.title[lang]}: </strong>}
+          {section.callout.text[lang]}
+        </p>
+      )}
+      {section.links && section.links.length > 0 && (
+        <p class="mt-6 flex max-w-[42rem] flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+          {section.links.map((link) => (
+            <a href={ziel(link.path)} class="q-link" {...(istExtern(link.path) ? { target: '_blank', rel: 'noopener' } : {})}>
+              {link.label[lang]}
+            </a>
+          ))}
+        </p>
+      )}
+    </section>
+  ))
+}
+
+<section id="ablauf" class="q-abschnitt mt-10 sm:mt-12">
+  <h2 class="q-h2">{offer.ruhig?.ablaufTitel?.[lang] ?? (de ? 'So läuft es ab' : 'How it works')}</h2>
+  <ol class="q-schritte mt-7">
+    {
+      offer.steps.map((step) => (
+        <li>
+          <p class="q-h3">{step.title[lang]}</p>
+          <p class="mt-2 text-[1.0625rem] leading-[1.75] text-ink-soft">{step.text[lang]}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section id="kosten" class="q-abschnitt mt-10 sm:mt-12">
+  <h2 class="q-h2">{de ? 'Kosten' : 'Costs'}</h2>
+  <div class="q-text mt-5">
+    {offer.costs[lang].map((p) => <p>{p}</p>)}
+    <p>
+      <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang) + '#' + offer.slug}>{de ? 'Beispielrechnung ansehen' : 'See an example invoice'}</a>
+    </p>
+  </div>
+</section>
+
+<section id="anfahrt" class="q-abschnitt mt-10 sm:mt-12">
+  <h2 class="q-h2">{de ? 'Aus Langenfeld, Monheim, Hilden und dem Düsseldorfer Süden' : 'From Langenfeld, Monheim, Hilden and southern Düsseldorf'}</h2>
+  <div class="q-text mt-5">
+    <p>
+      {
+        de
+          ? 'Unsere Praxis liegt am Leipziger Weg 5 in Langenfeld-Richrath, zwischen Düsseldorf und Köln. Die Anschlussstellen Langenfeld-Richrath (A59) und Solingen (A3) sind nah. So erreichen Sie uns gut aus Monheim am Rhein, Hilden, Leichlingen, Solingen, Leverkusen und dem Düsseldorfer Süden, etwa aus Benrath, Garath und Hellerhof.'
+          : 'Our practice is at Leipziger Weg 5 in Langenfeld-Richrath, between Düsseldorf and Cologne, close to the Langenfeld-Richrath (A59) and Solingen (A3) motorway junctions. This makes us easy to reach from Monheim am Rhein, Hilden, Leichlingen, Solingen, Leverkusen and southern Düsseldorf, for example Benrath, Garath and Hellerhof.'
+      }
+    </p>
+    <p>
+      {
+        de
+          ? 'Mit Bus und Bahn: S6 (Köln–Düsseldorf–Essen) bis Langenfeld (Rheinland), von dort mit den Buslinien 785 oder 790 nach Richrath. Die Haltestellen Bahnstraße und Winkelsweg liegen zwei bis drei Gehminuten von der Praxis entfernt.'
+          : 'By public transport: S6 (Cologne–Düsseldorf–Essen) to Langenfeld (Rheinland), then bus 785 or 790 to Richrath. The Bahnstraße and Winkelsweg stops are a two to three minute walk from the practice.'
+      }
+      {befundAmTelefon && (de ? ' Den Befundtermin können Sie auch am Telefon wahrnehmen. Dann kommen Sie nur einmal zu uns.' : ' The results appointment can also take place by phone, so you only need to come in once.')}
+    </p>
+    <p>
+      <a href={kontakt}>{de ? 'Anfahrt und Parken' : 'Directions and parking'}</a>
+    </p>
+  </div>
+</section>
+
+{
+  page.faq && page.faq.length > 0 && (
+    <section id="fragen" class="q-abschnitt mt-10 sm:mt-12">
+      <h2 class="q-h2">{de ? 'Häufige Fragen' : 'Frequently asked questions'}</h2>
+      <div class="q-fragen mt-6">
+        {page.faq.map((item) => (
+          <details>
+            <summary>{item.q[lang]}</summary>
+            <p>{item.a[lang]}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

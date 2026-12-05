@@ -1,0 +1,251 @@
+---
+/**
+ * Ruhige Seitenvorlage für Leistungsseiten (12/2026), siehe src/GESTALTUNG.md.
+ *
+ * Aufbau: Kopf mit Überschrift, kurzem Einstieg, einem Hauptknopf und einem
+ * echten Foto; darunter links der Lesetext, rechts (ab lg, mitlaufend) „Auf
+ * einen Blick“ mit dem Buchungsknopf und den Sprungmarken. Am Handy steht
+ * „Auf einen Blick“ direkt unter dem Kopf. Keine Verläufe, keine Kästen mit
+ * Schatten, keine Symbole; Preise stehen sachlich in der Merkliste und im
+ * Abschnitt „Kosten“, nicht im Kopf.
+ *
+ * Strukturierte Daten wie ContentLayout: MedicalWebPage mit Prüfdatum und
+ * Hauptthema, dazu FAQPage; Brotkrumen über die gemeinsame Komponente.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PraeventionNav from '../components/PraeventionNav.astro';
+import Abschluss from '../components/q/Abschluss.astro';
+import { getLangFromUrl, useTranslations, formatReviewDate, getLocalizedPath, getLogicalPath, withBase, HREFLANG } from '../i18n/utils';
+import { SITE_URL, site } from '../config/site';
+import { BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
+import { PREVENTION_BOOKING_PATH, preventionOnlineBooking } from '../data/praevention';
+import type { UiKey } from '../i18n/ui';
+import type { SourceWithId } from '../data/sources';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Kleine Zeile über der Überschrift. */
+  kicker: string;
+  /** Kurzer Name der Seite für die Brotkrumen (sonst der Titel). */
+  kurz?: string;
+  lead: string;
+  lastReviewed: Date;
+  sources: SourceWithId[];
+  /** Foto im Kopf: große Fassung …-1600.webp, daneben …-800.webp; Nachweis in public/images/CREDITS.md. */
+  bild: { src: string; width: number; height: number; alt: string; position?: string };
+  /** „Auf einen Blick“: Zeilen aus Begriff und Angabe (bereits in der Seitensprache). */
+  fakten: { label: string; value: string }[];
+  /** Weiterführende Seiten, in Gruppen (bereits in der Seitensprache, Pfade lokalisiert). */
+  weiter?: { titel: string; links: { label: string; path: string }[] }[];
+  faq?: { q: string; a: string }[];
+  bookingType?: string;
+  bookingLabel?: string;
+  /** Zweiter Weg in die Buchung, als Textlink neben dem Hauptknopf. */
+  secondaryBooking?: { type: string; label: string };
+  area?: 'praevention';
+  areaCurrent?: string;
+  about?: Record<string, unknown>;
+  /** Texte des Abschlussbands (bereits in der Seitensprache). */
+  abschluss?: { title: string; lead: string };
+  noindex?: boolean;
+}
+
+const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, noindex } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const de = lang === 'de';
+const areaClass = area === 'praevention' ? 'theme-praevention' : undefined;
+
+const bookingPath = area === 'praevention' ? PREVENTION_BOOKING_PATH : BOOKING_PATH;
+const embedUrl = area === 'praevention' && !preventionOnlineBooking ? '' : site.booking.embedUrl;
+const bookingHref = bookingLink(getLocalizedPath(bookingPath, lang), bookingType, embedUrl, area);
+const secondaryHref = secondaryBooking ? bookingLink(getLocalizedPath(bookingPath, lang), secondaryBooking.type, embedUrl, area) : '';
+const knopf = bookingLabel ?? (de ? 'Termin online buchen' : 'Book an appointment online');
+
+// Brotkrumen: Start › Bereich › Seite (wie ContentLayout).
+const hubSegment = getLogicalPath(Astro.url.pathname).split('/')[1] ?? '';
+const HUB_LABEL_KEY: Record<string, UiKey> = {
+  leistungen: 'nav.services',
+  ratgeber: 'nav.guides',
+  praevention: 'nav.preventionArea',
+  ausland: 'nav.abroad',
+};
+const hubKey = HUB_LABEL_KEY[hubSegment];
+const breadcrumbItems = [
+  { label: t('nav.home'), path: getLocalizedPath('/', lang) },
+  ...(hubKey ? [{ label: t(hubKey), path: getLocalizedPath(`/${hubSegment}`, lang) }] : []),
+  { label: kurz ?? title },
+];
+
+const canonical = new URL(`${Astro.url.pathname.replace(/\/+$/, '')}/`, SITE_URL).href;
+const medicalWebPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: HREFLANG[lang],
+  lastReviewed: lastReviewed.toISOString().slice(0, 10),
+  reviewedBy: { '@id': `${SITE_URL}/#practice` },
+  isPartOf: { '@id': `${SITE_URL}/#practice` },
+  primaryImageOfPage: new URL(withBase(bild.src), SITE_URL).href,
+  ...(about ? { about } : {}),
+};
+const faqSchema = faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : undefined;
+
+// Sprungmarken aus dem gerenderten Inhalt (<section id> mit <h2>).
+const bodyHtml = await Astro.slots.render('default');
+const decodeEntities = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const toc: { id: string; label: string }[] = [];
+const sectionRe = /<section[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/g;
+let match: RegExpExecArray | null;
+while ((match = sectionRe.exec(bodyHtml)) !== null) {
+  toc.push({ id: match[1], label: decodeEntities(match[2].replace(/<[^>]+>/g, '').trim()) });
+}
+
+const bildKlein = bild.src.replace('-1600.', '-800.');
+---
+
+<BaseLayout title={title} description={description} image={undefined} noindex={noindex} welt={area === 'praevention' ? 'praevention' : undefined} schema={faqSchema ? [medicalWebPageSchema, faqSchema] : medicalWebPageSchema}>
+  <article class={areaClass}>
+    <header class="border-b border-line bg-cream">
+      <div class="q-container grid items-center gap-8 pb-10 pt-8 sm:pb-14 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:pb-20 lg:pt-14">
+        <div class="max-w-[40rem]">
+          <Breadcrumbs items={breadcrumbItems} label={t('content.breadcrumb')} />
+          <p class="q-kicker mt-8 sm:mt-10">{kicker}</p>
+          <h1 class="q-h1 mt-3">{title}</h1>
+          <p class="q-lead mt-5 sm:mt-6">{lead}</p>
+          <div class="no-print mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={bookingHref} class="q-btn">{knopf}</a>
+            {secondaryBooking && <a href={secondaryHref} class="q-link text-[0.9375rem]">{secondaryBooking.label}</a>}
+          </div>
+          <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft">
+            {de ? 'Termine auch abends und samstags.' : 'Appointments also in the evening and on Saturdays.'}
+            {' '}
+            {de ? 'Telefon' : 'Phone'}{' '}<a href={site.contact.phoneHref} class="font-medium text-petrol-800 underline decoration-petrol-300 underline-offset-4">{site.contact.phone}</a>
+          </p>
+        </div>
+        <figure class="q-foto aspect-[16/10] lg:aspect-[4/5]">
+          <img
+            src={withBase(bild.src)}
+            srcset={`${withBase(bildKlein)} 800w, ${withBase(bild.src)} 1600w`}
+            sizes="(min-width: 1024px) 432px, 100vw"
+            width={bild.width}
+            height={bild.height}
+            alt={bild.alt}
+            style={bild.position ? `object-position:${bild.position}` : undefined}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </header>
+
+    {area === 'praevention' && <PraeventionNav current={areaCurrent} />}
+
+    <div class="q-container grid gap-x-16 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:pb-24 lg:pt-16 xl:grid-cols-[minmax(0,1fr)_21rem]">
+      <div class="min-w-0">
+        {/* Handy und Tablet: Merkliste direkt unter dem Kopf */}
+        <section class="mb-10 lg:hidden" aria-label={de ? 'Auf einen Blick' : 'At a glance'}>
+          <h2 class="q-h3">{de ? 'Auf einen Blick' : 'At a glance'}</h2>
+          <dl class="q-merkliste mt-4">
+            {fakten.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <Fragment set:html={bodyHtml} />
+
+        {
+          weiter.length > 0 && (
+            <nav aria-label={t('content.relatedTitle')} class="q-abschnitt mt-10 sm:mt-12">
+              <h2 class="q-h2">{de ? 'Mehr zum Thema' : 'More on this topic'}</h2>
+              <div class="mt-6 grid max-w-[42rem] gap-x-10 gap-y-8 sm:grid-cols-2">
+                {weiter.map((gruppe) => (
+                  <div>
+                    <p class="text-[0.8125rem] font-semibold text-petrol-700">{gruppe.titel}</p>
+                    <ul class="mt-3 space-y-2.5">
+                      {gruppe.links.map((link) => (
+                        <li>
+                          <a href={link.path} class="q-link text-[1rem]">{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </nav>
+          )
+        }
+
+        <section aria-labelledby="quellen" class="q-abschnitt mt-10 max-w-[42rem] sm:mt-12">
+          <h2 id="quellen" class="q-h3">{t('content.sourcesTitle')}</h2>
+          <ul class="mt-4 space-y-3 text-[0.875rem] leading-relaxed text-ink-soft">
+            {sources.map((source) => (
+              <li>
+                {source.publisher}:{' '}
+                <a href={source.url} class="q-link" target="_blank" rel="noopener noreferrer">{source.title[lang]}</a>
+                {source.note && <span> · {source.note[lang]}</span>}
+                <span class="text-ink-soft/80"> ({t('content.retrievedLabel')} {formatReviewDate(source.retrieved, lang)})</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-[0.875rem] leading-relaxed text-ink-soft">
+            <span class="font-semibold text-petrol-900">{t('content.lastReviewedLabel')}</span>{' '}{formatReviewDate(lastReviewed, lang)}. {t('content.annualUpdate')}
+          </p>
+          <p class="mt-3 text-[0.875rem] leading-relaxed text-ink-soft">
+            <span class="font-semibold text-petrol-900">{t('footer.disclaimerTitle')}:</span>{' '}{t('footer.disclaimer')}
+          </p>
+        </section>
+      </div>
+
+      <aside class="no-print hidden lg:block">
+        <div class="sticky top-36">
+          <p class="text-[0.8125rem] font-semibold text-petrol-700">{de ? 'Auf einen Blick' : 'At a glance'}</p>
+          <dl class="q-merkliste mt-4">
+            {fakten.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={bookingHref} class="q-btn mt-6 w-full">{knopf}</a>
+          <p class="mt-3 text-[0.8125rem] leading-relaxed text-ink-soft">
+            {t('content.lastReviewedLabel')}{' '}{formatReviewDate(lastReviewed, lang)}
+          </p>
+          {
+            toc.length >= 3 && (
+              <nav aria-label={t('content.onThisPage')} class="mt-8 border-t border-line pt-5">
+                <p class="text-[0.8125rem] font-semibold text-petrol-700">{t('content.onThisPage')}</p>
+                <ol class="mt-3 space-y-2">
+                  {toc.map((item) => (
+                    <li>
+                      <a href={`#${item.id}`} class="text-[0.875rem] leading-snug text-ink-soft underline-offset-4 transition-colors hover:text-petrol-900 hover:underline">{item.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <div class={areaClass}>
+    <Abschluss title={abschluss?.title} lead={abschluss?.lead} bookingHref={bookingHref} label={knopf} />
+  </div>
+</BaseLayout>

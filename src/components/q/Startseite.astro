@@ -1,0 +1,203 @@
+---
+/**
+ * Startseite in der ruhigen Seitenvorlage (12/2026), Deutsch und Englisch aus
+ * denselben Daten (src/data/start.ts). Aufbau: Kopf mit Foto, Eckdaten als Zeile,
+ * drei Schwerpunkte mit Foto und Linkliste, „Was Sie erwarten können“, wer
+ * behandelt, Ratgeber, Anfahrt. Keine Verläufe, keine Symbole, keine Kästen.
+ */
+import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
+import { BOOKING_PATH } from '../../config/nav';
+import { site } from '../../config/site';
+import { start } from '../../data/start';
+import { guides } from '../../data/ratgeber';
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const pfad = (p: string) => getLocalizedPath(p, lang);
+const klein = (src: string) => src.replace('-1600.', '-800.');
+const arzt = site.team[0];
+const ratgeber = start.ratgeberSlugs
+  .map((slug) => guides.find((g) => g.slug === slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+---
+
+<section class="border-b border-line bg-cream">
+  <div class="q-container grid items-center gap-8 pb-10 pt-8 sm:pb-14 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16 lg:pb-20 lg:pt-16">
+    <div class="max-w-[40rem]">
+      <p class="q-kicker">{start.kicker[lang]}</p>
+      <h1 class="q-h1 mt-3">{start.titel[lang]}</h1>
+      <p class="q-lead mt-5 sm:mt-6">{start.lead[lang]}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href={pfad(BOOKING_PATH)} class="q-btn">{start.knopf[lang]}</a>
+        <a href={pfad('/leistungen')} class="q-link text-[0.9375rem]">{start.zweitlink[lang]}</a>
+      </div>
+    </div>
+    <figure class="q-foto aspect-[16/10] lg:aspect-[4/5]">
+      <img
+        src={withBase(start.bild.src)}
+        srcset={`${withBase(klein(start.bild.src))} 800w, ${withBase(start.bild.src)} 1600w`}
+        sizes="(min-width: 1024px) 464px, 100vw"
+        width={start.bild.width}
+        height={start.bild.height}
+        alt={start.bild.alt[lang]}
+        style={start.bild.position ? `object-position:${start.bild.position}` : undefined}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+  </div>
+  <div class="q-container">
+    <dl class="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+      {
+        start.eckdaten.map((e) => (
+          <div class="border-b border-line py-4 sm:pr-8 lg:border-b-0 lg:py-6">
+            <dt class="text-[0.8125rem] font-semibold text-petrol-700">{e.label[lang]}</dt>
+            <dd class="mt-1 text-[0.9375rem] leading-[1.55] text-ink">{e.wert[lang]}</dd>
+          </div>
+        ))
+      }
+      <div class="py-4 lg:py-6">
+        <dt class="text-[0.8125rem] font-semibold text-petrol-700">{de ? 'Telefon' : 'Phone'}</dt>
+        <dd class="mt-1 text-[0.9375rem] leading-[1.55] text-ink">
+          <a href={site.contact.phoneHref} class="underline decoration-petrol-300 underline-offset-4 hover:decoration-gold-500">{site.contact.phone}</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="q-container py-14 sm:py-20 lg:py-24" aria-labelledby="schwerpunkte">
+  <h2 id="schwerpunkte" class="q-h2">{start.schwerpunkteTitel[lang]}</h2>
+  <div class="mt-9 grid gap-x-10 gap-y-14 md:grid-cols-3 lg:mt-12 lg:gap-x-14">
+    {
+      start.schwerpunkte.map((s) => (
+        <article>
+          <a href={pfad(s.links[0].path)} class="q-foto block aspect-[3/2]" tabindex="-1" aria-hidden="true">
+            <img
+              src={withBase(klein(s.bild.src))}
+              srcset={`${withBase(klein(s.bild.src))} 800w, ${withBase(s.bild.src)} 1600w`}
+              sizes="(min-width: 768px) 30vw, 100vw"
+              width={s.bild.width}
+              height={s.bild.height}
+              alt=""
+              style={s.bild.position ? `object-position:${s.bild.position}` : undefined}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <h3 class="q-h3 mt-6">{s.titel[lang]}</h3>
+          <p class="mt-3 text-[1rem] leading-[1.7] text-ink-soft">{s.text[lang]}</p>
+          <ul class="mt-5 border-b border-line">
+            {s.links.map((l) => (
+              <li class="border-t border-line">
+                <a href={pfad(l.path)} class="group flex items-center justify-between gap-4 py-3 text-[0.9375rem] font-medium text-petrol-800 transition-colors hover:text-petrol-900">
+                  <span class="underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{l.label[lang]}</span>
+                  <span class="text-petrol-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<section class="border-y border-line bg-white/60" aria-labelledby="betreuung">
+  <div class="q-container grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24">
+    <div>
+      <h2 id="betreuung" class="q-h2">{start.betreuungTitel[lang]}</h2>
+      <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{start.betreuungLead[lang]}</p>
+    </div>
+    <dl class="grid gap-x-12 sm:grid-cols-2">
+      {
+        start.betreuung.map((b) => (
+          <div class="border-t border-line py-6">
+            <dt class="q-h3">{b.titel[lang]}</dt>
+            <dd class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">
+              {b.text[lang]}
+              {'link' in b && b.link && (
+                <>
+                  {' '}
+                  <a href={pfad(b.link.path)} class="q-link whitespace-nowrap">{b.link.label[lang]}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+{
+  arzt && (
+    <section class="q-container grid items-center gap-x-16 gap-y-8 py-14 sm:py-20 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:py-24" aria-labelledby="arzt">
+      <figure class="q-foto aspect-[4/5] max-w-[17rem] md:max-w-none">
+        <img src={withBase(arzt.photo)} width="512" height="768" alt={`${arzt.name}, ${arzt.role[lang]}`} style={`object-position:${arzt.focal ?? 'center'}`} loading="lazy" decoding="async" />
+      </figure>
+      <div class="max-w-[38rem]">
+        <h2 id="arzt" class="q-h2">{start.arztTitel[lang]}</h2>
+        <p class="q-h3 mt-6">{arzt.name}</p>
+        <p class="text-[0.9375rem] text-ink-soft">{arzt.role[lang]}</p>
+        <p class="mt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">{arzt.bio[lang]}</p>
+        <p class="mt-3 text-[1.0625rem] leading-[1.75] text-ink-soft">{start.arztZusatz[lang]}</p>
+        <p class="mt-6">
+          <a href={pfad('/team')} class="q-link">{start.arztLink[lang]}</a>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+<section class="border-t border-line" aria-labelledby="ratgeber">
+  <div class="q-container grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24">
+    <div>
+      <h2 id="ratgeber" class="q-h2">{start.ratgeberTitel[lang]}</h2>
+      <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{start.ratgeberLead[lang]}</p>
+      <p class="mt-6">
+        <a href={pfad('/ratgeber')} class="q-link">{start.ratgeberAlle[lang]}</a>
+      </p>
+    </div>
+    <ul class="border-b border-line">
+      {
+        ratgeber.map((g) => (
+          <li class="border-t border-line">
+            <a href={pfad(`/ratgeber/${g.slug}`)} class="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
+              <span class="q-h3 underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{g.page.meta.title[lang]}</span>
+              <span class="hidden text-petrol-400 transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden="true">→</span>
+              <span class="max-w-[38rem] text-[0.9375rem] leading-[1.6] text-ink-soft">{g.summary[lang]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="border-t border-line bg-white/60" aria-labelledby="anfahrt">
+  <div class="q-container grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24">
+    <h2 id="anfahrt" class="q-h2">{start.anfahrtTitel[lang]}</h2>
+    <div class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      <div>
+        <p class="text-[0.8125rem] font-semibold text-petrol-700">{de ? 'Praxis' : 'Practice'}</p>
+        <p class="mt-2 text-[1.0625rem] leading-[1.7] text-ink">
+          {site.brand.name}<br />
+          {site.contact.street}, {site.contact.addressNote[lang]}<br />
+          {site.contact.zip} {site.contact.city}
+        </p>
+        <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink">
+          <a href={site.contact.phoneHref} class="underline decoration-petrol-300 underline-offset-4 hover:decoration-gold-500">{site.contact.phone}</a><br />
+          <a href={site.contact.emailHref} class="underline decoration-petrol-300 underline-offset-4 hover:decoration-gold-500">{site.contact.email}</a>
+        </p>
+      </div>
+      <div>
+        <p class="text-[0.8125rem] font-semibold text-petrol-700">{de ? 'Anfahrt' : 'Getting here'}</p>
+        <p class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">{start.anfahrt[lang]}</p>
+        <p class="mt-4">
+          <a href={pfad('/kontakt')} class="q-link">{start.anfahrtLink[lang]}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

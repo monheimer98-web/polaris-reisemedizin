@@ -1,0 +1,44 @@
+---
+/**
+ * Ruhiges Abschlussband (12/2026): eine dunkle Fläche in der Farbe des Bereichs,
+ * ohne Verlauf und ohne Leuchtflecken. Links die Einladung, rechts der Weg in die
+ * Buchung und das Telefon. Texte und Ziel kommen von der Seite.
+ */
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { BOOKING_PATH } from '../../config/nav';
+import { site } from '../../config/site';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  /** Fertige Adresse der Buchung; sonst die allgemeine Terminseite. */
+  bookingHref?: string;
+  label?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const {
+  title = de ? 'Ihr Termin bei uns' : 'Your appointment with us',
+  lead = de
+    ? 'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an.'
+    : 'Book the day and time that suit you online. If you are unsure which appointment is right, give us a call.',
+  bookingHref = getLocalizedPath(BOOKING_PATH, lang),
+  label = de ? 'Termin online buchen' : 'Book an appointment online',
+} = Astro.props;
+---
+
+<section class="no-print -mb-24 border-b border-cream/10 bg-petrol-800 text-cream">
+  <div class="q-container grid gap-8 py-14 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:py-20">
+    <div class="max-w-[38rem]">
+      <h2 class="font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.015em] text-cream sm:text-[2.25rem]">{title}</h2>
+      <p class="mt-4 text-[1.0625rem] leading-[1.7] text-cream/80">{lead}</p>
+    </div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+      <a href={bookingHref} class="q-btn-hell">{label}</a>
+      <a href={site.contact.phoneHref} class="text-center text-[0.9375rem] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:decoration-gold-300">
+        {de ? 'Telefon' : 'Phone'} {site.contact.phone}
+      </a>
+    </div>
+  </div>
+</section>

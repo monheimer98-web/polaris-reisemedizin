@@ -1,0 +1,85 @@
+---
+/**
+ * Eine Angebotsseite der Prävention, Deutsch und Englisch aus derselben Quelle.
+ * Angebote mit `ruhig` laufen über die ruhige Seitenvorlage (LeistungLayout,
+ * 12/2026), alle anderen bis zum Umbau weiter über ContentLayout.
+ */
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import LeistungLayout from '../../layouts/LeistungLayout.astro';
+import PraeventionAngebot from '../PraeventionAngebot.astro';
+import AngebotInhalt from './AngebotInhalt.astro';
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { getSources } from '../../data/sources';
+import { SITE_URL } from '../../config/site';
+import { praeventionThema } from '../../data/praevention/schema';
+import { allPreventionOffers, preventionHub, preventionPath } from '../../data/praevention';
+import type { PreventionOffer } from '../../data/praevention/types';
+
+interface Props {
+  offer: PreventionOffer;
+}
+
+const { offer } = Astro.props;
+const page = offer.page;
+const lang = getLangFromUrl(Astro.url);
+// Stufe-2-Angebote haben noch keine Seite: Links dorthin weglassen (sonst 404).
+const unveroeffentlicht = new Set(allPreventionOffers.filter((o) => o.stage !== 1).map((o) => preventionPath(o.slug)));
+const related = (page.related ?? [])
+  .filter((item) => !unveroeffentlicht.has(item.path))
+  .map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
+const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
+const about = praeventionThema(offer.slug, lang, (pfad) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href);
+const secondaryBooking = offer.secondaryBooking ? { type: offer.secondaryBooking.type, label: offer.secondaryBooking.label[lang] } : undefined;
+const ruhig = offer.ruhig;
+const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
+  titel: gruppe.titel[lang],
+  links: gruppe.links.filter((l) => !unveroeffentlicht.has(l.path)).map((l) => ({ label: l.label[lang], path: getLocalizedPath(l.path, lang) })),
+}));
+---
+
+{
+  ruhig ? (
+    <LeistungLayout
+      title={page.meta.title[lang]}
+      description={page.meta.description[lang]}
+      kicker={ruhig.kicker[lang]}
+      kurz={ruhig.kurz[lang]}
+      lead={page.meta.lead[lang]}
+      lastReviewed={page.lastReviewed}
+      sources={getSources(page.sourceIds)}
+      bild={{ ...ruhig.bild, alt: ruhig.bild.alt[lang] }}
+      fakten={ruhig.fakten.map((f) => ({ label: f.label[lang], value: f.value[lang] }))}
+      weiter={weiter}
+      faq={faq}
+      bookingType={offer.bookingType}
+      bookingLabel={offer.bookingLabel?.[lang]}
+      secondaryBooking={secondaryBooking}
+      area="praevention"
+      areaCurrent={offer.slug}
+      about={about}
+      abschluss={{ title: ruhig.abschluss.title[lang], lead: ruhig.abschluss.lead[lang] }}
+    >
+      <AngebotInhalt offer={offer} />
+    </LeistungLayout>
+  ) : (
+    <ContentLayout
+      title={page.meta.title[lang]}
+      description={page.meta.description[lang]}
+      eyebrow={page.meta.eyebrow[lang]}
+      lead={page.meta.lead[lang]}
+      lastReviewed={page.lastReviewed}
+      sources={getSources(page.sourceIds)}
+      related={related}
+      faq={faq}
+      bookingType={offer.bookingType}
+      bookingLabel={offer.bookingLabel?.[lang]}
+      secondaryBooking={secondaryBooking}
+      area="praevention"
+      areaCurrent={offer.slug}
+      about={about}
+      cta={{ title: preventionHub.ctaTitle[lang], lead: preventionHub.ctaLead[lang], note: preventionHub.ctaNote[lang] }}
+    >
+      <PraeventionAngebot offer={offer} />
+    </ContentLayout>
+  )
+}

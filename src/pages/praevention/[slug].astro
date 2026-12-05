@@ -1,17 +1,12 @@
 ---
 /**
- * Angebotsseite „Prävention & Lebensstil" (Deutsch) — dynamische Route über die
- * jetzt buchbaren Angebote (Stufe 1). Darstellung über ContentLayout im Bereich
- * `praevention` (Salbei, Bereichsnavigation); identisch zur EN-Variante.
+ * Angebotsseite „Prävention & Lebensstil" — dynamische Route über die jetzt
+ * buchbaren Angebote (Stufe 1). Deutsch und Englisch nutzen denselben Baustein
+ * (components/q/AngebotSeite.astro); er wählt je Angebot die Seitenvorlage.
  */
 import type { GetStaticPaths } from 'astro';
-import ContentLayout from '../../layouts/ContentLayout.astro';
-import PraeventionAngebot from '../../components/PraeventionAngebot.astro';
-import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
-import { getSources } from '../../data/sources';
-import { SITE_URL } from '../../config/site';
-import { praeventionThema } from '../../data/praevention/schema';
-import { allPreventionOffers, preventionHub, preventionOffers, preventionPath } from '../../data/praevention';
+import AngebotSeite from '../../components/q/AngebotSeite.astro';
+import { preventionOffers } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
 
 export const getStaticPaths = (() =>
@@ -22,33 +17,6 @@ interface Props {
 }
 
 const { offer } = Astro.props;
-const page = offer.page;
-const lang = getLangFromUrl(Astro.url);
-// Stufe-2-Angebote haben noch keine Seite: Links dorthin weglassen (sonst 404).
-const unveroeffentlicht = new Set(allPreventionOffers.filter((o) => o.stage !== 1).map((o) => preventionPath(o.slug)));
-const related = (page.related ?? [])
-  .filter((item) => !unveroeffentlicht.has(item.path))
-  .map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
-const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
-const about = praeventionThema(offer.slug, lang, (pfad) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href);
 ---
 
-<ContentLayout
-  title={page.meta.title[lang]}
-  description={page.meta.description[lang]}
-  eyebrow={page.meta.eyebrow[lang]}
-  lead={page.meta.lead[lang]}
-  lastReviewed={page.lastReviewed}
-  sources={getSources(page.sourceIds)}
-  related={related}
-  faq={faq}
-  bookingType={offer.bookingType}
-  bookingLabel={offer.bookingLabel?.[lang]}
-  secondaryBooking={offer.secondaryBooking ? { type: offer.secondaryBooking.type, label: offer.secondaryBooking.label[lang] } : undefined}
-  area="praevention"
-  areaCurrent={offer.slug}
-  about={about}
-  cta={{ title: preventionHub.ctaTitle[lang], lead: preventionHub.ctaLead[lang], note: preventionHub.ctaNote[lang] }}
->
-  <PraeventionAngebot offer={offer} />
-</ContentLayout>
+<AngebotSeite offer={offer} />

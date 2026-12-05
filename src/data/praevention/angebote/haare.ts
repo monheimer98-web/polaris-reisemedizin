@@ -54,23 +54,94 @@ export const haare: PreventionOffer = {
       en: 'plus lab costs for ferritin, basic blood count and TSH, on our invoice or from the laboratory, depending on the test',
     },
   },
+  ruhig: {
+    kicker: { de: 'Haarausfall bei Frauen und Männern', en: 'Hair loss in women and men' },
+    kurz: { de: 'Haarsprechstunde', en: 'Hair consultation' },
+    bild: {
+      src: '/images/praevention/haar-1600.webp',
+      width: 1600,
+      height: 2000,
+      alt: { de: 'Langes, glattes Haar von hinten über einer weißen Bluse', en: 'Long, straight hair seen from behind over a white blouse' },
+      position: '50% 30%',
+    },
+    fakten: [
+      {
+        label: { de: 'Für wen', en: 'Who it is for' },
+        value: {
+          de: 'Frauen und Männer, deren Haar dünner wird oder bei denen seit Wochen mehr Haare ausfallen',
+          en: 'Women and men whose hair is getting thinner or who have been losing more hair for weeks',
+        },
+      },
+      {
+        label: { de: 'Ihre Termine', en: 'Your appointments' },
+        value: {
+          de: 'Haarsprechstunde mit Untersuchung, etwa 30 Minuten, Termine ab dem 10.12.2026. Rund eine Woche später Befund und Behandlungsplan, etwa 15 Minuten, in der Praxis oder am Telefon.',
+          en: 'Hair consultation with examination, about 30 minutes, appointments from 10 December 2026. About a week later results and treatment plan, about 15 minutes, at the practice or by phone.',
+        },
+      },
+      {
+        label: { de: 'Das nehmen Sie mit', en: 'What you take home' },
+        value: {
+          de: 'Ihren schriftlichen Befund mit Behandlungsplan und Fotos für den späteren Vergleich',
+          en: 'Your written report with a treatment plan, and photos for later comparison',
+        },
+      },
+      {
+        label: { de: 'Wer Sie betreut', en: 'Who looks after you' },
+        value: { de: 'Unser ärztliches Team, in Ruhe und ohne Zeitdruck', en: 'Our medical team, calmly and without time pressure' },
+      },
+      {
+        label: { de: 'Kosten', en: 'Costs' },
+        value: {
+          de: `${caDe(beideTermine)} für beide Termine, zzgl. Laborkosten. Erstgespräch ohne Untersuchung ${caDe(haarPreis.erstgespraech)}. Abrechnung nach GOÄ.`,
+          en: `${caEn(beideTermine)} for both appointments, plus lab costs. First consultation without examination ${caEn(haarPreis.erstgespraech)}. Billed under the GOÄ.`,
+        },
+      },
+    ],
+    ablaufTitel: { de: 'So läuft die Haarsprechstunde ab', en: 'How the hair consultation works' },
+    weiter: [
+      {
+        titel: { de: 'Haarausfall verstehen', en: 'Understanding hair loss' },
+        links: [
+          { label: { de: 'Haarausfall: Was tun?', en: 'Hair loss: what to do?' }, path: '/ratgeber/haarausfall-was-tun' },
+          { label: { de: 'Ursachen von Haarausfall', en: 'Causes of hair loss' }, path: '/ratgeber/haarausfall-ursachen' },
+          { label: { de: 'Haarausfall: zu welchem Arzt?', en: 'Hair loss: which doctor?' }, path: '/ratgeber/haarausfall-welcher-arzt' },
+        ],
+      },
+      {
+        titel: { de: 'Blutwerte und Behandlung', en: 'Blood values and treatment' },
+        links: [
+          { label: { de: 'PRP bei Haarausfall', en: 'PRP for hair loss' }, path: '/praevention/haare/prp' },
+          { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
+          { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
+        ],
+      },
+    ],
+    abschluss: {
+      title: { de: 'Haarausfall in Ruhe abklären', en: 'Have your hair loss assessed properly' },
+      lead: {
+        de: 'Buchen Sie online das Erstgespräch oder gleich die Haarsprechstunde mit Untersuchung. Wenn Sie unsicher sind, welcher Termin passt, rufen Sie uns an.',
+        en: 'Book the first consultation online, or the hair consultation with examination straight away. If you are unsure which appointment fits, give us a call.',
+      },
+    },
+  },
   steps: [
     {
-      title: { de: 'Vorher: kurzer Fragebogen', en: 'Beforehand: a short questionnaire' },
+      title: { de: 'Vor dem Termin', en: 'Before the appointment' },
       text: {
-        de: 'Vorher füllen Sie einen kurzen Fragebogen aus. Bringen Sie eine Liste Ihrer Medikamente und, wenn vorhanden, ältere Blutwerte und eigene Fotos von früher mit. Bitte waschen Sie die Haare am Vortag und nicht mehr am Termintag, und verzichten Sie auf Haarspray oder Gel.',
-        en: 'Beforehand you fill in a short questionnaire. Bring a list of your medication and, if available, earlier blood results and your own photos from the past. Please wash your hair the day before and not on the day of the appointment, and avoid hairspray or gel.',
+        de: 'Sie füllen einen kurzen Fragebogen aus. Bringen Sie eine Liste Ihrer Medikamente mit und, wenn vorhanden, ältere Blutwerte und eigene Fotos von früher. Bitte waschen Sie die Haare am Vortag und nicht mehr am Termintag, und verzichten Sie auf Haarspray oder Gel.',
+        en: 'You fill in a short questionnaire. Bring a list of your medication and, if available, earlier blood results and your own photos from the past. Please wash your hair the day before and not on the day of the appointment, and avoid hairspray or gel.',
       },
     },
     {
-      title: { de: 'Haarsprechstunde: Gespräch', en: 'Hair consultation: conversation' },
+      title: { de: 'Das Gespräch', en: 'The conversation' },
       text: {
         de: 'Etwa 30 Minuten in der Praxis. Wir sprechen über Ihren Verlauf, über Haarausfall in der Familie, über Medikamente, Ernährung, Stress und Infekte der letzten Monate. Bei Frauen sprechen wir auch über Zyklus, Schwangerschaften und Wechseljahre.',
         en: 'About 30 minutes at the practice. We talk about how things have developed, hair loss in your family, medication, diet, stress and infections in recent months. With women we also talk about the menstrual cycle, pregnancies and menopause.',
       },
     },
     {
-      title: { de: 'Untersuchung, Mikroskopie, Fotos und Blutabnahme', en: 'Examination, microscopy, photos and blood sample' },
+      title: { de: 'Untersuchung, Fotos und Blutabnahme', en: 'Examination, photos and blood sample' },
       text: {
         de: 'Wir untersuchen Kopfhaut, Haare und Nägel. Mit einem leichten Zug an den Haaren prüfen wir, wie fest sie sitzen, und mit dem Auflichtmikroskop sehen wir uns Kopfhaut und Haare vergrößert an. Wir machen Fotos von Scheitel, Stirn und Schläfen, immer mit gleichem Licht, damit sich der Verlauf später vergleichen lässt. Dann nehmen wir Blut ab.',
         en: 'We examine your scalp, hair and nails. With a gentle pull on the hair we check how firmly it is anchored, and with a dermatoscope we look at scalp and hair under magnification. We take photos of the parting, forehead and temples, always in the same light, so that changes can be compared later. Then we take a blood sample.',
@@ -79,164 +150,207 @@ export const haare: PreventionOffer = {
     {
       title: { de: 'Befund und Behandlungsplan', en: 'Results and treatment plan' },
       text: {
-        de: 'Etwa eine Woche später, ca. 15 Minuten, in der Praxis oder am Telefon. Wir besprechen die Blutwerte und das Ergebnis der Untersuchung. Sie erhalten Ihren schriftlichen Befund mit Behandlungsplan: was die wahrscheinliche Ursache ist, was Sie tun können und wann wir den Verlauf vergleichen, zum Beispiel mit Eisen bei Mangel, einem Mittel zum Auftragen auf die Kopfhaut oder einer anderen Behandlung, die zu Ihrer Form von Haarausfall passt. Wenn es passt, sprechen wir auch über PRP.',
-        en: 'About a week later, approx. 15 minutes, at the practice or by phone. We discuss the blood results and the findings of the examination. You receive your written report with a treatment plan: the likely cause, what you can do and when we compare progress, for example with iron if you are deficient, a product to apply to the scalp or another treatment that suits your type of hair loss. If appropriate, we also talk about PRP.',
+        de: 'Etwa eine Woche später, rund 15 Minuten, in der Praxis oder am Telefon. Wir besprechen die Blutwerte und das Ergebnis der Untersuchung. Sie erhalten Ihren schriftlichen Befund mit Behandlungsplan: was die wahrscheinliche Ursache ist, was Sie tun können und wann wir den Verlauf vergleichen.',
+        en: 'About a week later, around 15 minutes, at the practice or by phone. We discuss the blood results and the findings of the examination. You receive your written report with a treatment plan: the likely cause, what you can do and when we compare progress.',
       },
     },
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Ärztliches Honorar zum Regelsatz, je Termin: Erstgespräch Haarausfall, nur das Gespräch, ${caDe(haarPreis.erstgespraech)}; Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und schriftlichen Behandlungsplan zusammen ${caDe(beideTermine)}; ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
-      `Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.`,
-      `PRP rechnen wir anders ab: ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und schriftlichen Behandlungsplan kosten zusammen ${caDe(beideTermine)}. Das Erstgespräch Haarausfall, nur das Gespräch, kostet ${caDe(haarPreis.erstgespraech)}, ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
+      'Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.',
+      `PRP rechnen wir getrennt ab: ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen, nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
       kostenVorab.de,
+      'Private Krankenversicherungen und Beihilfe erstatten je nach Tarif. Gesetzlich Versicherte zahlen bei uns selbst.',
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ). Medical fee at the standard rate, per appointment: first consultation on hair loss, conversation only, ${caEn(haarPreis.erstgespraech)}; hair consultation with examination, microscopy and blood sample and the appointment for results and written treatment plan together ${caEn(beideTermine)}; a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
-      `Lab costs for ferritin, basic blood count and TSH come on top. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.`,
-      `PRP is billed differently: ${caEn(prpPreis.sitzung)} per session, tubes included. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The hair consultation with examination, microscopy and blood sample and the appointment for results and written treatment plan together cost ${caEn(beideTermine)}. The first consultation on hair loss, conversation only, costs ${caEn(haarPreis.erstgespraech)}, a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
+      'Lab costs for ferritin, basic blood count and TSH come on top. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.',
+      `PRP is billed separately: ${caEn(prpPreis.sitzung)} per session, tubes included, under the GOÄ with a written fee agreement, which you receive before the treatment.`,
       kostenVorab.en,
+      'Private health insurers and Beihilfe reimburse depending on the tariff. People with statutory insurance pay themselves.',
     ],
   },
   page: {
     meta: {
       title: { de: 'Haarsprechstunde in Langenfeld: Haarausfall ärztlich abklären', en: 'Hair consultation in Langenfeld: hair loss assessed by a doctor' },
       description: {
-        de: 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Gespräch, Untersuchung der Kopfhaut, Blutwerte und ein klarer Plan in zwei Terminen.',
-        en: 'Hair loss assessed by a doctor in Langenfeld near Düsseldorf: conversation, scalp examination, blood tests and a clear plan in two appointments.',
+        de: 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Untersuchung der Kopfhaut mit Auflichtmikroskop, Blutwerte und schriftlicher Behandlungsplan.',
+        en: 'Hair loss assessed by a doctor in Langenfeld near Düsseldorf: conversation, scalp examination with dermatoscope, blood tests and a written treatment plan.',
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       lead: {
-        de: 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Dahinter steckt oft etwas, das man erkennen und behandeln kann. Das kann eine erbliche Anlage sein, ein leerer Eisenspeicher, die Schilddrüse oder eine belastende Zeit. In der Haarsprechstunde klären wir, was bei Ihnen dahintersteckt. Danach bekommen Sie einen Plan, der zu Ihnen passt.',
-        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for some weeks? Often there is something behind it that can be identified and treated. It may be an inherited tendency, empty iron stores, the thyroid or a stressful period. In the hair consultation we find out what lies behind it in your case. You then receive a plan that suits you.',
+        de: 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. In der Haarsprechstunde untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.',
+        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for some weeks? In most cases a cause can be found. In the hair consultation we examine scalp and hair, measure the relevant blood values and give you a written treatment plan to take home.',
       },
     },
     sections: [
+      {
+        id: 'ursachen',
+        heading: { de: 'Haarausfall hat meist eine erkennbare Ursache', en: 'Hair loss usually has an identifiable cause' },
+        body: {
+          de: [
+            'Jeder Mensch verliert täglich Haare, meist 50 bis 100. Fallen über Wochen deutlich mehr aus, wird der Scheitel breiter oder weicht die Stirn zurück, lohnt sich eine ärztliche Abklärung. Denn welche Behandlung sinnvoll ist, hängt von der Ursache ab. Diese drei Formen sehen wir am häufigsten:',
+          ],
+          en: [
+            'Everyone loses hair every day, usually 50 to 100 hairs. If noticeably more fall out over weeks, the parting widens or the hairline recedes, it is worth having it assessed by a doctor, because the right treatment depends on the cause. These are the three forms we see most often:',
+          ],
+        },
+        punkte: [
+          {
+            titel: { de: 'Erblich bedingter Haarausfall', en: 'Hereditary hair loss' },
+            text: {
+              de: 'Die häufigste Form, bei Frauen wie bei Männern. Das Haar wird über Jahre dünner, bei Männern meist an Stirn und Oberkopf, bei Frauen am Scheitel. Je früher die Form feststeht, desto mehr Möglichkeiten gibt es.',
+              en: 'The most common form, in women as in men. The hair becomes thinner over years, in men mostly at the hairline and crown, in women along the parting. The earlier the type is identified, the more options there are.',
+            },
+          },
+          {
+            titel: { de: 'Vermehrter Haarausfall über Wochen', en: 'Increased shedding over weeks' },
+            text: {
+              de: 'Zwei bis drei Monate nach einem Infekt, einer Geburt, einer strengen Diät oder einer belastenden Zeit fallen oft deutlich mehr Haare aus, gleichmäßig am ganzen Kopf. Auch ein leerer Eisenspeicher, die Schilddrüse oder ein Medikament können dahinterstecken.',
+              en: 'Two to three months after an infection, a birth, a strict diet or a stressful period, noticeably more hair often falls out, evenly across the whole head. Empty iron stores, the thyroid or a medication can also be behind it.',
+            },
+          },
+          {
+            titel: { de: 'Veränderungen in den Wechseljahren', en: 'Changes during menopause' },
+            text: {
+              de: 'Mit der Hormonumstellung verändert sich das Haar bei vielen Frauen. Wir klären, ob zusätzlich etwas anderes mitspielt, zum Beispiel Eisen oder die Schilddrüse.',
+              en: 'With the hormonal transition, hair changes for many women. We find out whether something else is also involved, for example iron or the thyroid.',
+            },
+          },
+        ],
+        links: [{ label: { de: 'Alle Ursachen im Überblick', en: 'All causes at a glance' }, path: '/ratgeber/haarausfall-ursachen' }],
+      },
+      {
+        id: 'untersuchung',
+        heading: { de: 'Was wir in der Haarsprechstunde untersuchen', en: 'What we examine in the hair consultation' },
+        body: {
+          de: [
+            'Die Haarsprechstunde ist eine ärztliche Untersuchung, für die wir uns etwa 30 Minuten Zeit nehmen. Am Ende wissen Sie, welche Form von Haarausfall bei Ihnen vorliegt und was als Nächstes sinnvoll ist.',
+          ],
+          en: [
+            'The hair consultation is a medical examination for which we take about 30 minutes. At the end you know which type of hair loss you have and what makes sense next.',
+          ],
+        },
+        punkte: [
+          {
+            titel: { de: 'Gespräch', en: 'Conversation' },
+            text: {
+              de: 'Seit wann, wo und wie schnell? Wir fragen nach Haarausfall in der Familie, nach Medikamenten, Ernährung, Infekten und belastenden Zeiten der letzten Monate.',
+              en: 'Since when, where and how fast? We ask about hair loss in your family, medication, diet, infections and stressful periods in recent months.',
+            },
+          },
+          {
+            titel: { de: 'Kopfhaut und Haare unter dem Auflichtmikroskop', en: 'Scalp and hair under the dermatoscope' },
+            text: {
+              de: 'Wir untersuchen Kopfhaut, Haare und Nägel und sehen uns die Kopfhaut vergrößert an. So erkennen wir, ob die Haare dünner werden, wie dicht sie stehen und ob die Kopfhaut gesund ist. Wir zeigen Ihnen, was wir sehen.',
+              en: 'We examine scalp, hair and nails and look at the scalp under magnification. This shows whether the hairs are getting thinner, how densely they grow and whether the scalp is healthy. We show you what we see.',
+            },
+          },
+          {
+            titel: { de: 'Fotos für den Verlauf', en: 'Photos to track progress' },
+            text: {
+              de: 'Scheitel, Stirn und Schläfen fotografieren wir immer mit gleichem Licht. So lässt sich nach einigen Monaten sachlich vergleichen, was sich verändert hat.',
+              en: 'We photograph the parting, forehead and temples always in the same light. After a few months this allows an objective comparison of what has changed.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'blutwerte',
+        heading: { de: 'Diese Blutwerte bestimmen wir bei Haarausfall', en: 'The blood values we measure for hair loss' },
+        body: {
+          de: ['Die Blutabnahme gehört zur Haarsprechstunde. Drei Werte helfen, häufige und gut behandelbare Ursachen zu erkennen:'],
+          en: ['The blood sample is part of the hair consultation. Three values help to identify common causes that can be treated well:'],
+        },
+        punkte: [
+          {
+            titel: { de: 'Ferritin, der Eisenspeicher', en: 'Ferritin, the iron store' },
+            text: {
+              de: 'Ein leerer Speicher kann zu vermehrtem Haarausfall beitragen, zum Beispiel nach einer Schwangerschaft, bei starker Regelblutung oder wenn Sie wenig Fleisch essen.',
+              en: 'Empty stores can contribute to increased hair loss, for example after a pregnancy, with heavy periods or if you eat little meat.',
+            },
+            link: { label: { de: 'Mehr zu Ferritin', en: 'More about ferritin' }, path: '/ratgeber/ferritin-eisenmangel' },
+          },
+          {
+            titel: { de: 'Kleines Blutbild', en: 'Basic blood count' },
+            text: {
+              de: 'Es zählt rote und weiße Blutkörperchen und Blutplättchen und zeigt eine Blutarmut. Die Zahl der Blutplättchen ist außerdem wichtig, falls später PRP in Frage kommt.',
+              en: 'It counts red and white blood cells and platelets and shows anaemia. The platelet count also matters in case PRP comes into question later.',
+            },
+          },
+          {
+            titel: { de: 'TSH, der Schilddrüsenwert', en: 'TSH, the thyroid value' },
+            text: {
+              de: 'Eine Über- oder Unterfunktion der Schilddrüse kann Haarausfall auslösen und lässt sich gut behandeln.',
+              en: 'An overactive or underactive thyroid can trigger hair loss and can be treated well.',
+            },
+            link: { label: { de: 'Mehr zum TSH-Wert', en: 'More about TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
+          },
+        ],
+        callout: {
+          variant: 'info',
+          title: { de: 'Vor der Blutabnahme', en: 'Before the blood test' },
+          text: {
+            de: 'Nüchtern müssen Sie für diese Werte nicht sein. Bitte nehmen Sie nur in den drei Tagen davor kein Biotin ein, es verfälscht manche Laborwerte.',
+            en: 'You do not need to fast for these values. Just please do not take biotin in the three days before, as it distorts some lab values.',
+          },
+        },
+      },
+      {
+        id: 'behandlungsplan',
+        heading: { de: 'Ihr Befund und Ihr Behandlungsplan', en: 'Your results and your treatment plan' },
+        body: {
+          de: [
+            'Etwa eine Woche nach der Untersuchung besprechen wir alles mit Ihnen, in der Praxis oder am Telefon. Sie erhalten einen schriftlichen Befund: welche Form von Haarausfall vorliegt, was die Blutwerte zeigen und was wir Ihnen empfehlen.',
+            'Was in Ihren Plan gehört, hängt von der Ursache ab. Das kann Eisen bei einem Mangel sein, ein Mittel zum Auftragen auf die Kopfhaut oder eine andere ärztliche Behandlung, die zu Ihrer Form von Haarausfall passt. Wenn es passt, sprechen wir auch über PRP. Wir sagen Ihnen offen, was eine Behandlung leisten kann, wie lange es bis zu einem Ergebnis dauert und welche Nebenwirkungen möglich sind.',
+            'Nach einigen Monaten vergleichen wir auf Wunsch den Verlauf mit den Fotos vom ersten Termin.',
+          ],
+          en: [
+            'About a week after the examination we go through everything with you, at the practice or by phone. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
+            'What goes into your plan depends on the cause. It may be iron if you are deficient, a product to apply to the scalp or another medical treatment that suits your type of hair loss. If appropriate, we also talk about PRP. We tell you openly what a treatment can achieve, how long it takes to see a result and which side effects are possible.',
+            'After a few months we compare progress, if you wish, with the photos from the first appointment.',
+          ],
+        },
+      },
       {
         id: 'erstgespraech',
         heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
         body: {
           de: [
-            `Sie möchten zuerst wissen, was bei Haarausfall überhaupt möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für das Gespräch, ${caDe(haarPreis.erstgespraech)}. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.`,
-            'Im Erstgespräch untersuchen wir noch nicht und nehmen kein Blut ab. Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten.',
+            'Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.',
+            'Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten. Sie können sie auch gleich buchen.',
           ],
           en: [
-            `Would you first like to know what is possible at all for hair loss? That is what the first consultation is for: 15 minutes for the conversation only, ${caEn(haarPreis.erstgespraech)}. We discuss which causes may apply to you, what can be examined and which treatments exist.`,
-            'In the first consultation we do not examine you yet and do not take blood. If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows.',
+            'Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions. We discuss which causes may apply to you, what can be examined and which treatments exist.',
+            'If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows. You can also book it straight away.',
           ],
-        },
-      },
-      {
-        id: 'fuer-wen',
-        heading: { de: 'Für wen die Haarsprechstunde passt', en: 'Who the hair consultation is for' },
-        body: { de: ['Die Haarsprechstunde passt, wenn:'], en: ['The hair consultation is right for you if:'] },
-        list: {
-          de: [
-            'Ihr Haar langsam dünner wird, an Stirn, Schläfen oder Scheitel,',
-            'seit einigen Wochen deutlich mehr Haare ausfallen, etwa nach einem Infekt, einer Geburt, einer Diät oder einer belastenden Zeit,',
-            'Ihr Haar sich in den Wechseljahren verändert,',
-            'Sie wissen möchten, ob PRP für Sie in Frage kommt.',
-          ],
-          en: [
-            'your hair is slowly getting thinner, at the forehead, temples or parting,',
-            'noticeably more hair has been falling out for some weeks, for example after an infection, a birth, a diet or a stressful period,',
-            'your hair is changing during menopause,',
-            'you would like to know whether PRP could be an option for you.',
-          ],
-        },
-      },
-      {
-        id: 'untersuchung',
-        heading: { de: 'Ärztliche Untersuchung mit Mikroskopie', en: 'A medical examination with microscopy' },
-        body: {
-          de: [
-            'In der Haarsprechstunde untersuchen wir Sie ärztlich: Kopfhaut, Haare und Nägel, dazu Blutwerte. Mit dem Auflichtmikroskop sehen wir uns Kopfhaut und Haare vergrößert an und zeigen Ihnen, was wir sehen.',
-          ],
-          en: [
-            'In the hair consultation we examine you medically: scalp, hair and nails, plus blood tests. With a dermatoscope we look at scalp and hair under magnification and show you what we see.',
-          ],
-        },
-      },
-      {
-        id: 'blutwerte',
-        heading: { de: 'Diese Blutwerte bestimmen wir', en: 'The blood tests we do' },
-        body: {
-          de: [
-            'Drei Werte helfen, häufige Ursachen zu erkennen:',
-          ],
-          en: [
-            'Three values help to identify common causes:',
-          ],
-        },
-        list: {
-          de: [
-            'Ferritin zeigt, wie voll Ihr Eisenspeicher ist. Ein leerer Speicher kann zu vermehrtem Haarausfall beitragen, zum Beispiel nach einer Schwangerschaft, bei starker Regelblutung oder wenn Sie wenig Fleisch essen.',
-            'Das kleine Blutbild zählt rote und weiße Blutkörperchen und Blutplättchen. Es zeigt eine Blutarmut. Außerdem zeigt es, ob genug Blutplättchen da sind, falls später PRP in Frage kommt.',
-            'TSH ist der Steuerwert der Schilddrüse. Eine Über- oder Unterfunktion kann Haarausfall auslösen und lässt sich gut behandeln.',
-          ],
-          en: [
-            'Ferritin shows how full your iron stores are. Empty stores can contribute to increased hair loss, for example after a pregnancy, with heavy periods or if you eat little meat.',
-            'The basic blood count counts red and white blood cells and platelets. It shows anaemia. It also shows whether there are enough platelets, in case PRP comes into question later.',
-            'TSH is the control value of the thyroid. An overactive or underactive thyroid can trigger hair loss and can be treated well.',
-          ],
-        },
-        links: [{ label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' }],
-        callout: {
-          variant: 'info',
-          title: { de: 'Vor der Blutabnahme', en: 'Before the blood test' },
-          text: {
-            de: 'Bitte nehmen Sie in den drei Tagen vor der Blutabnahme kein Biotin ein. Es verfälscht manche Laborwerte. Mittel wie Biotin oder Zink helfen den Haaren übrigens nur, wenn ein Mangel besteht. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.',
-            en: 'Please do not take biotin in the three days before the blood test. It distorts some lab values. Incidentally, products such as biotin or zinc only help the hair if there is a deficiency. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.',
-          },
-        },
-      },
-      {
-        id: 'hautarzt',
-        heading: { de: 'Wann Sie besser direkt zur Hautärztin oder zum Hautarzt gehen', en: 'When to go straight to a dermatologist' },
-        body: {
-          de: [
-            'Wir sind eine Privatpraxis für Reisemedizin und Prävention, keine Hautarztpraxis. Wir klären die häufigen Formen von Haarausfall und die Blutwerte. Direkt zur Hautärztin oder zum Hautarzt sollten Sie, wenn:',
-          ],
-          en: [
-            'We are a private practice for travel medicine and prevention, not a dermatology practice. We clarify the common forms of hair loss and the blood values. You should go straight to a dermatologist if:',
-          ],
-        },
-        list: {
-          de: [
-            'runde, kahle Stellen entstehen,',
-            'die Kopfhaut gerötet, entzündet oder stark schuppig ist, juckt oder Pusteln hat,',
-            'an kahlen Stellen Narben zu sehen sind,',
-            'Haare abbrechen statt auszufallen,',
-            'auch Augenbrauen oder Wimpern ausfallen.',
-          ],
-          en: [
-            'round, bald patches appear,',
-            'the scalp is red, inflamed or very scaly, itches or has pustules,',
-            'scars are visible in bald areas,',
-            'hairs break off rather than fall out,',
-            'eyebrows or eyelashes are falling out too.',
-          ],
-        },
-        callout: {
-          variant: 'info',
-          text: {
-            de: 'Fällt uns so etwas in der Sprechstunde auf, schicken wir Sie mit einem kurzen Bericht weiter.',
-            en: 'If we notice anything like this in the consultation, we refer you on with a short report.',
-          },
         },
       },
       {
         id: 'prp',
-        heading: { de: 'PRP: direkt buchen oder nach der Haarsprechstunde', en: 'PRP: book directly or after the hair consultation' },
+        heading: { de: 'PRP: Behandlung mit Plasma aus dem eigenen Blut', en: 'PRP: treatment with plasma from your own blood' },
         body: {
           de: [
-            'PRP ist eine Behandlung mit Plasma aus Ihrem eigenen Blut. Sie können einen PRP-Termin direkt über unsere Website buchen, ohne Haarsprechstunde davor. Vor der ersten Behandlung klären wir Sie auf und prüfen kurz, ob PRP zu Ihrem Haarausfall passt. Passt es nicht, behandeln wir nicht. Wenn Sie zuerst die Ursache klären möchten, buchen Sie die Haarsprechstunde.',
+            'PRP ist eine Behandlung mit Plasma aus Ihrem eigenen Blut, das wir in der Praxis aufbereiten. Sie können einen PRP-Termin direkt buchen oder zuerst in der Haarsprechstunde die Ursache klären. Vor der ersten Behandlung klären wir Sie auf und prüfen, ob PRP zu Ihrem Haarausfall passt.',
           ],
           en: [
-            'PRP is a treatment with plasma from your own blood. You can book a PRP appointment directly on our website, without a hair consultation beforehand. Before the first treatment we explain everything and briefly check whether PRP suits your hair loss. If it does not, we do not treat. If you would first like to clarify the cause, book the hair consultation.',
+            'PRP is a treatment with plasma from your own blood, which we prepare at the practice. You can book a PRP appointment directly or first clarify the cause in the hair consultation. Before the first treatment we explain everything and check whether PRP suits your hair loss.',
           ],
         },
-        links: [{ label: { de: 'Mehr zu PRP: Ablauf, Studienlage, Kosten', en: 'More about PRP: procedure, evidence, costs' }, path: '/praevention/haare/prp' }],
+        links: [{ label: { de: 'PRP bei Haarausfall: Ablauf, Studienlage, Kosten', en: 'PRP for hair loss: procedure, evidence, costs' }, path: '/praevention/haare/prp' }],
+      },
+      {
+        id: 'hautarzt',
+        heading: { de: 'Wenn wir etwas anderes finden', en: 'If we find something else' },
+        body: {
+          de: [
+            'Manche Formen von Haarausfall gehören in eine Hautarztpraxis: runde, kahle Stellen, eine gerötete, entzündete oder stark schuppende Kopfhaut, Narben an kahlen Stellen, abbrechende Haare oder der Verlust von Augenbrauen und Wimpern. Fällt uns so etwas bei der Untersuchung auf, bekommen Sie von uns einen kurzen Bericht für die Weiterbehandlung, damit dort niemand von vorn anfangen muss.',
+          ],
+          en: [
+            'Some forms of hair loss belong in a dermatology practice: round bald patches, a red, inflamed or very scaly scalp, scars in bald areas, hairs that break off, or loss of eyebrows and eyelashes. If we notice anything like this during the examination, you receive a short report from us for further treatment, so that nobody there has to start from scratch.',
+          ],
+        },
       },
     ],
     sourceIds: ['goae'],
@@ -246,14 +360,24 @@ export const haare: PreventionOffer = {
       { label: { de: 'Haarausfall: Was tun? Alle Möglichkeiten', en: 'Hair loss: what to do? All options' }, path: '/ratgeber/haarausfall-was-tun' },
       { label: { de: 'Haarausfall: Ursachen', en: 'Hair loss: causes' }, path: '/ratgeber/haarausfall-ursachen' },
       { label: { de: 'Haarausfall: zu welchem Arzt?', en: 'Hair loss: which doctor?' }, path: '/ratgeber/haarausfall-welcher-arzt' },
-      { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
-      { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
-      { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
       { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
       { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
-      { label: { de: 'Kosten & Abrechnung', en: 'Fees & billing' }, path: '/kosten' },
     ],
     faq: [
+      {
+        q: { de: 'Zu welchem Arzt gehe ich bei Haarausfall?', en: 'Which doctor should I see for hair loss?' },
+        a: {
+          de: 'Zu einer Ärztin oder einem Arzt, der Kopfhaut und Haare untersucht und die passenden Blutwerte bestimmt. In unserer Haarsprechstunde in Langenfeld tun wir beides und geben Ihnen einen schriftlichen Behandlungsplan mit. Eine Überweisung brauchen Sie nicht.',
+          en: 'A doctor who examines scalp and hair and measures the relevant blood values. In our hair consultation in Langenfeld we do both and give you a written treatment plan. You do not need a referral.',
+        },
+      },
+      {
+        q: { de: 'Was kostet die Haarsprechstunde?', en: 'What does the hair consultation cost?' },
+        a: {
+          de: `Haarsprechstunde mit Untersuchung und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(beideTermine)}, zzgl. Laborkosten. Das Erstgespräch ohne Untersuchung kostet ${caDe(haarPreis.erstgespraech)}. Wir rechnen nach GOÄ ab und nennen Ihnen die Kosten vorher schriftlich.`,
+          en: `The hair consultation with examination and the appointment for results and treatment plan together cost ${caEn(beideTermine)}, plus lab costs. The first consultation without examination costs ${caEn(haarPreis.erstgespraech)}. We bill under the GOÄ and tell you the costs in writing beforehand.`,
+        },
+      },
       {
         q: { de: 'Zahlt meine Krankenversicherung?', en: 'Does my health insurance pay?' },
         a: {
@@ -278,22 +402,22 @@ export const haare: PreventionOffer = {
       {
         q: { de: 'Welche Behandlung kommt in Frage?', en: 'Which treatment is an option?' },
         a: {
-          de: 'Das hängt von der Form Ihres Haarausfalls und von Ihren Blutwerten ab. Mittel zum Auftragen sind besser untersucht als PRP. Wir besprechen mit Ihnen ehrlich, was eine Behandlung bringen kann und welche Nebenwirkungen sie haben kann.',
-          en: 'That depends on your type of hair loss and your blood values. Products to apply to the scalp have been studied better than PRP. We discuss honestly with you what a treatment can do and which side effects it can have.',
+          de: 'Das hängt von der Form Ihres Haarausfalls und von Ihren Blutwerten ab. Wir besprechen mit Ihnen, was eine Behandlung leisten kann, wie lange sie dauert und welche Nebenwirkungen sie haben kann. Die Empfehlung steht in Ihrem schriftlichen Behandlungsplan.',
+          en: 'That depends on your type of hair loss and your blood values. We discuss with you what a treatment can achieve, how long it takes and which side effects it can have. The recommendation is set out in your written treatment plan.',
         },
       },
       {
         q: { de: 'Kann ich PRP direkt buchen?', en: 'Can I book PRP directly?' },
         a: {
-          de: 'Ja, auch ohne Haarsprechstunde davor. Vor der ersten Behandlung klären wir Sie auf und prüfen kurz, ob PRP zu Ihnen passt. Passt es nicht, behandeln wir nicht, und Sie zahlen keine PRP-Sitzung.',
-          en: 'Yes, even without a hair consultation beforehand. Before the first treatment we explain everything and briefly check whether PRP suits you. If it does not, we do not treat, and you do not pay for a PRP session.',
+          de: 'Ja, auch ohne Haarsprechstunde davor. Vor der ersten Behandlung klären wir Sie auf und prüfen, ob PRP zu Ihnen passt.',
+          en: 'Yes, even without a hair consultation beforehand. Before the first treatment we explain everything and check whether PRP suits you.',
         },
       },
       {
         q: { de: 'Geht der Befundtermin auch am Telefon?', en: 'Can the results appointment take place by phone?' },
         a: {
-          de: 'Ja. Den Befund besprechen wir in der Praxis oder am Telefon, wie es Ihnen lieber ist.',
-          en: 'Yes. We discuss the results at the practice or by phone, whichever you prefer.',
+          de: 'Ja. Den Befund besprechen wir in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Behandlungsplan erhalten Sie in jedem Fall schriftlich.',
+          en: 'Yes. We discuss the results at the practice or by phone, whichever you prefer. You receive the treatment plan in writing either way.',
         },
       },
     ],

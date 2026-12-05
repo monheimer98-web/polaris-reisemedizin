@@ -233,6 +233,154 @@
 }
 
 /* ------------------------------------------------------------------ *
+ * Ruhiges Seitensystem (12/2026) — Startseite und Leistungsseiten.
+ * Regeln (siehe src/GESTALTUNG.md): Flächen und feine Linien statt Kästen,
+ * ein echtes Foto statt Dekoration, ein Hauptknopf je Bildschirm, Preise
+ * sachlich an einer Stelle. Alle Klassen beginnen mit „q-“ (ruhig, „quiet“),
+ * damit alte und neue Bausteine bis zum Umbau aller Seiten nebeneinander
+ * bestehen können.
+ * ------------------------------------------------------------------ */
+@layer components {
+  .q-container {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Kleine Zeile über der Überschrift: Satzschreibung, keine Sperrung, keine Linie. */
+  .q-kicker {
+    @apply text-[0.875rem] font-medium tracking-[0.01em] text-petrol-600;
+  }
+
+  .q-h1 {
+    @apply font-display text-[2.125rem] font-medium leading-[1.1] tracking-[-0.02em] text-petrol-900 sm:text-[2.75rem] lg:text-[3.25rem];
+  }
+  .q-h2 {
+    @apply font-display text-[1.625rem] font-medium leading-[1.18] tracking-[-0.015em] text-petrol-900 sm:text-[2rem];
+  }
+  .q-h3 {
+    @apply font-display text-[1.25rem] font-medium leading-snug tracking-[-0.01em] text-petrol-900 sm:text-[1.375rem];
+  }
+  .q-lead {
+    @apply text-[1.0625rem] leading-[1.7] text-ink-soft sm:text-[1.1875rem];
+  }
+
+  /* Lesetext: 17 px, weite Zeilen, höchstens rund 70 Zeichen je Zeile. */
+  .q-text {
+    @apply max-w-[42rem] text-[1.0625rem] leading-[1.75] text-ink-soft;
+  }
+  .q-text > * + * {
+    @apply mt-4;
+  }
+  .q-text ul {
+    @apply space-y-2 pl-0;
+  }
+  .q-text li {
+    @apply relative pl-5;
+  }
+  .q-text li::before {
+    content: '';
+    @apply absolute left-0 top-[0.8em] h-px w-2.5 bg-petrol-400;
+  }
+  .q-text strong {
+    @apply font-semibold text-petrol-900;
+  }
+  .q-text a,
+  .q-link {
+    @apply font-medium text-petrol-800 underline decoration-petrol-300 decoration-1 underline-offset-[5px] transition-colors hover:text-petrol-900 hover:decoration-gold-500;
+  }
+
+  /* Abschnitt im Lesetext: Luft und eine feine Linie statt eines Kastens. */
+  .q-abschnitt {
+    @apply scroll-mt-36 border-t border-line pt-10 sm:pt-12;
+  }
+  .q-abschnitt + .q-abschnitt {
+    @apply mt-10 sm:mt-12;
+  }
+
+  /* Hinweis im Text: linke Linie, keine Fläche, kein Symbol. */
+  .q-hinweis {
+    @apply mt-6 max-w-[42rem] border-l-2 border-gold-400 pl-5 text-[1rem] leading-[1.7] text-ink-soft;
+  }
+  .q-hinweis strong {
+    @apply font-semibold text-petrol-900;
+  }
+
+  /* Merkliste „Auf einen Blick“: Zeilen mit feiner Linie. */
+  .q-merkliste > div {
+    @apply border-t border-line py-3.5;
+  }
+  .q-merkliste > div:first-child {
+    @apply border-t-0 pt-0;
+  }
+  .q-merkliste dt {
+    @apply text-[0.8125rem] font-semibold text-petrol-700;
+  }
+  .q-merkliste dd {
+    @apply mt-1 text-[0.9375rem] leading-[1.6] text-ink;
+  }
+
+  /* Ablauf: große Ziffer in der Schrift der Überschriften, Zeilen mit Linie. */
+  .q-schritte {
+    counter-reset: schritt;
+    @apply max-w-[42rem];
+  }
+  .q-schritte > li {
+    counter-increment: schritt;
+    @apply relative border-t border-line py-6 pl-14 sm:pl-16;
+  }
+  .q-schritte > li:last-child {
+    @apply border-b;
+  }
+  .q-schritte > li::before {
+    content: counter(schritt);
+    @apply absolute left-0 top-5 font-display text-[2rem] font-medium leading-none text-gold-600;
+  }
+
+  /* Fragen und Antworten: aufklappbare Zeilen ohne Kasten. */
+  .q-fragen {
+    @apply max-w-[42rem] border-b border-line;
+  }
+  .q-fragen details {
+    @apply border-t border-line;
+  }
+  .q-fragen summary {
+    @apply flex cursor-pointer list-none items-start justify-between gap-6 py-4 text-[1.0625rem] font-medium text-petrol-900;
+  }
+  .q-fragen summary::-webkit-details-marker {
+    display: none;
+  }
+  .q-fragen summary::after {
+    content: '+';
+    @apply mt-[-0.1em] shrink-0 text-xl font-normal leading-none text-petrol-500 transition-transform;
+  }
+  .q-fragen details[open] summary::after {
+    @apply rotate-45;
+  }
+  .q-fragen details p {
+    @apply pb-5 pr-8 text-[1rem] leading-[1.7] text-ink-soft;
+  }
+
+  /* Foto: ruhiger Rahmen, kleine Rundung, kein Schatten. */
+  .q-foto {
+    @apply overflow-hidden rounded-[6px] bg-sand;
+  }
+  .q-foto img {
+    @apply block h-full w-full object-cover;
+  }
+
+  /* Knöpfe des ruhigen Systems: ein gefüllter Hauptknopf, daneben ein Textlink. */
+  .q-btn,
+  .q-btn-hell {
+    @apply inline-flex min-h-12 items-center justify-center rounded-[6px] px-6 text-[0.9375rem] font-semibold leading-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+  .q-btn {
+    @apply bg-petrol-800 text-cream hover:bg-petrol-700;
+  }
+  .q-btn-hell {
+    @apply bg-gold-400 text-petrol-900 hover:bg-gold-300;
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Themenwelt „Prävention"
  * Die Utilities lesen die Farb-Variablen zur Laufzeit. Innerhalb von
  * `.theme-praevention` zeigen die Petrol-Stufen deshalb auf Salbei: Hero,

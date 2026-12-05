@@ -88,44 +88,35 @@ function isKern(item: NavItem, i: number): boolean {
   {t('skip.toContent')}
 </a>
 
-<header class="sticky top-0 z-40 border-b border-petrol-100/70 bg-gradient-to-b from-petrol-50/90 to-cream/85 backdrop-blur-md">
-  {/* Feine goldene Markenkante — dezenter Premium-Akzent */}
-  <div class="h-[3px] w-full bg-gradient-to-r from-gold-300/0 via-gold-400 to-gold-300/0" aria-hidden="true"></div>
-  {/* Umschalter zwischen den beiden Themenwelten derselben Praxis: zwei deutliche Felder
-      ganz oben, am Handy über die volle Breite. Daneben (ab lg) ein kurzer Hinweis, was im
-      anderen Bereich zu finden ist. Feste Farben (nicht die umgemappten Petrol-Stufen),
-      damit jede Welt ihre Farbe behält. Höhe: am Handy 44 px, ab sm 40 px; die Kopfzeile
-      bleibt damit unter scroll-mt-32 (128 px). */}
-  <nav class="border-b border-black/5 bg-white/70" aria-label={t('nav.worldSwitch')}>
-    <div class="mx-auto flex h-11 w-full max-w-7xl items-center gap-3 px-5 sm:h-10 sm:px-8">
-      <span class="hidden shrink-0 text-xs font-medium text-ink-soft sm:inline" aria-hidden="true">{t('nav.worldSwitch')}:</span>
-      <div class="grid w-full grid-cols-2 gap-1 rounded-full bg-black/[0.05] p-1 sm:inline-grid sm:w-auto">
-        {welten.map((w) => (
-          <a
-            href={getLocalizedPath(WELT_START[w.id], lang)}
-            class:list={['inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors sm:h-7', welt === w.id ? w.aktiv : w.ruhig]}
-            aria-current={welt === w.id ? 'true' : undefined}
-          >
-            <svg
-              class:list={['h-3.5 w-3.5 shrink-0', welt === w.id && (w.id === 'reise' ? 'text-[#c9a24b]' : 'text-[#8fb08a]')]}
-              viewBox="0 0 16 16"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d={w.icon} />
-            </svg>
-            {t(w.labelKey)}
-          </a>
-        ))}
-      </div>
+<header class="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur-sm">
+  {/* Umschalter zwischen den beiden Themenwelten derselben Praxis. Ruhige Fassung (12/2026):
+      zwei Textreiter in einer schmalen Zeile, der aktive mit Linie in der Farbe seiner Welt;
+      keine Pillen, keine Symbole, kein Verlauf. Feste Farben (nicht die umgemappten
+      Petrol-Stufen), damit jede Welt ihre Farbe behält. Höhe 36 px; die Kopfzeile bleibt
+      damit unter scroll-mt-32 (128 px). */}
+  <nav class="border-b border-line bg-white/60" aria-label={t('nav.worldSwitch')}>
+    <div class="mx-auto flex h-9 w-full max-w-7xl items-stretch gap-6 px-5 sm:px-8">
+      {welten.map((w) => (
+        <a
+          href={getLocalizedPath(WELT_START[w.id], lang)}
+          class:list={[
+            'inline-flex items-center whitespace-nowrap border-b-2 text-[0.8125rem] font-medium transition-colors',
+            welt === w.id
+              ? w.id === 'reise'
+                ? 'border-[#0e3b43] text-[#0e3b43]'
+                : 'border-[#29402c] text-[#29402c]'
+              : 'border-transparent text-ink-soft hover:text-ink',
+          ]}
+          aria-current={welt === w.id ? 'true' : undefined}
+        >
+          {t(w.labelKey)}
+        </a>
+      ))}
       <a
         href={getLocalizedPath(WELT_START[andereWelt], lang)}
-        class:list={['hidden min-w-0 items-center gap-1.5 truncate text-xs font-medium transition-opacity hover:opacity-75 lg:inline-flex', toneClass[andereWelt]]}
+        class="ml-auto hidden min-w-0 items-center truncate text-[0.8125rem] text-ink-soft transition-colors hover:text-ink lg:inline-flex"
       >
         <span class="truncate">{weltHinweis}</span>
-        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M3 8h9M9 5l3 3-3 3" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
       </a>
     </div>
   </nav>
@@ -315,10 +306,10 @@ function isKern(item: NavItem, i: number): boolean {
         <LanguageSwitcher />
       </div>
       {/* Auf dem Handy bleibt der Weg zur Buchung in der mitlaufenden Kopfzeile sichtbar. */}
-      <a href={bookingHref} class="btn-gold inline-flex h-10 px-3 text-sm sm:hidden" aria-label={t('cta.bookAria')}>
+      <a href={bookingHref} class="q-btn !min-h-10 px-3.5 text-sm sm:hidden" aria-label={t('cta.bookAria')}>
         {t('cta.bookShort')}
       </a>
-      <a href={bookingHref} class="btn-gold hidden h-10 whitespace-nowrap px-4 sm:inline-flex" aria-label={t('cta.bookAria')}>
+      <a href={bookingHref} class="q-btn !min-h-10 hidden whitespace-nowrap px-4 sm:inline-flex" aria-label={t('cta.bookAria')}>
         {t('cta.book')}
       </a>
 

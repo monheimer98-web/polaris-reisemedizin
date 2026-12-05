@@ -49,4 +49,25 @@ export interface PreventionOffer {
   /** Kosten-Absätze (Richtwerte nach GOÄ, Regelsatz). */
   costs: Localized<string[]>;
   page: ClinicalPage;
+  /**
+   * Ruhige Seitenvorlage (12/2026, LeistungLayout). Angebote mit diesem Feld
+   * bekommen den neuen Aufbau mit Foto und „Auf einen Blick“; alle anderen
+   * laufen bis zum Umbau weiter über ContentLayout.
+   */
+  ruhig?: {
+    /** Kleine Zeile über der Überschrift. */
+    kicker: Localized;
+    /** Kurzer Name für die Brotkrumen. */
+    kurz: Localized;
+    /** Foto im Kopf (…-1600.webp, daneben …-800.webp; Nachweis in public/images/CREDITS.md). */
+    bild: { src: string; width: number; height: number; alt: Localized; position?: string };
+    /** „Auf einen Blick“: Begriff und Angabe. */
+    fakten: { label: Localized; value: Localized }[];
+    /** Überschrift und Einstieg des Abschnitts „So läuft es ab“. */
+    ablaufTitel?: Localized;
+    /** Weiterführende Seiten in Gruppen (ersetzt die lange Liste „Weiterführend“). */
+    weiter: { titel: Localized; links: { label: Localized; path: string }[] }[];
+    /** Abschlussband. */
+    abschluss: { title: Localized; lead: Localized };
+  };
 }
