@@ -30,8 +30,8 @@ export const werteEinordnen: PreventionOffer = {
       en: 'Anyone who would like specific blood values measured on request, for example iron stores, vitamin D or blood lipids – privately insured or self-paying.',
     },
     appointments: {
-      de: 'Ersttermin ca. 15 Min. in der Praxis mit Blutabnahme; Befundbesprechung ca. 15 Min., wenn alle Werte vorliegen, in der Praxis oder am Telefon.',
-      en: 'First appointment approx. 15 min at the practice with blood sample; results discussion approx. 15 min once all values are available, at the practice or by phone.',
+      de: 'Ersttermin ca. 15 Min. in der Praxis mit Blutabnahme; Befundbesprechung ca. 15 Min., wenn alle Werte vorliegen.',
+      en: 'First appointment approx. 15 min at the practice with blood sample; results discussion approx. 15 min once all values are available.',
     },
     fee: {
       de: `Nach GOÄ. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.werte)}.`,
@@ -60,8 +60,8 @@ export const werteEinordnen: PreventionOffer = {
     {
       title: { de: 'Befundbesprechung mit schriftlichem Befundbericht', en: 'Results discussion with written report' },
       text: {
-        de: 'Sobald alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten, in der Praxis oder am Telefon. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
-        en: 'Once all values are available, we discuss them in about 15 minutes, at the practice or by phone. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
+        de: 'Sobald alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
+        en: 'Once all values are available, we discuss them in about 15 minutes. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
       },
     },
   ],
@@ -194,11 +194,11 @@ export const werteEinordnen: PreventionOffer = {
         heading: { de: 'Ihr schriftlicher Befund', en: 'Your written report' },
         body: {
           de: [
-            'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in der Praxis oder am Telefon, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
+            'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
             'Braucht ein Befund eine Behandlung, besprechen wir die nächsten Schritte. Mit Ihrem Einverständnis schreiben wir auch Ihrer Hausarztpraxis.',
           ],
           en: [
-            'Once all values are in, we discuss them with you, at the practice or by phone, in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
+            'Once all values are in, we discuss them with you in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
             'If a finding needs treatment, we discuss the next steps. With your consent we also write to your GP.',
           ],
         },
@@ -287,8 +287,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Kann ich auch aus Düsseldorf, Monheim oder Hilden zur Blutentnahme kommen?', en: 'Can I come for a blood test from Düsseldorf, Monheim or Hilden?' },
         a: {
-          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar. Die Befundbesprechung geht auch am Telefon, dann kommen Sie nur einmal zu uns.',
-          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6. The results discussion can also take place by phone, so you only need to come in once.',
+          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar.',
+          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6.',
         },
       },
       {
@@ -296,13 +296,6 @@ export const werteEinordnen: PreventionOffer = {
         a: {
           de: 'Das Blutbild liegt meist am selben oder am nächsten Werktag vor, einzelne andere Werte nach ein bis zwei Werktagen.',
           en: 'The blood count is usually available the same or the next working day, some other values after one to two working days.',
-        },
-      },
-      {
-        q: { de: 'Geht die Befundbesprechung am Telefon?', en: 'Can the results discussion take place by phone?' },
-        a: {
-          de: 'Ja. Die Befundbesprechung geht in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Befundbericht erhalten Sie in jedem Fall schriftlich.',
-          en: 'Yes. The results discussion can take place at the practice or by phone, whichever you prefer. You receive the report in writing either way.',
         },
       },
     ],

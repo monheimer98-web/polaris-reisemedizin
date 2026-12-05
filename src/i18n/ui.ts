@@ -145,7 +145,7 @@ export const ui = {
       'Impf- und Reiseplan, Befundbericht oder Behandlungsplan: Was wir besprechen, nehmen Sie schwarz auf weiß mit nach Hause.',
     'trust.sourcesTitle': 'Termine abends und samstags',
     'trust.sourcesText':
-      'Sie buchen online, wann es Ihnen passt. Befunde besprechen wir auf Wunsch am Telefon, dann kommen Sie nur einmal in die Praxis.',
+      'Sie buchen online, wann es Ihnen passt, auch für den Abend oder den Samstag.',
     'trust.personalTitle': 'Kosten, die Sie vorher kennen',
     'trust.personalText':
       'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Was ein Termin voraussichtlich kostet, erfahren Sie, bevor er stattfindet.',
@@ -450,7 +450,7 @@ export const ui = {
       'Vaccination and travel plan, results report or treatment plan: what we discuss, you take home in black and white.',
     'trust.sourcesTitle': 'Evening and Saturday appointments',
     'trust.sourcesText':
-      'You book online whenever it suits you. If you prefer, we discuss results by phone, so you only need to come in once.',
+      'You book online whenever it suits you, including evenings and Saturdays.',
     'trust.personalTitle': 'Costs you know in advance',
     'trust.personalText':
       'We bill under the German fee schedule for doctors (GOÄ). You learn what an appointment is expected to cost before it takes place.',

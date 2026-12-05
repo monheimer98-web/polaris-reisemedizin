@@ -137,11 +137,11 @@ export const grossesBlutbildGuide: ClinicalPage = {
       body: {
         de: [
           'Sie buchen den Ersttermin des Laborwerte-Checks und kommen dafür in die Praxis: Wir besprechen, was sinnvoll ist, nennen die Kosten und nehmen direkt im Anschluss Blut ab. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
-          'Die Ergebnisse besprechen wir einige Tage später, auf Wunsch am Telefon. Wenn sich im Gespräch zeigt, dass der Gesundheitscheck besser zu Ihrer Frage passt, erklären wir den Unterschied, und Sie entscheiden.',
+          'Die Ergebnisse besprechen wir einige Tage später. Wenn sich im Gespräch zeigt, dass der Gesundheitscheck besser zu Ihrer Frage passt, erklären wir den Unterschied, und Sie entscheiden.',
         ],
         en: [
           'You book the first appointment of the lab value check and come to the practice: we discuss what makes sense, tell you the costs and take the blood sample straight afterwards. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
-          'We discuss the results a few days later, by phone if you wish. If the conversation shows that the health check-up fits your question better, we explain the difference and you decide.',
+          'We discuss the results a few days later. If the conversation shows that the health check-up fits your question better, we explain the difference and you decide.',
         ],
       },
     },

@@ -99,13 +99,13 @@ export const blutAbnehmenGuide: ClinicalPage = {
           'Termin buchen: Sie buchen den Ersttermin des Laborwerte-Checks direkt über die Website oder am Telefon, auch für den Abend oder den Samstag.',
           'Kurzes Gespräch: Der Ersttermin dauert etwa 15 Minuten. Sie sagen uns, was Sie wissen möchten. Wir besprechen, welche Werte dazu etwas aussagen, und nennen Ihnen die Kosten schriftlich.',
           'Blutabnahme direkt im Anschluss. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
-          'Ergebnis: Das Blutbild liegt meist am selben oder am nächsten Werktag vor, einzelne andere Werte nach ein bis zwei Werktagen. In der Befundbesprechung, in der Praxis oder am Telefon, erklären wir jeden Wert. Sie erhalten einen schriftlichen Werte-Bogen.',
+          'Ergebnis: Das Blutbild liegt meist am selben oder am nächsten Werktag vor, einzelne andere Werte nach ein bis zwei Werktagen. In der Befundbesprechung erklären wir jeden Wert. Sie erhalten einen schriftlichen Werte-Bogen.',
         ],
         en: [
           'Book an appointment: you book the first appointment of the lab value check directly via the website or by phone, also for the evening or Saturday.',
           'Short conversation: the first appointment takes about 15 minutes. You tell us what you would like to know. We discuss which values are informative and give you the costs in writing.',
           'The blood sample is taken straight afterwards. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
-          'Result: the blood count is usually available the same or the next working day, some other values after one to two working days. In the results discussion, at the practice or by phone, we explain each value. You receive a written results sheet.',
+          'Result: the blood count is usually available the same or the next working day, some other values after one to two working days. In the results discussion we explain each value. You receive a written results sheet.',
         ],
       },
       links: [
@@ -168,11 +168,9 @@ export const blutAbnehmenGuide: ClinicalPage = {
       body: {
         de: [
           'Unsere Praxis liegt am Leipziger Weg 5 in Langenfeld-Richrath, zwischen Düsseldorf und Köln. Die Anschlussstellen Langenfeld-Richrath (A59) und Solingen (A3) sind nah. So erreichen Sie uns gut aus Monheim am Rhein, Hilden, Leichlingen, Solingen, Leverkusen und dem Düsseldorfer Süden, etwa aus Benrath, Garath und Hellerhof.',
-          'Die Befundbesprechung können Sie auch am Telefon wahrnehmen. Dann kommen Sie nur einmal zu uns.',
         ],
         en: [
           'Our practice is at Leipziger Weg 5 in Langenfeld-Richrath, between Düsseldorf and Cologne, close to the Langenfeld-Richrath (A59) and Solingen (A3) motorway junctions. This makes us easy to reach from Monheim am Rhein, Hilden, Leichlingen, Solingen, Leverkusen and southern Düsseldorf, for example Benrath, Garath and Hellerhof.',
-          'The results discussion can also take place by phone, so you only need to come in once.',
         ],
       },
       links: [{ label: { de: 'Anfahrt und Parken', en: 'Directions and parking' }, path: '/kontakt' }],
