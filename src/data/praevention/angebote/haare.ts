@@ -42,8 +42,8 @@ export const haare: PreventionOffer = {
       en: 'Women and men whose hair is slowly getting thinner or who have noticeably more hair falling out for some weeks.',
     },
     appointments: {
-      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 10.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min., in der Praxis oder am Telefon.',
-      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 10 December 2026; about a week later results and written treatment plan approx. 15 min, at the practice or by phone.',
+      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 10.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min.',
+      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 10 December 2026; about a week later results and written treatment plan approx. 15 min.',
     },
     fee: {
       de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}.`,
@@ -75,8 +75,8 @@ export const haare: PreventionOffer = {
       {
         label: { de: 'Ihre Termine', en: 'Your appointments' },
         value: {
-          de: 'Haarsprechstunde mit Untersuchung, etwa 30 Minuten, Termine ab dem 10.12.2026. Rund eine Woche später Befund und Behandlungsplan, etwa 15 Minuten, in der Praxis oder am Telefon.',
-          en: 'Hair consultation with examination, about 30 minutes, appointments from 10 December 2026. About a week later results and treatment plan, about 15 minutes, at the practice or by phone.',
+          de: 'Haarsprechstunde mit Untersuchung, etwa 30 Minuten, Termine ab dem 10.12.2026. Rund eine Woche später Befund und Behandlungsplan, etwa 15 Minuten.',
+          en: 'Hair consultation with examination, about 30 minutes, appointments from 10 December 2026. About a week later results and treatment plan, about 15 minutes.',
         },
       },
       {
@@ -151,8 +151,8 @@ export const haare: PreventionOffer = {
     {
       title: { de: 'Befund und Behandlungsplan', en: 'Results and treatment plan' },
       text: {
-        de: 'Etwa eine Woche später, rund 15 Minuten, in der Praxis oder am Telefon. Wir besprechen die Blutwerte und das Ergebnis der Untersuchung. Sie erhalten Ihren schriftlichen Befund mit Behandlungsplan: was die wahrscheinliche Ursache ist, was Sie tun können und wann wir den Verlauf vergleichen.',
-        en: 'About a week later, around 15 minutes, at the practice or by phone. We discuss the blood results and the findings of the examination. You receive your written report with a treatment plan: the likely cause, what you can do and when we compare progress.',
+        de: 'Etwa eine Woche später, rund 15 Minuten. Wir besprechen die Blutwerte und das Ergebnis der Untersuchung. Sie erhalten Ihren schriftlichen Befund mit Behandlungsplan: was die wahrscheinliche Ursache ist, was Sie tun können und wann wir den Verlauf vergleichen.',
+        en: 'About a week later, around 15 minutes. We discuss the blood results and the findings of the examination. You receive your written report with a treatment plan: the likely cause, what you can do and when we compare progress.',
       },
     },
   ],
@@ -303,12 +303,12 @@ export const haare: PreventionOffer = {
         heading: { de: 'Ihr Befund und Ihr Behandlungsplan', en: 'Your results and your treatment plan' },
         body: {
           de: [
-            'Etwa eine Woche nach der Untersuchung besprechen wir alles mit Ihnen, in der Praxis oder am Telefon. Sie erhalten einen schriftlichen Befund: welche Form von Haarausfall vorliegt, was die Blutwerte zeigen und was wir Ihnen empfehlen.',
+            'Etwa eine Woche nach der Untersuchung besprechen wir alles mit Ihnen. Sie erhalten einen schriftlichen Befund: welche Form von Haarausfall vorliegt, was die Blutwerte zeigen und was wir Ihnen empfehlen.',
             'Was in Ihren Plan gehört, hängt von der Ursache ab. Das kann Eisen bei einem Mangel sein, ein Mittel zum Auftragen auf die Kopfhaut oder eine andere ärztliche Behandlung, die zu Ihrer Form von Haarausfall passt. Wenn es passt, sprechen wir auch über PRP. Wir sagen Ihnen offen, was eine Behandlung leisten kann, wie lange es bis zu einem Ergebnis dauert und welche Nebenwirkungen möglich sind.',
             'Nach einigen Monaten vergleichen wir auf Wunsch den Verlauf mit den Fotos vom ersten Termin.',
           ],
           en: [
-            'About a week after the examination we go through everything with you, at the practice or by phone. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
+            'About a week after the examination we go through everything with you. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
             'What goes into your plan depends on the cause. It may be iron if you are deficient, a product to apply to the scalp or another medical treatment that suits your type of hair loss. If appropriate, we also talk about PRP. We tell you openly what a treatment can achieve, how long it takes to see a result and which side effects are possible.',
             'After a few months we compare progress, if you wish, with the photos from the first appointment.',
           ],
@@ -417,15 +417,8 @@ export const haare: PreventionOffer = {
       {
         q: { de: 'Kann ich auch aus Düsseldorf, Monheim oder Hilden in die Haarsprechstunde kommen?', en: 'Can I come to the hair consultation from Düsseldorf, Monheim or Hilden?' },
         a: {
-          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar. Den Befund besprechen wir auf Wunsch am Telefon, dann kommen Sie nur einmal zu uns.',
-          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6. If you wish, we discuss the results by phone, so you only need to come in once.',
-        },
-      },
-      {
-        q: { de: 'Geht der Befundtermin auch am Telefon?', en: 'Can the results appointment take place by phone?' },
-        a: {
-          de: 'Ja. Den Befund besprechen wir in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Behandlungsplan erhalten Sie in jedem Fall schriftlich.',
-          en: 'Yes. We discuss the results at the practice or by phone, whichever you prefer. You receive the treatment plan in writing either way.',
+          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar.',
+          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6.',
         },
       },
     ],

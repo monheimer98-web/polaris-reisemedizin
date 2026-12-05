@@ -113,6 +113,7 @@ export const hoehenmedizinService: ClinicalPage = {
   lastReviewed: new Date('2026-06-04'),
   related: [
     { label: { de: 'Reisemedizinische Beratung', en: 'Travel medicine consultation' }, path: '/leistungen/reiseberatung' },
+    { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Kosten & GOÄ', en: 'Costs & GOÄ' }, path: '/kosten' },
   ],
 };

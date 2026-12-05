@@ -134,6 +134,7 @@ export const reiseberatungService: ClinicalPage = {
   lastReviewed: new Date('2026-06-16'),
   related: [
     { label: { de: 'Reiseimpfungen im Überblick', en: 'Travel vaccinations at a glance' }, path: '/leistungen/reiseimpfungen' },
+    { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Malaria-Vorsorge', en: 'Malaria prevention' }, path: '/leistungen/malaria' },
     { label: { de: 'Vor der Zeit im Ausland', en: 'Before your time abroad' }, path: '/ausland' },
     { label: { de: 'Work & Travel und Weltreise', en: 'Work & travel and world trips' }, path: '/ausland/work-and-travel' },

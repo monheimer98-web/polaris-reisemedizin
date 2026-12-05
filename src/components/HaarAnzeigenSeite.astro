@@ -1,0 +1,150 @@
+---
+/**
+ * Zielseite für Suchanzeigen zu Haarausfall (/praevention/haarausfall-abklaeren, DE/EN).
+ *
+ * Google lässt auf Zielseiten von Anzeigen bestimmte Behandlungen nicht zu. Diese Seite nennt
+ * darum nur das Erstgespräch Haarausfall und die Haarsprechstunde. WICHTIG beim Bearbeiten:
+ * Die zweite Haar-Leistung der Praxis (Behandlung der Kopfhaut mit körpereigenem Material) darf
+ * hier weder im Text noch in Links, Alt-Texten oder strukturierten Daten vorkommen; deshalb
+ * `ohnePraxisSchema` und keine Verweise auf /praevention/haare. Der Bau prüft das nicht von
+ * selbst, bitte nach Änderungen das fertige HTML durchsuchen.
+ *
+ * `noindex`, damit die Seite nicht mit /praevention/haare konkurriert; nicht in der Sitemap
+ * (Filter in astro.config.mjs). Alle Aussagen stehen so auf der Seite Haarsprechstunde und im
+ * Ratgeber „Haarausfall: Ursachen“. Beträge nur aus preise.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+import { site } from '../config/site';
+import { haarPreis, zweiTermineWeg, caDe, caEn } from '../data/praevention/preise';
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const ca = de ? caDe : caEn;
+// Direkt in die Buchung, die gewählte Leistung ist dort schon ausgewählt.
+const buchung = (art: string) =>
+  site.booking.embedUrl ? `${site.booking.embedUrl.replace(/\/+$/, '')}?art=${art}` : `${getLocalizedPath('/praevention/termin', lang)}?art=${art}`;
+
+const titel = de ? 'Haarausfall ärztlich abklären in Langenfeld' : 'Hair loss assessed by a doctor in Langenfeld';
+const beschreibung = de
+  ? 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
+  : 'Have hair loss assessed by a doctor in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
+const einstieg = de
+  ? 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. Wir untersuchen Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.'
+  : 'Is your hair getting thinner, or have you been losing noticeably more hair for a few weeks? In most cases a cause can be found. We examine scalp and hair, measure the important blood values and give you a written treatment plan.';
+
+const wege = [
+  {
+    name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
+    preis: ca(haarPreis.erstgespraech),
+    text: de
+      ? 'Etwa 15 Minuten, nur das Gespräch. Wir hören zu, ordnen ein, was dahinterstecken kann, und sagen Ihnen, welcher nächste Schritt sinnvoll ist.'
+      : 'About 15 minutes, conversation only. We listen, put into context what may be behind it and tell you which next step makes sense.',
+    knopf: de ? 'Erstgespräch buchen' : 'Book the first conversation',
+    art: 'pv-haare-erst',
+  },
+  {
+    name: de ? 'Haarsprechstunde mit Untersuchung' : 'Hair consultation with examination',
+    preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine, zzgl. Laborkosten` : `${ca(zweiTermineWeg.haare)} for both appointments, plus lab costs`,
+    text: de
+      ? 'Etwa 30 Minuten in der Praxis: Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln, Blutabnahme. Etwa eine Woche später besprechen wir den Befund, und Sie erhalten Ihren schriftlichen Behandlungsplan.'
+      : 'About 30 minutes at the practice: conversation, examination of scalp, hair and nails, blood sample. About a week later we discuss the findings, and you receive your written treatment plan.',
+    knopf: de ? 'Haarsprechstunde buchen' : 'Book the hair consultation',
+    art: 'pv-haare',
+  },
+];
+const ursachen = de
+  ? [
+      'Erblich bedingter Haarausfall: die häufigste Form, bei Männern und bei Frauen. Er verläuft langsam, über Jahre.',
+      'Plötzlich mehr Haare im Kamm: oft zwei bis drei Monate nach Fieber, einer Operation, einer Geburt, einer strengen Diät oder großer Belastung. Das Haar erholt sich meist von allein.',
+      'Eisenmangel oder die Schilddrüse: Beides lässt sich mit wenigen Blutwerten klären.',
+    ]
+  : [
+      'Inherited hair loss: the most common form, in men and in women. It progresses slowly, over years.',
+      'Suddenly more hair in the comb: often two to three months after fever, an operation, childbirth, a strict diet or major stress. The hair usually recovers by itself.',
+      'Iron deficiency or the thyroid: both can be clarified with a few blood values.',
+    ];
+const gut = de
+  ? [
+      'Sie brauchen keine Überweisung.',
+      'Privatpraxis: Wir rechnen nach der Gebührenordnung für Ärzte ab, auch bei gesetzlich Versicherten. Was ein Termin kostet, wissen Sie vorher.',
+      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Gut erreichbar aus Monheim, Hilden, Leverkusen und dem Düsseldorfer Süden.`,
+    ]
+  : [
+      'You do not need a referral.',
+      'Private practice: we bill under the German fee schedule for doctors, also for people with statutory insurance. You know beforehand what an appointment costs.',
+      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Easy to reach from Monheim, Hilden, Leverkusen and the south of Düsseldorf.`,
+    ];
+---
+
+<BaseLayout title={titel} description={beschreibung} noindex ohnePraxisSchema>
+  <div class="theme-praevention">
+    <header class="border-b border-line bg-cream">
+      <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
+        <div class="max-w-[44rem]">
+          <p class="q-kicker">{de ? 'Privatpraxis in Langenfeld (Rheinland)' : 'Private practice in Langenfeld (Rhineland)'}</p>
+          <h1 class="q-h1 mt-3">{titel}</h1>
+          <p class="q-lead mt-5 sm:mt-6">{einstieg}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={buchung('pv-haare-erst')} class="q-btn">{de ? 'Erstgespräch online buchen' : 'Book the first conversation online'}</a>
+            <a href={site.contact.phoneHref} class="q-link text-[0.9375rem]">
+              {de ? 'Telefon' : 'Phone'} {site.contact.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="q-container py-12 sm:py-16" aria-labelledby="wege">
+      <h2 id="wege" class="q-h2">{de ? 'Zwei Wege, Sie entscheiden' : 'Two options, you decide'}</h2>
+      <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        {
+          wege.map((w) => (
+            <div class="flex flex-col border-t border-line pt-6">
+              <h3 class="q-h3">{w.name}</h3>
+              <p class="mt-1 text-[0.9375rem] font-semibold text-petrol-900">{w.preis}</p>
+              <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{w.text}</p>
+              <p class="mt-auto pt-6">
+                <a href={buchung(w.art)} class="q-btn">{w.knopf}</a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="border-y border-line bg-white/60">
+      <div class="q-container grid gap-x-16 gap-y-12 py-12 sm:py-16 md:grid-cols-2">
+        <div>
+          <h2 class="q-h2">{de ? 'Was oft dahintersteckt' : 'What is often behind it'}</h2>
+          <div class="q-text mt-5">
+            <ul>{ursachen.map((u) => <li>{u}</li>)}</ul>
+          </div>
+          <p class="mt-5">
+            <a href={getLocalizedPath('/ratgeber/haarausfall-ursachen', lang)} class="q-link">{de ? 'Ratgeber: Ursachen von Haarausfall' : 'Guide: causes of hair loss'}</a>
+          </p>
+        </div>
+        <div>
+          <h2 class="q-h2">{de ? 'Gut zu wissen' : 'Good to know'}</h2>
+          <div class="q-text mt-5">
+            <ul>{gut.map((g) => <li>{g}</li>)}</ul>
+          </div>
+          <p class="mt-5">
+            <a href={getLocalizedPath('/kontakt', lang)} class="q-link">{de ? 'Anfahrt und Kontakt' : 'Directions and contact'}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="q-container py-12 sm:py-16">
+      <h2 class="q-h2">{de ? 'Der erste Schritt dauert 15 Minuten' : 'The first step takes 15 minutes'}</h2>
+      <p class="mt-3 max-w-xl text-[1.0625rem] leading-[1.7] text-ink-soft">
+        {de ? 'Buchen Sie online den Termin, der zu Ihnen passt. Wenn Sie vorher eine Frage haben, rufen Sie uns an.' : 'Book the appointment that suits you online. If you have a question beforehand, give us a call.'}
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href={buchung('pv-haare-erst')} class="q-btn">{de ? 'Erstgespräch buchen' : 'Book the first conversation'}</a>
+        <a href={buchung('pv-haare')} class="q-link">{de ? 'Haarsprechstunde buchen' : 'Book the hair consultation'}</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

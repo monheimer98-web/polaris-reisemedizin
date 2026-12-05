@@ -24,9 +24,14 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Themenwelt: Prävention stellt ihre Leistungen voran und nennt das weitere Einzugsgebiet. */
   welt?: 'reise' | 'praevention';
+  /**
+   * Den Praxis-Knoten (MedicalClinic mit allen Leistungen) auf dieser Seite weglassen.
+   * Für Zielseiten von Anzeigen, die bestimmte Leistungen nicht nennen dürfen.
+   */
+  ohnePraxisSchema?: boolean;
 }
 
-const { title, description, image: bildProp, noindex = false, lang, schema, welt = 'reise' } = Astro.props;
+const { title, description, image: bildProp, noindex = false, lang, schema, welt = 'reise', ohnePraxisSchema = false } = Astro.props;
 const praevention = welt === 'praevention';
 // Vorschaubild beim Teilen: Präventionswelt in Salbei, sonst Petrol (beide mit dem Leitstern).
 const image = bildProp ?? (praevention ? '/images/og-praevention.png' : '/images/og-default.png');
@@ -149,7 +154,7 @@ const clinicSchema = {
 
 // MedicalClinic + optionale seitenspezifische Schemata (FAQPage, Physician …).
 const extraSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-const schemas = [clinicSchema, ...extraSchemas];
+const schemas = [...(ohnePraxisSchema ? [] : [clinicSchema]), ...extraSchemas];
 ---
 
 <title>{fullTitle}</title>

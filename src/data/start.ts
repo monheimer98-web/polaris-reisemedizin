@@ -127,8 +127,8 @@ export const start = {
     {
       titel: { de: 'Termine, die in den Alltag passen', en: 'Appointments that fit your day' },
       text: {
-        de: 'Sie buchen online, auch für den Abend oder den Samstag. Befunde besprechen wir auf Wunsch am Telefon, dann kommen Sie nur einmal in die Praxis.',
-        en: 'You book online, also for the evening or Saturday. If you prefer, we discuss results by phone, so you only need to come in once.',
+        de: 'Sie buchen online, wann es Ihnen passt, auch für den Abend oder den Samstag.',
+        en: 'You book online whenever it suits you, including evenings and Saturdays.',
       },
     },
     {

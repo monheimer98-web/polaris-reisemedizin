@@ -276,12 +276,12 @@ export const laborHub = {
     de: [
       'Profil wählen und Termin buchen, online oder am Telefon.',
       'Blutabnahme in der Praxis. Wir bereiten Ihre Probe auf und lagern sie gekühlt, bis das Labor sie abholt.',
-      'Ergebnis: Sie erhalten Ihre Werte schriftlich, mit ärztlicher Einordnung. Auf Wunsch besprechen wir sie mit Ihnen, in der Praxis oder am Telefon.',
+      'Ergebnis: Sie erhalten Ihre Werte schriftlich, mit ärztlicher Einordnung. Auf Wunsch besprechen wir sie mit Ihnen.',
     ],
     en: [
       'Choose a profile and book an appointment, online or by phone.',
       'Blood draw at the practice. We prepare your sample and keep it refrigerated until the laboratory collects it.',
-      'Result: you receive your values in writing, with a medical explanation. On request we discuss them with you, at the practice or by phone.',
+      'Result: you receive your values in writing, with a medical explanation. On request we discuss them with you.',
     ],
   },
   nuechternTitle: { de: 'Nüchtern oder nicht?', en: 'Fasting or not?' },

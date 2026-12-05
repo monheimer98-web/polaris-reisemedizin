@@ -113,10 +113,10 @@ export const nuechternGuide: ClinicalPage = {
       heading: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
       body: {
         de: [
-          'Sie buchen den Ersttermin online oder am Telefon, ohne Überweisung. Im Termin besprechen wir, welche Werte Ihre Frage beantworten und was sie kosten, und nehmen direkt im Anschluss Blut ab. Sobald alle Werte vorliegen, erklären wir Ihnen jedes Ergebnis, in der Praxis oder am Telefon, und Sie erhalten einen schriftlichen Befundbericht.',
+          'Sie buchen den Ersttermin online oder am Telefon, ohne Überweisung. Im Termin besprechen wir, welche Werte Ihre Frage beantworten und was sie kosten, und nehmen direkt im Anschluss Blut ab. Sobald alle Werte vorliegen, erklären wir Ihnen jedes Ergebnis, und Sie erhalten einen schriftlichen Befundbericht.',
         ],
         en: [
-          'You book the first appointment online or by phone, without a referral. At the appointment we discuss which values answer your question and what they cost, and take the blood sample straight afterwards. Once all values are available, we explain every result to you, at the practice or by phone, and you receive a written report.',
+          'You book the first appointment online or by phone, without a referral. At the appointment we discuss which values answer your question and what they cost, and take the blood sample straight afterwards. Once all values are available, we explain every result to you, and you receive a written report.',
         ],
       },
       links: [

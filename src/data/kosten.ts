@@ -56,13 +56,13 @@ export const kostenPage: KostenPage = {
       en: 'Fees & billing',
     },
     description: {
-      de: 'Transparente Preisorientierung nach GOÄ für reisemedizinische Beratung und Impfungen. Richtwerte, Abrechnung und Hinweise zur Kostenerstattung.',
-      en: 'Transparent fee guidance under the German GOÄ for travel-medicine consultations and vaccinations. Guide prices, billing and reimbursement notes.',
+      de: 'Transparente Preisorientierung nach GOÄ für reisemedizinische Beratung und Impfungen: Richtwerte, Abrechnung, Kostenerstattung. Dazu Beispielkosten der Prävention.',
+      en: 'Transparent fee guidance under the German GOÄ for travel-medicine consultations and vaccinations: guide prices, billing, reimbursement. Plus example fees for preventive care.',
     },
     eyebrow: { de: 'Kosten & Abrechnung', en: 'Fees & billing' },
     lead: {
-      de: 'Reisemedizinische Beratung und Impfungen sind private Leistungen und werden nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet. Wir legen die Kosten transparent offen und besprechen sie vor jeder Behandlung mit Ihnen.',
-      en: 'Travel-medicine consultations and vaccinations are private-pay services billed under the German Medical Fee Schedule (GOÄ). We disclose costs transparently and discuss them with you before any treatment.',
+      de: 'Reisemedizinische Beratung und Impfungen sind private Leistungen und werden nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet. Wir legen die Kosten transparent offen und besprechen sie vor jeder Behandlung mit Ihnen. Für Gesundheitscheck, Blutwerte, Ernährung und Gewicht und die Haarsprechstunde finden Sie eigene Beispielkosten weiter unten.',
+      en: 'Travel-medicine consultations and vaccinations are private-pay services billed under the German Medical Fee Schedule (GOÄ). We disclose costs transparently and discuss them with you before any treatment. For the health check-up, blood tests, nutrition and weight and the hair consultation you will find separate example fees further down.',
     },
   },
 

@@ -40,11 +40,11 @@ export const haarausfallArztGuide: ClinicalPage = {
       heading: { de: 'Haarsprechstunde: Untersuchung, Blutwerte und Plan an einem Ort', en: 'Hair consultation: examination, blood values and plan in one place' },
       body: {
         de: [
-          'Wird Ihr Haar dünner oder fallen seit Wochen deutlich mehr Haare aus, brauchen Sie eine Ärztin oder einen Arzt, der sich Kopfhaut und Haare ansieht, die passenden Blutwerte bestimmt und Ihnen sagt, was zu tun ist. Genau das ist unsere Haarsprechstunde in Langenfeld: etwa 30 Minuten für Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln mit dem Auflichtmikroskop, Fotos und Blutabnahme. Rund eine Woche später besprechen wir den Befund, auf Wunsch am Telefon, und Sie erhalten einen schriftlichen Behandlungsplan.',
+          'Wird Ihr Haar dünner oder fallen seit Wochen deutlich mehr Haare aus, brauchen Sie eine Ärztin oder einen Arzt, der sich Kopfhaut und Haare ansieht, die passenden Blutwerte bestimmt und Ihnen sagt, was zu tun ist. Genau das ist unsere Haarsprechstunde in Langenfeld: etwa 30 Minuten für Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln mit dem Auflichtmikroskop, Fotos und Blutabnahme. Rund eine Woche später besprechen wir den Befund, und Sie erhalten einen schriftlichen Behandlungsplan.',
           'Sie brauchen keine Überweisung. Wer zuerst nur sprechen möchte, bucht das Erstgespräch Haarausfall.',
         ],
         en: [
-          'If your hair is getting thinner or noticeably more hair has been falling out for weeks, you need a doctor who looks at scalp and hair, measures the relevant blood values and tells you what to do. That is exactly what our hair consultation in Langenfeld is: about 30 minutes for a conversation, examination of scalp, hair and nails with a dermatoscope, photos and a blood sample. About a week later we discuss the results, by phone if you wish, and you receive a written treatment plan.',
+          'If your hair is getting thinner or noticeably more hair has been falling out for weeks, you need a doctor who looks at scalp and hair, measures the relevant blood values and tells you what to do. That is exactly what our hair consultation in Langenfeld is: about 30 minutes for a conversation, examination of scalp, hair and nails with a dermatoscope, photos and a blood sample. About a week later we discuss the results, and you receive a written treatment plan.',
           'You do not need a referral. If you would first just like to talk, book the first consultation on hair loss.',
         ],
       },

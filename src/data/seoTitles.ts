@@ -177,6 +177,19 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Wertgutschein der Privatpraxis in Langenfeld | Polaris',
     en: 'Gift Voucher: Private Practice in Langenfeld | Polaris',
   },
+  // 05.12.2026 (Gesamtabgleich): allgemeine Seiten nennen das ganze Angebot. Reise-Titel unverändert.
+  '/team': {
+    de: 'Privatpraxis für Reisemedizin, Impfungen & Prävention | Polaris',
+    en: 'Private Practice for Travel Medicine & Prevention | Polaris',
+  },
+  '/leistungen': {
+    de: 'Leistungen: Reisemedizin, Impfungen & Prävention | Polaris',
+    en: 'Services: Travel Medicine, Vaccinations & Prevention | Polaris',
+  },
+  '/faq': {
+    de: 'Häufige Fragen: Reiseimpfung, Blutabnahme, Kosten | Polaris',
+    en: 'FAQ: Travel Vaccination, Blood Tests, Costs | Polaris',
+  },
   '/kosten': {
     de: 'Preise nach GOÄ – Reisemedizin Langenfeld | Polaris',
     en: 'Fees & Billing – Travel Clinic Langenfeld | Polaris',

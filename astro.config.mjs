@@ -42,6 +42,8 @@ export default defineConfig({
       // Eigener Abschnitt für die Themenwelt Prävention (sitemap-praevention-0.xml),
       // damit sie in der Search Console getrennt auswertbar ist und ein späterer
       // Umzug auf eine eigene Adresse sauber abgegrenzt bleibt.
+      // Zielseite der Haar-Anzeigen (noindex) gehört nicht in die Sitemap.
+      filter: (seite) => !/\/praevention\/haarausfall-abklaeren\/?$/.test(seite),
       chunks: {
         praevention: (item) => (PRAEVENTION_URL.test(item.url) ? item : undefined),
       },
