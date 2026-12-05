@@ -2,8 +2,9 @@
  * Laborwerte-Check (DE/EN): die Seite für „Blutabnahme“ und „Blutwerte bestimmen
  * lassen“. Zwei Termine – Ersttermin (Nr. 1 + 250: welche Werte, Blutabnahme),
  * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, auch
- * am Telefon). Seit 05.12.2026 in der ruhigen Seitenvorlage (LeistungLayout):
- * Die Überschrift nennt, wonach Menschen suchen („Blutabnahme“, „Blutwerte“),
+ * am Telefon). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
+ * („Blutabnahme“, „Blutentnahme“, „Blutwerte“); die Seite läuft über die ruhige
+ * Seitenvorlage (LeistungLayout, Feld `ruhig`),
  * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,
  * was wir tun (Nicki 04.12.2026: nichts kleinreden); keine Laborbeträge, nur
  * „zzgl. Laborkosten“. Dateiname und Exportname bleiben, damit `../index.ts`
@@ -358,6 +359,13 @@ export const werteEinordnen: PreventionOffer = {
         a: {
           de: 'Ja. Wir nehmen auch bei Terminen am Abend und am Samstag Blut ab und lagern die Probe gekühlt, bis das Labor sie abholt.',
           en: 'Yes. We also take blood at appointments in the evening and on Saturday and keep the sample refrigerated until the laboratory collects it.',
+        },
+      },
+      {
+        q: { de: 'Kann ich auch aus Düsseldorf, Monheim oder Hilden zur Blutentnahme kommen?', en: 'Can I come for a blood test from Düsseldorf, Monheim or Hilden?' },
+        a: {
+          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar. Die Befundbesprechung geht auch am Telefon, dann kommen Sie nur einmal zu uns.',
+          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6. The results discussion can also take place by phone, so you only need to come in once.',
         },
       },
       {

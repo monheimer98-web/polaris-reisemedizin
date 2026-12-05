@@ -414,6 +414,13 @@ export const haare: PreventionOffer = {
         },
       },
       {
+        q: { de: 'Kann ich auch aus Düsseldorf, Monheim oder Hilden in die Haarsprechstunde kommen?', en: 'Can I come to the hair consultation from Düsseldorf, Monheim or Hilden?' },
+        a: {
+          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar. Den Befund besprechen wir auf Wunsch am Telefon, dann kommen Sie nur einmal zu uns.',
+          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6. If you wish, we discuss the results by phone, so you only need to come in once.',
+        },
+      },
+      {
         q: { de: 'Geht der Befundtermin auch am Telefon?', en: 'Can the results appointment take place by phone?' },
         a: {
           de: 'Ja. Den Befund besprechen wir in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Behandlungsplan erhalten Sie in jedem Fall schriftlich.',
@@ -457,24 +464,24 @@ export const haarePrp: ClinicalPage = {
   meta: {
     title: { de: 'PRP bei Haarausfall', en: 'PRP for hair loss' },
     description: {
-      de: 'PRP aus Eigenblut bei Haarausfall in Langenfeld bei Düsseldorf: was es kann, was nicht, Ablauf und Kosten. Erster Termin mit ärztlicher Prüfung.',
-      en: 'PRP from your own blood for hair loss in Langenfeld near Düsseldorf: what it can and cannot do, procedure and costs, with a medical assessment first.',
+      de: 'PRP aus Eigenblut bei Haarausfall in Langenfeld bei Düsseldorf: Ablauf, Studienlage und Kosten. Am ersten Termin prüfen wir ärztlich, ob PRP zu Ihnen passt.',
+      en: 'PRP from your own blood for hair loss in Langenfeld near Düsseldorf: procedure, evidence and costs. At the first appointment a doctor checks whether PRP suits you.',
     },
     eyebrow: { de: 'Prävention', en: 'Prevention' },
     lead: {
-      de: 'PRP heißt plättchenreiches Plasma. Wir nehmen Ihnen etwas Blut ab. Eine Zentrifuge trennt daraus den Teil mit vielen Blutplättchen ab. Diesen Teil spritzen wir mit einer sehr feinen Nadel in die Kopfhaut. Die Idee: Wachstumsstoffe aus den Blutplättchen sollen die Haarwurzeln anregen. PRP ist eine Ergänzung. Es ist nicht die erste Wahl bei Haarausfall. Deshalb prüfen wir vor der ersten Behandlung kurz, ob PRP zu Ihrem Haarausfall passt. Eine Haarsprechstunde vorher ist nicht nötig.',
-      en: 'PRP stands for platelet-rich plasma. We take a little of your blood. A centrifuge separates out the part with many platelets. We inject this part into the scalp with a very fine needle. The idea: growth factors from the platelets are meant to stimulate the hair roots. PRP is an add-on. It is not the first choice for hair loss. That is why, before the first treatment, we briefly check whether PRP suits your hair loss. A hair consultation beforehand is not necessary.',
+      de: 'PRP heißt plättchenreiches Plasma. Wir nehmen Ihnen etwas Blut ab. Eine Zentrifuge trennt daraus den Teil mit vielen Blutplättchen ab. Diesen Teil spritzen wir mit einer sehr feinen Nadel in die Kopfhaut. Die Idee: Wachstumsstoffe aus den Blutplättchen sollen die Haarwurzeln anregen. PRP ergänzt andere Behandlungen. Vor der ersten Behandlung prüfen wir, ob PRP zu Ihrem Haarausfall passt. Sie können den Termin direkt buchen, auch ohne Haarsprechstunde davor.',
+      en: 'PRP stands for platelet-rich plasma. We take a little of your blood. A centrifuge separates out the part with many platelets. We inject this part into the scalp with a very fine needle. The idea: growth factors from the platelets are meant to stimulate the hair roots. PRP complements other treatments. Before the first treatment we check whether PRP suits your hair loss. You can book the appointment directly, even without a hair consultation beforehand.',
     },
   },
   sections: [
     {
       id: 'studien',
-      heading: { de: 'Was Studien zeigen, ehrlich gesagt', en: 'What studies show, honestly' },
+      heading: { de: 'Was Studien zeigen', en: 'What studies show' },
       body: { de: [], en: [] },
       list: {
         de: [
           'In Studien hatten Menschen mit erblich bedingtem Haarausfall nach PRP im Mittel etwas mehr Haare als nach einer Scheinbehandlung.',
-          'Die Studien sind klein und sehr unterschiedlich gemacht. Ihre Aussagekraft ist gering. Eine sorgfältig verblindete Studie fand keinen klaren Unterschied.',
+          'Die Studien sind klein und sehr unterschiedlich aufgebaut, ihre Aussagekraft ist deshalb begrenzt. Eine sorgfältig verblindete Studie fand keinen klaren Unterschied.',
           'Die europäische Leitlinie zum erblich bedingten Haarausfall spricht sich weder für noch gegen PRP aus.',
           'Für Frauen gibt es zu wenige gute Studien für eine klare Aussage.',
           'Die Wirkung ist nach etwa drei Monaten am größten und lässt danach wieder nach, wenn man nicht auffrischt.',
@@ -482,7 +489,7 @@ export const haarePrp: ClinicalPage = {
         ],
         en: [
           'In studies, people with inherited hair loss had on average slightly more hair after PRP than after a sham treatment.',
-          'The studies are small and conducted very differently. Their evidential value is low. One carefully blinded study found no clear difference.',
+          'The studies are small and designed very differently, so their evidential value is limited. One carefully blinded study found no clear difference.',
           'The European guideline on inherited hair loss makes no recommendation for or against PRP.',
           'For women there are too few good studies for a clear statement.',
           'The effect is greatest after about three months and then wears off again unless it is refreshed.',
@@ -492,13 +499,13 @@ export const haarePrp: ClinicalPage = {
     },
     {
       id: 'grenzen',
-      heading: { de: 'Was PRP nicht kann', en: 'What PRP cannot do' },
+      heading: { de: 'Was Sie von PRP erwarten können', en: 'What you can expect from PRP' },
       body: {
         de: [
-          'PRP lässt auf Stellen, die schon lange kahl sind, keine neuen Haare wachsen. Es ersetzt keine Haartransplantation. Ob es bei Ihnen etwas bringt, kann vorher niemand sicher sagen.',
+          'PRP richtet sich an Haar, das dünner geworden, aber noch vorhanden ist. Auf Stellen, die schon lange kahl sind, lässt es keine neuen Haare wachsen, und es ersetzt keine Haartransplantation. Ob PRP bei Ihnen etwas bringt, kann vorher niemand sicher sagen. Deshalb vergleichen wir nach etwa drei Monaten die Fotos mit Ihnen, und Sie entscheiden nach jeder Sitzung neu.',
         ],
         en: [
-          'PRP does not make new hair grow on areas that have been bald for a long time. It does not replace a hair transplant. Nobody can say for certain beforehand whether it will help you.',
+          'PRP is aimed at hair that has become thinner but is still there. It does not make new hair grow on areas that have been bald for a long time, and it does not replace a hair transplant. Nobody can say for certain beforehand whether PRP will help you. That is why we compare the photos with you after about three months, and you decide anew after each session.',
         ],
       },
     },
@@ -516,8 +523,11 @@ export const haarePrp: ClinicalPage = {
     },
     {
       id: 'nicht-passend',
-      heading: { de: 'Wann PRP nicht passt', en: 'When PRP is not suitable' },
-      body: { de: ['PRP passt zum Beispiel nicht bei:'], en: ['PRP is not suitable, for example, with:'] },
+      heading: { de: 'Was wir vor der Behandlung prüfen', en: 'What we check before treatment' },
+      body: {
+        de: ['Am ersten Termin fragen wir nach Vorerkrankungen und Medikamenten und sehen uns Kopfhaut und Haare an. Nicht geeignet ist PRP zum Beispiel bei:'],
+        en: ['At the first appointment we ask about previous illnesses and medication and look at your scalp and hair. PRP is not suitable, for example, with:'],
+      },
       list: {
         de: [
           'zu wenigen Blutplättchen oder einer Störung ihrer Funktion,',

@@ -1,0 +1,49 @@
+---
+/**
+ * „Aus unserem Ratgeber“ auf der Startseite: sechs Ratgeber als Karten (wie auf
+ * der Ratgeber-Übersicht), damit das Infomaterial der Praxis von der Startseite
+ * aus sichtbar ist und die Fachseiten einen Verweis mit sprechendem Text bekommen.
+ * Nicki, 05.12.2026: mehr Infomaterial zeigen. Sprache aus der URL.
+ */
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { guides } from '../data/ratgeber';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const de = lang === 'de';
+const auswahl = ['blut-abnehmen-lassen', 'haarausfall-was-tun', 'wann-vor-der-reise-impfen', 'vitamin-d-test-beim-arzt', 'gelbfieberimpfung-kosten', 'blutwerte-erklaert']
+  .map((slug) => guides.find((g) => g.slug === slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+---
+
+<section class="u-container py-16 sm:py-20" aria-labelledby="ratgeber-start">
+  <div class="max-w-2xl">
+    <p class="eyebrow">
+      <span class="rule-gold"></span>
+      {t('nav.guides')}
+    </p>
+    <h2 id="ratgeber-start" class="mt-4 text-3xl sm:text-4xl">{de ? 'Aus unserem Ratgeber' : 'From our guides'}</h2>
+    <p class="mt-4 text-lg leading-relaxed text-ink-soft">
+      {de ? 'Antworten auf die Fragen, die in der Sprechstunde am häufigsten gestellt werden.' : 'Answers to the questions asked most often in our consultations.'}
+    </p>
+  </div>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      auswahl.map((g) => (
+        <a href={getLocalizedPath(`/ratgeber/${g.slug}`, lang)} class="group flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 transition-colors hover:border-gold-300">
+          <h3 class="font-display text-xl text-petrol-900">{g.page.meta.title[lang]}</h3>
+          <p class="text-ink-soft">{g.summary[lang]}</p>
+          <span class="mt-auto text-sm font-semibold text-petrol-800 group-hover:text-petrol-900">{t('content.moreOnTopic')} →</span>
+        </a>
+      ))
+    }
+  </div>
+  <p class="mt-8">
+    <a href={getLocalizedPath('/ratgeber', lang)} class="inline-flex items-center gap-1.5 text-sm font-semibold text-petrol-700 transition-colors hover:text-petrol-900">
+      {de ? 'Alle Ratgeber ansehen' : 'See all guides'}
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M3 8h9M9 5l3 3-3 3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </p>
+</section>

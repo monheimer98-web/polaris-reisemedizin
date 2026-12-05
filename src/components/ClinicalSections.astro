@@ -55,6 +55,21 @@ const linkZiel = (path: string) =>
               ))}
             </ul>
           )}
+          {section.punkte?.map((punkt) => (
+            <>
+              <h3>{punkt.titel[lang]}</h3>
+              <p>
+                {punkt.text[lang]}
+                {punkt.link && (
+                  <>
+                    {' '}
+                    <a href={linkZiel(punkt.link.path)}>{punkt.link.label[lang]}</a>
+                  </>
+                )}
+              </p>
+            </>
+          ))}
+          {section.nachsatz && <p>{section.nachsatz[lang]}</p>}
         </div>
         {section.callout && (
           <Callout variant={section.callout.variant} title={section.callout.title?.[lang]}>

@@ -20,7 +20,7 @@ export const seoTitles: Record<string, Localized> = {
   // 05.12.2026: „Blutentnahme“ stand in keinem Titel; die Seite ist die Leistungsseite für
   // „Blutentnahme/Blutabnahme Langenfeld“, der Ratgeber unten beantwortet „Blut abnehmen lassen“.
   '/praevention/laborwerte-check': {
-    de: 'Blutentnahme & Blutwerte in Langenfeld, ohne Überweisung | Polaris',
+    de: 'Blutentnahme & Blutwerte in Langenfeld bei Düsseldorf | Polaris',
     en: 'Blood Tests in Langenfeld near Düsseldorf, No Referral | Polaris',
   },
   // 04.12.2026: Gesucht wird „haarausfall arzt“, kaum „haarsprechstunde“; beides steht jetzt vorn.
