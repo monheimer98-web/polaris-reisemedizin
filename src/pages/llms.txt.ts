@@ -65,7 +65,7 @@ const reise = [
   zeile('Kosten und Abrechnung', '/kosten', 'Abrechnung nach GOÄ, Beispielkosten der Reisemedizin.'),
   zeile('Termin Reisemedizin und Impfungen', '/termin', 'Termine direkt über die Website buchen.'),
   ...staedte.map((st) =>
-    zeile(`Reiseimpfung und Gelbfieberimpfung für ${st.langName}`, stadtPfad(st.slug), `Praxis in Langenfeld-Richrath, ${st.auto[0].km} km ab ${st.auto[0].von}, mit dem Auto rund ${st.auto[0].minuten} Minuten; Wege aus den Stadtteilen mit Auto, Fahrrad, Bus und Bahn.`),
+    zeile(`Reiseimpfung und Gelbfieberimpfung für ${st.fuer ?? st.langName}`, stadtPfad(st.slug), `Praxis in Langenfeld-Richrath, ${st.auto[0].km} km ab ${st.auto[0].von}, mit dem Auto rund ${st.auto[0].minuten} Minuten; Wege aus den Stadtteilen mit Auto, Fahrrad, Bus und Bahn.`),
   ),
 ];
 
