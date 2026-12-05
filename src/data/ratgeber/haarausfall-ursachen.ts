@@ -13,7 +13,7 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import type { Source } from '../sources';
-import { haarPreis, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 
 const abruf = new Date('2026-11-20');
 
@@ -299,11 +299,11 @@ export const haarausfallUrsachenGuide: ClinicalPage = {
       body: {
         de: [
           'Die Abklärung in einer Kassenpraxis zahlt die gesetzliche Krankenkasse. Mittel gegen erblich bedingten Haarausfall und PRP zahlen Sie in der Regel selbst.',
-          `In unserer Privatpraxis rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab. Die Haarsprechstunde kostet ${caDe(haarPreis.sprechstunde)}, die Besprechung des Befunds ${caDe(haarPreis.befund)}, zzgl. Laborkosten für die Blutwerte. Ob eine private Krankenversicherung zahlt, hängt von Ihrem Vertrag ab.`,
+          `In unserer Privatpraxis rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab. Die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten für die Blutwerte. Ob eine private Krankenversicherung zahlt, hängt von Ihrem Vertrag ab.`,
         ],
         en: [
           'Statutory health insurance pays for the investigation at a practice that bills the insurer. You usually pay for treatments for inherited hair loss and for PRP yourself.',
-          `In our private practice we bill under the German fee schedule for doctors (GOÄ). The hair consultation costs ${caEn(haarPreis.sprechstunde)}, the discussion of the results ${caEn(haarPreis.befund)}, plus lab costs for the blood tests. Whether private health insurance pays depends on your policy.`,
+          `In our private practice we bill under the German fee schedule for doctors (GOÄ). The hair consultation with examination, microscopy and blood sample and the appointment for results and treatment plan cost ${caEn(zweiTermineWeg.haare)} together, plus lab costs for the blood tests. Whether private health insurance pays depends on your policy.`,
         ],
       },
     },

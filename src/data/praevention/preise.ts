@@ -72,8 +72,11 @@ export const haarPreis = {
   erstgespraech: 20.11,
   /** Nr. 1 + 7 + 750 + 250 – Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme (Nicki 04.12.2026: 30 Minuten; Preiskonzept folgt) */
   sprechstunde: 52.46,
-  /** Nr. 3 – Befund und Plan, auch am Telefon */
-  befund: 20.11,
+  /**
+   * Nr. 3 + 75 – Befund und schriftlicher Behandlungsplan, auch am Telefon. Nicki 04./05.12.2026: beide
+   * Termine zusammen rund 90 bis 100 €, immer zum normalen Faktor: 52,46 € + 37,54 € = 90,00 €.
+   */
+  befund: 37.54,
   /** Nr. 1 + 5 – späterer Verlaufstermin */
   verlauf: 21.44,
   /** Labor: Ferritin, kleines Blutbild, TSH (Richtwert; M II über die Laborgemeinschaft auf der Praxisrechnung, Rest vom Labor) */

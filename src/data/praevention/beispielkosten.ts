@@ -106,7 +106,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     title: { de: 'Haarsprechstunde', en: 'Hair consultation' },
     posten: [
       { label: { de: 'Haarsprechstunde: Gespräch, Untersuchung, Mikroskopie, Fotos, Blutabnahme', en: 'Hair consultation: consultation, examination, microscopy, photos, blood sample' }, betrag: haarPreis.sprechstunde },
-      { label: { de: 'Befund und Plan, in der Praxis oder am Telefon', en: 'Results and plan, at the practice or by phone' }, betrag: haarPreis.befund },
+      { label: { de: 'Befund und schriftlicher Behandlungsplan, in der Praxis oder am Telefon', en: 'Results and written treatment plan, at the practice or by phone' }, betrag: haarPreis.befund },
     ],
     praxis: zweiTermineWeg.haare,
     labor: {

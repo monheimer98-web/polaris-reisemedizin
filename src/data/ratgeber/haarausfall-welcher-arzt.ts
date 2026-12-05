@@ -11,7 +11,7 @@
  * Auflichtgerät: die Vergrößerung steht deshalb als „in manchen Praxen".
  */
 import type { ClinicalPage, Localized } from '../types';
-import { haarPreis, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const haarausfallArztSummary: Localized = {
@@ -89,7 +89,7 @@ export const haarausfallArztGuide: ClinicalPage = {
       heading: { de: 'Eine private Haarsprechstunde', en: 'A private hair consultation' },
       body: {
         de: [
-          'Sie passt, wenn das Haar langsam dünner wird, Sie die Ursache und Ihre Blutwerte in Ruhe klären möchten und einen Plan suchen. In Langenfeld bieten wir die Haarsprechstunde in zwei Terminen an: zuerst Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln, Fotos und Blutabnahme, danach die Besprechung von Befund und Plan, auf Wunsch am Telefon.',
+          'Sie passt, wenn das Haar langsam dünner wird, Sie die Ursache und Ihre Blutwerte in Ruhe klären möchten und einen Plan suchen. In Langenfeld bieten wir die Haarsprechstunde in zwei Terminen an: zuerst Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln, Fotos und Blutabnahme, danach die Besprechung des Befunds mit schriftlichem Behandlungsplan, auf Wunsch am Telefon.',
           'Zeigt sich bei uns ein Hinweis auf eine Erkrankung der Kopfhaut oder kreisrunden Haarausfall, sagen wir Ihnen das und empfehlen die Hautarztpraxis.',
         ],
         en: [
@@ -139,11 +139,11 @@ export const haarausfallArztGuide: ClinicalPage = {
       body: {
         de: [
           'Die Abklärung von Haarausfall zahlt die gesetzliche Krankenkasse in der Kassenpraxis. Mittel gegen erblich bedingten Haarausfall und PRP zahlen Sie in der Regel selbst.',
-          `In einer Privatpraxis wie unserer zahlen Sie nach der Gebührenordnung für Ärzte (GOÄ). Die Haarsprechstunde kostet bei uns ${caDe(haarPreis.sprechstunde)}, die Besprechung des Befunds ${caDe(haarPreis.befund)}, zzgl. Laborkosten für die Blutwerte.`,
+          `In einer Privatpraxis wie unserer zahlen Sie nach der Gebührenordnung für Ärzte (GOÄ). Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und Behandlungsplan kosten bei uns zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten für die Blutwerte.`,
         ],
         en: [
           'Statutory health insurance pays for the investigation of hair loss at a practice that bills the insurer. You usually pay for treatments for inherited hair loss and for PRP yourself.',
-          `In a private practice like ours you pay under the German fee schedule for doctors (GOÄ). The hair consultation costs ${caEn(haarPreis.sprechstunde)} with us, the discussion of the results ${caEn(haarPreis.befund)}, plus lab costs for the blood tests.`,
+          `In a private practice like ours you pay under the German fee schedule for doctors (GOÄ). The hair consultation with examination, microscopy and blood sample and the appointment for results and treatment plan cost ${caEn(zweiTermineWeg.haare)} together with us, plus lab costs for the blood tests.`,
         ],
       },
     },
