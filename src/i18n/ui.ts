@@ -89,13 +89,13 @@ export const ui = {
     'overview.guidesMeta': 'Ratgeber der Privatpraxis Polaris in Langenfeld: Reiseimpfungen und Kosten, Blut abnehmen lassen und Blutwerte verstehen, Haarausfall. Sachlich und mit Quellen.',
     'overview.guidesLead': 'Antworten auf die Fragen, die in der Sprechstunde am häufigsten gestellt werden. Sachlich, mit Quellen und Stand.',
     'nav.contact': 'Kontakt',
-    'nav.booking': 'Termin vereinbaren',
+    'nav.booking': 'Termin online buchen',
     'nav.imprint': 'Impressum',
     'nav.privacy': 'Datenschutz',
 
     // Allgemeine Aktionen
-    'cta.book': 'Termin vereinbaren',
-    'cta.bookAria': 'Termin vereinbaren',
+    'cta.book': 'Termin online buchen',
+    'cta.bookAria': 'Termin online buchen',
     'cta.bookShort': 'Termin',
     'cta.callAria': 'Praxis anrufen',
     'cta.services': 'Unsere Leistungen',
@@ -129,7 +129,7 @@ export const ui = {
     'home.eyebrow': 'Privatpraxis für Prävention, Reisemedizin & Impfungen',
     'home.heroTitle': 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     'home.heroLead':
-      'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine auch abends und samstags, online buchbar.',
+      'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
     // Kurztext für Suchmaschinen (04.12.2026): nennt beide Bereiche; der sichtbare Text im Kopf bleibt.
     'home.metaDescription':
       'Privatpraxis in Langenfeld: Reisemedizin und Reiseimpfungen, dazu Gesundheitscheck, Blutuntersuchung ohne Überweisung und Haarsprechstunde. Termine online.',
@@ -395,13 +395,13 @@ export const ui = {
     'overview.guidesMeta': 'Guides from the Polaris private practice in Langenfeld: travel vaccinations and costs, blood tests and blood values, hair loss. Factual and with sources.',
     'overview.guidesLead': 'Answers to the questions asked most often in our consultations. Factual, with sources and their date.',
     'nav.contact': 'Contact',
-    'nav.booking': 'Arrange appointment',
+    'nav.booking': 'Book online',
     'nav.imprint': 'Imprint',
     'nav.privacy': 'Privacy',
 
     // General actions
-    'cta.book': 'Arrange appointment',
-    'cta.bookAria': 'Arrange an appointment',
+    'cta.book': 'Book online',
+    'cta.bookAria': 'Book an appointment online',
     'cta.bookShort': 'Book',
     'cta.callAria': 'Call the practice',
     'cta.services': 'Our services',
@@ -435,7 +435,7 @@ export const ui = {
     'home.eyebrow': 'Private practice for prevention, travel medicine & vaccinations',
     'home.heroTitle': 'Travel medicine, vaccinations and preventive care in Langenfeld',
     'home.heroLead':
-      'We advise you before you travel and vaccinate, including against yellow fever. We take blood samples, explain your values and assess hair loss medically. Appointments also in the evening and on Saturdays, bookable online.',
+      'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment. We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
     'home.metaDescription':
       'Private practice in Langenfeld near Düsseldorf: travel medicine and vaccinations, plus health check-ups, blood tests without a referral and a hair loss clinic.',
     'home.badgeYellowFever': 'State-authorised yellow fever vaccination centre',

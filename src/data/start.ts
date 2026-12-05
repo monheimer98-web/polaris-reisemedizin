@@ -23,8 +23,8 @@ export const start = {
     en: 'Travel medicine, vaccinations and preventive care in Langenfeld',
   },
   lead: {
-    de: 'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Sie bekommen Termine auch abends und samstags, und was wir besprechen, nehmen Sie schriftlich mit.',
-    en: 'We advise you before you travel and vaccinate, including against yellow fever. We take blood samples, explain your values and assess hair loss medically. Appointments are also available in the evening and on Saturdays, and you take home in writing what we discuss.',
+    de: 'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
+    en: 'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment. We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
   },
   knopf: { de: 'Termin online buchen', en: 'Book an appointment online' },
   zweitlink: { de: 'Alle Leistungen ansehen', en: 'See all services' },
