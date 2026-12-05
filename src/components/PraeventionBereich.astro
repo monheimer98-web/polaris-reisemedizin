@@ -48,7 +48,18 @@ const angebotsListe = {
 
 <BaseLayout title={hub.meta.title[lang]} description={hub.meta.description[lang]} schema={angebotsListe}>
   <div class="theme-praevention">
-    <PageHero eyebrow={hub.meta.eyebrow[lang]} title={hub.meta.title[lang]} lead={hub.meta.lead[lang]}>
+    <PageHero
+      eyebrow={hub.meta.eyebrow[lang]}
+      title={hub.meta.title[lang]}
+      lead={hub.meta.lead[lang]}
+      bild={{
+        src: '/images/praevention/vorsorge-stethoskop-1600.webp',
+        width: 1600,
+        height: 1066,
+        alt: lang === 'de' ? 'Stethoskop auf einem hellen Tisch, dahinter eine kleine Pflanze' : 'Stethoscope on a pale table with a small plant behind it',
+        position: '58% 70%',
+      }}
+    >
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
         <a href={getLocalizedPath(PREVENTION_BOOKING_PATH, lang)} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>

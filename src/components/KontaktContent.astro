@@ -14,6 +14,8 @@ import { kontaktPage as page } from '../data/kontakt';
 import ConsentEmbed from './ConsentEmbed';
 import KontaktForm from './KontaktForm';
 
+const hatFormular = Boolean(site.contact.formEndpoint);
+
 const lang = getLangFromUrl(Astro.url);
 const l = page.labels;
 const a = page.anfahrt;
@@ -84,18 +86,30 @@ const labels = {
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
       {/* Kontaktformular (React-Insel) */}
       <div>
-        <h2 class="q-h2">{f.sectionHeading[lang]}</h2>
+        <h2 class="q-h2">{hatFormular ? f.sectionHeading[lang] : lang === 'de' ? 'So erreichen Sie uns' : 'How to reach us'}</h2>
         <div class="max-w-prose space-y-4 pt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">
           {page.intro[lang].map((paragraph) => <p>{paragraph}</p>)}
         </div>
-        <div class="mt-6">
-          <KontaktForm
-            client:visible
-            endpoint={site.contact.formEndpoint}
-            privacyUrl={getLocalizedPath('/datenschutz', lang)}
-            text={formText}
-          />
-        </div>
+        {
+          hatFormular ? (
+            <div class="mt-6">
+              <KontaktForm
+                client:visible
+                endpoint={site.contact.formEndpoint}
+                privacyUrl={getLocalizedPath('/datenschutz', lang)}
+                text={formText}
+              />
+            </div>
+          ) : (
+            /* Solange das Formular nicht angeschlossen ist: Telefon, E-Mail und Buchung als klare Wege
+               statt einer Karte, die nur auf die Spalte daneben verweist. */
+            <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a href={getLocalizedPath('/termin', lang)} class="q-btn">{lang === 'de' ? 'Termin online buchen' : 'Book an appointment online'}</a>
+              <a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a>
+              <a href={site.contact.emailHref} class="q-link">{site.contact.email}</a>
+            </div>
+          )
+        }
       </div>
 
       {/* Kontaktangaben */}

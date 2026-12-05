@@ -3,24 +3,29 @@
  * Seitenkopf für Übersichts- und Sonderseiten, ruhige Form (12/2026,
  * src/GESTALTUNG.md): cremefarbene Fläche mit feiner Linie, kleine Zeile,
  * Überschrift, Einstieg. Kein Verlauf, kein Zierstern. Über den Default-Slot
- * lassen sich Zusatzangaben unter dem Einstieg ergänzen.
+ * lassen sich Zusatzangaben unter dem Einstieg ergänzen. Mit `bild` steht rechts
+ * ein Foto wie auf den Leistungsseiten (am Handy unter dem Text).
  */
+import { withBase } from '../i18n/utils';
+
 interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
   /** Früheres Ziermotiv; wird nicht mehr dargestellt (bleibt für die Aufrufer). */
   motif?: boolean;
+  /** Foto im Kopf: Pfad auf die 1600er-Datei, die 800er liegt daneben. */
+  bild?: { src: string; width: number; height: number; alt: string; position?: string };
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, bild } = Astro.props;
 
 // „Gesundheits…"-Komposita passen bei 375 px nicht in eine H1-Zeile: bedingte Trennstelle.
 const heading = title.replace(/Gesundheits(?=\p{L})/gu, 'Gesundheits­');
 ---
 
 <header class="border-b border-line bg-cream">
-  <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
+  <div class:list={['q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14', bild && 'grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16']}>
     <div class="max-w-[44rem]">
       {Astro.slots.has('breadcrumb') && <div class="mb-8"><slot name="breadcrumb" /></div>}
       <p class="q-kicker">{eyebrow}</p>
@@ -28,5 +33,22 @@ const heading = title.replace(/Gesundheits(?=\p{L})/gu, 'Gesundheits­');
       {lead && <p class="q-lead mt-5 sm:mt-6">{lead}</p>}
       <slot />
     </div>
+    {
+      bild && (
+        <figure class="q-foto no-print aspect-[16/10] lg:aspect-[4/5]">
+          <img
+            src={withBase(bild.src)}
+            srcset={`${withBase(bild.src.replace('-1600.', '-800.'))} 800w, ${withBase(bild.src)} 1600w`}
+            sizes="(min-width: 1024px) 432px, 100vw"
+            width={bild.width}
+            height={bild.height}
+            alt={bild.alt}
+            style={bild.position ? `object-position:${bild.position}` : undefined}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      )
+    }
   </div>
 </header>
