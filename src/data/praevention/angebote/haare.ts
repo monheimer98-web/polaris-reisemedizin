@@ -250,12 +250,12 @@ export const haare: PreventionOffer = {
         heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
         body: {
           de: [
-            'Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.',
-            'Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten. Sie können sie auch gleich buchen.',
+            `Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen, für ${caDe(haarPreis.erstgespraech)}. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.`,
+            `Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten: ${caDe(beideTermine)} für beide Termine, ${zzglLaborDe(laborCa.haare)}. Sie können sie auch gleich buchen.`,
           ],
           en: [
-            'Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions. We discuss which causes may apply to you, what can be examined and which treatments exist.',
-            'If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows. You can also book it straight away.',
+            `Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions, for ${caEn(haarPreis.erstgespraech)}. We discuss which causes may apply to you, what can be examined and which treatments exist.`,
+            `If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows: ${caEn(beideTermine)} for both appointments, ${zzglLaborEn(laborCa.haare)}. You can also book it straight away.`,
           ],
         },
       },
