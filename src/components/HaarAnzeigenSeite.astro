@@ -12,6 +12,11 @@
  * `noindex`, damit die Seite nicht mit /praevention/haare konkurriert; nicht in der Sitemap
  * (Filter in astro.config.mjs). Alle Aussagen stehen so auf der Seite Haarsprechstunde und im
  * Ratgeber „Haarausfall: Ursachen“. Beträge nur aus preise.ts, die Laborangabe nur aus `laborCa`.
+ *
+ * Preise hier bewusst gleich sichtbar (Nicki 05.12.2026 abends): Für die Haarsprechstunde mit
+ * Betrag und dem, was dazugehört, werben; wer unsicher ist, sieht sofort das Erstgespräch für
+ * ca. 20 €. Kein „inklusive“, weil die Laborkosten dazukommen. Auf den übrigen Seiten gilt:
+ * Inhalt zuerst, Preis als ruhige Zeile.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
@@ -33,26 +38,39 @@ const einstieg = de
   ? 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. Wir untersuchen Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.'
   : 'Is your hair getting thinner, or have you been losing noticeably more hair for a few weeks? In most cases a cause can be found. We examine scalp and hair, measure the important blood values and give you a written treatment plan.';
 
-const wege = [
-  {
-    name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
-    preis: ca(haarPreis.erstgespraech),
-    text: de
-      ? 'Etwa 15 Minuten, nur das Gespräch. Wir hören zu, ordnen ein, was dahinterstecken kann, und sagen Ihnen, welcher nächste Schritt sinnvoll ist.'
-      : 'About 15 minutes, conversation only. We listen, put into context what may be behind it and tell you which next step makes sense.',
-    knopf: de ? 'Erstgespräch buchen' : 'Book the first conversation',
-    art: 'pv-haare-erst',
-  },
-  {
-    name: de ? 'Haarsprechstunde mit Untersuchung' : 'Hair consultation with examination',
-    preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine, ${zzglLaborDe(laborCa.haare)}` : `${ca(zweiTermineWeg.haare)} for both appointments, ${zzglLaborEn(laborCa.haare)}`,
-    text: de
-      ? 'Etwa 30 Minuten in der Praxis: Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln, Blutabnahme. Etwa eine Woche später besprechen wir den Befund, und Sie erhalten Ihren schriftlichen Behandlungsplan.'
-      : 'About 30 minutes at the practice: conversation, examination of scalp, hair and nails, blood sample. About a week later we discuss the findings, and you receive your written treatment plan.',
-    knopf: de ? 'Haarsprechstunde buchen' : 'Book the hair consultation',
-    art: 'pv-haare',
-  },
-];
+const sprechstunde = {
+  name: de ? 'Haarsprechstunde' : 'Hair consultation',
+  preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine` : `${ca(zweiTermineWeg.haare)} for both appointments`,
+  labor: de ? zzglLaborDe(laborCa.haare) : zzglLaborEn(laborCa.haare),
+  kurz: de
+    ? 'Untersuchung mit Mikroskopie und Fotos, Blutwerte, Befund und schriftlicher Behandlungsplan'
+    : 'Examination with microscopy and photos, blood values, findings and a written treatment plan',
+  dazu: de
+    ? [
+        'Termin 1, etwa 30 Minuten: Gespräch und ärztliche Untersuchung von Kopfhaut, Haaren und Nägeln mit Mikroskopie und Fotos für den späteren Vergleich.',
+        'Blutabnahme im selben Termin: Ferritin, kleines Blutbild und TSH.',
+        'Termin 2, etwa eine Woche später: Wir besprechen den Befund, und Sie erhalten Ihren schriftlichen Behandlungsplan.',
+      ]
+    : [
+        'Appointment 1, about 30 minutes: conversation and medical examination of scalp, hair and nails with microscopy and photos for later comparison.',
+        'Blood sample at the same appointment: ferritin, basic blood count and TSH.',
+        'Appointment 2, about a week later: we discuss the findings, and you receive your written treatment plan.',
+      ],
+  hinweis: de ? 'Termine ab dem 10. Dezember 2026.' : 'Appointments from 10 December 2026.',
+  knopf: de ? 'Haarsprechstunde buchen' : 'Book the hair consultation',
+  art: 'pv-haare',
+};
+const erstgespraech = {
+  frage: de ? 'Noch unsicher?' : 'Not sure yet?',
+  name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
+  preis: ca(haarPreis.erstgespraech),
+  kurz: de ? '15 Minuten nur für Ihre Fragen, ohne Untersuchung' : '15 minutes just for your questions, without an examination',
+  text: de
+    ? 'Sie wissen noch nicht, ob es überhaupt Haarausfall ist oder wo Sie stehen? Im Erstgespräch hören wir zu, ordnen ein, was dahinterstecken kann, und sagen Ihnen, welcher nächste Schritt sinnvoll ist.'
+    : 'You are not sure whether it is hair loss at all, or where you stand? In the first conversation we listen, put into context what may be behind it and tell you which next step makes sense.',
+  knopf: de ? 'Erstgespräch buchen' : 'Book the first conversation',
+  art: 'pv-haare-erst',
+};
 const ursachen = de
   ? [
       'Erblich bedingter Haarausfall: die häufigste Form, bei Männern und bei Frauen. Er verläuft langsam, über Jahre.',
@@ -85,31 +103,51 @@ const gut = de
           <p class="q-kicker">{de ? 'Privatpraxis in Langenfeld (Rheinland)' : 'Private practice in Langenfeld (Rhineland)'}</p>
           <h1 class="q-h1 mt-3">{titel}</h1>
           <p class="q-lead mt-5 sm:mt-6">{einstieg}</p>
-          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={buchung('pv-haare-erst')} class="q-btn">{de ? 'Erstgespräch online buchen' : 'Book the first conversation online'}</a>
-            <a href={site.contact.phoneHref} class="q-link text-[0.9375rem]">
-              {de ? 'Telefon' : 'Phone'} {site.contact.phone}
-            </a>
+          <ul class="mt-8 max-w-[40rem] border-t border-line">
+            <li class="border-b border-line py-3.5">
+              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{sprechstunde.name}: {sprechstunde.preis}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{sprechstunde.kurz}, {sprechstunde.labor}</p>
+            </li>
+            <li class="border-b border-line py-3.5">
+              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.frage} {erstgespraech.name}: {erstgespraech.preis}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{erstgespraech.kurz}</p>
+            </li>
+          </ul>
+          <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
+            <a href={buchung(erstgespraech.art)} class="q-link text-[0.9375rem]">{de ? `Erstgespräch für ${erstgespraech.preis} buchen` : `Book the first conversation for ${erstgespraech.preis}`}</a>
           </div>
+          <p class="mt-5 text-[0.9375rem] text-ink-soft">
+            {de ? 'Fragen vorab? Telefon' : 'Questions first? Phone'}{' '}
+            <a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a>
+          </p>
         </div>
       </div>
     </header>
 
     <section class="q-container py-12 sm:py-16" aria-labelledby="wege">
-      <h2 id="wege" class="q-h2">{de ? 'Zwei Wege, Sie entscheiden' : 'Two options, you decide'}</h2>
-      <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">
-        {
-          wege.map((w) => (
-            <div class="flex flex-col border-t border-line pt-6">
-              <h3 class="q-h3">{w.name}</h3>
-              <p class="mt-1 text-[0.9375rem] font-semibold text-petrol-900">{w.preis}</p>
-              <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{w.text}</p>
-              <p class="mt-auto pt-6">
-                <a href={buchung(w.art)} class="q-btn">{w.knopf}</a>
-              </p>
-            </div>
-          ))
-        }
+      <h2 id="wege" class="q-h2">{de ? 'Was dazugehört' : 'What is included'}</h2>
+      <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[1.25fr_1fr]">
+        <div class="flex flex-col border-t border-line pt-6">
+          <h3 class="q-h3">{sprechstunde.name}</h3>
+          <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{sprechstunde.preis}, {sprechstunde.labor}</p>
+          <div class="q-text mt-4">
+            <ul>{sprechstunde.dazu.map((z) => <li>{z}</li>)}</ul>
+          </div>
+          <p class="mt-3 text-[0.9375rem] text-ink-soft">{sprechstunde.hinweis} {de ? 'Abrechnung nach GOÄ.' : 'Billed under the GOÄ.'}</p>
+          <p class="mt-auto pt-6">
+            <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
+          </p>
+        </div>
+        <div class="flex flex-col border-t border-line pt-6">
+          <p class="text-[0.9375rem] font-medium text-ink-soft">{erstgespraech.frage}</p>
+          <h3 class="q-h3 mt-1">{erstgespraech.name}</h3>
+          <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{erstgespraech.preis}</p>
+          <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{erstgespraech.text}</p>
+          <p class="mt-auto pt-6">
+            <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -137,13 +175,15 @@ const gut = de
     </section>
 
     <section class="q-container py-12 sm:py-16">
-      <h2 class="q-h2">{de ? 'Der erste Schritt dauert 15 Minuten' : 'The first step takes 15 minutes'}</h2>
+      <h2 class="q-h2">{de ? 'Termin online buchen' : 'Book online'}</h2>
       <p class="mt-3 max-w-xl text-[1.0625rem] leading-[1.7] text-ink-soft">
-        {de ? 'Buchen Sie online den Termin, der zu Ihnen passt. Wenn Sie vorher eine Frage haben, rufen Sie uns an.' : 'Book the appointment that suits you online. If you have a question beforehand, give us a call.'}
+        {de
+          ? `Haarsprechstunde ${sprechstunde.preis}, ${sprechstunde.labor}, oder zuerst das Erstgespräch für ${erstgespraech.preis}. Wenn Sie vorher eine Frage haben, rufen Sie uns an.`
+          : `Hair consultation ${sprechstunde.preis}, ${sprechstunde.labor}, or first the conversation for ${erstgespraech.preis}. If you have a question beforehand, give us a call.`}
       </p>
       <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={buchung('pv-haare-erst')} class="q-btn">{de ? 'Erstgespräch buchen' : 'Book the first conversation'}</a>
-        <a href={buchung('pv-haare')} class="q-link">{de ? 'Haarsprechstunde buchen' : 'Book the hair consultation'}</a>
+        <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
+        <a href={buchung(erstgespraech.art)} class="q-link">{erstgespraech.knopf}</a>
       </div>
     </section>
   </div>
