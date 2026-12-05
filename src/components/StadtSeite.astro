@@ -25,6 +25,8 @@ if (!stadt) throw new Error(`Unbekannte Stadtseite: ${slug}`);
 const L = (pfad: string) => getLocalizedPath(pfad, 'de');
 const gelbfieberBuchen = bookingHref(L(BOOKING_PATH), BUCHUNG_GELBFIEBER, site.booking.embedUrl);
 const { beratung, gelbfieber } = stadtTermine;
+/** „aus Monheim“, „aus dem Düsseldorfer Süden“. */
+const aus = stadt.aus ?? stadt.name;
 
 const vermerk = (de: string) => ({ de, en: de });
 const sources: SourceWithId[] = [
@@ -36,7 +38,7 @@ const sources: SourceWithId[] = [
   {
     ...quellen.vrrFahrplan,
     id: 'vrrFahrplan',
-    note: vermerk(`Verbindungen ab ${stadt.quellen.oepnv} zum Leipziger Weg 5 in Langenfeld, abgefragt für Dienstag, 8., und Samstag, 12. Dezember 2026, jeweils ab 10 Uhr`),
+    note: vermerk(`Verbindungen ab ${stadt.quellen.oepnv} zum Leipziger Weg 5 in Langenfeld, abgefragt für ${stadt.fahrplan ?? 'Dienstag, 8., und Samstag, 12. Dezember 2026, jeweils ab 10 Uhr'}`),
   },
   {
     ...quellen.osmRouting,
@@ -47,9 +49,9 @@ const sources: SourceWithId[] = [
 ---
 
 <ContentLayout
-  title={`Reiseimpfung und Gelbfieberimpfung für ${stadt.langName}`}
+  title={`Reiseimpfung und Gelbfieberimpfung für ${stadt.fuer ?? stadt.langName}`}
   description={stadt.description}
-  eyebrow={`Reisemedizin in Langenfeld · aus ${stadt.name} rund ${stadt.auto[0].minuten} Minuten`}
+  eyebrow={`Reisemedizin in Langenfeld · aus ${aus} rund ${stadt.auto[0].minuten} Minuten`}
   lead={stadt.lead}
   lastReviewed={new Date('2026-12-05')}
   sources={sources}
@@ -68,7 +70,7 @@ const sources: SourceWithId[] = [
   <div>
     <section id="praxis" class="q-abschnitt border-t-0 !pt-0">
       <div class="rich-text">
-        <h2>Aus {stadt.langName} zu uns nach Langenfeld</h2>
+        <h2>Aus {stadt.aus ?? stadt.langName} zu uns nach Langenfeld</h2>
         {stadt.einstieg.map((p) => <p>{p}</p>)}
       </div>
       <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
@@ -80,7 +82,7 @@ const sources: SourceWithId[] = [
 
     <section id="auto" class="q-abschnitt">
       <div class="rich-text">
-        <h2>Mit dem Auto aus {stadt.name}</h2>
+        <h2>Mit dem Auto aus {aus}</h2>
         <ul>
           {
             stadt.auto.map((w) => (
@@ -97,14 +99,14 @@ const sources: SourceWithId[] = [
 
     <section id="fahrrad" class="q-abschnitt">
       <div class="rich-text">
-        <h2>Mit dem Fahrrad aus {stadt.name}</h2>
+        <h2>Mit dem Fahrrad aus {aus}</h2>
         <p>{stadt.rad}</p>
       </div>
     </section>
 
     <section id="bus-und-bahn" class="q-abschnitt">
       <div class="rich-text">
-        <h2>Mit Bus und Bahn aus {stadt.name}</h2>
+        <h2>Mit Bus und Bahn aus {aus}</h2>
         <ul>
           {
             stadt.oepnv.map((o) => (
@@ -122,7 +124,7 @@ const sources: SourceWithId[] = [
 
     <section id="gelbfieber" class="q-abschnitt">
       <div class="rich-text">
-        <h2>Gelbfieberimpfung für {stadt.name}</h2>
+        <h2>Gelbfieberimpfung für {stadt.fuer ?? stadt.name}</h2>
         <p>{stadt.gelbfieber}</p>
         <p>
           Wir sind staatlich zugelassene Gelbfieberimpfstelle und haben den Impfstoff vorrätig; Impfung und Eintrag in den internationalen Impfausweis dauern einen kurzen Termin, der Nachweis gilt ab
@@ -155,7 +157,7 @@ const sources: SourceWithId[] = [
 
     <section id="fragen" class="q-abschnitt">
       <div class="rich-text">
-        <h2>Fragen aus {stadt.name}</h2>
+        <h2>Fragen aus {aus}</h2>
       </div>
       <div class="q-fragen mt-6 !max-w-none">
         {

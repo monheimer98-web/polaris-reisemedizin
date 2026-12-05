@@ -1,6 +1,7 @@
 /**
  * Seiten für die Nachbarstädte: Reiseimpfung, Reiseberatung und Gelbfieberimpfung
- * für Menschen aus Monheim am Rhein, Leverkusen, Hilden, Solingen und Leichlingen.
+ * für Menschen aus Monheim am Rhein, Leverkusen, Hilden, Solingen, Leichlingen und
+ * dem Düsseldorfer Süden (Benrath, Garath, Hellerhof, Urdenbach, Reisholz).
  * Nur Deutsch (siehe `NUR_DEUTSCH` in `i18n/utils.ts`).
  *
  * Leitsitzung, 05.12.2026: eine Seite je Stadt unter /leistungen/reiseimpfung-<stadt>.
@@ -15,6 +16,9 @@
  * - Fahrrad: Radroute des FOSSGIS-Routings (wie openstreetmap.org), nur Kilometer.
  * - Bus und Bahn: VRR-Fahrplanauskunft für Dienstag, 8. 12., und Samstag,
  *   12. 12. 2026, jeweils ab 10 Uhr; Takt aus den Abfahrten in diesem Zeitraum.
+ *   Düsseldorf-Süd: 15. und 19. 12. (nach dem Fahrplanwechsel am 13. 12.), Takt
+ *   aus dem Abfahrtsmonitor 9 bis 11 Uhr. Im Januar alle Seiten gegen den neuen
+ *   Fahrplan prüfen.
  * - Gelbfieber: nur die eigene Zulassung und der Weg zu uns; andere Impfstellen werden nicht
  *   aufgezählt (Leitsitzung 05.12.2026: die Seite soll zu uns führen, nicht zur Konkurrenz).
  *
@@ -58,6 +62,12 @@ export interface Stadt {
   cta: { title: string; lead: string; note: string };
   /** Ausgangspunkte für die Quellenangaben. */
   quellen: { oepnv: string; routen: string };
+  /** Abfragetage der Fahrplanauskunft, falls abweichend vom 8. und 12. 12. 2026. */
+  fahrplan?: string;
+  /** Form nach „aus“, wenn nicht `name` (z. B. „dem Düsseldorfer Süden“). */
+  aus?: string;
+  /** Form nach „für“, wenn nicht `langName` bzw. `name` (z. B. „den Düsseldorfer Süden“). */
+  fuer?: string;
   kopfbild: { src: string; width: number; height: number; alt: string; position?: string };
 }
 
@@ -371,6 +381,78 @@ export const staedte: Stadt[] = [
     quellen: { oepnv: 'Busbahnhof und Bahnhof Leichlingen sowie Witzhelden', routen: 'Rathaus, Bahnhof und Witzhelden' },
     kopfbild: pflaster,
   },
+  {
+    // Sechste Seite (Leitsitzung, 05.12.2026 nachts): Benrath, Garath, Hellerhof,
+    // Urdenbach, Reisholz. Fahrplan nach dem Wechsel am 13. 12. abgefragt
+    // (15. und 19. 12.); die Auskunft lieferte dieselben Verbindungen wie am 8. 12.
+    slug: 'reiseimpfung-duesseldorf-sued',
+    name: 'Düsseldorf-Süd',
+    langName: 'Düsseldorf-Süd',
+    aus: 'dem Düsseldorfer Süden',
+    fuer: 'den Düsseldorfer Süden',
+    description:
+      'Reiseimpfung und Gelbfieberimpfung für den Düsseldorfer Süden: Praxis in Langenfeld-Richrath, aus Hellerhof 4,3 km, ab Reisholz mit dem Bus 785 ohne Umsteigen.',
+    lead: 'Aus Hellerhof sind es 4,3 Kilometer bis zu unserer Praxis in Langenfeld-Richrath, aus Garath 5,5 und vom Benrather Marktplatz 9,9. Wer aus Benrath, Garath, Hellerhof, Urdenbach oder Reisholz verreist, bekommt bei uns Beratung, Impfungen und den Eintrag in den internationalen Impfausweis.',
+    einstieg: [
+      'Der Düsseldorfer Süden grenzt an Langenfeld. Aus Hellerhof und Garath fahren Sie über die Frankfurter Straße, die Düsseldorfer Straße und die Berghausener Straße nach Richrath, aus Benrath und Reisholz führt die Route über die A 59.',
+      'Vor einer Fernreise, einer Rundreise oder einem längeren Aufenthalt im Ausland prüfen wir Ihren Impfausweis und besprechen, welche Impfungen für Ihr Ziel empfohlen sind. Mit vorrätigem Impfstoff impfen wir direkt im Termin.',
+    ],
+    auto: [
+      { von: 'Hellerhof (Ortsmitte)', km: '4,3', minuten: 10, ueber: 'die Frankfurter Straße, die Düsseldorfer Straße (L 219) und die Berghausener Straße' },
+      { von: 'Garath (Ortsmitte)', km: '5,5', minuten: 10, ueber: 'die Frankfurter Straße, die Düsseldorfer Straße (L 219) und die Berghausener Straße' },
+      { von: 'Urdenbach', km: '8,6', minuten: 15, ueber: 'die Südallee, die Koblenzer Straße und die L 219' },
+      { von: 'Benrather Marktplatz', km: '9,9', minuten: 15, ueber: 'die Münchener Straße, die Frankfurter Straße (B 228), die A 59 und die Berghausener Straße' },
+      { von: 'Reisholz', km: '12,7', minuten: 15, ueber: 'die Paul-Thomas-Straße, die Münchener Straße, die B 228 und die A 59' },
+    ],
+    autoHinweis: 'Aus Hellerhof, Garath und Urdenbach kommen Sie ohne Autobahn nach Richrath.',
+    rad: 'Mit dem Fahrrad sind es aus Hellerhof 4,5 Kilometer und aus Garath 5,6. Aus Urdenbach ist die Radroute 8,8 Kilometer lang, vom Benrather Marktplatz 9,3 und aus Reisholz 12,1 Kilometer.',
+    oepnv: [
+      {
+        von: 'Ab S-Bahnhof Benrath',
+        text: 'S6 Richtung Köln, werktags und samstags alle 20 Minuten, bis Langenfeld (Rheinland). Dort steigen Sie in die 790 bis Querstraße oder die 785 bis Bahnstraße um; zusammen rund 40 Minuten. Vom Benrather Marktplatz kommen etwa zehn Minuten Fußweg zum Bahnhof dazu.',
+      },
+      {
+        von: 'Aus Reisholz',
+        text: 'Bus 785 ab S-Bahnhof Reisholz ohne Umsteigen bis Winkelsweg, werktags und samstags alle 20 Minuten. Die Fahrt dauert gut eine halbe Stunde, ab der Ortsmitte mit Fußweg rund 45 Minuten.',
+      },
+      {
+        von: 'Aus Garath und Hellerhof',
+        text: 'S6 ab Garath oder Hellerhof bis Langenfeld (Rheinland) und weiter mit der 790 oder 785, rund 35 bis 40 Minuten. Außerdem fährt der Schnellbus SB57 ab Hellerhof und Garath (Ostseite) bis Langenfeld Turnerstraße, werktags alle 20 und samstags alle 30 Minuten; dort nehmen Sie die 785 ab Stadtgalerie bis Bahnstraße.',
+      },
+      {
+        von: 'Aus Urdenbach',
+        text: 'Bus 730 ab Tübinger Straße alle 20 Minuten zum S-Bahnhof Benrath, dann mit der S6 weiter. Werktags sind Sie 50 bis 60 Minuten unterwegs, samstags rund eine Stunde.',
+      },
+    ],
+    gelbfieber:
+      'Aus Hellerhof und Garath sind Sie für die Gelbfieberimpfung in rund zehn Minuten bei uns, aus Benrath, Urdenbach und Reisholz in rund einer Viertelstunde.',
+    lohnt: 'Mit der S6 oder dem Bus 785 erreichen Sie Richrath aus dem Düsseldorfer Süden, ohne durch die Düsseldorfer Innenstadt zu müssen.',
+    faq: [
+      {
+        q: 'Wie komme ich ohne Auto aus Benrath zu Ihnen?',
+        a: 'Mit der S6 ab Benrath alle 20 Minuten nach Langenfeld (Rheinland) und dort mit der 790 bis Querstraße oder der 785 bis Bahnstraße. Ab dem S-Bahnhof Benrath sind Sie rund 40 Minuten unterwegs.',
+      },
+      {
+        q: 'Gibt es eine Busverbindung ohne Umsteigen?',
+        a: 'Ja, ab Reisholz. Der Bus 785 fährt vom S-Bahnhof Reisholz ohne Umsteigen bis zur Haltestelle Winkelsweg, werktags und samstags alle 20 Minuten; von dort sind es wenige Gehminuten.',
+      },
+      {
+        q: 'Wie lange fahre ich aus Hellerhof oder Garath mit dem Auto?',
+        a: 'Rund zehn Minuten, ohne Verkehr gerechnet: aus Hellerhof 4,3 Kilometer, aus Garath 5,5 Kilometer, jeweils über die Düsseldorfer Straße und die Berghausener Straße.',
+      },
+    ],
+    cta: {
+      title: 'Reiseimpfung für den Düsseldorfer Süden: Termin buchen',
+      lead: 'Aus Hellerhof und Garath in rund zehn Minuten bei uns in Richrath, auch abends und samstags.',
+      note: 'Ohne Umsteigen: Bus 785 ab S-Bahnhof Reisholz bis Winkelsweg.',
+    },
+    quellen: {
+      oepnv: 'Benrather Marktplatz, S-Bahnhof Benrath, Garath, Hellerhof, Urdenbach und Reisholz',
+      routen: 'Benrather Marktplatz, S-Bahnhof Benrath, Garath, Hellerhof, Urdenbach und Reisholz',
+    },
+    fahrplan: 'Dienstag, 15., und Samstag, 19. Dezember 2026 (nach dem Fahrplanwechsel am 13. Dezember), jeweils ab 10 Uhr',
+    kopfbild: terrassen,
+  },
 ];
 
 export function stadtPfad(slug: string): string {
@@ -378,14 +460,14 @@ export function stadtPfad(slug: string): string {
 }
 
 /**
- * Verweise auf die fünf Stadtseiten für die Leistungsseiten Reiseimpfungen und
+ * Verweise auf die Stadtseiten für die Leistungsseiten Reiseimpfungen und
  * Gelbfieberimpfung (Abschnitt „Aus Monheim, Hilden und der Umgebung“). Nur die
  * deutschen Vorlagen geben sie aus.
  */
 export function stadtVerweise(art: 'reise' | 'gelbfieber'): RelatedLink[] {
   const vor = art === 'reise' ? 'Reiseimpfung für' : 'Gelbfieberimpfung für';
   return staedte.map((s) => {
-    const text = `${vor} ${s.langName}`;
+    const text = `${vor} ${s.fuer ?? s.langName}`;
     const label: Localized = { de: text, en: text };
     return { label, path: stadtPfad(s.slug) };
   });
