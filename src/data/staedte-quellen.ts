@@ -26,7 +26,7 @@ export const stadtQuellen = {
     },
   },
   osmRouting: {
-    publisher: 'OpenStreetMap / OSRM',
+    publisher: 'OpenStreetMap (OSRM für Auto, FOSSGIS-Routing für Fahrrad)',
     title: { de: 'Routenberechnung mit OpenStreetMap-Daten', en: 'Route calculation with OpenStreetMap data' },
     url: 'https://www.openstreetmap.org/directions',
     retrieved: abruf,

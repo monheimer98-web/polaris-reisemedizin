@@ -178,10 +178,12 @@ const labels = {
           )}
         </div>
       </div>
-      <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-        <span class="text-ink-soft">{lang === 'de' ? 'Anfahrt aus den Nachbarstädten:' : 'Directions from neighbouring towns:'}</span>
-        {staedte.map((s) => <a class="q-link" href={getLocalizedPath(stadtPfad(s.slug), lang)}>{s.langName}</a>)}
-      </p>
+      {lang === 'de' && (
+        <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+          <span class="text-ink-soft">Anfahrt aus den Nachbarstädten:</span>
+          {staedte.map((s) => <a class="q-link" href={getLocalizedPath(stadtPfad(s.slug), lang)}>{s.langName}</a>)}
+        </p>
+      )}
       <div class="mt-6">
         <ConsentEmbed
           client:load
