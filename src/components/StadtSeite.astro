@@ -13,6 +13,7 @@ import { site } from '../config/site';
 import { getLocalizedPath } from '../i18n/utils';
 import { BOOKING_PATH, bookingHref } from '../config/nav';
 import { BUCHUNG_BERATUNG, BUCHUNG_GELBFIEBER, stadtTermine, staedte } from '../data/staedte';
+import { laborprofileSichtbar } from '../data/labor/schalter';
 
 interface Props {
   slug: string;
@@ -146,6 +147,7 @@ const sources: SourceWithId[] = [
       <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
         <a class="q-link" href={L('/kosten')}>Alle Kosten</a>
         <a class="q-link" href={L('/praevention/laborwerte-check')}>Blutabnahme und Blutwerte</a>
+        {laborprofileSichtbar && <a class="q-link" href={L('/bluttest')}>Bluttest nach Thema</a>}
         <a class="q-link" href={L('/praevention/gesundheitscheck')}>Gesundheitscheck</a>
         <a class="q-link" href={L('/praevention/haare')}>Haarsprechstunde</a>
       </p>
