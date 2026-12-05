@@ -21,6 +21,8 @@ import { terminart } from './werte-bausteine';
 import { haarausfallUrsachenGuide, haarausfallUrsachenSummary } from './haarausfall-ursachen';
 import { haarausfallArztGuide, haarausfallArztSummary } from './haarausfall-welcher-arzt';
 import { haarausfallWasTunGuide, haarausfallWasTunSummary } from './haarausfall-was-tun';
+import { haarausfallFrauenGuide, haarausfallFrauenSummary } from './haarausfall-frauen';
+import { nuechternGuide, nuechternSummary } from './blutabnahme-nuechtern';
 import { preventionOffers } from '../praevention/index';
 
 /** Die Haarausfall-Ratgeber verweisen auf die Haarsprechstunde; ohne sie gibt es sie nicht. */
@@ -75,6 +77,13 @@ export const guides: Guide[] = [
     slug: 'blut-abnehmen-lassen',
     summary: blutAbnehmenSummary,
     page: blutAbnehmenGuide,
+    area: 'praevention',
+    bookingType: 'pv-e2',
+  },
+  {
+    slug: 'blutabnahme-nuechtern',
+    summary: nuechternSummary,
+    page: nuechternGuide,
     area: 'praevention',
     bookingType: 'pv-e2',
   },
@@ -154,6 +163,13 @@ export const guides: Guide[] = [
           slug: 'haarausfall-ursachen',
           summary: haarausfallUrsachenSummary,
           page: haarausfallUrsachenGuide,
+          area: 'praevention' as const,
+          bookingType: 'pv-haare-erst',
+        },
+        {
+          slug: 'haarausfall-frauen',
+          summary: haarausfallFrauenSummary,
+          page: haarausfallFrauenGuide,
           area: 'praevention' as const,
           bookingType: 'pv-haare-erst',
         },

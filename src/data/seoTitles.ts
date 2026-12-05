@@ -295,6 +295,15 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Haarausfall: Was tun? Ursachen, Untersuchung, Behandlung | Polaris',
     en: 'Hair Loss: What to Do? Causes, Tests, Treatments | Polaris',
   },
+  // 05.12.2026 (Stufe 2): zwei neue Ratgeber
+  '/ratgeber/haarausfall-frauen': {
+    de: 'Haarausfall bei Frauen: Ursachen, Blutwerte, Abklärung | Polaris',
+    en: 'Hair Loss in Women: Causes, Blood Values, Assessment | Polaris',
+  },
+  '/ratgeber/blutabnahme-nuechtern': {
+    de: 'Blutabnahme: nüchtern oder nicht? Essen, Trinken | Polaris Langenfeld',
+    en: 'Blood Test: Fasting or Not? Eating, Drinking | Polaris Langenfeld',
+  },
   '/ratgeber/haarausfall-ursachen': {
     de: 'Haarausfall: Ursachen und was Sie tun können | Polaris',
     en: 'Hair Loss: Causes and What You Can Do | Polaris',

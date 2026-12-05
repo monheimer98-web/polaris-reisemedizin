@@ -105,6 +105,7 @@ export const haare: PreventionOffer = {
         links: [
           { label: { de: 'Haarausfall: Was tun?', en: 'Hair loss: what to do?' }, path: '/ratgeber/haarausfall-was-tun' },
           { label: { de: 'Ursachen von Haarausfall', en: 'Causes of hair loss' }, path: '/ratgeber/haarausfall-ursachen' },
+          { label: { de: 'Haarausfall bei Frauen', en: 'Hair loss in women' }, path: '/ratgeber/haarausfall-frauen' },
           { label: { de: 'Haarausfall: zu welchem Arzt?', en: 'Hair loss: which doctor?' }, path: '/ratgeber/haarausfall-welcher-arzt' },
         ],
       },

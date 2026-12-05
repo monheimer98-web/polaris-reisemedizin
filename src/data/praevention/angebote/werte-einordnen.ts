@@ -294,6 +294,7 @@ export const werteEinordnen: PreventionOffer = {
             biotinHinweis.en,
           ],
         },
+        links: [{ label: { de: 'Nüchtern zur Blutabnahme? Alle Antworten', en: 'Fasting before a blood test? All answers' }, path: '/ratgeber/blutabnahme-nuechtern' }],
       },
       {
         id: 'oder-gesundheitscheck',
