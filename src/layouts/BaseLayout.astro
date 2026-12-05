@@ -26,9 +26,11 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Themenwelt; ohne Angabe aus dem Pfad (alles unter /praevention = Prävention). */
   welt?: Welt;
+  /** Praxis-Knoten der strukturierten Daten weglassen (Zielseiten von Anzeigen). */
+  ohnePraxisSchema?: boolean;
 }
 
-const { title, description, image, noindex, schema, welt: weltProp } = Astro.props;
+const { title, description, image, noindex, schema, welt: weltProp, ohnePraxisSchema } = Astro.props;
 const welt: Welt = weltProp ?? weltAusPfad(Astro.url.pathname);
 const lang = getLangFromUrl(Astro.url);
 ---
@@ -42,7 +44,7 @@ const lang = getLangFromUrl(Astro.url);
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <meta name="theme-color" content={welt === 'praevention' ? '#29402C' : '#0E3B43'} />
     <meta name="generator" content={Astro.generator} />
-    <SEO title={title} description={description} image={image} noindex={noindex} lang={lang} schema={schema} welt={welt} />
+    <SEO title={title} description={description} image={image} noindex={noindex} lang={lang} schema={schema} welt={welt} ohnePraxisSchema={ohnePraxisSchema} />
     <Analytics />
   </head>
   <body class:list={['flex min-h-screen flex-col', welt === 'praevention' && 'theme-praevention']} data-welt={welt}>

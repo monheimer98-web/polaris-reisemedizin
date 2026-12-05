@@ -85,8 +85,8 @@ export const ui = {
     'nav.team': 'Praxis',
     'nav.faq': 'Fragen & Antworten',
     'nav.guides': 'Ratgeber',
-    'overview.guidesTitle': 'Ratgeber Reisemedizin',
-    'overview.guidesMeta': 'Ratgeber zur Reiseimpfung: Kosten und Erstattung, der richtige Zeitpunkt vor der Reise, Reisetipps und Reiseapotheke – sachlich und mit Quellen.',
+    'overview.guidesTitle': 'Ratgeber Reisemedizin, Blutwerte und Haarausfall',
+    'overview.guidesMeta': 'Ratgeber zur Reiseimpfung: Kosten und Erstattung, der richtige Zeitpunkt vor der Reise, Reisetipps und Reiseapotheke. Dazu Blutwerte und Haarausfall, mit Quellen.',
     'overview.guidesLead': 'Antworten auf die Fragen, die uns vor einer Fernreise am häufigsten gestellt werden – sachlich, mit Quellen und Stand.',
     'nav.contact': 'Kontakt',
     'nav.booking': 'Termin online buchen',
@@ -253,11 +253,11 @@ export const ui = {
     // Übersichtsseiten (Eltern-Navigation)
     'overview.servicesTitle': 'Unsere Leistungen',
     'overview.servicesLead': NACHWEISE_IM_ANGEBOT
-      ? 'Aus einer Hand: persönliche reisemedizinische Beratung, Impfungen sowie Bescheinigungen und Zeugnisse fürs Ausland. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.'
-      : 'Aus einer Hand: persönliche reisemedizinische Beratung und Impfungen. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.',
+      ? 'Aus einer Hand: persönliche reisemedizinische Beratung, Impfungen sowie Bescheinigungen und Zeugnisse fürs Ausland. Dazu die Prävention: Gesundheitscheck, Blutabnahme und Blutwerte, Ernährung und Gewicht, Haarsprechstunde. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.'
+      : 'Aus einer Hand: persönliche reisemedizinische Beratung und Impfungen. Dazu die Prävention: Gesundheitscheck, Blutabnahme und Blutwerte, Ernährung und Gewicht, Haarsprechstunde. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.',
     'overview.servicesMeta': NACHWEISE_IM_ANGEBOT
-      ? 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV und Gürtelrose sowie Bescheinigungen und Zeugnisse fürs Ausland. Privatpraxis in Langenfeld.'
-      : 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV und Gürtelrose sowie Malaria- und Höhenvorsorge. Privatpraxis in Langenfeld.',
+      ? 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. Privatpraxis in Langenfeld.'
+      : 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. Privatpraxis in Langenfeld.',
     // Übersicht Leistungen: Abschnitt Bescheinigungen und Verweis auf die Anlässe im Bereich Ausland
     'overview.certLead':
       'Wir stellen Atteste, ärztliche Formulare und englische Impfbescheinigungen aus, soweit wir die Angaben prüfen können.',
@@ -391,8 +391,8 @@ export const ui = {
     'nav.team': 'Practice',
     'nav.faq': 'FAQ',
     'nav.guides': 'Guides',
-    'overview.guidesTitle': 'Travel medicine guides',
-    'overview.guidesMeta': 'Guides on travel vaccination: costs and reimbursement, the right timing before your trip, travel tips and travel health kit – factual and sourced.',
+    'overview.guidesTitle': 'Travel medicine, blood test and hair loss guides',
+    'overview.guidesMeta': 'Guides on travel vaccination: costs and reimbursement, the right timing before your trip, travel tips and travel health kit. Plus blood tests and hair loss, with sources.',
     'overview.guidesLead': 'Answers to the questions we are asked most often before a long-haul trip – factual, sourced and dated.',
     'nav.contact': 'Contact',
     'nav.booking': 'Book online',
@@ -558,11 +558,11 @@ export const ui = {
     // Overview pages (parent navigation)
     'overview.servicesTitle': 'Our services',
     'overview.servicesLead': NACHWEISE_IM_ANGEBOT
-      ? 'From a single source: personal travel medicine advice, vaccinations, and certificates and forms for time abroad. Choose a service for all the details on procedure, suitability and costs.'
-      : 'From a single source: personal travel medicine advice and vaccinations. Choose a service for all the details on procedure, suitability and costs.',
+      ? 'From a single source: personal travel medicine advice, vaccinations, and certificates and forms for time abroad. Plus preventive care: health check-up, blood tests, nutrition and weight, and the hair consultation. Choose a service for all the details on procedure, suitability and costs.'
+      : 'From a single source: personal travel medicine advice and vaccinations. Plus preventive care: health check-up, blood tests, nutrition and weight, and the hair consultation. Choose a service for all the details on procedure, suitability and costs.',
     'overview.servicesMeta': NACHWEISE_IM_ANGEBOT
-      ? 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV and shingles, plus certificates and forms for time abroad. Private practice in Langenfeld.'
-      : 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV and shingles, plus malaria and altitude care. Private practice in Langenfeld.',
+      ? 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. Private practice in Langenfeld.'
+      : 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. Private practice in Langenfeld.',
     // Services overview: certificates section and pointer to the occasions in the Abroad section
     'overview.certLead':
       'We issue medical certificates, forms and English vaccination certificates as far as we can verify the details.',

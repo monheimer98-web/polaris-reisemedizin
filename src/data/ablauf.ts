@@ -13,8 +13,8 @@ export const processPage: ClinicalPage = {
       en: 'How the consultation works',
     },
     description: {
-      de: 'So läuft Ihre reisemedizinische Beratung ab: Vorbereitung, Sprechstunde, Impfung, Dokumentation und die richtige Zeitplanung vor der Reise.',
-      en: 'How your travel-medicine consultation works: preparation, the appointment, vaccination, documentation and the right timing before you travel.',
+      de: 'So läuft Ihre reisemedizinische Beratung ab: Vorbereitung, Sprechstunde, Impfung, Dokumentation und die richtige Zeitplanung vor der Reise. Dazu der Ablauf in der Prävention.',
+      en: 'How your travel-medicine consultation works: preparation, the appointment, vaccination, documentation and the right timing before you travel. Plus how preventive care appointments work.',
     },
     eyebrow: {
       de: 'Reisemedizinische Beratung',
@@ -154,6 +154,21 @@ export const processPage: ClinicalPage = {
         ],
       },
     },
+    {
+      id: 'praevention',
+      heading: {
+        de: 'Ablauf bei Gesundheitscheck, Blutwerten und Haarsprechstunde',
+        en: 'How it works for the health check-up, blood tests and hair consultation',
+      },
+      body: {
+        de: [
+          'In der Prävention gibt es zwei Termine. Im Ersttermin besprechen wir Ihre Fragen und legen fest, welche Werte sinnvoll sind; dann nehmen wir Blut ab. Wenn alle Werte vorliegen, meist nach wenigen Tagen bis einer Woche, erklären wir Ihre Ergebnisse, und Sie bekommen sie schriftlich.',
+        ],
+        en: [
+          'Preventive care takes two appointments. At the first appointment we discuss your questions and decide which values make sense; then we take a blood sample. Once all results are in, usually after a few days to a week, we explain your results and give them to you in writing.',
+        ],
+      },
+    },
   ],
   sourceIds: ['whoPositionPaper', 'dtgReiseimpfungen', 'auswaertigesAmt'],
   lastReviewed: new Date('2026-06-16'),
@@ -162,5 +177,7 @@ export const processPage: ClinicalPage = {
     { label: { de: 'Vor der Zeit im Ausland', en: 'Before your time abroad' }, path: '/ausland' },
     { label: { de: 'Gelbfieberimpfung', en: 'Yellow fever vaccination' }, path: '/leistungen/gelbfieberimpfung' },
     { label: { de: 'Kosten & Abrechnung', en: 'Fees & billing' }, path: '/kosten' },
+    { label: { de: 'Termin in der Prävention', en: 'Prevention appointment' }, path: '/praevention/termin' },
+    { label: { de: 'Prävention im Überblick', en: 'Preventive care at a glance' }, path: '/praevention' },
   ],
 };

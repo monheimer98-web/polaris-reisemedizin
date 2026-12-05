@@ -45,16 +45,16 @@ export const faqPage: FaqPage = {
       en: 'Frequently asked questions',
     },
     description: {
-      de: 'Antworten auf häufige Fragen rund um Terminbuchung, Ablauf, Gelbfieber- und FSME-Impfung sowie Kosten – sachlich und auf Grundlage gesicherter Fachquellen.',
-      en: 'Answers to common questions about booking, the consultation, yellow fever and TBE vaccination and costs – factual and based on trusted professional sources.',
+      de: 'Antworten auf häufige Fragen rund um Terminbuchung, Ablauf, Gelbfieber- und FSME-Impfung, Blutabnahme, Gesundheitscheck und Kosten, auf Grundlage gesicherter Fachquellen.',
+      en: 'Answers to common questions about booking, the consultation, yellow fever and TBE vaccination, blood tests, health check-ups and costs, based on trusted professional sources.',
     },
     eyebrow: {
       de: 'Fragen & Antworten',
       en: 'Questions & answers',
     },
     lead: {
-      de: 'Hier finden Sie Antworten auf die häufigsten Fragen zu Terminen, Ablauf und unseren Impfungen. Eine individuelle Beratung ersetzen sie nicht – dafür nehmen wir uns im persönlichen Gespräch Zeit.',
-      en: 'Here you will find answers to the most common questions about appointments, the consultation and our vaccinations. They do not replace individual advice – we take time for that in a personal conversation.',
+      de: 'Hier finden Sie Antworten auf die häufigsten Fragen zu Terminen, Ablauf, unseren Impfungen und zur Prävention. Eine individuelle Beratung ersetzen sie nicht – dafür nehmen wir uns im persönlichen Gespräch Zeit.',
+      en: 'Here you will find answers to the most common questions about appointments, the consultation, our vaccinations and preventive care. They do not replace individual advice – we take time for that in a personal conversation.',
     },
   },
   groups: [
@@ -312,6 +312,106 @@ export const faqPage: FaqPage = {
               'Yes. Travel-medicine advice can be worthwhile even if you are only planning a trip or simply want to have your vaccination status reviewed.',
             ],
           },
+        },
+      ],
+    },
+    {
+      // 05.12.2026 (Gesamtabgleich): Fragen zur Prävention. Die Antworten stehen so schon auf den
+      // Seiten der Prävention; Beträge bleiben wie in dieser Datei üblich draußen (Verweis auf die Beispielkosten).
+      title: {
+        de: 'Blutwerte, Gesundheitscheck und Haarsprechstunde',
+        en: 'Blood tests, health check-up and hair consultation',
+      },
+      items: [
+        {
+          q: {
+            de: 'Kann ich ohne Überweisung Blut abnehmen lassen?',
+            en: 'Can I have blood taken without a referral?',
+          },
+          a: {
+            de: [
+              'Ja. Sie buchen den Ersttermin online oder am Telefon, eine Überweisung brauchen Sie nicht. Im Termin besprechen wir, welche Werte Ihre Frage beantworten, und nehmen direkt im Anschluss Blut ab.',
+            ],
+            en: [
+              'Yes. You book the first appointment online or by phone; you do not need a referral. At the appointment we discuss which values answer your question and take the blood sample straight afterwards.',
+            ],
+          },
+          link: { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+        },
+        {
+          q: {
+            de: 'Wie schnell sind meine Blutwerte da, und wie erfahre ich sie?',
+            en: 'How quickly are my blood results available, and how do I receive them?',
+          },
+          a: {
+            de: [
+              'Blutwerte brauchen einige Tage im Labor. Wenn alle Werte vorliegen, meist nach wenigen Tagen bis einer Woche, erklären wir Ihnen Ihre Ergebnisse im Befundtermin, und Sie bekommen sie schriftlich.',
+            ],
+            en: [
+              'Blood tests take a few days at the laboratory. Once all results are in, usually after a few days to a week, we explain your results at the results appointment and give them to you in writing.',
+            ],
+          },
+        },
+        {
+          q: {
+            de: 'Muss ich zur Blutabnahme nüchtern kommen?',
+            en: 'Do I need to fast before the blood sample?',
+          },
+          a: {
+            de: [
+              'Für die meisten Werte nicht. Braucht ein Wert Nüchternheit, etwa der Nüchternzucker, nehmen wir dieses Blut in einem eigenen kurzen Termin ab.',
+            ],
+            en: [
+              'Not for most values. If a value requires fasting, for example fasting blood sugar, we take that sample at a separate short appointment.',
+            ],
+          },
+        },
+        {
+          q: {
+            de: 'Was gehört zum Gesundheitscheck?',
+            en: 'What does the health check-up include?',
+          },
+          a: {
+            de: [
+              'Zwei Termine. Im ersten sprechen wir über Ihre Vorgeschichte, untersuchen Sie von Kopf bis Fuß, messen und nehmen Blut ab. Im zweiten besprechen wir die Ergebnisse, und Sie erhalten einen schriftlichen Befundbericht.',
+            ],
+            en: [
+              'Two appointments. At the first we talk about your medical history, examine you from head to toe, take measurements and a blood sample. At the second we discuss the results, and you receive a written report.',
+            ],
+          },
+          link: { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
+        },
+        {
+          q: {
+            de: 'Was passiert in der Haarsprechstunde?',
+            en: 'What happens at the hair consultation?',
+          },
+          a: {
+            de: [
+              'Wir sprechen über Ihren Verlauf, untersuchen Kopfhaut, Haare und Nägel und nehmen Blut ab. Etwa eine Woche später besprechen wir den Befund, und Sie erhalten einen schriftlichen Behandlungsplan.',
+            ],
+            en: [
+              'We talk about how your hair loss has developed, examine scalp, hair and nails and take a blood sample. About a week later we discuss the findings, and you receive a written treatment plan.',
+            ],
+          },
+          link: { label: { de: 'Haarsprechstunde', en: 'Hair consultation' }, path: '/praevention/haare' },
+        },
+        {
+          q: {
+            de: 'Was kosten Blutwerte, Gesundheitscheck und Haarsprechstunde?',
+            en: 'What do blood tests, the health check-up and the hair consultation cost?',
+          },
+          a: {
+            de: [
+              'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin und nur für das, was stattfindet. Dazu kommen die Laborkosten, je nachdem, welche Werte wir gemeinsam auswählen. Die voraussichtlichen Kosten nennen wir Ihnen vor dem Termin schriftlich.',
+              'Private Krankenversicherungen und Beihilfe erstatten je nach Tarif. Gesetzlich Versicherte zahlen bei uns selbst.',
+            ],
+            en: [
+              'We bill under the German Medical Fee Schedule (GOÄ), per appointment and only for what takes place. Laboratory costs are added, depending on which values we choose together. We tell you the expected costs in writing before the appointment.',
+              'Private health insurers and civil-service allowance schemes reimburse depending on the tariff. People with statutory insurance pay for themselves.',
+            ],
+          },
+          link: { label: { de: 'Beispielkosten der Prävention', en: 'Example fees for preventive care' }, path: '/praevention/kosten' },
         },
       ],
     },
