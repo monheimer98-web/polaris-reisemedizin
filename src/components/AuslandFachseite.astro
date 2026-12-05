@@ -19,9 +19,11 @@ interface Props {
   noBooking?: boolean;
   /** Eigene Beschriftung des Buchungsknopfs, z. B. auf den Pilgerseiten. */
   bookingLabel?: Localized;
+  /** Zweiter Buchungsknopf im Kopf, z. B. der Impftermin auf der Umra- und Hadsch-Seite. */
+  secondaryBooking?: { type: string; label: Localized };
 }
 
-const { page, bookingType, parent, noBooking, bookingLabel } = Astro.props;
+const { page, bookingType, parent, noBooking, bookingLabel, secondaryBooking } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const related = (page.related ?? []).map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
 const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
@@ -41,6 +43,7 @@ const parentLokal = parent && { label: parent.label, path: getLocalizedPath(pare
   parent={parentLokal}
   noBooking={noBooking}
   bookingLabel={bookingLabel?.[lang]}
+  secondaryBooking={secondaryBooking && { type: secondaryBooking.type, label: secondaryBooking.label[lang] }}
   neutralCta
 >
   <ClinicalSections page={page} />
