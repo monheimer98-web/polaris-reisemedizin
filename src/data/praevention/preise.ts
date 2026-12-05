@@ -54,7 +54,9 @@ export const zweiTermine = {
   /** Termin 2 Nr. 1 + 75 – Befundbesprechung mit schriftlichem Befundbericht (Nicki 05.12.2026 nachmittags:
    *  der Gesundheitscheck soll ohne Laborkosten unter 100 € bleiben, immer normaler Faktor) */
   checkBefund: 28.15,
-  /** Nr. 651 (1,8) – Ruhe-EKG auf Wunsch im Termin 1 (Gerät in der Praxis vorhanden) */
+  /** Nr. 3 + 75 – eingehende Befundbesprechung, Stufe mit Ruhe-EKG (Nicki 05.12.2026, Preiskonzept Fassung 3) */
+  checkBefundEingehend: 37.54,
+  /** Nr. 651 (1,8) – Ruhe-EKG im Termin 1 der Stufe „Gesundheitscheck mit Ruhe-EKG“ (Gerät in der Praxis vorhanden) */
   ekg: 26.54,
   /** Nr. 3 + 75 – eingehende Befundbesprechung mit schriftlichem Befundbericht (Laborwerte-Check; Nicki 05.12.2026) */
   befund: 37.54,
@@ -80,8 +82,8 @@ export const haarPreis = {
    * Termine zusammen rund 90 bis 100 €, immer zum normalen Faktor: 52,46 € + 37,54 € = 90,00 €.
    */
   befund: 37.54,
-  /** Nr. 1 + 5 – späterer Verlaufstermin */
-  verlauf: 21.44,
+  /** Nr. 1 + 5 + 750 – Verlaufskontrolle mit Auflichtmikroskopie und Fotovergleich, nach 3 und 6 Monaten (Nicki 05.12.2026) */
+  verlauf: 37.53,
   /** Labor: Ferritin, kleines Blutbild, TSH (Richtwert; M II über die Laborgemeinschaft auf der Praxisrechnung, Rest vom Labor) */
   labor: 38,
 } as const;
@@ -101,7 +103,8 @@ export const prpPreis = {
 /** Ganze Wege in zwei Terminen (Praxis, ohne Labor), Regelsatz. */
 export const zweiTermineWeg = {
   check: summe(zweiTermine.checkErst, zweiTermine.checkBefund),
-  checkMitEkg: summe(zweiTermine.checkErst, zweiTermine.checkBefund, zweiTermine.ekg),
+  /** Zweite Stufe (Nicki 05.12.2026): Termin 1 mit Ruhe-EKG, Termin 2 als eingehende Besprechung = 127,27 € */
+  checkMitEkg: summe(zweiTermine.checkErst, zweiTermine.ekg, zweiTermine.checkBefundEingehend),
   werte: summe(zweiTermine.werteErst, zweiTermine.befund),
   gewicht: summe(zweiTermine.gewichtErst, zweiTermine.gewichtBefund),
   haare: summe(haarPreis.sprechstunde, haarPreis.befund),
@@ -152,11 +155,37 @@ export const weg = {
 } as const;
 
 /*
- * LABORKOSTEN AUF DER WEBSITE (Nicki, 04.12.2026): Öffentlich steht nur „zzgl. Laborkosten“,
- * keine genauen Laborbeträge, weil sich Laborpreise ändern können. `labor`, `laborwert` und
- * `haarPreis.labor` bleiben interne Richtwerte (dieselben Zahlen wie in der Praxissoftware unter
- * Verwaltung → „Labor und Untersuchungen“) und werden auf öffentlichen Seiten nicht ausgegeben.
+ * LABORKOSTEN AUF DER WEBSITE (Nicki, 05.12.2026; ersetzt die Regel vom 04.12. „nur zzgl. Laborkosten“):
+ * Bei festen Paketen steht der Betrag wieder da, als „zzgl. Laborkosten (ca. X €)“, auf volle 5 €
+ * aufgerundet, weil sich Laborpreise ändern können. Bei freier Auswahl steht „zzgl. Laborkosten je nach
+ * Auswahl, Betrag vorab auf Anfrage“. Öffentlich kommen die Zahlen nur aus `laborCa` (siehe unten).
+ * Die genauen Beträge in `labor`, `laborwert` und `haarPreis.labor` bleiben interne Richtwerte (dieselben
+ * Zahlen wie in der Praxissoftware unter Verwaltung → „Labor und Untersuchungen“) und werden auf
+ * öffentlichen Seiten nicht ausgegeben.
  */
+
+/**
+ * Laborkosten auf der Website (Nicki, 05.12.2026): bei festen Paketen „(ca. X €)“, auf volle 5 € aufgerundet,
+ * weil sich Laborpreise ändern können; bei freier Auswahl „Betrag vorab auf Anfrage“. Werte wie die
+ * Buchungskarten der Praxissoftware (PRAEVENTION_PREISZAHLEN).
+ *   Gesundheitscheck 26,81 € (Basislabor) · mit Ruhe-EKG 65,68 € (großes Labor)
+ *   Gewicht 36,19 € ohne, 52,95 € mit Schilddrüsenwert · Haare 37,54 €
+ */
+export const laborCa = {
+  check: { von: 30 },
+  checkMitEkg: { von: 70 },
+  gewicht: { von: 40, bis: 55 },
+  haare: { von: 40 },
+} as const;
+
+export function zzglLaborDe(l?: { von: number; bis?: number }): string {
+  if (!l) return 'zzgl. Laborkosten je nach Auswahl, Betrag vorab auf Anfrage';
+  return `zzgl. Laborkosten (ca. ${l.bis ? `${l.von} bis ${l.bis}` : l.von} €)`;
+}
+export function zzglLaborEn(l?: { von: number; bis?: number }): string {
+  if (!l) return 'plus lab costs depending on your selection, amount on request in advance';
+  return `plus lab costs (approx. €${l.bis ? `${l.von}–${l.bis}` : l.von})`;
+}
 
 /** Richtwerte Labor (Faktor 1,15), gerundet (medizin-labor.md 4). M II rechnet die Praxis über die Laborgemeinschaft ab, M III das Labor. */
 export const labor = {
@@ -223,12 +252,15 @@ export function euroEn(betrag: number): string {
   return `€${betrag.toLocaleString('en-GB', { minimumFractionDigits: ganz ? 0 : 2, maximumFractionDigits: 2 })}`;
 }
 
-/** Gerundet auf ganze Euro für „ca."-Angaben: „ca. 101 €" */
+/**
+ * Ganze Euro für „ca."-Angaben beim Honorar: „ca. 91 €". Abgerundet, höchstens 1 € unter dem Betrag
+ * (Nicki 05.12.2026). Für Laborkosten gilt `zzglLaborDe` (aufgerundet auf 5 €).
+ */
 export function caDe(betrag: number): string {
-  return `ca. ${Math.round(betrag)} €`;
+  return `ca. ${Math.floor(betrag)} €`;
 }
 
-/** „approx. €101" */
+/** „approx. €91", abgerundet wie `caDe` */
 export function caEn(betrag: number): string {
-  return `approx. €${Math.round(betrag)}`;
+  return `approx. €${Math.floor(betrag)}`;
 }

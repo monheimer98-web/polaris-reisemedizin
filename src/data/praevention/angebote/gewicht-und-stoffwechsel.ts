@@ -11,7 +11,7 @@
  */
 import type { Localized } from '../../types';
 import type { PreventionOffer } from '../types';
-import { honorar, labor, zweiTermine, zweiTermineWeg, caDe, caEn, euroDe, euroEn } from '../preise';
+import { honorar, labor, laborCa, zweiTermine, zweiTermineWeg, caDe, caEn, euroDe, euroEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { erstattung, kostenVorab } from './zwei-termine';
 
 /**
@@ -43,16 +43,16 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       en: 'Adults with excess weight or raised metabolic values who want to make changes with medical support – including those who have already tried a lot.',
     },
     appointments: {
-      de: 'Ersttermin ca. 40 Min. in der Praxis, Befund und Plan ca. 30 Min., wenn alle Werte vorliegen, meist etwa eine Woche später. Danach auf Wunsch Verlaufstermine ca. 15–20 Min.',
-      en: 'First appointment approx. 40 min at the practice, results and plan approx. 30 min once all values are available, usually about a week later. After that, follow-ups of approx. 15–20 min if you wish.',
+      de: 'Ersttermin ca. 40 Min. in der Praxis, Befund und Plan ca. 30 Min., wenn alle Werte vorliegen, meist etwa eine Woche später. Danach drei Verlaufstermine je ca. 15 bis 20 Min.',
+      en: 'First appointment approx. 40 min at the practice, results and plan approx. 30 min once all values are available, usually about a week later. After that, three follow-ups of approx. 15 to 20 min each.',
     },
     fee: {
       de: `Nach GOÄ, je nachdem, was Sie brauchen. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.gewicht)}; ein Verlaufstermin ${caDe(honorar.verlauf)}.`,
       en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.gewicht)}; a follow-up ${caEn(honorar.verlauf)}.`,
     },
     lab: {
-      de: 'zzgl. Laborkosten je nach Wert, auf unserer Rechnung oder vom Labor',
-      en: 'plus lab costs depending on the test, on our invoice or from the laboratory',
+      de: `${zzglLaborDe(laborCa.gewicht)}, je nach Wert auf unserer Rechnung oder vom Labor`,
+      en: `${zzglLaborEn(laborCa.gewicht)}, on our invoice or from the laboratory, depending on the test`,
     },
   },
   steps: [
