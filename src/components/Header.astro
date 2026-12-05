@@ -84,7 +84,7 @@ function isKern(item: NavItem, i: number): boolean {
 }
 ---
 
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-petrol-800 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-[6px] focus:bg-petrol-800 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream">
   {t('skip.toContent')}
 </a>
 
@@ -134,7 +134,7 @@ function isKern(item: NavItem, i: number): boolean {
       <Logo class="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
       <span class="flex flex-col leading-none">
         <span class="font-display text-lg font-semibold tracking-tight text-petrol-900 sm:text-xl">{site.brand.name}</span>
-        <span class="hidden whitespace-nowrap text-[0.66rem] font-medium uppercase tracking-[0.16em] text-petrol-500 sm:block lg:hidden">
+        <span class="hidden whitespace-nowrap text-[0.8125rem] text-ink-soft sm:block lg:hidden">
           {site.brand.tagline[lang]}
         </span>
       </span>
@@ -153,7 +153,7 @@ function isKern(item: NavItem, i: number): boolean {
               <a
                 href={getLocalizedPath(item.path, lang)}
                 class:list={[
-                  'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:bg-white',
+                  'inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors hover:bg-white',
                   isItemActive(item) ? 'text-petrol-900' : 'text-ink-soft hover:text-petrol-900',
                 ]}
                 aria-current={isItemActive(item) ? 'page' : undefined}
@@ -178,7 +178,7 @@ function isKern(item: NavItem, i: number): boolean {
                         <div class:list={['min-w-[13rem] px-1', g > 0 && 'border-l border-line/70']}>
                           <p
                             id={`nav-gruppe-${g}`}
-                            class="whitespace-nowrap px-3.5 pb-1.5 pt-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-petrol-500"
+                            class="whitespace-nowrap px-3.5 pb-1.5 pt-3 text-[0.8125rem] font-semibold text-petrol-900"
                           >
                             {t(group.labelKey as UiKey)}
                           </p>
@@ -271,7 +271,7 @@ function isKern(item: NavItem, i: number): boolean {
             <a
               href={getLocalizedPath(item.path, lang)}
               class:list={[
-                'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:bg-white',
+                'whitespace-nowrap rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors hover:bg-white',
                 isItemActive(item) ? 'text-petrol-900' : 'text-ink-soft hover:text-petrol-900',
                 !isKern(item, i) && 'hidden xl:inline',
               ]}
@@ -290,7 +290,7 @@ function isKern(item: NavItem, i: number): boolean {
           die Nummer steht im Tooltip/aria-Label sowie in Fußzeile, Kontakt & Termin. */}
       <a
         href={site.contact.phoneHref}
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-petrol-800 transition-colors hover:bg-white"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-line text-petrol-800 transition-colors hover:bg-white"
         aria-label={`${t('cta.callAria')}: ${site.contact.phone}`}
         title={site.contact.phone}
       >
@@ -316,7 +316,7 @@ function isKern(item: NavItem, i: number): boolean {
       <button
         type="button"
         id="menu-toggle"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-petrol-800 transition-colors hover:bg-white xl:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-line text-petrol-800 transition-colors hover:bg-white xl:hidden"
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label={t('header.openMenu')}
@@ -335,11 +335,11 @@ function isKern(item: NavItem, i: number): boolean {
 
   {/* Mobile-Menü — Akkordeon: Untermenüs sind eingeklappt und per Pfeil aufklappbar,
       damit die lange Liste (u. a. 12 Krankheitsbilder) kompakt und übersichtlich bleibt.
-      Höhe auf den Bildschirm begrenzt und in sich scrollbar: Die Kopfzeile klebt oben, ein
-      längeres aufgeklapptes Menü wäre sonst unten nicht erreichbar. */}
+      Das Menü füllt den Bildschirm unter der Kopfzeile und ist in sich scrollbar; die Seite
+      dahinter steht still, solange es offen ist (siehe Skript unten). */}
   <div
     id="mobile-menu"
-    class="hidden max-h-[calc(100dvh-7.0625rem)] overflow-y-auto overscroll-contain border-t border-line bg-cream sm:max-h-[calc(100dvh-7.8125rem)] xl:hidden"
+    class="hidden h-[calc(100dvh-7.0625rem)] overflow-y-auto overscroll-contain border-t border-line bg-cream sm:h-[calc(100dvh-7.8125rem)] xl:hidden"
   >
     <nav class="mx-auto flex w-full max-w-7xl flex-col px-5 py-2 sm:px-8" aria-label={t('header.primaryNav')}>
       {
@@ -499,10 +499,10 @@ function isKern(item: NavItem, i: number): boolean {
           </div>
         ))
       }
-      <div class="mt-4 flex items-center justify-between gap-3">
+      <div class="mt-5 flex items-center justify-between gap-4 pb-8">
         <LanguageSwitcher />
-        <a href={bookingHref} class="btn-gold h-11 flex-1 justify-center" aria-label={t('cta.bookAria')}>
-          {t('cta.book')}
+        <a href={site.contact.phoneHref} class="q-link text-[1rem]" aria-label={`${t('cta.callAria')}: ${site.contact.phone}`}>
+          {site.contact.phone}
         </a>
       </div>
     </nav>
@@ -522,6 +522,8 @@ function isKern(item: NavItem, i: number): boolean {
 
     function setOpen(open) {
       menu.classList.toggle('hidden', !open);
+      // Seite dahinter festhalten, solange das Menü offen ist.
+      document.documentElement.classList.toggle('overflow-hidden', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose || '' : toggle.dataset.labelOpen || '');
       if (iconOpen) iconOpen.classList.toggle('hidden', open);

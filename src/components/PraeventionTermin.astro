@@ -27,6 +27,7 @@ import {
   preventionPath,
 } from '../data/praevention';
 import { richtpreise } from '../data/praevention/beispielkosten';
+import { honorar, caDe, caEn } from '../data/praevention/preise';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -52,7 +53,7 @@ const faq = de
       { q: 'Was buche ich zuerst?', a: 'Den Ersttermin des passenden Angebots. Den Befundtermin vereinbaren wir im Ersttermin mit Ihnen.' },
       { q: 'Warum zwei Termine?', a: 'Blutwerte brauchen einige Tage im Labor. Im zweiten Termin liegen alle Ergebnisse vor, und wir nehmen uns Zeit, sie mit Ihnen durchzugehen.' },
       { q: 'Zu welcher Uhrzeit liegen die Ersttermine?', a: 'Die freien Zeiten sehen Sie in der Buchung, je nach Woche auch am Abend oder am Samstag. Zuerst sprechen wir miteinander, dann nehmen wir Blut ab. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.' },
-      { q: 'Muss ich zur Blutabnahme nüchtern kommen?', a: 'Nein. Die meisten Werte brauchen keine Nüchternheit. Braucht ein Wert sie doch, etwa der Nüchternzucker, nehmen wir dieses Blut in einem eigenen kurzen Termin ab. Er kostet ca. 4 €.' },
+      { q: 'Muss ich zur Blutabnahme nüchtern kommen?', a: 'Nein. Die meisten Werte brauchen keine Nüchternheit. Braucht ein Wert sie doch, etwa der Nüchternzucker, nehmen wir dieses Blut in einem eigenen kurzen Termin ab. Er kostet ' + caDe(honorar.blutentnahme) + '.' },
       { q: 'Kann ich Befunde vorher schicken?', a: 'Bitte bringen Sie vorhandene Befunde zum Termin mit. Schicken Sie Gesundheitsdaten bitte nicht per E-Mail.' },
       { q: 'Kann ich telefonisch buchen?', a: 'Ja. Rufen Sie uns an, wir finden gemeinsam den passenden Termin.' },
     ]
@@ -60,7 +61,7 @@ const faq = de
       { q: 'What do I book first?', a: 'The first appointment of the right service. We arrange the results appointment with you during the first appointment.' },
       { q: 'Why two appointments?', a: 'Blood tests take a few days at the laboratory. At the second appointment all results are in, and we take time to go through them with you.' },
       { q: 'At what time are the first appointments?', a: 'You can see the free times in the booking, depending on the week also in the evening or on Saturday. We talk first, then we take the blood sample. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.' },
-      { q: 'Do I need to fast for the blood sample?', a: 'No. Most values do not require fasting. If one does, for example fasting blood sugar, we take that sample at a separate short appointment. It costs approx. €4.' },
+      { q: 'Do I need to fast for the blood sample?', a: 'No. Most values do not require fasting. If one does, for example fasting blood sugar, we take that sample at a separate short appointment. It costs ' + caEn(honorar.blutentnahme) + '.' },
       { q: 'Can I send results in advance?', a: 'Please bring existing results to the appointment. Please do not send health data by e-mail.' },
       { q: 'Can I book by phone?', a: 'Yes. Call us and we will find a suitable appointment together.' },
     ];
@@ -99,19 +100,47 @@ const crumbs = [
     <PageHero eyebrow={de ? 'Prävention' : 'Prevention'} title={title} lead={lead}>
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
       <p class="mt-6 text-[0.9375rem] text-ink-soft">
-        {de ? 'Im falschen Bereich gelandet? ' : 'In the wrong section? '}
+        {de ? 'Reiseberatung oder Impfung? ' : 'Travel advice or a vaccination? '}
         <a href={getLocalizedPath(BOOKING_PATH, lang)} class="q-link">
-          {de ? 'Termine für Reisemedizin und Impfungen finden Sie hier.' : 'Appointments for travel medicine and vaccinations are here.'}
+          {de ? 'Zu den Terminen für Reisemedizin und Impfungen' : 'Go to travel medicine and vaccination appointments'}
         </a>
       </p>
     </PageHero>
 
     <PraeventionNav current="termin" />
 
-    <section class="q-container py-12 sm:py-16">
+    <section class="q-container py-10 sm:py-14" aria-label={title}>
       {
         preventionOnlineBooking ? (
-          <BookingEmbed embedUrl={site.booking.embedUrl} title={title} bereich="praevention" />
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+            <div class="min-w-0">
+              <BookingEmbed embedUrl={site.booking.embedUrl} title={title} bereich="praevention" />
+            </div>
+            <aside class="lg:sticky lg:top-36 lg:self-start">
+              <h2 class="text-[0.9375rem] font-semibold text-petrol-900">{de ? 'Gut zu wissen' : 'Good to know'}</h2>
+              <div class="mt-3 space-y-3 text-[0.9375rem] leading-[1.65] text-ink-soft">
+                <p>
+                  {de
+                    ? 'Sie buchen den Ersttermin und erhalten sofort eine Bestätigung per E-Mail. Den Befundtermin legen wir im Ersttermin gemeinsam fest.'
+                    : 'You book the first appointment and receive a confirmation by e-mail straight away. We arrange the results appointment together during the first appointment.'}
+                </p>
+                <p>
+                  {preventionCostNote[lang]}{' '}
+                  <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">{de ? 'Beispielkosten ansehen' : 'View example fees'}</a>
+                </p>
+              </div>
+              <dl class="q-merkliste mt-6">
+                <div>
+                  <dt>{de ? 'Telefon' : 'Phone'}</dt>
+                  <dd><a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a></dd>
+                </div>
+                <div>
+                  <dt>{de ? 'E-Mail' : 'E-mail'}</dt>
+                  <dd><a href={site.contact.emailHref} class="q-link">{site.contact.email}</a></dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
         ) : (
           <div class="max-w-[42rem]">
             <h2 class="q-h2">{de ? 'Termin vereinbaren' : 'Arrange an appointment'}</h2>

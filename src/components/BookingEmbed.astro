@@ -14,6 +14,13 @@
  * postMessage({ type: 'polaris-booking-height', height }); das Skript setzt die
  * iframe-Höhe entsprechend (kein innerer Scrollbalken). Die App erlaubt die
  * Einbettung per CSP `frame-ancestors` (Website-Origin in EMBED_ORIGINS).
+ *
+ * SCHRITTWECHSEL (05.12.2026): Wählt jemand eine Terminart weit unten in der
+ * Liste, stand der nächste Schritt bisher oberhalb des Bildschirms, sichtbar
+ * blieb eine leere Fläche. Die Buchung meldet darum jeden Schrittwechsel mit
+ * postMessage({ type: 'polaris-booking-step', step }); die Website rollt dann
+ * den Anfang der Buchung unter den festen Seitenkopf. Ältere Stände der
+ * Praxissoftware senden die Nachricht nicht; dann ändert sich nichts.
  */
 import { getLangFromUrl } from '../i18n/utils';
 
@@ -34,19 +41,21 @@ const texte =
         laden: 'Loading booking …',
         fehler: 'Online booking is currently unavailable. Please call us or try again later.',
         hinweis: 'Choose your appointment type and preferred time in a few steps.',
-        knopf: 'Go to online booking →',
+        knopf: 'Go to online booking',
+        neuerTab: 'The booking opens in a new tab.',
       }
     : {
         laden: 'Buchung wird geladen …',
         fehler: 'Die Online-Buchung ist gerade nicht erreichbar. Bitte rufen Sie uns an oder versuchen Sie es später erneut.',
-        hinweis: 'Terminart wählen und Wunschtermin sichern – in wenigen Schritten.',
-        knopf: 'Zur Online-Buchung →',
+        hinweis: 'Terminart und Wunschtermin wählen, in wenigen Schritten.',
+        knopf: 'Zur Online-Buchung',
+        neuerTab: 'Die Buchung öffnet sich in einem neuen Tab.',
       };
 // Pfad zur selbst-aktualisierenden Adress-Datei (respektiert den Pages-Unterpfad).
 const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
 ---
 
-<div class="overflow-hidden rounded-[6px] border border-line bg-white/70">
+<div class="booking-embed scroll-mt-32 md:overflow-hidden md:rounded-[6px] md:border md:border-line md:bg-white/70">
   <div
     class="booking-embed-mount"
     data-json={jsonUrl}
@@ -55,7 +64,8 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     data-bereich={bereich}
     data-fehler={texte.fehler}
     data-hinweis={texte.hinweis}
-    data-knopf={texte.knopf}>
+    data-knopf={texte.knopf}
+    data-neuer-tab={texte.neuerTab}>
     <div class="booking-embed-lade" role="status">{texte.laden}</div>
   </div>
 </div>
@@ -74,6 +84,7 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     const fehlerText = mount.dataset.fehler || '';
     const hinweisText = mount.dataset.hinweis || '';
     const knopfText = mount.dataset.knopf || '';
+    const neuerTabText = mount.dataset.neuerTab || '';
 
     // Terminart aus der Seiten-URL (?art=<id>, z. B. von einer Leistungsseite)
     // an die Buchung weitergeben, damit sie dort vorausgewählt ist.
@@ -99,8 +110,18 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
       window.addEventListener('message', (event) => {
         if (origin && event.origin !== origin) return;
         const data = event.data as { type?: string; height?: number } | null;
-        if (data && data.type === 'polaris-booking-height' && typeof data.height === 'number') {
+        if (!data) return;
+        if (data.type === 'polaris-booking-height' && typeof data.height === 'number') {
           frame.style.height = Math.max(480, Math.min(4000, Math.round(data.height))) + 'px';
+        }
+        if (data.type === 'polaris-booking-step') {
+          // Neuer Schritt: den Anfang der Buchung zeigen, wenn er nicht schon gut im Bild steht.
+          const rahmen = mount!.closest('.booking-embed') || mount!;
+          const oben = rahmen.getBoundingClientRect().top;
+          if (oben < 96 || oben > window.innerHeight * 0.45) {
+            const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            rahmen.scrollIntoView({ block: 'start', behavior: ruhig ? 'auto' : 'smooth' });
+          }
         }
       });
     }
@@ -115,26 +136,24 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     function baueButton(basis: string) {
       // Kein iframe, sondern ein Button, der die Buchung direkt öffnet – für
       // kleine Bildschirme (v. a. iOS-Safari), wo die iframe-Einbettung
-      // unzuverlässig ist (leerer Rahmen). WICHTIG: inline stylen – dynamisch
-      // erzeugte Elemente bekommen kein Astro-Scope-Attribut, scoped-CSS greift
-      // hier NICHT.
+      // unzuverlässig ist (leerer Rahmen). Dynamisch erzeugte Elemente bekommen
+      // kein Astro-Scope-Attribut; darum nur globale Klassen (q-btn, Tailwind).
       const url = basis.replace(/\/+$/, '') + '/buchung' + (query ? '?' + query : '');
       const wrap = document.createElement('div');
-      wrap.style.cssText =
-        'min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:36px 24px;';
+      wrap.className = 'flex flex-col items-start gap-4';
       const text = document.createElement('p');
-      text.style.cssText = 'margin:0;max-width:34ch;color:#5a6b6a;font-size:1rem;line-height:1.5;';
+      text.className = 'text-[1.0625rem] leading-[1.6] text-ink-soft';
       text.textContent = hinweisText;
       const link = document.createElement('a');
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.style.cssText =
-        'display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:9999px;' +
-        'background:#123f3a;color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none;' +
-        'box-shadow:0 8px 22px rgba(0,0,0,0.16);';
+      link.className = 'q-btn w-full';
       link.textContent = knopfText;
-      wrap.append(text, link);
+      const klein = document.createElement('p');
+      klein.className = 'text-[0.875rem] text-ink-soft';
+      klein.textContent = neuerTabText;
+      wrap.append(text, link, klein);
       mount!.replaceChildren(wrap);
     }
 
@@ -169,7 +188,7 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     justify-content: center;
     text-align: center;
     padding: 24px;
-    color: var(--color-muted, #5a6b6a);
+    color: var(--color-ink-soft);
     font-size: 0.95rem;
   }
 </style>
