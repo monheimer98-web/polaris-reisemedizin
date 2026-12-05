@@ -5,6 +5,7 @@
  * Schemata bleiben bewusst allgemein – maßgeblich ist die individuelle Beratung.
  */
 import type { ClinicalPage } from '../types';
+import { stadtVerweise } from '../staedte';
 import { NACHWEISE_IM_ANGEBOT } from '../ausland/stand';
 
 export const reiseimpfungenService: ClinicalPage = {
@@ -150,6 +151,7 @@ export const reiseimpfungenService: ClinicalPage = {
           'Consultations are by appointment; you can book online or by phone.',
         ],
       },
+      links: stadtVerweise('reise'),
     },
   ],
   sourceIds: ['stikoImpfempfehlungen', 'dtgReiseimpfungen', 'auswaertigesAmt', 'whoYellowFeverCountries'],

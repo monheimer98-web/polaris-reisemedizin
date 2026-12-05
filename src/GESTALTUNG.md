@@ -80,7 +80,9 @@ ruhigen Systems beginnen mit `q-` und stehen in `src/styles/global.css`.
 - Eine Hauptüberschrift mit Leistung und Ort; Zwischenüberschriften als Antwort
   auf eine Frage.
 - Ortsbezug einmal als echter Absatz (Anfahrt aus Monheim, Hilden, Düsseldorfer
-  Süden); keine eigenen Seiten je Stadt.
+  Süden). Eigene Seiten je Stadt nur für die fünf Nachbarstädte der Reisemedizin
+  (`data/staedte.ts`, seit 12/2026): ehrlich „für Monheim“, nie „in Monheim“,
+  Anfahrt nur aus geprüfter Quelle, kein Text mit getauschtem Ortsnamen.
 - Häufige Fragen mit FAQ-Auszeichnung; Leistung als Hauptthema der Seite.
 - Verweise mit sprechendem Text: von der Startseite, aus Menü und Fußzeile
   und aus den passenden Ratgebern auf die Leistungsseite, und zurück.

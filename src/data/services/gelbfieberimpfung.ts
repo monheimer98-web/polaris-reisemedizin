@@ -5,6 +5,7 @@
  * Anzeigen den Gesamtpreis nennen und die Zielseite ihn zeigen muss.
  */
 import type { ClinicalPage } from '../types';
+import { stadtVerweise } from '../staedte';
 
 export const gelbfieberimpfungService: ClinicalPage = {
   meta: {
@@ -153,6 +154,7 @@ export const gelbfieberimpfungService: ClinicalPage = {
           'Consultations are by appointment; you can book online or by phone.',
         ],
       },
+      links: stadtVerweise('gelbfieber'),
     },
   ],
   sourceIds: ['stikoReise2026', 'peiGelbfieber', 'whoPositionPaper', 'rkiGelbfieber', 'dtgReiseimpfungen', 'auswaertigesAmt'],

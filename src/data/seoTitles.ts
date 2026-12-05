@@ -333,4 +333,25 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Reisemedizin für Firmen im Rheinland | Polaris Langenfeld',
     en: 'Travel Medicine for Companies in the Rhineland | Polaris',
   },
+  // Seiten für die Nachbarstädte (12/2026), Titel wie in staedte.ts.
+  '/leistungen/reiseimpfung-monheim': {
+    de: 'Reiseimpfung & Gelbfieberimpfung für Monheim | Polaris',
+    en: 'Travel & Yellow Fever Vaccination for Monheim | Polaris',
+  },
+  '/leistungen/reiseimpfung-leverkusen': {
+    de: 'Reiseimpfung & Gelbfieberimpfung für Leverkusen | Polaris',
+    en: 'Travel & Yellow Fever Vaccination for Leverkusen | Polaris',
+  },
+  '/leistungen/reiseimpfung-hilden': {
+    de: 'Reiseimpfung & Gelbfieberimpfung für Hilden | Polaris',
+    en: 'Travel & Yellow Fever Vaccination for Hilden | Polaris',
+  },
+  '/leistungen/reiseimpfung-solingen': {
+    de: 'Reiseimpfung & Gelbfieberimpfung für Solingen | Polaris',
+    en: 'Travel & Yellow Fever Vaccination for Solingen | Polaris',
+  },
+  '/leistungen/reiseimpfung-leichlingen': {
+    de: 'Reiseimpfung & Gelbfieberimpfung für Leichlingen | Polaris',
+    en: 'Travel & Yellow Fever Vaccination for Leichlingen | Polaris',
+  },
 };

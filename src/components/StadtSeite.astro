@@ -1,0 +1,208 @@
+---
+/**
+ * Seite für eine Nachbarstadt (/leistungen/reiseimpfung-<stadt>): Reiseimpfung,
+ * Reiseberatung und Gelbfieberimpfung für Menschen aus Monheim am Rhein,
+ * Leverkusen, Hilden, Solingen oder Leichlingen. Inhalt und Quellen in
+ * `src/data/staedte.ts`; DE und EN nutzen dieselbe Vorlage.
+ */
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+import { getSources } from '../data/sources';
+import { site } from '../config/site';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
+import { BUCHUNG_BERATUNG, BUCHUNG_GELBFIEBER, stadtTermine, stadtTexte, staedte } from '../data/staedte';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const stadt = staedte.find((s) => s.slug === slug);
+if (!stadt) throw new Error(`Unbekannte Stadtseite: ${slug}`);
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const L = (pfad: string) => getLocalizedPath(pfad, lang);
+const sources = getSources(['magsGelbfieberListe', 'vrrFahrplan', 'osmRouting']);
+const gelbfieberBuchen = bookingHref(L(BOOKING_PATH), BUCHUNG_GELBFIEBER, site.booking.embedUrl);
+
+const zahl = (n: number) =>
+  (de ? ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'] : ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'])[n] ?? String(n);
+const stellen = de
+  ? `${zahl(stadt.gelbfieberStellen)} zugelassene ${stadt.gelbfieberStellen === 1 ? 'Stelle' : 'Stellen'}`
+  : `${zahl(stadt.gelbfieberStellen)} authorised ${stadt.gelbfieberStellen === 1 ? 'centre' : 'centres'}`;
+const kmText = de ? stadt.auto.km : stadt.auto.km.replace(',', '.');
+const schritte = stadtTexte.ablauf[lang].map((s) => {
+  const i = s.indexOf(': ');
+  const text = s.slice(i + 2);
+  return { titel: s.slice(0, i), text: text.charAt(0).toUpperCase() + text.slice(1) };
+});
+const termine = [stadtTermine.beratung, stadtTermine.kompakt, stadtTermine.gelbfieber].filter((t) => t !== undefined);
+
+const faq = [
+  { q: de ? `Wie komme ich ohne Auto aus ${stadt.name} zu Ihnen?` : `How do I get to you from ${stadt.name} without a car?`, a: stadt.ohneAuto[lang] },
+  {
+    q: de ? 'Brauche ich eine Überweisung?' : 'Do I need a referral?',
+    a: de
+      ? 'Nein. Sie buchen den Termin direkt online oder rufen uns an. Wir rechnen privat nach der Gebührenordnung für Ärzte ab. Für private Reisen erstatten viele gesetzliche Krankenkassen Reiseimpfungen freiwillig; Umfang und Bedingungen sind je Kasse unterschiedlich.'
+      : 'No. You book the appointment directly online or call us. We bill privately according to the German medical fee schedule (GOÄ). For private trips, many statutory health insurers reimburse travel vaccinations voluntarily; scope and conditions vary between insurers.',
+  },
+  {
+    q: de ? 'Kann ich nur die Gelbfieberimpfung buchen?' : 'Can I book just the yellow fever vaccination?',
+    a: de
+      ? 'Ja. Für die Gelbfieberimpfung gibt es einen eigenen kurzen Termin mit Aufklärung, Impfung und Eintrag in den internationalen Impfausweis. Der Nachweis gilt ab dem zehnten Tag nach der Impfung.'
+      : 'Yes. There is a separate short appointment for the yellow fever vaccination with information, vaccination and entry in the international certificate. The certificate is valid from the tenth day after vaccination.',
+  },
+];
+---
+
+<ContentLayout
+  title={stadtTexte.titel(stadt)[lang]}
+  description={stadt.description[lang]}
+  eyebrow={stadtTexte.kicker(stadt)[lang]}
+  lead={stadt.lead[lang]}
+  lastReviewed={new Date('2026-12-05')}
+  sources={sources}
+  related={[
+    { label: de ? 'Reiseimpfungen' : 'Travel vaccinations', path: L('/leistungen/reiseimpfungen') },
+    { label: de ? 'Reisemedizinische Beratung' : 'Travel medicine consultation', path: L('/leistungen/reiseberatung') },
+    { label: de ? 'Gelbfieberimpfung' : 'Yellow fever vaccination', path: L('/leistungen/gelbfieberimpfung') },
+    { label: de ? 'Kontakt und Anfahrt' : 'Contact and directions', path: L('/kontakt') },
+  ]}
+  bookingType={BUCHUNG_BERATUNG}
+  secondaryBooking={{ type: BUCHUNG_GELBFIEBER, label: de ? 'Termin für die Gelbfieberimpfung' : 'Yellow fever vaccination appointment' }}
+  faq={faq}
+  kopfbild={{ ...stadt.kopfbild, alt: stadt.kopfbild.alt[lang] }}
+>
+  <div>
+    <section id="praxis" class="q-abschnitt border-t-0 !pt-0">
+      <div class="rich-text">
+        <h2>{de ? `Aus ${stadt.langName} zu uns nach Langenfeld` : `From ${stadt.langName} to us in Langenfeld`}</h2>
+        {stadt.einstieg[lang].map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+
+    <section id="auto" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? `Mit dem Auto aus ${stadt.name}` : `By car from ${stadt.name}`}</h2>
+        <p>
+          {de
+            ? `${stadt.auto.von[lang].replace(/^v/, 'V')} sind es ${kmText} Kilometer, ohne Verkehr rund ${stadt.auto.minuten} Minuten. ${stadt.auto.strecke[lang]}`
+            : `${stadt.auto.von[lang].replace(/^f/, 'F')} it is ${kmText} kilometres, about ${stadt.auto.minuten} minutes without traffic. ${stadt.auto.strecke[lang]}`}
+        </p>
+        {stadt.auto.zweiter && <p>{stadt.auto.zweiter[lang]}</p>}
+        <p>
+          {de
+            ? `Ziel für das Navi: ${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Die Praxis liegt in der 1. Etage.`
+            : `Destination for your satnav: ${site.contact.street}, ${site.contact.zip} ${site.contact.city}. The practice is on the 1st floor.`}
+          {site.anfahrt.parken[lang] && ` ${site.anfahrt.parken[lang]}`}
+        </p>
+      </div>
+    </section>
+
+    <section id="bus-und-bahn" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? `Mit Bus und Bahn aus ${stadt.name}` : `By bus and train from ${stadt.name}`}</h2>
+        {stadt.oepnv[lang].map((p) => <p>{p}</p>)}
+        <p>
+          {de
+            ? 'Die Linien und Fahrzeiten stammen aus der Fahrplanauskunft des VRR. Vor der Fahrt lohnt ein Blick auf die aktuelle Verbindung.'
+            : 'Lines and journey times are taken from the VRR journey planner. It is worth checking the current connection before you travel.'}
+        </p>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={L('/kontakt')}>{de ? 'Anfahrt und Haltestellen in der Nähe' : 'Directions and nearby stops'}</a>
+      </p>
+    </section>
+
+    <section id="gelbfieber" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? `Gelbfieberimpfung für ${stadt.name}` : `Yellow fever vaccination for ${stadt.name}`}</h2>
+        <p>
+          {de
+            ? `Die Gelbfieberimpfung und den Eintrag in den internationalen Impfausweis dürfen nur staatlich zugelassene Gelbfieberimpfstellen vornehmen. Die amtliche Liste des Landes Nordrhein-Westfalen (Stand September 2026) nennt für ${stadt.langName} ${stellen}.`
+            : `Only state-authorised yellow fever vaccination centres may give the yellow fever vaccination and enter it in the international certificate. The official list of the state of North Rhine-Westphalia (as of September 2026) names ${stellen} in ${stadt.langName}.`}
+        </p>
+        <p>
+          {de
+            ? 'Auch wir sind staatlich zugelassene Gelbfieberimpfstelle und haben den Impfstoff vorrätig. Aufklärung, Impfung und Eintrag in den internationalen Impfausweis erledigen wir in einem kurzen eigenen Termin. Der Nachweis gilt ab dem zehnten Tag nach der Impfung; planen Sie den Termin deshalb rechtzeitig vor der Abreise.'
+            : 'We are also a state-authorised yellow fever vaccination centre and keep the vaccine in stock. Information, vaccination and the entry in the international certificate are done in one short appointment. The certificate is valid from the tenth day after vaccination, so plan the appointment in good time before departure.'}
+        </p>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={gelbfieberBuchen}>{de ? 'Termin für die Gelbfieberimpfung' : 'Yellow fever vaccination appointment'}</a>
+        <a class="q-link" href={L('/leistungen/gelbfieberimpfung')}>{de ? 'Mehr zur Gelbfieberimpfung' : 'More about yellow fever vaccination'}</a>
+      </p>
+    </section>
+
+    <section id="warum" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? `Wann sich der Weg aus ${stadt.name} lohnt` : `When the trip from ${stadt.name} is worthwhile`}</h2>
+        <p>{stadt.lohnt[lang]}</p>
+        <ul>
+          {stadtTexte.lohntPunkte[lang].map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="ablauf" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? 'So läuft der Termin ab' : 'How the appointment works'}</h2>
+      </div>
+      <ol class="q-schritte mt-7">
+        {
+          schritte.map((s) => (
+            <li>
+              <p class="q-h3">{s.titel}</p>
+              <p class="mt-2 text-[1.0625rem] leading-[1.75] text-ink-soft">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="mehr" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? 'Auch für Blutwerte, Gesundheitscheck und Haare' : 'Also for blood tests, health check-ups and hair'}</h2>
+        <p>{stadtTexte.auch[lang]}</p>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        {stadtTexte.auchLinks.map((l) => <a class="q-link" href={L(l.path)}>{l.label[lang]}</a>)}
+      </p>
+    </section>
+
+    <section id="kosten" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? 'Termine und Kosten' : 'Appointments and costs'}</h2>
+        <ul>
+          {
+            termine.map((t) => (
+              <li>
+                <strong>{t.name[lang]}</strong>: {t.duration[lang]}{t.price && `, ${t.price[lang]}`}
+              </li>
+            ))
+          }
+        </ul>
+        {stadtTermine.beratung && <p>{stadtTermine.beratung.description[lang]}</p>}
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={L('/kosten')}>{de ? 'Alle Kosten im Überblick' : 'All costs at a glance'}</a>
+      </p>
+    </section>
+
+    <section id="fragen" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>{de ? 'Häufige Fragen' : 'Frequently asked questions'}</h2>
+      </div>
+      <div class="q-fragen mt-6 !max-w-none">
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</ContentLayout>

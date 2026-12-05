@@ -32,6 +32,7 @@ import { auslandKernQuellen } from './ausland/quellen-kern';
 import { auslandFachQuellen } from './ausland/quellen-fach';
 import { auslandPilgerQuellen } from './ausland/quellen-pilger';
 import { hpvGuertelroseQuellen } from './quellen-hpv-guertelrose';
+import { stadtQuellen } from './staedte-quellen';
 
 export interface Source {
   /** Herausgeber/Institution, z. B. „WHO", „Robert Koch-Institut (RKI)". */
@@ -53,6 +54,8 @@ export interface Source {
 export const sources = {
   // Prävention & Lebensstil (10/2026) – Quellen in praevention/quellen.ts gepflegt.
   ...praeventionQuellen,
+  // Seiten für die Nachbarstädte (12/2026) – Quellen in staedte-quellen.ts.
+  ...stadtQuellen,
   rkiGelbfieber: {
     publisher: 'Robert Koch-Institut (RKI)',
     title: {
