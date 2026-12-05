@@ -25,6 +25,7 @@
 import type { ClinicalPage, Localized } from '../types';
 import { zweiTermine, zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 import { biotinHinweis, erstattung, kostenVorab } from '../praevention/angebote/zwei-termine';
+import { bluttestVerweis } from '../labor/schalter';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const blutAbnehmenSummary: Localized = {
@@ -180,6 +181,7 @@ export const blutAbnehmenGuide: ClinicalPage = {
   lastReviewed: new Date('2026-12-04'),
   related: [
     { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+    ...bluttestVerweis,
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
     { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },

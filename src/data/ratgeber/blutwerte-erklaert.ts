@@ -8,6 +8,7 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { bluttestVerweis } from '../labor/schalter';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const blutwerteSummary: Localized = {
@@ -372,6 +373,7 @@ export const blutwerteGuide: ClinicalPage = {
   lastReviewed: new Date('2026-11-20'),
   related: [
     { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+    ...bluttestVerweis,
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },

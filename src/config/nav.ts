@@ -7,6 +7,7 @@
  * `labelKey` verweist auf einen Schlüssel im i18n-Wörterbuch (src/i18n/ui.ts).
  */
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
+import { laborprofileSichtbar } from '../data/labor/schalter';
 
 export interface NavItem {
   labelKey: string;
@@ -230,6 +231,7 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
       children: [
         { labelKey: 'nav.pvBloodDraw', path: '/ratgeber/blut-abnehmen-lassen' },
         { labelKey: 'nav.pvBloodValues', path: '/ratgeber/blutwerte-erklaert' },
+        ...(laborprofileSichtbar ? [{ labelKey: 'nav.pvBloodTopics', path: '/bluttest' }] : []),
         { labelKey: 'nav.pvBloodCount', path: '/ratgeber/grosses-blutbild-kosten' },
         { labelKey: 'nav.pvVitaminD', path: '/ratgeber/vitamin-d-test-beim-arzt' },
         { labelKey: 'nav.pvLpa', path: '/ratgeber/lipoprotein-a' },

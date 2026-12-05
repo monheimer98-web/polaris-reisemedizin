@@ -1,120 +1,454 @@
 /**
- * Laborprofile („Bluttest & Labor“): Seitenstruktur, noch OHNE Werte und Preise.
+ * „Bluttest & Labor“: welche Blutwerte bei welchem Thema sinnvoll sein können.
+ * Reine Informationsseiten, keine eigene Buchung.
  *
- * Nicki, 04.12.2026 (über die Leitsitzung): Laborprofile, die man online ansehen
- * und auswählen kann, um dann direkt eine Blutabnahme zu buchen (Montag bis
- * Freitag 8 bis 9 Uhr), dazu der Weg „erst besprechen, was sinnvoll ist“.
- * Leitgedanke: Wir stellen Leistungen individuell zusammen – man lässt sich
- * beraten, welches Profil passt, oder wählt selbst.
+ * Nicki, 05.12.2026 (Preiskonzept, `14-auftrag-laborprofile-stufe1.md`, Fassung 3):
+ * „wir machen nicht, dass man die Werte selbst zusammenstellt“. Die Werte wählen
+ * Ärztin und Patientin oder Patient im Laborwerte-Check gemeinsam aus, in der
+ * Praxissoftware über die Pakete der Karte „Labor und Untersuchungen“. Online
+ * buchen oder zusammenstellen kann man nichts. Die Website informiert nur, der
+ * Knopf führt zum Laborwerte-Check (`beratungTerminart`). Laborkosten stehen hier
+ * ohne Betrag je Thema: „zzgl. Laborkosten je nach Auswahl, Betrag vorab auf
+ * Anfrage“ (`zzglLaborDe` in `praevention/preise.ts`).
  *
- * Arbeitsteilung:
- * - Welche Profile es gibt, welche Werte dazugehören und was sie kosten,
- *   kommt aus dem Preiskonzept. Bis dahin sind `werte` leer und `kosten`
- *   nicht gesetzt; die Profile unten sind Vorschläge aus dem Suchbefund.
- * - Die Buchung (Profilwahl, eigene Blutabnahme-Zeiten) baut die Leitsitzung
- *   in der Praxissoftware; hier steht nur `blutabnahmeTerminart`.
- * - Diese Datei liefert die Struktur: Übersicht `/bluttest/` und je Profil
- *   eine Seite `/bluttest/<slug>/`. Ein neues Profil ist ein weiterer Eintrag
- *   in `laborProfile`, mehr nicht.
+ * Werte und „Wofür“-Sätze stammen aus `02-medizin-labor-menues.md` Teil 6 und den
+ * Themen-Paketen aus Auftrag 14 (P1). „Je nach Frage dazu“ nennt nur Werte, die
+ * es in der Praxissoftware als Baustein gibt. Nicki liest die Texte vor dem
+ * Livegang einmal.
  *
  * Die Seiten werden erst gebaut, wenn `PUBLIC_LABORPROFILE=an` gesetzt ist
  * (Vorschau: `PUBLIC_LABORPROFILE=an npm run build`). Ohne den Schalter
- * entsteht keine Seite, kein Link und kein Sitemap-Eintrag. Solange einem
- * Profil Werte fehlen, tragen die Seiten zusätzlich „noindex“.
+ * entsteht keine Seite, kein Link und kein Sitemap-Eintrag.
  *
  * Suchbefund 04.12.2026 (Google-Vorschläge): Gesucht wird „bluttest“ (mit
  * Düsseldorf, Kosten, Vitamine), „blutuntersuchung“ (Düsseldorf, Kosten,
  * Vitamine, Schilddrüse), „blutwerte testen lassen“ (Labor, Kosten),
  * „blutcheck“ (Kosten, Vitamine, wie oft), „bluttest selbstzahler“ und „labor
- * selbstzahler“ (mit Städten). „Laborprofil“ und „Laborkontrolle“ sind
- * Fachwörter: „laborkontrolle“ ergänzt Google nur mit Medikamenten. Deshalb
- * heißt der Bereich „Bluttest & Labor“ und nicht „Laborprofile“.
+ * selbstzahler“ (mit Städten), „leberwerte testen lassen kosten“. „Laborprofil“
+ * ist ein Fachwort, deshalb heißt der Bereich „Bluttest & Labor“ und die
+ * Einträge heißen öffentlich „Themen“, nicht „Profile“ oder „Pakete“.
  */
 import type { Localized } from '../types';
 import { site } from '../../config/site';
 import { bookingHref } from '../../config/nav';
 import { preventionOffers } from '../praevention';
+import { caDe, caEn, zweiTermineWeg, zzglLaborDe, zzglLaborEn } from '../praevention/preise';
 
 export const LABOR_PFAD = '/bluttest';
 
 /** Name des Bereichs in Navigation, Brotkrumen und Überschriften. */
 export const laborBereich: Localized = { de: 'Bluttest & Labor', en: 'Blood tests & lab' };
 
-/** Schalter: Seiten erst bauen, wenn das Preiskonzept Werte und Preise geliefert hat. */
-export const laborprofileSichtbar = import.meta.env.PUBLIC_LABORPROFILE === 'an';
+/** Schalter: Seiten erst bauen, wenn die Leitsitzung freischaltet (steht in `schalter.ts`). */
+export { laborprofileSichtbar } from './schalter';
+
+/** Das Angebot, über das man zu den Blutwerten kommt: der Laborwerte-Check. */
+export const beratungAngebot = preventionOffers.find((o) => o.slug === 'laborwerte-check');
+
+/** Terminart des Knopfs: der Ersttermin des Laborwerte-Checks. */
+export const beratungTerminart = beratungAngebot?.bookingType;
 
 /**
- * Terminart der Praxissoftware für die Blutabnahme zu einem gewählten Profil
- * (Montag bis Freitag 8 bis 9 Uhr, je 10 Minuten). Legt die Leitsitzung an;
- * solange leer, zeigen die Seiten nur den Weg „Erst beraten lassen“.
+ * Kosten wie auf der Seite des Laborwerte-Checks: Honorar beider Termine „ca.“, abgerundet, Labor ohne Betrag
+ * je Thema (Auftrag 14: „ohne Laborbeträge je Thema“).
  */
-export const blutabnahmeTerminart: string | undefined = undefined;
-
-/** Terminart für „erst besprechen, was sinnvoll ist“: der Ersttermin des Laborwerte-Checks. */
-export const beratungTerminart = preventionOffers.find((o) => o.slug === 'laborwerte-check')?.bookingType;
+export const laborKosten: Localized = {
+  de: `Laborwerte-Check: ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+  en: `Blood test check: medical fee for both appointments ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}. You receive the expected costs in writing beforehand.`,
+};
 
 /**
- * Abschnitt der GOÄ, zu dem ein Laborwert gehört. Nicki, 04.12.2026: „Preise müssen
- * unternehmerisch Sinn machen und so zusammengestellt sein, dass wir auch verdienen“ –
- * verdient wird nur an Werten aus M II (Basislabor über die Laborgemeinschaft, steht auf
- * der Praxisrechnung), nicht an M III (Speziallabor, das Labor rechnet selbst ab).
- * Deshalb trägt jeder Wert seinen Abschnitt; `anteilEigenlabor` zeigt je Profil, wie viel
- * davon bei der Praxis bleibt. Laborgebühren selbst sind fest und lassen sich nicht
- * aufschlagen; der zweite Ertrag ist das ärztliche Honorar.
+ * Abschnitt der GOÄ, zu dem ein Laborwert gehört (nur intern, wird nicht angezeigt).
+ * Nicki, 04.12.2026: verdient wird nur an M I und M II (Basislabor, steht auf der
+ * Praxisrechnung), nicht an M III (Speziallabor, das Labor rechnet selbst ab).
+ * Themen mit viel Basislabor (Basis-Check, Stoffwechsel, Leber) bringen der Praxis
+ * mehr als Themen aus reinem M III (Vitamin D, Schilddrüse).
  */
 export type LaborAbschnitt = 'M I' | 'M II' | 'M III';
 
 export interface LaborWert {
   name: Localized;
-  /** GOÄ-Abschnitt: 'M I' (z. B. BSG, Urin) und 'M II' = eigene Praxisrechnung, 'M III' = Fremdlabor. */
+  /** GOÄ-Abschnitt, nur intern. */
   abschnitt: LaborAbschnitt;
   /** Ein Satz: was der Wert zeigt. */
   wofuer: Localized;
-  /** Laborkosten des Werts als interner Richtwert (`praevention/preise.ts`, `laborwert`); öffentlich nicht angezeigt. */
-  kosten?: number;
-  /** Braucht dieser Wert Nüchternheit? */
+  /** Braucht dieser Wert Nüchternheit (auch „empfohlen“)? */
   nuechtern?: boolean;
   /** Ratgeberseite zu diesem Wert, z. B. `/ratgeber/vitamin-d-test-beim-arzt`. */
   ratgeber?: string;
+}
+
+/** Ein Wert, der je nach Frage dazukommen kann. */
+export interface LaborZusatz {
+  name: Localized;
+  /** Wann der Wert sinnvoll ist. */
+  wann: Localized;
 }
 
 export interface LaborProfil {
   /** Pfadsegment unter /bluttest/ (Deutsch und Englisch gleich). */
   slug: string;
   name: Localized;
+  /** Seitentitel für Suchmaschinen (ohne Markenname, der kommt im SEO-Baustein dazu). */
+  titel: Localized;
   /** Ein Satz Nutzen für die Karte der Übersicht. */
   kurz: Localized;
-  /** Für wen das Profil gedacht ist. */
+  /** Für wen das Thema gedacht ist. */
   fuerWen: Localized;
-  /** Werte des Profils – kommen aus dem Preiskonzept. */
+  /** Werte, die bei diesem Thema sinnvoll sein können. */
   werte: LaborWert[];
-  /** Richtwerte aus `praevention/preise.ts`: ärztliches Honorar und Labor getrennt. */
-  /** Öffentlich nur das Honorar; `labor` bleibt intern (Nicki 04.12.2026: „zzgl. Laborkosten“ ohne Betrag). */
-  kosten?: { honorar: number; labor?: number };
+  /** Nüchtern oder nicht, mit Vorbereitung. */
+  nuechtern: Localized;
+  /** Was Sie danach wissen. */
+  danach: Localized;
+  /** Werte, die je nach Frage dazukommen können. */
+  zusatz: LaborZusatz[];
+  /** Ein zusätzlicher Satz, z. B. wann ein anderes Angebot der bessere erste Schritt ist. */
+  hinweis?: Localized;
+  /** Slug eines Präventionsangebots, das zum Thema passt (mit Untersuchung oder Plan). */
+  angebot?: string;
   /** Passende Ratgeberseiten. */
   ratgeber: { label: Localized; path: string }[];
-  /** Suchbefund, auf den sich das Profil stützt (nur intern, wird nicht angezeigt). */
+  /** Suchbefund, auf den sich das Thema stützt (nur intern, wird nicht angezeigt). */
   suche: string[];
 }
 
-/**
- * Vorschläge für Profile, abgeleitet aus dem, was gesucht wird. Reihenfolge =
- * Reihenfolge der Übersicht. Weitere Kandidaten aus dem Suchbefund, über die das
- * Preiskonzept entscheidet: getrennte Profile für Frauen und Männer („blutbild
- * frauen hormone“, „großes blutbild männer“), Hormone („hormone testen lassen
- * kosten“, sehr häufig), Sport („blutwerte sportler“), Leber („leberwerte testen
- * lassen kosten“).
- */
+/* ------------------------------------------------------------------ */
+/* Die einzelnen Werte, einmal beschrieben und in den Themen verwendet */
+/* ------------------------------------------------------------------ */
+
+const kleinesBlutbild: LaborWert = {
+  name: { de: 'Kleines Blutbild', en: 'Small blood count' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigt, ob rote und weiße Blutkörperchen, Blutplättchen und roter Blutfarbstoff im Normbereich liegen, zum Beispiel bei Blutarmut.',
+    en: 'Shows whether red and white blood cells, platelets and haemoglobin are within the normal range, for example in anaemia.',
+  },
+};
+
+const grossesBlutbild: LaborWert = {
+  name: { de: 'Großes Blutbild', en: 'Full blood count' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Das kleine Blutbild und dazu die Unterscheidung der weißen Blutkörperchen.',
+    en: 'The small blood count plus the differentiation of the white blood cells.',
+  },
+  ratgeber: '/ratgeber/grosses-blutbild-kosten',
+};
+
+const blutfette: LaborWert = {
+  name: { de: 'Blutfette: Gesamtcholesterin, HDL, LDL und Triglyzeride', en: 'Blood lipids: total cholesterol, HDL, LDL and triglycerides' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Grundlage für die Einschätzung des Risikos für Herz und Gefäße.',
+    en: 'The basis for assessing the risk to the heart and blood vessels.',
+  },
+  ratgeber: '/ratgeber/cholesterin-blutfette',
+};
+
+const gesamtcholesterin: LaborWert = {
+  name: { de: 'Gesamtcholesterin', en: 'Total cholesterol' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Gesamtmenge des Cholesterins; Grundlage für die Einschätzung des Risikos für Herz und Gefäße.',
+    en: 'The total amount of cholesterol; the basis for assessing the risk to the heart and blood vessels.',
+  },
+};
+
+const hdl: LaborWert = {
+  name: { de: 'HDL-Cholesterin', en: 'HDL cholesterol' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Der Anteil des Cholesterins, der aus den Gefäßen abtransportiert wird.',
+    en: 'The share of cholesterol that is carried away from the vessels.',
+  },
+};
+
+const ldl: LaborWert = {
+  name: { de: 'LDL-Cholesterin', en: 'LDL cholesterol' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Der Anteil, der sich am ehesten in den Gefäßwänden ablagert; nach ihm richten sich die meisten Empfehlungen.',
+    en: 'The share most likely to build up in the vessel walls; most recommendations are based on it.',
+  },
+  ratgeber: '/ratgeber/cholesterin-blutfette',
+};
+
+const triglyzeride: LaborWert = {
+  name: { de: 'Triglyzeride', en: 'Triglycerides' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Blutfette, die deutlich auf Zucker, Alkohol und Bewegung reagieren.',
+    en: 'Blood fats that respond clearly to sugar, alcohol and exercise.',
+  },
+};
+
+const blutzucker: LaborWert = {
+  name: { de: 'Blutzucker nüchtern', en: 'Fasting blood sugar' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Momentaufnahme des Blutzuckers; nüchtern zeigt er, wie gut der Körper den Zucker über Nacht regelt.',
+    en: 'A snapshot of blood sugar; when fasting it shows how well the body regulates sugar overnight.',
+  },
+  nuechtern: true,
+};
+
+const hba1c: LaborWert = {
+  name: { de: 'Langzeitzucker (HbA1c)', en: 'Long-term blood sugar (HbA1c)' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigt den durchschnittlichen Blutzucker der letzten zwei bis drei Monate.',
+    en: 'Shows the average blood sugar over the last two to three months.',
+  },
+  ratgeber: '/ratgeber/langzeitzucker-hba1c',
+};
+
+const kreatinin: LaborWert = {
+  name: { de: 'Kreatinin mit Nierenfilterleistung', en: 'Creatinine with kidney filtration rate' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Daraus wird berechnet, wie gut die Nieren filtern.',
+    en: 'Used to calculate how well the kidneys filter.',
+  },
+};
+
+const harnsaeure: LaborWert = {
+  name: { de: 'Harnsäure', en: 'Uric acid' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Wichtig bei Gicht oder Nierensteinen; häufig erhöht bei Übergewicht.',
+    en: 'Important in gout or kidney stones; often raised with excess weight.',
+  },
+};
+
+const leberwerte: LaborWert = {
+  name: { de: 'Leberwerte GOT, GPT und Gamma-GT', en: 'Liver values AST, ALT and gamma-GT' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigen, ob die Leber belastet ist, zum Beispiel durch Fett, Alkohol oder Medikamente.',
+    en: 'Show whether the liver is under strain, for example from fat, alcohol or medication.',
+  },
+};
+
+const got: LaborWert = {
+  name: { de: 'Leberwert GOT', en: 'Liver value AST (GOT)' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Leberwert, der auch aus Muskeln stammt; zusammen mit GPT aussagekräftig.',
+    en: 'A liver value that also comes from muscle; meaningful together with ALT.',
+  },
+};
+
+const gpt: LaborWert = {
+  name: { de: 'Leberwert GPT', en: 'Liver value ALT (GPT)' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Der Leberwert, der am genauesten zeigt, ob Leberzellen belastet sind.',
+    en: 'The liver value that shows most precisely whether liver cells are under strain.',
+  },
+};
+
+const ggt: LaborWert = {
+  name: { de: 'Leberwert Gamma-GT', en: 'Liver value gamma-GT' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Reagiert empfindlich auf Alkohol, Medikamente und Fett in der Leber.',
+    en: 'Reacts sensitively to alcohol, medication and fat in the liver.',
+  },
+};
+
+const gotGpt: LaborWert = {
+  name: { de: 'Leberwerte GOT und GPT', en: 'Liver values AST and ALT' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigen, ob die Leber belastet ist; zusammen mit den Blutplättchen ergibt sich ein Hinweis auf eine Fettleber mit Vernarbung (FIB-4-Wert).',
+    en: 'Show whether the liver is under strain; together with the platelets they give an indication of fatty liver with scarring (FIB-4 score).',
+  },
+};
+
+const gptGgt: LaborWert = {
+  name: { de: 'Leberwerte GPT und Gamma-GT', en: 'Liver values ALT and gamma-GT' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigen, ob die Leber belastet ist, zum Beispiel durch Fett oder Alkohol.',
+    en: 'Show whether the liver is under strain, for example from fat or alcohol.',
+  },
+};
+
+const ap: LaborWert = {
+  name: { de: 'Alkalische Phosphatase', en: 'Alkaline phosphatase' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Hinweis auf Gallenwege und Knochenstoffwechsel.',
+    en: 'An indicator for the bile ducts and bone metabolism.',
+  },
+};
+
+const bilirubin: LaborWert = {
+  name: { de: 'Bilirubin', en: 'Bilirubin' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Abbauprodukt des roten Blutfarbstoffs; zeigt, wie Leber und Galle es ausscheiden.',
+    en: 'A breakdown product of haemoglobin; shows how the liver and bile excrete it.',
+  },
+};
+
+const tsh: LaborWert = {
+  name: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Der Leitwert, um zu prüfen, ob die Schilddrüse den Körper ausreichend versorgt.',
+    en: 'The key value to check whether the thyroid supplies the body adequately.',
+  },
+  ratgeber: '/ratgeber/schilddruesenwert-tsh',
+};
+
+const ft4: LaborWert = {
+  name: { de: 'Schilddrüsenhormon fT4', en: 'Thyroid hormone fT4' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Zeigt, wie viel Schilddrüsenhormon tatsächlich im Blut ist.',
+    en: 'Shows how much thyroid hormone is actually in the blood.',
+  },
+};
+
+const ferritin: LaborWert = {
+  name: { de: 'Ferritin (Eisenspeicher)', en: 'Ferritin (iron stores)' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Zeigt, wie gut die Eisenspeicher gefüllt sind.',
+    en: 'Shows how well the iron stores are filled.',
+  },
+  ratgeber: '/ratgeber/ferritin-eisenmangel',
+};
+
+const crp: LaborWert = {
+  name: { de: 'Entzündungswert CRP', en: 'Inflammation marker CRP' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Steigt bei Entzündungen im Körper.',
+    en: 'Rises with inflammation in the body.',
+  },
+};
+
+const lpa: LaborWert = {
+  name: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Vererbter Risikowert für Herz und Gefäße, der sich im Leben kaum ändert; einmal messen genügt.',
+    en: 'An inherited risk value for the heart and vessels that hardly changes over a lifetime; measuring it once is enough.',
+  },
+  ratgeber: '/ratgeber/lipoprotein-a',
+};
+
+const vitaminD: LaborWert = {
+  name: { de: 'Vitamin D', en: 'Vitamin D' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Zeigt die Versorgung mit Vitamin D, das Knochen und Muskeln brauchen.',
+    en: 'Shows the supply of vitamin D, which bones and muscles need.',
+  },
+  ratgeber: '/ratgeber/vitamin-d-test-beim-arzt',
+};
+
+const b12: LaborWert = {
+  name: { de: 'Vitamin B12 und Folsäure', en: 'Vitamin B12 and folic acid' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Vitamin B12 und Folsäure braucht der Körper für Blutbildung und Nerven.',
+    en: 'The body needs vitamin B12 and folic acid for blood formation and the nerves.',
+  },
+};
+
+const eisenTransferrin: LaborWert = {
+  name: { de: 'Eisen und Transferrin', en: 'Iron and transferrin' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Zeigen zusammen mit dem Ferritin, wie viel Eisen gerade verfügbar ist (Transferrinsättigung).',
+    en: 'Together with ferritin they show how much iron is currently available (transferrin saturation).',
+  },
+  nuechtern: true,
+};
+
+const natriumKalium: LaborWert = {
+  name: { de: 'Natrium und Kalium', en: 'Sodium and potassium' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Blutsalze; zeigen den Wasser- und Salzhaushalt und sind wichtig für Herz und Muskeln.',
+    en: 'Blood salts; they show the water and salt balance and are important for the heart and muscles.',
+  },
+};
+
+const calcium: LaborWert = {
+  name: { de: 'Calcium', en: 'Calcium' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Wichtig für Knochen, Muskeln und Nerven.',
+    en: 'Important for bones, muscles and nerves.',
+  },
+};
+
+const magnesium: LaborWert = {
+  name: { de: 'Magnesium', en: 'Magnesium' },
+  abschnitt: 'M II',
+  wofuer: {
+    de: 'Wichtig für Muskeln und Nerven; ein niedriger Wert ist aussagekräftig.',
+    en: 'Important for muscles and nerves; a low value is meaningful.',
+  },
+};
+
+const zink: LaborWert = {
+  name: { de: 'Zink', en: 'Zinc' },
+  abschnitt: 'M III',
+  wofuer: {
+    de: 'Spurenelement, das Haut, Haare und Abwehr brauchen; der Wert schwankt mit Tageszeit und Mahlzeiten.',
+    en: 'A trace element needed by the skin, hair and immune system; the value varies with the time of day and meals.',
+  },
+  nuechtern: true,
+};
+
+/** Wiederkehrende Sätze zur Vorbereitung. */
+const nuechternJa: Localized = {
+  de: 'Bitte kommen Sie dafür nüchtern: mindestens acht Stunden ohne Essen. Wasser dürfen Sie trinken; Getränke mit Zucker oder Milch zählen wie Essen. Für die Blutabnahme vereinbaren wir einen eigenen kurzen Termin am Morgen.',
+  en: 'Please come fasting for this: at least eight hours without food. You may drink water; drinks with sugar or milk count as food. We arrange a separate short appointment in the morning for the blood draw.',
+};
+
+/** Biotin-Hinweis im Wortlaut des Ratgebers „Blutabnahme nüchtern“. */
+export const biotinVorher: Localized = {
+  de: 'Bitte nennen Sie uns Ihre Nahrungsergänzung. Präparate mit Biotin, wie sie in vielen Mitteln für Haare und Nägel stecken, können einige Messungen stören, zum Beispiel Schilddrüsenwerte. Lassen Sie Biotin drei Tage vor der Blutabnahme weg.',
+  en: 'Please tell us about your supplements. Products containing biotin, found in many hair and nail products, can interfere with some tests, for example thyroid values. Leave out biotin for three days before the blood draw.',
+};
+
+/* ------------------------------------------------------------------ */
+/* Die Themen. Reihenfolge = Reihenfolge der Übersicht.               */
+/* ------------------------------------------------------------------ */
+
 export const laborProfile: LaborProfil[] = [
   {
     slug: 'basis',
     name: { de: 'Basis-Check Blut', en: 'Basic blood check' },
-    kurz: { de: 'Der schnelle Überblick über Ihre wichtigsten Blutwerte.', en: 'A quick overview of your most important blood values.' },
+    titel: { de: 'Basis-Check Blut: Bluttest in Langenfeld', en: 'Basic blood check: blood test in Langenfeld' },
+    kurz: { de: 'Der Überblick über zentrale Blutwerte in einem Schritt.', en: 'An overview of key blood values in one step.' },
     fuerWen: {
-      de: 'Für alle, die wissen möchten, wo sie stehen, zum Beispiel vor einem neuen Lebensabschnitt oder weil der letzte Bluttest lange her ist.',
-      en: 'For anyone who wants to know where they stand, for example before a new phase of life or because the last blood test was a long time ago.',
+      de: 'Für Erwachsene, die zentrale Organ- und Stoffwechselwerte in einem Schritt sehen möchten, zum Beispiel weil der letzte Bluttest lange her ist.',
+      en: 'For adults who want to see key organ and metabolic values in one step, for example because their last blood test was a long time ago.',
     },
-    werte: [],
+    werte: [grossesBlutbild, blutfette, blutzucker, hba1c, kreatinin, harnsaeure, leberwerte],
+    nuechtern: {
+      de: `${nuechternJa.de} Grund ist der Nüchternzucker. Die Blutfette brauchen meist keine Nüchternheit; sind die Triglyzeride sehr hoch, wiederholen wir die Messung nüchtern.`,
+      en: `${nuechternJa.en} The reason is fasting blood sugar. Blood lipids usually do not need fasting; if the triglycerides are very high, we repeat the measurement while fasting.`,
+    },
+    danach: {
+      de: 'Ob Blutbild, Blutfette, Blutzucker, Nieren- und Leberwerte im Normbereich liegen.',
+      en: 'Whether your blood count, blood lipids, blood sugar, kidney and liver values are within the normal range.',
+    },
+    zusatz: [
+      { name: tsh.name, wann: { de: 'wenn Sie auch die Schilddrüse sehen möchten', en: 'if you would also like to check your thyroid' } },
+      { name: ferritin.name, wann: { de: 'bei Müdigkeit, Haarausfall oder starker Regelblutung', en: 'with tiredness, hair loss or heavy periods' } },
+      { name: lpa.name, wann: { de: 'einmal im Leben, besonders bei Herzinfarkt oder Schlaganfall in der Familie', en: 'once in a lifetime, especially with heart attacks or strokes in the family' } },
+      { name: vitaminD.name, wann: { de: 'auf Wunsch, zum Beispiel am Ende des Winters', en: 'on request, for example at the end of winter' } },
+    ],
+    angebot: 'gesundheitscheck',
     ratgeber: [
       { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' },
@@ -122,75 +456,244 @@ export const laborProfile: LaborProfil[] = [
     suche: ['großes blutbild kosten', 'blutbild machen lassen', 'blutcheck kosten', 'bluttest kosten'],
   },
   {
-    slug: 'vitamine-mineralstoffe',
-    name: { de: 'Vitamine, Eisen und Mineralstoffe', en: 'Vitamins, iron and minerals' },
-    kurz: { de: 'Vitamin D, Vitamin B12, Eisenspeicher und Mineralstoffe auf einen Blick.', en: 'Vitamin D, vitamin B12, iron stores and minerals at a glance.' },
-    fuerWen: {
-      de: 'Für alle, die ihre Versorgung kennen möchten, zum Beispiel im Winter, bei besonderer Ernährung oder vor der Einnahme von Präparaten.',
-      en: 'For anyone who wants to know how well supplied they are, for example in winter, with a special diet or before taking supplements.',
-    },
-    werte: [],
-    ratgeber: [
-      { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
-      { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
-    ],
-    suche: ['vitamin d testen lassen kosten', 'bluttest vitamine', 'blutwerte vitamine und mineralstoffe kosten', 'eisenmangel testen lassen'],
-  },
-  {
-    slug: 'schilddruese',
-    name: { de: 'Schilddrüse', en: 'Thyroid' },
-    kurz: { de: 'Der Schilddrüsenwert, wenn Sie Klarheit möchten.', en: 'The thyroid value, when you want clarity.' },
-    fuerWen: {
-      de: 'Für alle, die ihren Schilddrüsenwert kennen möchten, zum Beispiel bei anhaltender Müdigkeit, Haarausfall oder Kinderwunsch.',
-      en: 'For anyone who wants to know their thyroid value, for example with persistent tiredness, hair loss or when trying to conceive.',
-    },
-    werte: [],
-    ratgeber: [{ label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' }],
-    suche: ['schilddrüse testen lassen kosten', 'blutuntersuchung schilddrüse'],
-  },
-  {
     slug: 'herz-blutfette',
     name: { de: 'Herz und Blutfette', en: 'Heart and blood lipids' },
-    kurz: { de: 'Cholesterin, Blutzucker und einmal im Leben Lipoprotein(a).', en: 'Cholesterol, blood sugar and, once in a lifetime, lipoprotein(a).' },
+    titel: { de: 'Cholesterin und Lp(a) testen lassen in Langenfeld', en: 'Cholesterol and Lp(a) blood test in Langenfeld' },
+    kurz: { de: 'Cholesterin, Langzeitzucker und einmal im Leben Lipoprotein(a).', en: 'Cholesterol, long-term blood sugar and, once in a lifetime, lipoprotein(a).' },
     fuerWen: {
-      de: 'Für alle, die ihr Risiko für Herz und Gefäße kennen möchten, besonders bei Herzinfarkt oder Schlaganfall in der Familie.',
-      en: 'For anyone who wants to know their cardiovascular risk, especially with heart attacks or strokes in the family.',
+      de: 'Ab etwa 35 Jahren, früher bei Herzinfarkt oder Schlaganfall in der Familie, bei Rauchen, Bluthochdruck oder Übergewicht.',
+      en: 'From about 35, earlier with heart attacks or strokes in the family, if you smoke, have high blood pressure or excess weight.',
     },
-    werte: [],
+    werte: [gesamtcholesterin, hdl, ldl, triglyzeride, hba1c, kreatinin, lpa],
+    nuechtern: {
+      de: 'Nicht nötig. Sind die Triglyzeride sehr hoch, wiederholen wir die Messung nüchtern.',
+      en: 'Not necessary. If the triglycerides are very high, we repeat the measurement while fasting.',
+    },
+    danach: {
+      de: 'Ihre Blutfette, Ihren Langzeitzucker, Ihre Nierenfunktion und den vererbten Wert Lipoprotein(a). Zusammen mit Blutdruck und Rauchen lässt sich daraus Ihr Risiko für Herz und Gefäße in den nächsten zehn Jahren einschätzen.',
+      en: 'Your blood lipids, your long-term blood sugar, your kidney function and the inherited value lipoprotein(a). Together with blood pressure and smoking, this allows an estimate of your risk to the heart and vessels over the next ten years.',
+    },
+    zusatz: [
+      { name: crp.name, wann: { de: 'als hochempfindlicher Wert, wenn das Bild genauer sein soll', en: 'as a high-sensitivity value if you want a more detailed picture' } },
+      { name: blutzucker.name, wann: { de: 'wenn Sie ohnehin nüchtern kommen', en: 'if you are coming fasting anyway' } },
+    ],
+    hinweis: {
+      de: 'Wer Lipoprotein(a) schon einmal bestimmt hat, braucht es nicht noch einmal.',
+      en: 'If you have had lipoprotein(a) measured before, you do not need it again.',
+    },
+    angebot: 'gesundheitscheck',
     ratgeber: [
       { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
       { label: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, path: '/ratgeber/lipoprotein-a' },
       { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
-      { label: { de: 'Gesundheitscheck mit Untersuchung', en: 'Health check-up with examination' }, path: '/praevention/gesundheitscheck' },
     ],
     suche: ['cholesterin testen lassen', 'lipoprotein a testen lassen kosten', 'bluttest herzinfarkt'],
   },
   {
+    slug: 'stoffwechsel-gewicht',
+    name: { de: 'Stoffwechsel und Gewicht', en: 'Metabolism and weight' },
+    titel: { de: 'Stoffwechsel und Gewicht: Blutwerte in Langenfeld', en: 'Metabolism and weight: blood tests in Langenfeld' },
+    kurz: { de: 'Zucker, Blutfette, Harnsäure, Leber und Schilddrüse auf einen Blick.', en: 'Sugar, blood lipids, uric acid, liver and thyroid at a glance.' },
+    fuerWen: {
+      de: 'Bei Übergewicht oder größerem Bauchumfang, vor einer Gewichtsabnahme oder wenn Diabetes in der Familie vorkommt.',
+      en: 'With excess weight or a larger waist, before losing weight or if diabetes runs in the family.',
+    },
+    werte: [blutfette, blutzucker, hba1c, kreatinin, harnsaeure, gotGpt, kleinesBlutbild, tsh],
+    nuechtern: {
+      de: `${nuechternJa.de} Grund ist der Nüchternzucker.`,
+      en: `${nuechternJa.en} The reason is fasting blood sugar.`,
+    },
+    danach: {
+      de: 'Wie Zucker- und Fettstoffwechsel, Harnsäure, Nieren und Schilddrüse stehen und ob die Leberwerte auf eine Fettleber hinweisen.',
+      en: 'How your sugar and fat metabolism, uric acid, kidneys and thyroid are doing and whether the liver values point to a fatty liver.',
+    },
+    zusatz: [{ name: ggt.name, wann: { de: 'wenn Alkohol oder Medikamente die Leber belasten können', en: 'if alcohol or medication may be straining the liver' } }],
+    angebot: 'gewicht-und-stoffwechsel',
+    ratgeber: [
+      { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
+      { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+    ],
+    suche: ['blutwerte übergewicht', 'stoffwechsel testen lassen', 'blutzucker testen lassen'],
+  },
+  {
+    slug: 'leber',
+    name: { de: 'Leber', en: 'Liver' },
+    titel: { de: 'Leberwerte testen lassen in Langenfeld', en: 'Liver function blood test in Langenfeld' },
+    kurz: { de: 'Alle wichtigen Leberwerte und ein Hinweis auf eine Fettleber.', en: 'All important liver values and an indication of fatty liver.' },
+    fuerWen: {
+      de: 'Für alle, die ihre Leberwerte kennen möchten, zum Beispiel bei Übergewicht, regelmäßigem Alkohol oder Dauermedikamenten.',
+      en: 'For anyone who wants to know their liver values, for example with excess weight, regular alcohol or long-term medication.',
+    },
+    werte: [got, gpt, ggt, ap, bilirubin, kleinesBlutbild],
+    nuechtern: {
+      de: 'Nicht nötig. Bitte 24 bis 48 Stunden vorher keinen intensiven Sport, denn GOT stammt auch aus den Muskeln.',
+      en: 'Not necessary. Please avoid intense exercise for 24 to 48 hours beforehand, because AST also comes from muscle.',
+    },
+    danach: {
+      de: 'Ob die Leberwerte erhöht sind und, berechnet aus GOT, GPT, Blutplättchen und Alter, wie hoch das Risiko einer Vernarbung der Leber ist (FIB-4-Wert).',
+      en: 'Whether your liver values are raised and, calculated from AST, ALT, platelets and age, how high the risk of liver scarring is (FIB-4 score).',
+    },
+    zusatz: [
+      { name: blutfette.name, wann: { de: 'weil Fettleber, Blutfette und Zucker oft zusammenhängen', en: 'because fatty liver, blood lipids and sugar are often linked' } },
+      { name: hba1c.name, wann: { de: 'aus demselben Grund', en: 'for the same reason' } },
+    ],
+    angebot: 'gewicht-und-stoffwechsel',
+    ratgeber: [{ label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' }],
+    suche: ['leberwerte testen lassen kosten', 'leberwerte bestimmen lassen', 'fettleber blutwerte'],
+  },
+  {
+    slug: 'schilddruese',
+    name: { de: 'Schilddrüse', en: 'Thyroid' },
+    titel: { de: 'Schilddrüsenwerte testen lassen in Langenfeld', en: 'Thyroid blood test in Langenfeld' },
+    kurz: { de: 'Der Schilddrüsenwert TSH und das freie Schilddrüsenhormon.', en: 'The thyroid value TSH and free thyroid hormone.' },
+    fuerWen: {
+      de: 'Bei Fragen zur Schilddrüse, zum Beispiel bei anhaltender Müdigkeit, Haarausfall oder Kinderwunsch, bei Schilddrüsenerkrankungen in der Familie oder zur Kontrolle bekannter Werte.',
+      en: 'With questions about the thyroid, for example with persistent tiredness, hair loss or when trying to conceive, with thyroid disease in the family or to check known values.',
+    },
+    werte: [tsh, ft4],
+    nuechtern: {
+      de: 'Nicht nötig. Lassen Sie Biotin drei Tage vor der Blutabnahme weg, weil es Schilddrüsenwerte stören kann. Schilddrüsentabletten nehmen Sie an diesem Tag erst nach der Blutabnahme, alle anderen Medikamente wie gewohnt.',
+      en: 'Not necessary. Leave out biotin for three days before the blood draw, because it can interfere with thyroid values. On that day take thyroid tablets only after the blood draw, all other medication as usual.',
+    },
+    danach: {
+      de: 'Ob Ihre Schilddrüse den Körper normal versorgt oder eine Über- oder Unterfunktion vorliegt.',
+      en: 'Whether your thyroid supplies the body normally or whether it is overactive or underactive.',
+    },
+    zusatz: [
+      {
+        name: { de: 'Schilddrüsenhormon fT3', en: 'Thyroid hormone fT3' },
+        wann: { de: 'vor allem bei Verdacht auf eine Überfunktion', en: 'especially if an overactive thyroid is suspected' },
+      },
+    ],
+    hinweis: {
+      de: 'Als erster Schritt genügt oft das TSH allein. Was in Ihrem Fall sinnvoll ist, besprechen wir im Termin.',
+      en: 'As a first step, TSH alone is often enough. We discuss what makes sense in your case at the appointment.',
+    },
+    ratgeber: [{ label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' }],
+    suche: ['schilddrüse testen lassen kosten', 'blutuntersuchung schilddrüse'],
+  },
+  {
     slug: 'muedigkeit',
     name: { de: 'Müdigkeit und Erschöpfung', en: 'Tiredness and exhaustion' },
+    titel: { de: 'Blutwerte bei Müdigkeit: Bluttest in Langenfeld', en: 'Blood tests for tiredness in Langenfeld' },
     kurz: { de: 'Die Blutwerte, die bei anhaltender Müdigkeit weiterhelfen.', en: 'The blood values that help with persistent tiredness.' },
     fuerWen: {
-      de: 'Für alle, die seit Wochen müde sind und wissen möchten, ob ein Blutwert dahintersteckt.',
-      en: 'For anyone who has been tired for weeks and wants to know whether a blood value is behind it.',
+      de: 'Für alle, die seit Wochen ungewöhnlich müde sind und wissen möchten, ob ein Blutwert dahintersteckt.',
+      en: 'For anyone who has been unusually tired for weeks and wants to know whether a blood value is behind it.',
     },
-    werte: [],
-    ratgeber: [{ label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' }],
+    werte: [blutzucker, grossesBlutbild, gptGgt, crp, tsh, ferritin],
+    nuechtern: {
+      de: `${nuechternJa.de} Grund ist der Nüchternzucker.`,
+      en: `${nuechternJa.en} The reason is fasting blood sugar.`,
+    },
+    danach: {
+      de: 'Ob Blutarmut, Eisenmangel, eine Entzündung, der Blutzucker, die Leber oder die Schilddrüse als Ursache in Frage kommen. Sind alle Werte unauffällig, besprechen wir mit Ihnen die nächsten Schritte.',
+      en: 'Whether anaemia, iron deficiency, inflammation, blood sugar, the liver or the thyroid could be the cause. If all values are normal, we discuss the next steps with you.',
+    },
+    zusatz: [
+      { name: b12.name, wann: { de: 'bei pflanzlicher Ernährung oder im höheren Alter', en: 'with a plant-based diet or at an older age' } },
+      { name: vitaminD.name, wann: { de: 'auf Wunsch', en: 'on request' } },
+    ],
+    ratgeber: [
+      { label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' },
+      { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
+      { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
+    ],
     suche: ['blutwerte müdigkeit', 'welche blutwerte müdigkeit', 'blutwerte bei ständiger müdigkeit'],
   },
   {
     slug: 'haarausfall',
     name: { de: 'Haarausfall', en: 'Hair loss' },
-    kurz: { de: 'Eisenspeicher, Blutbild und Schilddrüse: die Blutwerte bei Haarausfall.', en: 'Iron stores, blood count and thyroid: the blood values for hair loss.' },
+    titel: { de: 'Blutwerte bei Haarausfall in Langenfeld', en: 'Blood tests for hair loss in Langenfeld' },
+    kurz: { de: 'Eisenspeicher, Blutbild und Schilddrüse: die Blutwerte bei Haarausfall, für Frauen und Männer.', en: 'Iron stores, blood count and thyroid: the blood values for hair loss, for women and men.' },
     fuerWen: {
-      de: 'Für alle, deren Haar dünner wird und die zuerst die Blutwerte klären möchten.',
-      en: 'For anyone whose hair is getting thinner and who wants to clarify the blood values first.',
+      de: 'Für Frauen und Männer, deren Haar dünner wird oder vermehrt ausfällt und die zuerst die Blutwerte klären möchten.',
+      en: 'For women and men whose hair is getting thinner or falling out more and who want to clarify the blood values first.',
     },
-    werte: [],
+    werte: [ferritin, kleinesBlutbild, tsh],
+    nuechtern: {
+      de: 'Nicht nötig. Lassen Sie Biotin, wie es in vielen Mitteln für Haare und Nägel steckt, drei Tage vor der Blutabnahme weg, weil es einige Laborwerte stören kann.',
+      en: 'Not necessary. Leave out biotin, found in many hair and nail products, for three days before the blood draw, because it can interfere with some lab values.',
+    },
+    danach: {
+      de: 'Ob Eisenmangel, Blutarmut oder die Schilddrüse am Haarausfall beteiligt sein können.',
+      en: 'Whether iron deficiency, anaemia or the thyroid may play a part in the hair loss.',
+    },
+    zusatz: [
+      {
+        name: crp.name,
+        wann: { de: 'bei einem Infekt oder Verdacht auf eine Entzündung, damit sich der Eisenspeicher richtig lesen lässt', en: 'with an infection or suspected inflammation, so that the iron stores can be read correctly' },
+      },
+      {
+        name: b12.name,
+        wann: { de: 'bei veganer Ernährung, Magen- oder Darmerkrankungen oder bestimmten Dauermedikamenten', en: 'with a vegan diet, stomach or bowel conditions or certain long-term medication' },
+      },
+      {
+        name: { de: 'Hormone bei Frauen (Testosteron, SHBG, DHEA-S und Prolaktin)', en: 'Hormones in women (testosterone, SHBG, DHEA-S and prolactin)' },
+        wann: {
+          de: 'bei Akne, vermehrter Körperbehaarung oder Zyklusstörungen; am besten morgens an Zyklustag 2 bis 5, unter der Pille kaum aussagekräftig',
+          en: 'with acne, increased body hair or cycle disorders; ideally in the morning on cycle day 2 to 5, hardly meaningful while on the pill',
+        },
+      },
+      { name: { de: 'Zink und Vitamin D', en: 'Zinc and vitamin D' }, wann: { de: 'auf ausdrücklichen Wunsch', en: 'at your express request' } },
+    ],
+    hinweis: {
+      de: 'Männer mit dem typischen Muster aus Geheimratsecken und lichter werdendem Hinterkopf brauchen meist keine Blutwerte. Für sie ist die Haarsprechstunde der passende erste Schritt.',
+      en: 'Men with the typical pattern of a receding hairline and thinning at the crown usually do not need blood tests. For them, the hair consultation is the right first step.',
+    },
+    angebot: 'haare',
     ratgeber: [
       { label: { de: 'Haarausfall: Was tun?', en: 'Hair loss: what to do?' }, path: '/ratgeber/haarausfall-was-tun' },
-      { label: { de: 'Haarsprechstunde', en: 'Hair consultation' }, path: '/praevention/haare' },
+      { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
     ],
     suche: ['laborprofil haarausfall', 'haarausfall welche blutwerte', 'haarausfall blutwerte kosten'],
+  },
+  {
+    slug: 'vitamin-d',
+    name: { de: 'Vitamin D', en: 'Vitamin D' },
+    titel: { de: 'Vitamin-D-Spiegel bestimmen lassen in Langenfeld', en: 'Vitamin D level blood test in Langenfeld' },
+    kurz: { de: 'Ihr Vitamin-D-Spiegel, eingeordnet und erklärt.', en: 'Your vitamin D level, assessed and explained.' },
+    fuerWen: {
+      de: 'Für alle, die ihren Vitamin-D-Spiegel kennen möchten, zum Beispiel am Ende des Winters oder nach einigen Monaten Einnahme.',
+      en: 'For anyone who wants to know their vitamin D level, for example at the end of winter or after a few months of taking it.',
+    },
+    werte: [vitaminD],
+    nuechtern: { de: 'Nicht nötig.', en: 'Not necessary.' },
+    danach: {
+      de: 'Ob Ihr Spiegel im Mangel-, Grau- oder Zielbereich liegt und ob eine Einnahme sinnvoll ist.',
+      en: 'Whether your level is in the deficient, borderline or target range and whether taking vitamin D makes sense.',
+    },
+    zusatz: [
+      { name: calcium.name, wann: { de: 'wenn Sie hohe Dosen einnehmen', en: 'if you take high doses' } },
+      { name: { de: 'Vitamin B12, Eisen und Mineralstoffe', en: 'Vitamin B12, iron and minerals' }, wann: { de: 'wenn Sie Ihre Versorgung insgesamt kennen möchten', en: 'if you want to know your overall supply' } },
+    ],
+    ratgeber: [{ label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' }],
+    suche: ['vitamin d testen lassen kosten', 'vitamin d spiegel bestimmen lassen'],
+  },
+  {
+    slug: 'vitamine-mineralstoffe',
+    name: { de: 'Vitamine, Eisen und Mineralstoffe', en: 'Vitamins, iron and minerals' },
+    titel: { de: 'Bluttest Vitamine und Mineralstoffe in Langenfeld', en: 'Vitamin and mineral blood test in Langenfeld' },
+    kurz: { de: 'Vitamin B12, Folsäure, Eisen und Mineralstoffe auf einen Blick.', en: 'Vitamin B12, folic acid, iron and minerals at a glance.' },
+    fuerWen: {
+      de: 'Bei pflanzlicher Ernährung, starker Regelblutung oder viel Sport und für alle, die ihre Versorgung kennen möchten, auch vor der Einnahme von Präparaten.',
+      en: 'With a plant-based diet, heavy periods or a lot of sport, and for anyone who wants to know their supply, including before taking supplements.',
+    },
+    werte: [kleinesBlutbild, b12, ferritin, eisenTransferrin, natriumKalium, calcium, magnesium, zink],
+    nuechtern: {
+      de: 'Für Zink und Eisen empfohlen: mindestens acht Stunden ohne Essen, Wasser ist erlaubt. Dafür vereinbaren wir einen eigenen kurzen Termin am Morgen. Vitamin- und Mineralstoffpräparate nehmen Sie an diesem Tag erst nach der Blutabnahme.',
+      en: 'Recommended for zinc and iron: at least eight hours without food, water is allowed. For this we arrange a separate short appointment in the morning. On that day take vitamin and mineral supplements only after the blood draw.',
+    },
+    danach: {
+      de: 'Ob Vitamin B12, Folsäure und Eisen ausreichen, ob eine Blutarmut besteht und wie Blutsalze, Magnesium und Zink stehen.',
+      en: 'Whether vitamin B12, folic acid and iron are sufficient, whether there is anaemia and how blood salts, magnesium and zinc are doing.',
+    },
+    zusatz: [{ name: vitaminD.name, wann: { de: 'auf Wunsch dazu, besonders im Winter', en: 'on request, especially in winter' } }],
+    ratgeber: [
+      { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
+      { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
+    ],
+    suche: ['bluttest vitamine', 'blutwerte vitamine und mineralstoffe kosten', 'eisenmangel testen lassen'],
   },
 ];
 
@@ -198,34 +701,12 @@ export function laborProfilPfad(slug: string): string {
   return `${LABOR_PFAD}/${slug}`;
 }
 
-/**
- * Wie viel der Laborkosten eines Profils auf Werte aus M II entfällt (0 bis 1).
- * Hilft beim Zusammenstellen: Ein Profil nur aus M-III-Werten bringt der Praxis
- * außer dem Honorar nichts. Werte ohne Kostenangabe zählen nicht mit.
- */
-export function anteilEigenlabor(p: LaborProfil): number | undefined {
-  const mitKosten = p.werte.filter((w) => typeof w.kosten === 'number');
-  const gesamt = mitKosten.reduce((s, w) => s + (w.kosten ?? 0), 0);
-  if (!gesamt) return undefined;
-  return mitKosten.filter((w) => w.abschnitt !== 'M III').reduce((s, w) => s + (w.kosten ?? 0), 0) / gesamt;
-}
-
-/** Ein Profil ist fertig, sobald Werte und Kosten aus dem Preiskonzept eingetragen sind. */
+/** Ein Thema ist fertig, sobald seine Werte eingetragen sind. */
 export function profilFertig(p: LaborProfil): boolean {
-  return p.werte.length > 0 && Boolean(p.kosten);
+  return p.werte.length > 0;
 }
 
-/**
- * Adresse des Knopfs „Blutabnahme buchen“ für ein Profil. Der Parameter `profil`
- * muss zu dem passen, was die Praxissoftware erwartet (Leitsitzung).
- */
-export function profilBuchungsHref(terminPfad: string, slug: string): string | undefined {
-  if (!blutabnahmeTerminart) return undefined;
-  const href = bookingHref(terminPfad, blutabnahmeTerminart, site.booking.embedUrl, 'praevention');
-  return `${href}${href.includes('?') ? '&' : '?'}profil=${encodeURIComponent(slug)}`;
-}
-
-/** Adresse des Knopfs „Erst beraten lassen“. */
+/** Adresse des Knopfs zum Laborwerte-Check. */
 export function beratungHref(terminPfad: string): string {
   return bookingHref(terminPfad, beratungTerminart, site.booking.embedUrl, 'praevention');
 }
@@ -234,60 +715,41 @@ export function beratungHref(terminPfad: string): string {
 export const laborHub = {
   meta: {
     title: {
-      de: 'Bluttest in Langenfeld: Profil wählen, Blutabnahme buchen',
-      en: 'Blood tests in Langenfeld: choose a profile, book your blood draw',
+      de: 'Bluttest in Langenfeld: welche Blutwerte zu Ihrer Frage passen',
+      en: 'Blood tests in Langenfeld: which blood values fit your question',
     },
     description: {
-      de: 'Bluttest ohne Überweisung in Langenfeld: Profil selbst wählen und Blutabnahme direkt buchen oder erst beraten lassen. Ergebnis schriftlich, Kosten vorab.',
-      en: 'Blood tests without a referral in Langenfeld: choose a profile and book your blood draw directly, or get advice first. Results in writing, costs in advance.',
+      de: 'Bluttest ohne Überweisung in Langenfeld: welche Blutwerte bei Herz, Leber, Schilddrüse, Müdigkeit, Haarausfall oder Vitaminen sinnvoll sind.',
+      en: 'Blood tests without a referral in Langenfeld: which blood values make sense for heart, liver, thyroid, tiredness, hair loss or vitamins.',
     },
     eyebrow: laborBereich,
     lead: {
-      de: 'Sie entscheiden, wie Sie starten. Wählen Sie ein Profil und buchen Sie direkt Ihre Blutabnahme. Oder lassen Sie sich erst beraten, welche Werte zu Ihrer Frage passen. Wir stellen Ihre Blutuntersuchung individuell zusammen, ohne Überweisung.',
-      en: 'You decide how to start. Choose a profile and book your blood draw directly. Or get advice first on which values fit your question. We put your blood tests together individually, with no referral needed.',
+      de: 'Herz, Leber, Schilddrüse, Müdigkeit oder Haare: Hier sehen Sie, welche Blutwerte zu welcher Frage passen. Im Laborwerte-Check wählen wir die Werte gemeinsam mit Ihnen aus, nehmen Blut ab und erklären Ihnen jedes Ergebnis. Ohne Überweisung.',
+      en: 'Heart, liver, thyroid, tiredness or hair: here you can see which blood values fit which question. In the blood test check we choose the values together with you, take your blood and explain every result. No referral needed.',
     },
   },
-  wegeTitle: { de: 'Zwei Wege zu Ihren Blutwerten', en: 'Two ways to your blood values' },
-  wege: {
-    selbst: {
-      title: { de: 'Profil selbst wählen', en: 'Choose a profile yourself' },
-      text: {
-        de: 'Sie wissen schon, was Sie wissen möchten? Wählen Sie ein Profil und buchen Sie die Blutabnahme, Montag bis Freitag von 8 bis 9 Uhr. Der Termin dauert etwa zehn Minuten.',
-        en: 'Already know what you want to find out? Choose a profile and book your blood draw, Monday to Friday from 8 to 9 am. The appointment takes about ten minutes.',
-      },
-      knopf: { de: 'Blutabnahme buchen', en: 'Book a blood draw' },
-    },
-    beraten: {
-      title: { de: 'Erst beraten lassen', en: 'Get advice first' },
-      text: {
-        de: 'Sie sind unsicher, welche Werte zu Ihnen passen? Im Ersttermin besprechen wir Ihre Frage, stellen die Werte für Sie zusammen und nehmen direkt Blut ab, auch am Abend und am Samstag.',
-        en: 'Not sure which values suit you? In the first appointment we discuss your question, put the values together for you and take blood straight away, also in the evening and on Saturdays.',
-      },
-      knopf: { de: 'Beratung mit Blutabnahme buchen', en: 'Book advice with blood draw' },
-    },
+  themenTitle: { de: 'Welche Werte passen zu Ihrer Frage?', en: 'Which values fit your question?' },
+  themenLead: {
+    de: 'Zu jedem Thema finden Sie die Werte, die sinnvoll sein können, und wofür sie stehen. Im Termin stellen wir die Auswahl für Sie zusammen und ergänzen sie, wo es passt.',
+    en: 'For each topic you will find the values that can make sense and what they stand for. At the appointment we put the selection together for you and add to it where it fits.',
   },
-  profileTitle: { de: 'Unsere Profile', en: 'Our profiles' },
-  profileLead: {
-    de: 'Jedes Profil beantwortet eine Frage. Sie können Profile kombinieren oder einzelne Werte ergänzen.',
-    en: 'Each profile answers one question. You can combine profiles or add single values.',
-  },
-  ablaufTitle: { de: 'So läuft es ab', en: 'How it works' },
+  ablaufTitle: { de: 'So kommen Sie zu Ihren Blutwerten', en: 'How to get your blood values' },
   ablauf: {
     de: [
-      'Profil wählen und Termin buchen, online oder am Telefon.',
-      'Blutabnahme in der Praxis. Wir bereiten Ihre Probe auf und lagern sie gekühlt, bis das Labor sie abholt.',
-      'Ergebnis: Sie erhalten Ihre Werte schriftlich, mit ärztlicher Einordnung. Auf Wunsch besprechen wir sie mit Ihnen.',
+      'Laborwerte-Check online buchen. Im ersten Termin besprechen wir Ihre Frage und wählen gemeinsam die passenden Werte aus.',
+      'Blutabnahme, meist gleich im selben Termin. Sind Werte dabei, für die Sie nüchtern sein sollten, vereinbaren wir dafür einen Termin am Morgen.',
+      'Befundbesprechung: Sie erhalten jedes Ergebnis schriftlich mit ärztlicher Einordnung und besprechen es mit uns.',
     ],
     en: [
-      'Choose a profile and book an appointment, online or by phone.',
-      'Blood draw at the practice. We prepare your sample and keep it refrigerated until the laboratory collects it.',
-      'Result: you receive your values in writing, with a medical explanation. On request we discuss them with you.',
+      'Book the blood test check online. At the first appointment we discuss your question and choose the right values together.',
+      'Blood draw, usually at the same appointment. If some values require fasting, we arrange a morning appointment for them.',
+      'Results discussion: you receive every result in writing with a medical explanation and discuss it with us.',
     ],
   },
   nuechternTitle: { de: 'Nüchtern oder nicht?', en: 'Fasting or not?' },
   nuechtern: {
-    de: 'Nicht alle Werte brauchen eine Blutabnahme auf nüchternen Magen. Wo es nötig ist, steht es beim Profil. Für alle anderen Werte nehmen wir nach Absprache auch am Abend oder am Samstag Blut ab.',
-    en: 'Not all values need a fasting blood sample. Where it is needed, the profile says so. For all other values we also take blood in the evening or on Saturdays by arrangement.',
+    de: 'Für die meisten Werte müssen Sie nicht nüchtern sein. Wo es nötig ist, steht es beim Thema; dafür vereinbaren wir einen eigenen kurzen Termin zur Blutabnahme. Für alle anderen Werte nehmen wir auch am Abend oder am Samstag Blut ab.',
+    en: 'For most values you do not need to fast. Where it is needed, the topic says so; for this we arrange a separate short appointment for the blood draw. For all other values we also take blood in the evening or on Saturdays.',
   },
   faq: [
     {
@@ -298,17 +760,24 @@ export const laborHub = {
       },
     },
     {
-      q: { de: 'Kann ich ein Profil um einzelne Werte ergänzen?', en: 'Can I add single values to a profile?' },
+      q: { de: 'Kann ich Werte aus mehreren Themen kombinieren?', en: 'Can I combine values from several topics?' },
       a: {
-        de: 'Ja. Wir stellen Ihre Blutuntersuchung individuell zusammen. Sagen Sie uns bei der Buchung oder im Termin, welche Werte Sie zusätzlich möchten.',
-        en: 'Yes. We put your blood tests together individually. Tell us when booking or at the appointment which additional values you would like.',
+        de: 'Ja. Wir stellen Ihre Blutuntersuchung individuell zusammen. Jeder Wert wird nur einmal bestimmt, auch wenn er zu zwei Themen gehört.',
+        en: 'Yes. We put your blood tests together individually. Each value is measured only once, even if it belongs to two topics.',
+      },
+    },
+    {
+      q: { de: 'Was kostet der Bluttest?', en: 'What does the blood test cost?' },
+      a: {
+        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}. Die Laborkosten hängen davon ab, welche Werte wir bestimmen; den Betrag nennen wir Ihnen vorab auf Anfrage. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The medical fee for both appointments of the blood test check is ${caEn(zweiTermineWeg.werte)}. The lab costs depend on which values we measure; we tell you the amount in advance on request. You receive the expected costs in writing beforehand.`,
       },
     },
     {
       q: { de: 'Wie bekomme ich mein Ergebnis?', en: 'How do I get my result?' },
       a: {
-        de: 'Schriftlich, mit einer ärztlichen Einordnung jedes Werts. Das Blutbild liegt meist am selben oder am nächsten Werktag vor, einzelne andere Werte nach ein bis zwei Werktagen.',
-        en: 'In writing, with a medical explanation of each value. The blood count is usually available the same or the next working day, some other values after one to two working days.',
+        de: 'Schriftlich, mit einer ärztlichen Einordnung jedes Werts, und im Gespräch. Die meisten Werte liegen nach wenigen Tagen vor.',
+        en: 'In writing, with a medical explanation of each value, and in a conversation. Most values are available after a few days.',
       },
     },
   ],
