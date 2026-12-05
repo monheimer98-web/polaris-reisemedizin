@@ -227,14 +227,14 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
         body: { de: [], en: [] },
         list: {
           de: [
-            'In der Begleitung haben Sie feste Termine und dieselbe ärztliche Ansprechperson.',
+            'In der Begleitung haben Sie feste Termine und, wann immer es geht, dieselbe ärztliche Ansprechperson.',
             'Die Ziele legen wir gemeinsam fest, und Sie erhalten Ihren Plan schriftlich.',
             'Ihr Plan baut auf normalen Lebensmitteln auf und passt zu Ihrem Alltag.',
             'Sie zahlen je Termin und nur für das, was stattfindet. Nach jedem Termin entscheiden Sie, ob und wie es weitergeht.',
             'Belastet Sie das Essen selbst, zum Beispiel durch Essanfälle, helfen wir Ihnen, die passende Behandlung zu finden.',
           ],
           en: [
-            'During follow-up you have fixed appointments and the same doctor each time.',
+            'During follow-up you have fixed appointments and, whenever possible, the same doctor.',
             'We set the goals together, and you receive your plan in writing.',
             'Your plan is built on ordinary foods and fits your everyday life.',
             'You pay per appointment and only for what takes place. After each appointment you decide whether and how to continue.',
