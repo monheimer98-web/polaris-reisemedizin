@@ -32,6 +32,12 @@ ruhigen Systems beginnen mit `q-` und stehen in `src/styles/global.css`.
 3. **Linien statt Kästen.** Abschnitte trennt Weißraum und eine feine Linie
    (`q-abschnitt`). Keine Karten mit Schatten, keine Pillen, keine Symbole in
    farbigen Quadraten. Hinweise haben eine linke Linie (`q-hinweis`).
+   Zwei bewusste Flächen (05.12.2026, Wunsch Nicki): Die **Prävention ist
+   salbeigrün hinterlegt** (`#e1ebdd`), wo sie neben der Reisemedizin steht:
+   Reiter oben, Bereichswahl im Kopf der Startseite, Band im Menü „Leistungen“,
+   Sprungmarke und Band auf /leistungen. **Angebotskacheln** der Prävention
+   (`OverviewCard` mit `kachel`): weiße Fläche, feiner Rand, kein Schatten, der
+   Preis als Fuß unter einer feinen Linie, 13 px in `#5a6b6a`.
 4. **Schrift.** Überschriften in Fraunces, Stärke 500 (`q-h1`, `q-h2`, `q-h3`),
    Lesetext 17 px mit 1,75 Zeilenhöhe und höchstens rund 70 Zeichen je Zeile
    (`q-text`). Eine kleine Zeile über der Hauptüberschrift (`q-kicker`), ohne

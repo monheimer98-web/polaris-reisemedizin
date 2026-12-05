@@ -32,7 +32,27 @@ export interface NavItem {
 export interface NavGroup {
   labelKey: string;
   items: NavItem[];
+  /**
+   * Gruppe aus der anderen Themenwelt (05.12.2026: die Prävention im Menü „Leistungen“).
+   * Am Desktop steht sie als salbeigrünes Band unter den Spalten, am Handy als eigene,
+   * grün markierte Gruppe; `path` ist die Startseite dieses Bereichs.
+   */
+  tone?: 'praevention';
+  path?: string;
 }
+
+/** Angebote der Prävention für das Menü „Leistungen“ der Reisemedizin. */
+const preventionServiceGroup: NavGroup = {
+  labelKey: 'nav.servicesPrevention',
+  tone: 'praevention',
+  path: '/praevention',
+  items: [
+    { labelKey: 'nav.pvCheck', path: '/praevention/gesundheitscheck' },
+    { labelKey: 'nav.pvLab', path: '/praevention/laborwerte-check' },
+    { labelKey: 'nav.pvWeightLong', path: '/praevention/gewicht-und-stoffwechsel' },
+    { labelKey: 'nav.pvHairLong', path: '/praevention/haare' },
+  ],
+};
 
 /**
  * Anlässe für einen Auslandsaufenthalt. Sie stehen im Menü „Ausland" und zusätzlich als letzte
@@ -90,12 +110,9 @@ export const primaryNav: NavItem[] = [
   {
     labelKey: 'nav.services',
     path: '/leistungen',
-    groups: [...serviceGroups, { labelKey: 'nav.groupAbroad', items: abroadOccasions }],
+    groups: [...serviceGroups, { labelKey: 'nav.groupAbroad', items: abroadOccasions }, preventionServiceGroup],
     children: serviceGroups.flatMap((group) => group.items),
-    more: [
-      { labelKey: 'nav.process', path: '/ablauf' },
-      { labelKey: 'nav.servicesPrevention', path: '/praevention', tone: 'praevention' },
-    ],
+    more: [{ labelKey: 'nav.process', path: '/ablauf' }],
   },
   {
     labelKey: 'nav.diseases',

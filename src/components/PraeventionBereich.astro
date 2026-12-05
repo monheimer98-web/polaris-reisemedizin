@@ -12,6 +12,7 @@ import PraeventionNav from './PraeventionNav.astro';
 import CTA from './CTA.astro';
 import PraeventionAnfahrt from './PraeventionAnfahrt.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import OverviewCard from './OverviewCard.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { SITE_URL } from '../config/site';
 import { praeventionLeistungen } from '../data/praevention/schema';
@@ -33,6 +34,12 @@ const t = useTranslations(lang);
 const groups = preventionGroups
   .map((g) => ({ ...g, offers: preventionOffers.filter((o) => o.group === g.id) }))
   .filter((g) => g.offers.length > 0);
+/** Preiszeile(n) eines Angebots aus den Richtpreisen; die zweite Terminart mit ihrem Namen davor. */
+const preisZeile = (o: (typeof preventionOffers)[number]) =>
+  [o.bookingType, o.secondaryBooking?.type]
+    .map((typ, i) => (typ && richtpreise[typ] ? `${i > 0 ? `${richtpreise[typ].name[lang]}: ` : ''}${richtpreise[typ].lang[lang]}` : ''))
+    .filter(Boolean)
+    .join(' · ');
 const entryPoints = preventionEntryPoints.filter((e) => preventionOffers.some((o) => o.slug === e.slug));
 const crumbs = [{ label: t('nav.home'), path: getLocalizedPath('/', lang) }, { label: t('nav.preventionArea') }];
 // Liste aller Präventionsleistungen mit Adresse, damit Suchmaschinen und KI-Dienste
@@ -86,36 +93,26 @@ const angebotsListe = {
       </ul>
     </section>
 
-    <section id="angebote" class="scroll-mt-36 border-y border-line bg-white/60 py-12 sm:py-16">
+    <section id="angebote" class="scroll-mt-36 border-y border-line bg-petrol-50 py-12 sm:py-16">
       <div class="q-container space-y-14">
         {
           groups.map((g) => (
             <div>
               <h2 class="q-h2">{g.title[lang]}</h2>
               <p class="mt-3 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{g.lead[lang]}</p>
-              <ul class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Kacheln (05.12.2026): gleiche Höhe, der Preis als fester Fuß unter einer feinen Linie. */}
+              <ul class="mt-8 grid gap-5 sm:grid-cols-2">
                 {g.offers.map((o) => (
                   <li>
-                    <a href={getLocalizedPath(preventionPath(o.slug), lang)} class="group flex h-full flex-col border-t border-line pb-2 pt-5">
-                      <h3 class="q-h3 underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{o.shortName[lang]}</h3>
-                      <p class="mt-2.5 flex-1 text-[1rem] leading-[1.7] text-ink-soft">{o.teaser[lang]}</p>
-                      {[o.bookingType, o.secondaryBooking?.type].some((typ) => typ && richtpreise[typ]) && (
-                        <div class="mt-3 space-y-1 text-[0.9375rem] leading-snug text-ink-soft">
-                          {[o.bookingType, o.secondaryBooking?.type].map((typ, i) =>
-                            typ && richtpreise[typ] ? (
-                              <p>
-                                {i > 0 && <span>{richtpreise[typ].name[lang]}: </span>}
-                                {richtpreise[typ].lang[lang]}
-                              </p>
-                            ) : null
-                          )}
-                        </div>
-                      )}
-                      <span class="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-petrol-800">
-                        {lang === 'de' ? 'Mehr erfahren' : 'Learn more'}
-                        <span class="text-petrol-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                      </span>
-                    </a>
+                    <OverviewCard
+                      title={o.shortName[lang]}
+                      text={o.teaser[lang]}
+                      cta={lang === 'de' ? 'Mehr erfahren' : 'Learn more'}
+                      href={getLocalizedPath(preventionPath(o.slug), lang)}
+                      headingLevel="h3"
+                      price={preisZeile(o) || undefined}
+                      kachel
+                    />
                   </li>
                 ))}
               </ul>

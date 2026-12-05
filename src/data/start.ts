@@ -22,10 +22,35 @@ export const start = {
     de: 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     en: 'Travel medicine, vaccinations and preventive care in Langenfeld',
   },
-  lead: {
-    de: 'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
-    en: 'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment. We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
-  },
+  /** Einleitung in zwei Absätzen (05.12.2026): erst Reise und Impfungen, dann Blut, Werte und Haare. */
+  lead: [
+    {
+      de: 'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin.',
+      en: 'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment.',
+    },
+    {
+      de: 'Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
+      en: 'We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
+    },
+  ],
+  /**
+   * Wahl zwischen den beiden Bereichen direkt im Kopf (05.12.2026, Wunsch Nicki):
+   * Reisepraxis in Petrol, Prävention salbeigrün hinterlegt.
+   */
+  bereiche: [
+    {
+      welt: 'reise',
+      titel: { de: 'Reisepraxis', en: 'Travel clinic' },
+      text: { de: 'Reiseberatung, Reiseimpfungen und Gelbfieber', en: 'Travel advice, travel vaccinations and yellow fever' },
+      path: '/leistungen',
+    },
+    {
+      welt: 'praevention',
+      titel: { de: 'Prävention', en: 'Prevention' },
+      text: { de: 'Gesundheitscheck, Blutwerte, Ernährung und Haare', en: 'Health check-up, blood tests, nutrition and hair' },
+      path: '/praevention',
+    },
+  ],
   knopf: { de: 'Termin online buchen', en: 'Book an appointment online' },
   zweitlink: { de: 'Alle Leistungen ansehen', en: 'See all services' },
   bild: {

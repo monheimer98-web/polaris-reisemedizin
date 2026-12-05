@@ -101,11 +101,16 @@ function isKern(item: NavItem, i: number): boolean {
           href={getLocalizedPath(WELT_START[w.id], lang)}
           class:list={[
             'inline-flex items-center whitespace-nowrap border-b-2 text-[0.8125rem] font-medium transition-colors',
+            /* Prävention ist immer salbeigrün hinterlegt (05.12.2026, Wunsch Nicki), damit der
+               zweite Bereich auch auf der Startseite oben sofort auffällt. */
+            w.id === 'praevention' && '-mx-1 bg-[#e1ebdd] px-3 hover:bg-[#d3e2ce]',
             welt === w.id
               ? w.id === 'reise'
                 ? 'border-[#0e3b43] text-[#0e3b43]'
                 : 'border-[#29402c] text-[#29402c]'
-              : 'border-transparent text-ink-soft hover:text-ink',
+              : w.id === 'praevention'
+                ? 'border-transparent text-[#29402c]'
+                : 'border-transparent text-ink-soft hover:text-ink',
           ]}
           aria-current={welt === w.id ? 'true' : undefined}
         >
@@ -174,7 +179,7 @@ function isKern(item: NavItem, i: number): boolean {
                      statt lang aufgeht; unten Ablauf und der Weg zur ganzen Übersicht. */
                   <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
                     <div class="flex p-2">
-                      {item.groups.map((group, g) => (
+                      {item.groups.map((group, g) => !group.tone && (
                         <div class:list={['min-w-[13rem] px-1', g > 0 && 'border-l border-line/70']}>
                           <p
                             id={`nav-gruppe-${g}`}
@@ -201,6 +206,26 @@ function isKern(item: NavItem, i: number): boolean {
                         </div>
                       ))}
                     </div>
+                    {/* Gruppe aus der Prävention: salbeigrünes Band unter den Spalten (05.12.2026). */}
+                    {item.groups.filter((group) => group.tone === 'praevention').map((group) => (
+                      <div class="flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-[#c9dbc4] bg-[#e1ebdd] px-4 py-3 text-sm">
+                        <a
+                          href={getLocalizedPath(group.path ?? '/praevention', lang)}
+                          class="mr-3 inline-flex items-center gap-2 whitespace-nowrap px-2.5 py-1.5 font-semibold text-[#29402c] transition-opacity hover:opacity-75"
+                        >
+                          <span class="h-2 w-2 rounded-full bg-[#6f9469]" aria-hidden="true"></span>
+                          {t(group.labelKey as UiKey)}
+                        </a>
+                        {group.items.map((child) => (
+                          <a
+                            href={getLocalizedPath(child.path, lang)}
+                            class="whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[#29402c] transition-colors hover:bg-white/70"
+                          >
+                            {t(child.labelKey as UiKey)}
+                          </a>
+                        ))}
+                      </div>
+                    ))}
                     <div class="flex items-center gap-6 border-t border-line bg-cream/70 px-6 py-3 text-sm">
                       {item.more?.map((extra) =>
                         extra.tone ? (
@@ -382,11 +407,23 @@ function isKern(item: NavItem, i: number): boolean {
                           <div>
                             <button
                               type="button"
-                              class="submenu-toggle flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:text-petrol-900"
+                              class:list={[
+                                'submenu-toggle flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2.5 text-left text-sm font-medium transition-colors',
+                                group.tone === 'praevention'
+                                  ? 'mt-1 bg-[#e1ebdd] font-semibold text-[#29402c] hover:bg-[#d3e2ce]'
+                                  : 'text-ink hover:text-petrol-900',
+                              ]}
                               aria-expanded={open ? 'true' : 'false'}
                               aria-controls={`nav-gruppe-mobil-${g}`}
                             >
-                              {t(group.labelKey as UiKey)}
+                              {group.tone === 'praevention' ? (
+                                <span class="inline-flex items-center gap-2">
+                                  <span class="h-2 w-2 rounded-full bg-[#6f9469]" aria-hidden="true"></span>
+                                  {t(group.labelKey as UiKey)}
+                                </span>
+                              ) : (
+                                t(group.labelKey as UiKey)
+                              )}
                               <svg
                                 class:list={['submenu-chevron mr-0.5 h-4 w-4 shrink-0 text-petrol-500 transition-transform duration-200', open && 'rotate-180']}
                                 viewBox="0 0 12 12"
@@ -414,6 +451,13 @@ function isKern(item: NavItem, i: number): boolean {
                                   </a>
                                 </li>
                               ))}
+                              {group.tone && group.path && (
+                                <li>
+                                  <a href={getLocalizedPath(group.path, lang)} class="block rounded-lg px-2 py-2 text-sm font-semibold text-[#29402c] transition-opacity hover:opacity-75">
+                                    {lang === 'de' ? 'Alles zur Prävention →' : 'All about prevention →'}
+                                  </a>
+                                </li>
+                              )}
                             </ul>
                           </div>
                         );
