@@ -128,6 +128,8 @@ export const honorar = {
   planTermin: 28.15,
   /** Nr. 3 + 5 – Verlaufstermin mit Untersuchung */
   verlauf: 30.83,
+  /** Nr. 1 + 5 + 250 – Verlaufstermin mit Blutabnahme für Kontrollwerte (Nr. 3 geht neben Nr. 250 nicht; Nicki 05.12.2026) */
+  verlaufMitBlut: 25.64,
   /** Nr. 1 + 5 + 75 – Termin mit Untersuchung und schriftlichem Bericht */
   bilanz: 38.87,
   /** Nr. 1 + 7 + 75 – Muskel-Kompass */
@@ -152,6 +154,12 @@ export const weg = {
   einzelwerteKurz: summe(termin.kurzMitBlut, honorar.kurzgespraech),
   /** Einzelne Blutwerte auf Wunsch: Gespräch mit Blutabnahme, später Befundgespräch ab 10 Minuten */
   einzelwerte: summe(termin.kurzMitBlut, honorar.gespraech),
+  /**
+   * Verlauf mit Blutwerten (Nicki 05.12.2026): Verlaufstermin mit Blutabnahme (Nr. 1 + 5 + 250) und danach die
+   * Besprechung der neuen Werte mit Befundbericht (Nr. 3 + 75) = 63,18 €. In der Praxissoftware die Terminarten
+   * „Verlaufstermin mit Blutabnahme“ und „Verlauf: Befundbesprechung“.
+   */
+  verlaufMitBefund: summe(honorar.verlaufMitBlut, zweiTermine.befund),
 } as const;
 
 /*

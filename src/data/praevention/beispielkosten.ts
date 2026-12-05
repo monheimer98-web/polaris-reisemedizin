@@ -98,8 +98,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: `approx. €${ganz(zweiTermineWeg.gewicht)} for the start, ${zzglLaborEn(laborCa.gewicht)}`,
     },
     hinweis: {
-      de: 'Weitere Termine zur Begleitung vereinbaren wir nur, wenn Sie das möchten; jeder wird einzeln abgerechnet.',
-      en: 'Further follow-up appointments only if you wish; each is billed individually.',
+      de: `Weitere Termine zur Begleitung vereinbaren wir nur, wenn Sie das möchten; jeder wird einzeln abgerechnet. Ein Verlaufstermin kostet ${caDe(honorar.verlauf)}, mit Blutabnahme und Besprechung der neuen Werte ${caDe(weg.verlaufMitBefund)}, ${zzglLaborDe()}.`,
+      en: `Further follow-up appointments only if you wish; each is billed individually. A follow-up costs ${caEn(honorar.verlauf)}, with a blood sample and discussion of the new values ${caEn(weg.verlaufMitBefund)}, ${zzglLaborEn()}.`,
     },
   },
   {
