@@ -2,7 +2,7 @@
  * Ratgeber „Großes Blutbild: Kosten" (DE/EN), Bereich „Prävention & Lebensstil".
  * Antwort auf die häufigste Suchfrage zu Blutwerten („kosten großes blutbild",
  * „blutbild machen lassen privat"; Messung 12.11.2026). Sachlich: Das große
- * Blutbild ist kein „großes Labor", wir bieten kein Komplettlabor an, Werte
+ * Blutbild ist kein „großes Labor", ein breiter Überblick läuft über den Check mit Ruhe-EKG (großes Labor), Werte
  * nur nach Gespräch. Beträge aus `praevention/preise.ts` (Regelsatz GOÄ,
  * Labor 1,15); Regeln wie auf den Beispielkosten: kein „ab", kein „nur",
  * Honorar und Labor getrennt. Entwurf, vor Veröffentlichung Laborbeträge mit
@@ -121,12 +121,12 @@ export const grossesBlutbildGuide: ClinicalPage = {
       body: {
         de: [
           'Eine Liste zum Ankreuzen gibt es bei uns nicht. Welche Werte etwas aussagen, hängt von Alter, Vorgeschichte, Medikamenten und Beschwerden ab. Das klären wir im Gespräch, bevor wir Blut abnehmen.',
-          'Mehr Werte sind nicht automatisch besser. Mit jedem zusätzlichen Wert steigt die Wahrscheinlichkeit, dass einer zufällig außerhalb des Normbereichs liegt, auch bei Gesunden. Deshalb bestimmen wir Werte, aus denen sich etwas ableiten lässt. Ein „Komplettlabor“ bieten wir bewusst nicht an.',
+          'Mehr Werte sind nicht automatisch besser. Mit jedem zusätzlichen Wert steigt die Wahrscheinlichkeit, dass einer zufällig außerhalb des Normbereichs liegt, auch bei Gesunden. Deshalb bestimmen wir Werte, aus denen sich etwas ableiten lässt. Wer einen breiten Überblick möchte, bekommt ihn im Gesundheitscheck mit Ruhe-EKG und großem Labor.',
           'Wenn Sie ein Blutbild oder einen einzelnen Wert trotzdem wissen möchten, ist das möglich. Wir erklären vorher, was der Wert kann und was nicht.',
         ],
         en: [
           'We do not have a tick-box list. Which tests are informative depends on your age, history, medication and symptoms. We clarify that in a conversation before taking blood.',
-          'More tests are not automatically better. With each additional test, the chance rises that one result falls outside the normal range by coincidence, even in healthy people. That is why we measure values that lead to a decision. We deliberately do not offer a “full blood panel”.',
+          'More tests are not automatically better. With each additional test, the chance rises that one result falls outside the normal range by coincidence, even in healthy people. That is why we measure values that lead to a decision. If you would like a broad overview, the health check-up with resting ECG includes an extended lab panel.',
           'If you would still like a blood count or a single value, that is possible. We explain beforehand what the test can and cannot tell you.',
         ],
       },
@@ -188,8 +188,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     {
       q: { de: 'Kann ich einmal alles testen lassen?', en: 'Can I have everything tested at once?' },
       a: {
-        de: 'Ein „Komplettlabor“ bieten wir nicht an. Viele Werte ohne Anlass führen häufig zu Zufallsbefunden, die verunsichern und weitere Untersuchungen nach sich ziehen. Wir wählen mit Ihnen die Werte aus, die für Ihre Frage etwas aussagen.',
-        en: 'We do not offer a “full blood panel”. Many tests without a reason often produce chance findings that cause worry and lead to further tests. Together with you we choose the tests that are informative for your question.',
+        de: 'Einen breiten Überblick bekommen Sie im Gesundheitscheck mit Ruhe-EKG und großem Labor. Darüber hinaus wählen wir mit Ihnen die Werte aus, die für Ihre Frage etwas aussagen: Viele Werte ohne Anlass führen häufig zu Zufallsbefunden, die verunsichern und weitere Untersuchungen nach sich ziehen.',
+        en: 'You get a broad overview in the health check-up with resting ECG and an extended lab panel. Beyond that, we choose with you the tests that are informative for your question: many tests without a reason often produce chance findings that cause worry and lead to further tests.',
       },
     },
     {
