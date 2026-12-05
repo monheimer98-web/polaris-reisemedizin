@@ -5,13 +5,13 @@
  * Buchung und das Telefon. Texte und Ziel kommen von der Seite.
  */
 import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
-import { BOOKING_PATH } from '../../config/nav';
+import { BOOKING_PATH, bookingHref as bookingLink } from '../../config/nav';
 import { site } from '../../config/site';
 
 interface Props {
   title?: string;
   lead?: string;
-  /** Fertige Adresse der Buchung; sonst die allgemeine Terminseite. */
+  /** Fertige Adresse der Buchung; sonst direkt die Online-Buchung (ohne feste URL: die Terminseite). */
   bookingHref?: string;
   label?: string;
 }
@@ -23,7 +23,7 @@ const {
   lead = de
     ? 'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an.'
     : 'Book the day and time that suit you online. If you are unsure which appointment is right, give us a call.',
-  bookingHref = getLocalizedPath(BOOKING_PATH, lang),
+  bookingHref = bookingLink(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl),
   label = de ? 'Termin online buchen' : 'Book an appointment online',
 } = Astro.props;
 ---

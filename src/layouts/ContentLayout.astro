@@ -19,7 +19,7 @@ import DiseaseFactsBox from '../components/DiseaseFactsBox.astro';
 import PraeventionNav from '../components/PraeventionNav.astro';
 import { getLangFromUrl, useTranslations, formatReviewDate, getLocalizedPath, getLogicalPath, withBase, HREFLANG } from '../i18n/utils';
 import { SITE_URL, site } from '../config/site';
-import { BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
+import { BOOKING_PATH, bookingHref as bookingLink, reiseStandardTerminart } from '../config/nav';
 import { PREVENTION_BOOKING_PATH, PREVENTION_COSTS_PATH, preventionOnlineBooking } from '../data/praevention';
 import { richtpreise } from '../data/praevention/beispielkosten';
 import { diseaseFacts } from '../data/diseaseFacts';
@@ -80,7 +80,9 @@ const areaClass = area === 'praevention' ? 'theme-praevention' : undefined;
 const lang = getLangFromUrl(Astro.url);
 const bookingPath = area === 'praevention' ? PREVENTION_BOOKING_PATH : BOOKING_PATH;
 const embedUrl = area === 'praevention' && !preventionOnlineBooking ? '' : site.booking.embedUrl;
-const bookingHref = bookingLink(getLocalizedPath(bookingPath, lang), bookingType, embedUrl, area);
+// Reise-Seiten ohne eigene Terminart wählen in der Buchung die passende vor (nur für den Link).
+const buchungsArt = bookingType ?? (area ? undefined : reiseStandardTerminart(getLogicalPath(Astro.url.pathname)));
+const bookingHref = bookingLink(getLocalizedPath(bookingPath, lang), buchungsArt, embedUrl, area);
 const secondaryHref = secondaryBooking ? bookingLink(getLocalizedPath(bookingPath, lang), secondaryBooking.type, embedUrl, area) : '';
 const t = useTranslations(lang);
 
@@ -338,7 +340,7 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
 
   {!noBooking && (
     <div class={areaClass}>
-      <CTA bookingType={bookingType} title={cta?.title} lead={cta?.lead} note={cta?.note} bookingPath={bookingPath} bereich={area} neutral={neutralCta} label={bookingLabel} />
+      <CTA bookingType={buchungsArt} title={cta?.title} lead={cta?.lead} note={cta?.note} bookingPath={bookingPath} bereich={area} neutral={neutralCta} label={bookingLabel} />
     </div>
   )}
 </BaseLayout>

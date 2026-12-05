@@ -6,7 +6,7 @@
  * behandelt, Ratgeber, Anfahrt. Keine Verläufe, keine Symbole, keine Kästen.
  */
 import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
-import { BOOKING_PATH } from '../../config/nav';
+import { BOOKING_PATH, bookingHref } from '../../config/nav';
 import { site } from '../../config/site';
 import { start } from '../../data/start';
 import { guides } from '../../data/ratgeber';
@@ -58,7 +58,7 @@ const ratgeber = start.ratgeberSlugs
         }
       </ul>
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={pfad(BOOKING_PATH)} class="q-btn">{start.knopf[lang]}</a>
+        <a href={bookingHref(pfad(BOOKING_PATH), undefined, site.booking.embedUrl)} class="q-btn">{start.knopf[lang]}</a>
         <a href={pfad('/leistungen')} class="q-link text-[0.9375rem]">{start.zweitlink[lang]}</a>
       </div>
     </div>

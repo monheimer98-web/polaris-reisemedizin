@@ -96,7 +96,6 @@ export const ui = {
     // Allgemeine Aktionen
     'cta.book': 'Termin online buchen',
     'cta.bookAria': 'Termin online buchen',
-    'cta.bookShort': 'Termin',
     'cta.callAria': 'Praxis anrufen',
     'cta.services': 'Unsere Leistungen',
     'cta.learnMore': 'Mehr erfahren',
@@ -402,7 +401,6 @@ export const ui = {
     // General actions
     'cta.book': 'Book online',
     'cta.bookAria': 'Book an appointment online',
-    'cta.bookShort': 'Book',
     'cta.callAria': 'Call the practice',
     'cta.services': 'Our services',
     'cta.learnMore': 'Learn more',

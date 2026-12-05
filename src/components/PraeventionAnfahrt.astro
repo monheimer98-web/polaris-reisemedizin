@@ -11,12 +11,6 @@
  */
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 
-interface Props {
-  /** Der Befundtermin geht auch am Telefon: dann kommt man nur einmal in die Praxis. */
-  befundAmTelefon?: boolean;
-}
-
-const { befundAmTelefon = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
 const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
@@ -38,7 +32,6 @@ const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
           ? 'Mit Bus und Bahn: S6 (Köln–Düsseldorf–Essen) bis Langenfeld (Rheinland), von dort mit den Buslinien 785 oder 790 nach Richrath. Die Haltestellen Bahnstraße und Winkelsweg liegen zwei bis drei Gehminuten von der Praxis entfernt.'
           : 'By public transport: S6 (Cologne–Düsseldorf–Essen) to Langenfeld (Rheinland), then bus 785 or 790 to Richrath. The Bahnstraße and Winkelsweg stops are a two to three minute walk from the practice.'
       }
-      {befundAmTelefon && (de ? ' Den Befundtermin können Sie auch am Telefon wahrnehmen. Dann kommen Sie nur einmal zu uns.' : ' The results appointment can also take place by phone, so you only need to come in once.')}
     </p>
     <p>
       <a href={kontakt}>{de ? 'Anfahrt und Parken' : 'Directions and parking'}</a>

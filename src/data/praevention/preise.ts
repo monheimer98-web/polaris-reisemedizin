@@ -78,7 +78,7 @@ export const haarPreis = {
   /** Nr. 1 + 7 + 750 + 250 – Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme (Nicki 04.12.2026: 30 Minuten; Preiskonzept folgt) */
   sprechstunde: 52.46,
   /**
-   * Nr. 3 + 75 – Befund und schriftlicher Behandlungsplan, auch am Telefon. Nicki 04./05.12.2026: beide
+   * Nr. 3 + 75 – Befund und schriftlicher Behandlungsplan im Befundtermin in der Praxis. Nicki 04./05.12.2026: beide
    * Termine zusammen rund 90 bis 100 €, immer zum normalen Faktor: 52,46 € + 37,54 € = 90,00 €.
    */
   befund: 37.54,
@@ -114,9 +114,9 @@ export const zweiTermineWeg = {
 export const honorar = {
   /** Nr. 250 – Blutentnahme */
   blutentnahme: termin.blutabnahme,
-  /** Nr. 3 – Befund- oder Folgegespräch ab 10 Minuten, auch telefonisch */
+  /** Nr. 3 – Befund- oder Folgegespräch ab 10 Minuten, im Befundtermin in der Praxis */
   gespraech: 20.11,
-  /** Nr. 1 – kurzes Befundgespräch unter 10 Minuten, auch telefonisch */
+  /** Nr. 1 – kurzes Befundgespräch unter 10 Minuten, im Befundtermin in der Praxis */
   kurzgespraech: 10.72,
   /** Nr. 375 – Impfung im selben Termin */
   impfung: 10.72,

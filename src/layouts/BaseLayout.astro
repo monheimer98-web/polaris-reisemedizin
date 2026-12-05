@@ -28,9 +28,11 @@ interface Props {
   welt?: Welt;
   /** Praxis-Knoten der strukturierten Daten weglassen (Zielseiten von Anzeigen). */
   ohnePraxisSchema?: boolean;
+  /** Seiten, auf die Kopf und Fuß dieser Seite nicht verweisen (z. B. Zielseiten von Anzeigen). */
+  ohneLinks?: string[];
 }
 
-const { title, description, image, noindex, schema, welt: weltProp, ohnePraxisSchema } = Astro.props;
+const { title, description, image, noindex, schema, welt: weltProp, ohnePraxisSchema, ohneLinks } = Astro.props;
 const welt: Welt = weltProp ?? weltAusPfad(Astro.url.pathname);
 const lang = getLangFromUrl(Astro.url);
 ---
@@ -48,10 +50,10 @@ const lang = getLangFromUrl(Astro.url);
     <Analytics />
   </head>
   <body class:list={['flex min-h-screen flex-col', welt === 'praevention' && 'theme-praevention']} data-welt={welt}>
-    <Header welt={welt} />
+    <Header welt={welt} ohneLinks={ohneLinks} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer welt={welt} />
+    <Footer welt={welt} ohneLinks={ohneLinks} />
   </body>
 </html>

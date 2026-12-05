@@ -4,12 +4,18 @@
  * aus der URL ab und rendert die transparente Preisorientierung aus
  * `kostenPage`. Beträge sind Richtwerte nach GOÄ (siehe Daten-Modul).
  */
-import { getLangFromUrl, getLocalizedPath, formatReviewDate } from '../i18n/utils';
+import { getLangFromUrl, getLocalizedPath, formatReviewDate, useTranslations } from '../i18n/utils';
 import { kostenPage as page } from '../data/kosten';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
+import { site } from '../config/site';
 import PraeventionTeaser from './PraeventionTeaser.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const reviewedLabel = lang === 'de' ? 'Stand' : 'Last reviewed';
+const t = useTranslations(lang);
+// Zwei Knöpfe in die Online-Buchung (W8): unter der Einleitung und nach den Preisen der Reisemedizin.
+const buchen = bookingHref(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl);
+const letzteReiseGruppe = 'gelbfieber';
 ---
 
 <article>
@@ -28,6 +34,9 @@ const reviewedLabel = lang === 'de' ? 'Stand' : 'Last reviewed';
     <div class="q-text">
       {page.intro[lang].map((paragraph) => <p>{paragraph}</p>)}
     </div>
+    <p class="mt-7">
+      <a href={buchen} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
+    </p>
   </section>
 
   {/* Preisgruppen: je Gruppe eine ruhige Liste, Leistung links, Richtwert rechts */}
@@ -57,6 +66,11 @@ const reviewedLabel = lang === 'de' ? 'Stand' : 'Last reviewed';
                 </div>
               ))}
             </dl>
+            {group.id === letzteReiseGruppe && (
+              <p class="mt-8">
+                <a href={buchen} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
+              </p>
+            )}
           </div>
         ))
       }

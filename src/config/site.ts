@@ -143,7 +143,8 @@ export const site = {
   },
 
   openingHours: [
-    { day: { de: 'Termine', en: 'Appointments' }, hours: { de: 'nach Vereinbarung', en: 'by appointment' } },
+    // Wie auf der Startseite (W6, 05.12.2026): Fußzeile, Kontakt und Terminseite nennen Abend und Samstag.
+    { day: { de: 'Termine', en: 'Appointments' }, hours: { de: 'nach Vereinbarung, auch abends und samstags', en: 'by appointment, also evenings and Saturdays' } },
   ] as OpeningHours[],
 
   /**

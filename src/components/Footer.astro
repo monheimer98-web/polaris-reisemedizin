@@ -3,8 +3,8 @@
  * Globale Fußzeile: Marke, Navigationsspalten, Kontakt & Sprechzeiten,
  * rechtliche Links sowie medizinischer Disclaimer und Quellenhinweis.
  */
-import { primaryNav, preventionNav, footerInfoNav, legalNav, BOOKING_PATH } from '../config/nav';
-import { PREVENTION_BOOKING_PATH, PREVENTION_PATH, preventionOffers } from '../data/praevention';
+import { primaryNav, preventionNav, footerInfoNav, legalNav, ohnePfade, BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
+import { PREVENTION_BOOKING_PATH, PREVENTION_PATH, preventionOffers, preventionOnlineBooking } from '../data/praevention';
 import type { Welt } from '../lib/welt';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { site } from '../config/site';
@@ -13,21 +13,27 @@ import Logo from './Logo.astro';
 
 interface Props {
   welt?: Welt;
+  /** Seiten, auf die die Fußzeile dieser Seite nicht verweisen soll (z. B. Zielseiten von Anzeigen). */
+  ohneLinks?: string[];
 }
 
-const { welt = 'reise' } = Astro.props;
-const bookingPath = welt === 'praevention' ? PREVENTION_BOOKING_PATH : BOOKING_PATH;
+const { welt = 'reise', ohneLinks = [] } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
+// Direkt in die Online-Buchung, im selben Tab (W1).
+const bookingHref =
+  welt === 'praevention'
+    ? bookingLink(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), undefined, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention')
+    : bookingLink(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 
 const servicesItem = primaryNav.find((i) => i.path === '/leistungen');
-const serviceLinks = servicesItem?.children?.filter((child) => child.path !== '/ablauf');
+const serviceLinks = ohnePfade(servicesItem?.children?.filter((child) => child.path !== '/ablauf') ?? [], ohneLinks);
 const diseasesItem = primaryNav.find((i) => i.path === '/krankheitsbilder');
 const infoLinks = footerInfoNav;
 // Die Angebote stehen im Präventionsmenü unter „Leistungen“; der Verweis zurück in die Reisemedizin gehört nicht in diese Spalte.
-const preventionLinks = (preventionNav(preventionOffers.some((o) => o.slug === 'haare'))[0]?.children ?? []).filter((i) => i.path.startsWith('/praevention/'));
+const preventionLinks = ohnePfade((preventionNav(preventionOffers.some((o) => o.slug === 'haare'))[0]?.children ?? []).filter((i) => i.path.startsWith('/praevention/')), ohneLinks);
 ---
 
 <footer class="mt-24 bg-petrol-900 text-cream/80">
@@ -57,7 +63,7 @@ const preventionLinks = (preventionNav(preventionOffers.some((o) => o.slug === '
             ))
           }
           <li>
-            <a href={getLocalizedPath(bookingPath, lang)} class="text-cream/75 transition-colors hover:text-cream">
+            <a href={bookingHref} class="text-cream/75 transition-colors hover:text-cream">
               {t('nav.booking')}
             </a>
           </li>
@@ -139,9 +145,10 @@ const preventionLinks = (preventionNav(preventionOffers.some((o) => o.slug === '
         <dl class="mt-3 space-y-1 text-sm text-cream/75">
           {
             site.openingHours.map((row) => (
-              <div class="flex justify-between gap-6">
+              <div class="flex gap-4">
                 <dt class="whitespace-nowrap text-cream/75">{row.day[lang]}</dt>
-                <dd class="whitespace-nowrap text-right tabular-nums">{row.hours[lang]}</dd>
+                {/* Darf umbrechen, linksbündig: „nach Vereinbarung, auch abends und samstags“ ist schmaler Spalte zu breit. */}
+                <dd class="min-w-0 tabular-nums">{row.hours[lang]}</dd>
               </div>
             ))
           }

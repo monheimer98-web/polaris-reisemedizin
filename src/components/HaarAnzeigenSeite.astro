@@ -26,25 +26,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 import { site } from '../config/site';
+import { bookingHref } from '../config/nav';
+import { PREVENTION_BOOKING_PATH } from '../data/praevention';
 import { haarPreis, zweiTermineWeg, laborCa, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../data/praevention/preise';
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
 const ca = de ? caDe : caEn;
-// Direkt in die Buchung, die gewählte Leistung ist dort schon ausgewählt.
-const buchung = (art: string) =>
-  site.booking.embedUrl ? `${site.booking.embedUrl.replace(/\/+$/, '')}?art=${art}` : `${getLocalizedPath('/praevention/termin', lang)}?art=${art}`;
+// Direkt in die Buchung, im selben Tab; die gewählte Leistung ist dort schon ausgewählt.
+const buchung = (art: string) => bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), art, site.booking.embedUrl, 'praevention');
 
-const titel = de ? 'Haarausfall ärztlich abklären in Langenfeld' : 'Hair loss assessed by a doctor in Langenfeld';
+// Wörter der Anzeige (W14): „Beratung bei Haarausfall“ in Titel, Kopfzeile und Text; die H1 bleibt „Haarsprechstunde ab 20 €“.
+const titel = de ? 'Beratung bei Haarausfall in Langenfeld' : 'Hair loss consultation in Langenfeld';
 // Kleinster Betrag der beiden Wege, abgerundet wie caDe (Erstgespräch 20,11 € → „ab 20 €“).
 const abBetrag = Math.floor(Math.min(haarPreis.erstgespraech, zweiTermineWeg.haare));
 const ueberschrift = de ? `Haarsprechstunde ab ${abBetrag} €` : `Hair consultation from €${abBetrag}`;
 const beschreibung = de
-  ? 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
-  : 'Have hair loss assessed by a doctor in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
+  ? 'Beratung bei Haarausfall in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
+  : 'Hair loss consultation in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
 const einstieg = de
-  ? 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. Wir untersuchen Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.'
-  : 'Is your hair getting thinner, or have you been losing noticeably more hair for a few weeks? In most cases a cause can be found. We examine scalp and hair, measure the important blood values and give you a written treatment plan.';
+  ? 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. In der Sprechstunde bei Haarausfall untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.'
+  : 'Is your hair getting thinner, or have you been losing noticeably more hair for a few weeks? In most cases a cause can be found. In the hair loss consultation we examine scalp and hair, measure the important blood values and give you a written treatment plan.';
 
 const sprechstunde = {
   name: de ? 'Haarsprechstunde' : 'Hair consultation',
@@ -94,21 +96,22 @@ const gut = de
   ? [
       'Sie brauchen keine Überweisung.',
       'Privatpraxis: Wir rechnen nach der Gebührenordnung für Ärzte ab, auch bei gesetzlich Versicherten. Was ein Termin kostet, wissen Sie vorher.',
-      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Gut erreichbar aus Monheim, Hilden, Leverkusen und dem Düsseldorfer Süden.`,
+      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Gut erreichbar aus Düsseldorf, Monheim, Hilden, Leichlingen und Leverkusen.`,
     ]
   : [
       'You do not need a referral.',
       'Private practice: we bill under the German fee schedule for doctors, also for people with statutory insurance. You know beforehand what an appointment costs.',
-      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Easy to reach from Monheim, Hilden, Leverkusen and the south of Düsseldorf.`,
+      `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Easy to reach from Düsseldorf, Monheim, Hilden, Leichlingen and Leverkusen.`,
     ];
 ---
 
-<BaseLayout title={titel} description={beschreibung} noindex ohnePraxisSchema>
+{/* Kopf und Fuß ohne Verweis auf die Seite Haarsprechstunde (W13, siehe oben). */}
+<BaseLayout title={titel} description={beschreibung} noindex ohnePraxisSchema ohneLinks={['/praevention/haare']}>
   <div class="theme-praevention">
     <header class="border-b border-line bg-cream">
       <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
         <div class="max-w-[44rem]">
-          <p class="q-kicker">{de ? 'Haarausfall ärztlich abklären · Privatpraxis in Langenfeld' : 'Hair loss assessed by a doctor · private practice in Langenfeld'}</p>
+          <p class="q-kicker">{de ? 'Beratung bei Haarausfall · Privatpraxis in Langenfeld' : 'Hair loss consultation · private practice in Langenfeld'}</p>
           <h1 class="q-h1 mt-3">{ueberschrift}</h1>
           {/* Beide Stufen direkt unter der Überschrift, gleich gut lesbar, die günstige zuerst. */}
           <ul class="mt-7 max-w-[40rem] border-t border-line">
@@ -135,7 +138,7 @@ const gut = de
     </header>
 
     <section class="q-container py-12 sm:py-16" aria-labelledby="wege">
-      <h2 id="wege" class="q-h2">{de ? 'Was dazugehört' : 'What is included'}</h2>
+      <h2 id="wege" class="q-h2">{de ? 'Was zur Beratung bei Haarausfall gehört' : 'What the hair loss consultation includes'}</h2>
       <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[1.25fr_1fr]">
         <div class="flex flex-col border-t border-line pt-6">
           <h3 class="q-h3">{sprechstunde.name}</h3>

@@ -148,9 +148,10 @@ export interface BookingPage {
 
 export const bookingPage: BookingPage = {
   meta: {
+    // H1 der Terminseite (W3). Der Seitentitel kommt aus seoTitles.ts und bleibt (Reise-Suche).
     title: {
-      de: 'Termin vereinbaren',
-      en: 'Arrange an appointment',
+      de: 'Termin online buchen',
+      en: 'Book an appointment online',
     },
     description: {
       de: 'Buchen Sie Ihren Termin für reisemedizinische Beratung und Impfung online mit sofortiger Bestätigung. Auch Gesundheitscheck, Blutabnahme und Haarsprechstunde.',

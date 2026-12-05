@@ -14,7 +14,8 @@ import PraeventionAnfahrt from './PraeventionAnfahrt.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import OverviewCard from './OverviewCard.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, site } from '../config/site';
+import { bookingHref } from '../config/nav';
 import { praeventionLeistungen } from '../data/praevention/schema';
 import {
   PREVENTION_BOOKING_PATH,
@@ -25,6 +26,7 @@ import {
   preventionGroups,
   preventionHub as hub,
   preventionOffers,
+  preventionOnlineBooking,
   preventionPath,
 } from '../data/praevention';
 import { richtpreise } from '../data/praevention/beispielkosten';
@@ -70,7 +72,7 @@ const angebotsListe = {
     >
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={getLocalizedPath(PREVENTION_BOOKING_PATH, lang)} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
+        <a href={bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), undefined, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention')} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
         <a href="#angebote" class="q-link text-[0.9375rem]">{lang === 'de' ? 'Angebote ansehen' : 'View services'}</a>
       </div>
       <p class="mt-6 text-[0.875rem] text-ink-soft">{preventionDoctor[lang]}</p>

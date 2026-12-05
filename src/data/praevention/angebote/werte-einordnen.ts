@@ -1,8 +1,8 @@
 /**
  * Laborwerte-Check (DE/EN): die Seite für „Blutabnahme“ und „Blutwerte bestimmen
  * lassen“. Zwei Termine – Ersttermin (Nr. 1 + 250: welche Werte, Blutabnahme),
- * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, auch
- * am Telefon). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
+ * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, im
+ * Befundtermin in der Praxis). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
  * („Blutabnahme“, „Blutentnahme“, „Blutwerte“); die Seite läuft über die ruhige
  * Seitenvorlage (LeistungLayout, Feld `ruhig`),
  * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,

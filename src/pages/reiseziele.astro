@@ -15,7 +15,8 @@ import Callout from '../components/Callout.astro';
 import SourceList from '../components/SourceList.astro';
 import CTA from '../components/CTA.astro';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
-import { BOOKING_PATH } from '../config/nav';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
+import { site } from '../config/site';
 import { getSources } from '../data/sources';
 import { destinationsHub as hub } from '../data/reiseziele/hub';
 import { regionList } from '../data/reiseziele/regions';
@@ -36,7 +37,7 @@ const cardLabels = {
 <BaseLayout title={hub.meta.title[lang]} description={hub.meta.description[lang]}>
   <article>
     <PageHero eyebrow={hub.meta.eyebrow[lang]} title={hub.meta.title[lang]} lead={hub.meta.lead[lang]}>
-      <a href={getLocalizedPath(BOOKING_PATH, lang)} class="q-btn mt-8" aria-label={t('cta.bookAria')}>
+      <a href={bookingHref(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl)} class="q-btn mt-8" aria-label={t('cta.bookAria')}>
         {t('cta.book')}
       </a>
     </PageHero>

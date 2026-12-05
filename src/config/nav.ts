@@ -41,6 +41,25 @@ export interface NavGroup {
   path?: string;
 }
 
+/**
+ * Menü ohne bestimmte Seiten (samt Unterseiten), z. B. auf der Zielseite der Haar-Anzeigen
+ * ohne die Seite Haarsprechstunde (W13). Leere Untermenüs und Gruppen fallen weg.
+ */
+export function ohnePfade(items: NavItem[], pfade: string[] = []): NavItem[] {
+  if (pfade.length === 0) return items;
+  const weg = (pfad: string) => pfade.some((p) => pfad === p || pfad.startsWith(`${p}/`));
+  return items
+    .filter((item) => !weg(item.path))
+    .map((item) => ({
+      ...item,
+      ...(item.children ? { children: ohnePfade(item.children, pfade) } : {}),
+      ...(item.more ? { more: ohnePfade(item.more, pfade) } : {}),
+      ...(item.groups
+        ? { groups: item.groups.map((g) => ({ ...g, items: ohnePfade(g.items, pfade) })).filter((g) => g.items.length > 0) }
+        : {}),
+    }));
+}
+
 /** Angebote der Prävention für das Menü „Leistungen“ der Reisemedizin. */
 const preventionServiceGroup: NavGroup = {
   labelKey: 'nav.servicesPrevention',
@@ -233,18 +252,32 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
 export const BOOKING_PATH = '/termin';
 
 /**
- * Adresse des Buchungsknopfs. Mit Terminart und fester Buchungs-URL geht es direkt in die
- * Buchung mit vorgewählter Terminart (ein Schritt weniger als über die Terminseite). Ohne
- * Terminart oder ohne feste URL (Vorschau-Builds) bleibt es bei der Terminseite.
+ * Adresse eines Buchungsknopfs. Mit fester Buchungs-URL geht jeder Knopf direkt in die
+ * Online-Buchung, im selben Tab (Agentur-Prüfung 05.12.2026, W1: höchstens zwei Tipper bis
+ * zum Kalender): `bereich=praevention` öffnet dort die Prävention, `art=` wählt die Terminart
+ * vor und springt zum Kalender. Ohne feste URL (Vorschau-Builds) bleibt es bei der
+ * Terminseite; /termin und /praevention/termin bleiben für die Suche und für Anrufe.
  */
 export function bookingHref(terminPfad: string, bookingType?: string, embedUrl = '', bereich?: 'praevention'): string {
-  if (bookingType && embedUrl) {
+  if (embedUrl) {
     try {
-      const bereichParam = bereich ? `bereich=${bereich}&` : '';
-      return `${new URL(embedUrl).origin}/buchung?${bereichParam}art=${encodeURIComponent(bookingType)}`;
+      const query = [bereich ? `bereich=${bereich}` : '', bookingType ? `art=${encodeURIComponent(bookingType)}` : ''].filter(Boolean).join('&');
+      return `${new URL(embedUrl).origin}/buchung${query ? `?${query}` : ''}`;
     } catch {
       // ungültige URL im Build: Terminseite nehmen
     }
   }
   return terminPfad + (bookingType ? `?art=${bookingType}` : '');
+}
+
+/**
+ * Terminart für Reise-Seiten ohne eigene Terminart (W1): Länder-, Krankheits- und
+ * Reise-Ratgeberseiten führen in die Reiseberatung, alles rund um Gelbfieber in die
+ * Gelbfieberimpfung. Andere Seiten öffnen die Buchung ohne Vorwahl.
+ */
+export function reiseStandardTerminart(logischerPfad: string): string | undefined {
+  const pfad = logischerPfad.replace(/\/+$/, '');
+  const hub = pfad.split('/')[1] ?? '';
+  if (!['reiseziele', 'krankheitsbilder', 'ratgeber'].includes(hub) || pfad === `/${hub}`) return undefined;
+  return pfad.includes('gelbfieber') ? 'gelbfieber' : 'vollberatung';
 }

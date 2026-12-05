@@ -10,6 +10,7 @@
  */
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 import { site } from '../config/site';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
 import { kontaktPage as page } from '../data/kontakt';
 import ConsentEmbed from './ConsentEmbed';
 import KontaktForm from './KontaktForm';
@@ -17,6 +18,8 @@ import KontaktForm from './KontaktForm';
 const hatFormular = Boolean(site.contact.formEndpoint);
 
 const lang = getLangFromUrl(Astro.url);
+// Direkt in die Online-Buchung, im selben Tab (W1).
+const buchen = bookingHref(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl);
 const l = page.labels;
 const a = page.anfahrt;
 const c = page.consent;
@@ -104,7 +107,7 @@ const labels = {
             /* Solange das Formular nicht angeschlossen ist: Telefon, E-Mail und Buchung als klare Wege
                statt einer Karte, die nur auf die Spalte daneben verweist. */
             <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a href={getLocalizedPath('/termin', lang)} class="q-btn">{lang === 'de' ? 'Termin online buchen' : 'Book an appointment online'}</a>
+              <a href={buchen} class="q-btn">{lang === 'de' ? 'Termin online buchen' : 'Book an appointment online'}</a>
               <a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a>
               <a href={site.contact.emailHref} class="q-link">{site.contact.email}</a>
             </div>
@@ -139,13 +142,13 @@ const labels = {
             site.openingHours.map((entry) => (
               <div class="flex items-baseline justify-between gap-6 py-3 text-[0.9375rem]">
                 <dt class="whitespace-nowrap font-medium text-petrol-900">{entry.day[lang]}</dt>
-                <dd class="whitespace-nowrap text-right tabular-nums text-ink-soft">{entry.hours[lang]}</dd>
+                <dd class="min-w-0 text-right tabular-nums text-ink-soft">{entry.hours[lang]}</dd>
               </div>
             ))
           }
         </dl>
 
-        <a href={getLocalizedPath('/termin', lang)} class="q-btn mt-8">
+        <a href={buchen} class="q-btn mt-8">
           {l.bookCta[lang]}
         </a>
       </div>

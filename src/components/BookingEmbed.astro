@@ -21,6 +21,9 @@
  * postMessage({ type: 'polaris-booking-step', step }); die Website rollt dann
  * den Anfang der Buchung unter den festen Seitenkopf. Ältere Stände der
  * Praxissoftware senden die Nachricht nicht; dann ändert sich nichts.
+ *
+ * HANDY (05.12.2026, W3): Der Knopf „Termin online buchen“ öffnet die Buchung im selben Tab;
+ * dort führt „Zurück zur Website“ wieder hierher.
  */
 import { getLangFromUrl } from '../i18n/utils';
 
@@ -41,15 +44,13 @@ const texte =
         laden: 'Loading booking …',
         fehler: 'Online booking is currently unavailable. Please call us or try again later.',
         hinweis: 'Choose your appointment type and preferred time in a few steps.',
-        knopf: 'Go to online booking',
-        neuerTab: 'The booking opens in a new tab.',
+        knopf: 'Book an appointment online',
       }
     : {
         laden: 'Buchung wird geladen …',
         fehler: 'Die Online-Buchung ist gerade nicht erreichbar. Bitte rufen Sie uns an oder versuchen Sie es später erneut.',
         hinweis: 'Terminart und Wunschtermin wählen, in wenigen Schritten.',
-        knopf: 'Zur Online-Buchung',
-        neuerTab: 'Die Buchung öffnet sich in einem neuen Tab.',
+        knopf: 'Termin online buchen',
       };
 // Pfad zur selbst-aktualisierenden Adress-Datei (respektiert den Pages-Unterpfad).
 const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
@@ -64,8 +65,7 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     data-bereich={bereich}
     data-fehler={texte.fehler}
     data-hinweis={texte.hinweis}
-    data-knopf={texte.knopf}
-    data-neuer-tab={texte.neuerTab}>
+    data-knopf={texte.knopf}>
     <div class="booking-embed-lade" role="status">{texte.laden}</div>
   </div>
 </div>
@@ -84,7 +84,6 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     const fehlerText = mount.dataset.fehler || '';
     const hinweisText = mount.dataset.hinweis || '';
     const knopfText = mount.dataset.knopf || '';
-    const neuerTabText = mount.dataset.neuerTab || '';
 
     // Terminart aus der Seiten-URL (?art=<id>, z. B. von einer Leistungsseite)
     // an die Buchung weitergeben, damit sie dort vorausgewählt ist.
@@ -146,14 +145,9 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
       text.textContent = hinweisText;
       const link = document.createElement('a');
       link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener';
       link.className = 'q-btn w-full';
       link.textContent = knopfText;
-      const klein = document.createElement('p');
-      klein.className = 'text-[0.875rem] text-ink-soft';
-      klein.textContent = neuerTabText;
-      wrap.append(text, link, klein);
+      wrap.append(text, link);
       mount!.replaceChildren(wrap);
     }
 

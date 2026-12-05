@@ -8,7 +8,7 @@
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
 import { site } from '../config/site';
-import { preventionOnlineBooking } from '../data/praevention';
+import { PREVENTION_BOOKING_PATH, preventionOnlineBooking } from '../data/praevention';
 
 interface Props {
   /** Terminart-ID, die auf der Buchungsseite vorbelegt wird (`?art=`). */
@@ -27,7 +27,9 @@ interface Props {
   label?: string;
 }
 
-const { bookingType, title, lead, note, bookingPath = BOOKING_PATH, bereich, neutral = false, label } = Astro.props;
+const { bookingType, title, lead, note, bookingPath = BOOKING_PATH, bereich: bereichProp, neutral = false, label } = Astro.props;
+// Die Terminseite der Prävention steht für den Bereich Prävention in der Buchung.
+const bereich = bereichProp ?? (bookingPath === PREVENTION_BOOKING_PATH ? 'praevention' : undefined);
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const de = lang === 'de';

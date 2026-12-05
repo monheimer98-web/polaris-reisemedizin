@@ -8,7 +8,8 @@
  */
 import Callout from './Callout.astro';
 import { getLangFromUrl, useTranslations, getLocalizedPath, withBase } from '../i18n/utils';
-import { BOOKING_PATH } from '../config/nav';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
+import { site } from '../config/site';
 import type { ClinicalPage } from '../data/types';
 
 interface Props {
@@ -97,7 +98,7 @@ const linkZiel = (path: string) =>
         </div>
         <div class="mt-5 flex flex-wrap gap-3">
           {page.termine.map((termin) => (
-            <a href={`${getLocalizedPath(BOOKING_PATH, lang)}?art=${termin.art}`} class="q-btn">
+            <a href={bookingHref(getLocalizedPath(BOOKING_PATH, lang), termin.art, site.booking.embedUrl)} class="q-btn">
               {termin.label[lang]}
             </a>
           ))}
