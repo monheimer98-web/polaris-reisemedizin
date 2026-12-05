@@ -413,6 +413,12 @@ const nuechternJa: Localized = {
   en: 'Please come fasting for this: at least eight hours without food. You may drink water; drinks with sugar or milk count as food. We arrange a separate short appointment in the morning for the blood draw.',
 };
 
+/** Biotin-Hinweis im Wortlaut des Ratgebers „Blutabnahme nüchtern“. */
+export const biotinVorher: Localized = {
+  de: 'Bitte nennen Sie uns Ihre Nahrungsergänzung. Präparate mit Biotin, wie sie in vielen Mitteln für Haare und Nägel stecken, können einige Messungen stören, zum Beispiel Schilddrüsenwerte. Lassen Sie Biotin drei Tage vor der Blutabnahme weg.',
+  en: 'Please tell us about your supplements. Products containing biotin, found in many hair and nail products, can interfere with some tests, for example thyroid values. Leave out biotin for three days before the blood draw.',
+};
+
 /* ------------------------------------------------------------------ */
 /* Die Themen. Reihenfolge = Reihenfolge der Übersicht.               */
 /* ------------------------------------------------------------------ */

@@ -12,11 +12,11 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { SITE_URL } from '../config/site';
 import { PREVENTION_BOOKING_PATH, preventionOffers, preventionPath } from '../data/praevention';
-import { biotinHinweis } from '../data/praevention/angebote/zwei-termine';
 import {
   LABOR_PFAD,
   beratungAngebot,
   beratungHref,
+  biotinVorher,
   laborBereich,
   laborHub as hub,
   laborKosten,
@@ -39,6 +39,7 @@ const terminPfad = getLocalizedPath(PREVENTION_BOOKING_PATH, lang);
 const buchen = beratungHref(terminPfad);
 const knopf = beratungAngebot?.bookingLabel?.[lang] ?? (de ? 'Termin zur Blutabnahme buchen' : 'Book a blood test appointment');
 const checkPfad = getLocalizedPath(preventionPath('laborwerte-check'), lang);
+const nuechternRatgeber = getLocalizedPath('/ratgeber/blutabnahme-nuechtern', lang);
 const angebot = profil?.angebot ? preventionOffers.find((o) => o.slug === profil.angebot) : undefined;
 const voll = (pfad: string) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href;
 const noindex = profil ? !profilFertig(profil) : !laborProfile.every(profilFertig);
@@ -79,82 +80,106 @@ const karte = 'flex flex-col border-t border-line py-6';
       {
         profil ? (
           <>
-            <section class="max-w-3xl rich-text" aria-labelledby="fuer-wen">
-              <h2 id="fuer-wen">{de ? 'Für wen' : 'Who it is for'}</h2>
-              <p>{profil.fuerWen[lang]}</p>
+            <div class="max-w-3xl">
+              <section class="q-abschnitt border-t-0 !pt-0" aria-labelledby="fuer-wen">
+                <div class="rich-text">
+                  <h2 id="fuer-wen">{de ? 'Für wen' : 'Who it is for'}</h2>
+                  <p>{profil.fuerWen[lang]}</p>
+                </div>
+              </section>
 
-              <h2 id="werte">{de ? 'Diese Werte können sinnvoll sein' : 'These values can make sense'}</h2>
-              <ul>
-                {profil.werte.map((w) => (
-                  <li>
-                    <strong>{w.name[lang]}</strong>: {w.wofuer[lang]}
-                    {w.ratgeber && (
-                      <>
-                        {' '}
-                        <a href={getLocalizedPath(w.ratgeber, lang)}>{de ? 'Mehr dazu' : 'Read more'}</a>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-
-              {profil.zusatz.length > 0 && (
-                <>
-                  <h3>{de ? 'Je nach Frage kommen dazu' : 'Depending on your question, we add'}</h3>
+              <section class="q-abschnitt" aria-labelledby="werte">
+                <div class="rich-text">
+                  <h2 id="werte">{de ? 'Diese Werte können sinnvoll sein' : 'These values can make sense'}</h2>
                   <ul>
-                    {profil.zusatz.map((z) => (
+                    {profil.werte.map((w) => (
                       <li>
-                        <strong>{z.name[lang]}</strong>: {z.wann[lang]}
+                        <strong>{w.name[lang]}</strong>: {w.wofuer[lang]}
+                        {w.ratgeber && (
+                          <>
+                            {' '}
+                            <a href={getLocalizedPath(w.ratgeber, lang)}>{de ? 'Mehr dazu' : 'Read more'}</a>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
-                </>
-              )}
-              {profil.hinweis && <p>{profil.hinweis[lang]}</p>}
 
-              <h2 id="danach">{de ? 'Was Sie danach wissen' : 'What you will know afterwards'}</h2>
-              <p>{profil.danach[lang]}</p>
+                  {profil.zusatz.length > 0 && (
+                    <>
+                      <h3>{de ? 'Je nach Frage kommen dazu' : 'Depending on your question, we add'}</h3>
+                      <ul>
+                        {profil.zusatz.map((z) => (
+                          <li>
+                            <strong>{z.name[lang]}</strong>: {z.wann[lang]}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {profil.hinweis && <p>{profil.hinweis[lang]}</p>}
+                </div>
+              </section>
 
-              <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
-              <p>{profil.nuechtern[lang]}</p>
-              {profil.werte.some((w) => w.name.de.includes('Schilddrüse')) && !profil.nuechtern.de.includes('Biotin') && <p>{biotinHinweis[lang]}</p>}
+              <section class="q-abschnitt" aria-labelledby="danach">
+                <div class="rich-text">
+                  <h2 id="danach">{de ? 'Was Sie danach wissen' : 'What you will know afterwards'}</h2>
+                  <p>{profil.danach[lang]}</p>
+                </div>
+              </section>
 
-              <h2 id="kosten">{de ? 'Termin und Kosten' : 'Appointment and costs'}</h2>
-              <p>
-                {de
-                  ? 'Welche Werte wir bestimmen, entscheiden wir im Laborwerte-Check gemeinsam mit Ihnen. Blut nehmen wir meist gleich im selben Termin ab.'
-                  : 'We decide together with you in the blood test check which values to measure. We usually take blood at the same appointment.'}{' '}
-                <a href={checkPfad}>{de ? 'Mehr zum Laborwerte-Check' : 'More about the blood test check'}</a>
-              </p>
-              <p>{laborKosten[lang]}</p>
-            </section>
+              <section class="q-abschnitt" aria-labelledby="nuechtern">
+                <div class="rich-text">
+                  <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
+                  <p>{profil.nuechtern[lang]}</p>
+                  {profil.werte.some((w) => w.name.de.includes('Schilddrüse')) && !profil.nuechtern.de.includes('Biotin') && <p>{biotinVorher[lang]}</p>}
+                </div>
+                <p class="mt-6 text-[1rem]">
+                  <a href={nuechternRatgeber} class="q-link">{de ? 'Nüchtern zur Blutabnahme? Alle Antworten' : 'Fasting before a blood test? All answers'}</a>
+                </p>
+              </section>
 
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href={buchen} class="q-btn">{knopf}</a>
-              {angebot && (
-                <a href={getLocalizedPath(preventionPath(angebot.slug), lang)} class="q-link self-center">
-                  {de ? `Mit Untersuchung: ${angebot.shortName.de}` : `With an examination: ${angebot.shortName.en}`}
-                </a>
-              )}
+              <section class="q-abschnitt" aria-labelledby="kosten">
+                <div class="rich-text">
+                  <h2 id="kosten">{de ? 'Termin und Kosten' : 'Appointment and costs'}</h2>
+                  <p>
+                    {de
+                      ? 'Welche Werte wir bestimmen, entscheiden wir im Laborwerte-Check gemeinsam mit Ihnen. Blut nehmen wir meist gleich im selben Termin ab.'
+                      : 'We decide together with you in the blood test check which values to measure. We usually take blood at the same appointment.'}{' '}
+                    <a href={checkPfad}>{de ? 'Mehr zum Laborwerte-Check' : 'More about the blood test check'}</a>
+                  </p>
+                  <p>{laborKosten[lang]}</p>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <a href={buchen} class="q-btn">{knopf}</a>
+                  {angebot && (
+                    <a href={getLocalizedPath(preventionPath(angebot.slug), lang)} class="q-link self-center">
+                      {de ? `Mit Untersuchung: ${angebot.shortName.de}` : `With an examination: ${angebot.shortName.en}`}
+                    </a>
+                  )}
+                </div>
+              </section>
+
+              <section class="q-abschnitt" aria-labelledby="mehr">
+                <div class="rich-text">
+                  <h2 id="mehr">{de ? 'Mehr dazu' : 'Read more'}</h2>
+                  <ul>
+                    {profil.ratgeber.map((r) => (
+                      <li>
+                        <a href={getLocalizedPath(r.path, lang)}>{r.label[lang]}</a>
+                      </li>
+                    ))}
+                    <li>
+                      <a href={getLocalizedPath(LABOR_PFAD, lang)}>{de ? 'Alle Themen im Überblick' : 'All topics at a glance'}</a>
+                    </li>
+                  </ul>
+                </div>
+              </section>
             </div>
-
-            <section class="mt-12 max-w-3xl rich-text sm:mt-14" aria-labelledby="mehr">
-              <h2 id="mehr">{de ? 'Mehr dazu' : 'Read more'}</h2>
-              <ul>
-                {profil.ratgeber.map((r) => (
-                  <li>
-                    <a href={getLocalizedPath(r.path, lang)}>{r.label[lang]}</a>
-                  </li>
-                ))}
-                <li>
-                  <a href={getLocalizedPath(LABOR_PFAD, lang)}>{de ? 'Alle Themen im Überblick' : 'All topics at a glance'}</a>
-                </li>
-              </ul>
-            </section>
           </>
         ) : (
           <>
-            <section id="themen" class="scroll-mt-32" aria-labelledby="themen-titel">
+            <section id="themen" class="q-abschnitt border-t-0 !pt-0" aria-labelledby="themen-titel">
               <div class="max-w-3xl rich-text">
                 <h2 id="themen-titel">{hub.themenTitle[lang]}</h2>
                 <p>{hub.themenLead[lang]}</p>
@@ -180,29 +205,33 @@ const karte = 'flex flex-col border-t border-line py-6';
               </ul>
             </section>
 
-            <section class="mt-12 max-w-3xl rich-text sm:mt-14" aria-labelledby="ablauf">
-              <h2 id="ablauf">{hub.ablaufTitle[lang]}</h2>
-              <ol>
-                {hub.ablauf[lang].map((schritt) => <li>{schritt}</li>)}
-              </ol>
-              <p>{laborKosten[lang]}</p>
+            <section class="q-abschnitt max-w-3xl" aria-labelledby="ablauf">
+              <div class="rich-text">
+                <h2 id="ablauf">{hub.ablaufTitle[lang]}</h2>
+                <ol>
+                  {hub.ablauf[lang].map((schritt) => <li>{schritt}</li>)}
+                </ol>
+                <p>{laborKosten[lang]}</p>
+              </div>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a href={buchen} class="q-btn">{knopf}</a>
+                <a href={checkPfad} class="q-link self-center">{de ? 'Mehr zum Laborwerte-Check' : 'More about the blood test check'}</a>
+              </div>
             </section>
 
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href={buchen} class="q-btn">{knopf}</a>
-              <a href={checkPfad} class="q-link self-center">{de ? 'Mehr zum Laborwerte-Check' : 'More about the blood test check'}</a>
-            </div>
-
-            <section class="mt-12 max-w-3xl rich-text sm:mt-14" aria-labelledby="nuechtern">
-              <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
-              <p>{hub.nuechtern[lang]}</p>
-              <p>{biotinHinweis[lang]}</p>
-              <p>
-                <a href={getLocalizedPath('/ratgeber/blut-abnehmen-lassen', lang)}>{de ? 'Blut abnehmen lassen: Ablauf und Kosten' : 'Having blood taken: how it works and costs'}</a>
+            <section class="q-abschnitt max-w-3xl" aria-labelledby="nuechtern">
+              <div class="rich-text">
+                <h2 id="nuechtern">{hub.nuechternTitle[lang]}</h2>
+                <p>{hub.nuechtern[lang]}</p>
+                <p>{biotinVorher[lang]}</p>
+              </div>
+              <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+                <a href={nuechternRatgeber} class="q-link">{de ? 'Nüchtern zur Blutabnahme? Alle Antworten' : 'Fasting before a blood test? All answers'}</a>
+                <a href={getLocalizedPath('/ratgeber/blut-abnehmen-lassen', lang)} class="q-link">{de ? 'Blut abnehmen lassen: Ablauf und Kosten' : 'Having blood taken: how it works and costs'}</a>
               </p>
             </section>
 
-            <section id="fragen" class="mt-12 max-w-3xl scroll-mt-32 sm:mt-14">
+            <section id="fragen" class="q-abschnitt max-w-3xl">
               <div class="rich-text">
                 <h2>{t('content.faqHeading')}</h2>
               </div>
