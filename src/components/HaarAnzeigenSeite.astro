@@ -17,6 +17,11 @@
  * Betrag und dem, was dazugehört, werben; wer unsicher ist, sieht sofort das Erstgespräch für
  * ca. 20 €. Kein „inklusive“, weil die Laborkosten dazukommen. Auf den übrigen Seiten gilt:
  * Inhalt zuerst, Preis als ruhige Zeile.
+ *
+ * Seit 05.12.2026, 19:25 wirbt die Anzeige mit „Haarsprechstunde ab 20 €“ (Nicki). Damit das „ab“
+ * ehrlich bleibt, zeigt der Kopf direkt unter der Überschrift beide Stufen gleich gut lesbar, die
+ * günstige zuerst. Der Betrag „ab“ ist der abgerundete kleinste Betrag aus preise.ts. Das „ab“ gilt
+ * nur auf dieser Anzeigen-Zielseite; überall sonst bleibt „ca.“.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
@@ -31,6 +36,9 @@ const buchung = (art: string) =>
   site.booking.embedUrl ? `${site.booking.embedUrl.replace(/\/+$/, '')}?art=${art}` : `${getLocalizedPath('/praevention/termin', lang)}?art=${art}`;
 
 const titel = de ? 'Haarausfall ärztlich abklären in Langenfeld' : 'Hair loss assessed by a doctor in Langenfeld';
+// Kleinster Betrag der beiden Wege, abgerundet wie caDe (Erstgespräch 20,11 € → „ab 20 €“).
+const abBetrag = Math.floor(Math.min(haarPreis.erstgespraech, zweiTermineWeg.haare));
+const ueberschrift = de ? `Haarsprechstunde ab ${abBetrag} €` : `Hair consultation from €${abBetrag}`;
 const beschreibung = de
   ? 'Haarausfall ärztlich abklären in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
   : 'Have hair loss assessed by a doctor in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
@@ -43,8 +51,8 @@ const sprechstunde = {
   preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine` : `${ca(zweiTermineWeg.haare)} for both appointments`,
   labor: de ? zzglLaborDe(laborCa.haare) : zzglLaborEn(laborCa.haare),
   kurz: de
-    ? 'Untersuchung mit Mikroskopie und Fotos, Blutwerte, Befund und schriftlicher Behandlungsplan'
-    : 'Examination with microscopy and photos, blood values, findings and a written treatment plan',
+    ? 'mit Untersuchung, Mikroskopie, Blutwerten, Befund und schriftlichem Behandlungsplan'
+    : 'with examination, microscopy, blood values, findings and a written treatment plan',
   dazu: de
     ? [
         'Termin 1, etwa 30 Minuten: Gespräch und ärztliche Untersuchung von Kopfhaut, Haaren und Nägeln mit Mikroskopie und Fotos für den späteren Vergleich.',
@@ -64,7 +72,7 @@ const erstgespraech = {
   frage: de ? 'Noch unsicher?' : 'Not sure yet?',
   name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
   preis: ca(haarPreis.erstgespraech),
-  kurz: de ? '15 Minuten nur für Ihre Fragen, ohne Untersuchung' : '15 minutes just for your questions, without an examination',
+  kurz: de ? '15 Minuten, Ihre Fragen, ohne Untersuchung' : '15 minutes, your questions, without an examination',
   text: de
     ? 'Sie wissen noch nicht, ob es überhaupt Haarausfall ist oder wo Sie stehen? Im Erstgespräch hören wir zu, ordnen ein, was dahinterstecken kann, und sagen Ihnen, welcher nächste Schritt sinnvoll ist.'
     : 'You are not sure whether it is hair loss at all, or where you stand? In the first conversation we listen, put into context what may be behind it and tell you which next step makes sense.',
@@ -100,17 +108,17 @@ const gut = de
     <header class="border-b border-line bg-cream">
       <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
         <div class="max-w-[44rem]">
-          <p class="q-kicker">{de ? 'Privatpraxis in Langenfeld (Rheinland)' : 'Private practice in Langenfeld (Rhineland)'}</p>
-          <h1 class="q-h1 mt-3">{titel}</h1>
-          <p class="q-lead mt-5 sm:mt-6">{einstieg}</p>
-          <ul class="mt-8 max-w-[40rem] border-t border-line">
+          <p class="q-kicker">{de ? 'Haarausfall ärztlich abklären · Privatpraxis in Langenfeld' : 'Hair loss assessed by a doctor · private practice in Langenfeld'}</p>
+          <h1 class="q-h1 mt-3">{ueberschrift}</h1>
+          {/* Beide Stufen direkt unter der Überschrift, gleich gut lesbar, die günstige zuerst. */}
+          <ul class="mt-7 max-w-[40rem] border-t border-line">
+            <li class="border-b border-line py-3.5">
+              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.name}: {erstgespraech.preis}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{erstgespraech.kurz}</p>
+            </li>
             <li class="border-b border-line py-3.5">
               <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{sprechstunde.name}: {sprechstunde.preis}</p>
               <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{sprechstunde.kurz}, {sprechstunde.labor}</p>
-            </li>
-            <li class="border-b border-line py-3.5">
-              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.frage} {erstgespraech.name}: {erstgespraech.preis}</p>
-              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{erstgespraech.kurz}</p>
             </li>
           </ul>
           <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -121,6 +129,7 @@ const gut = de
             {de ? 'Fragen vorab? Telefon' : 'Questions first? Phone'}{' '}
             <a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a>
           </p>
+          <p class="q-lead mt-8 max-w-[40rem]">{einstieg}</p>
         </div>
       </div>
     </header>
