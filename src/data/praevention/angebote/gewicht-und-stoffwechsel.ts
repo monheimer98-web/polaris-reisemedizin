@@ -219,21 +219,26 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
         },
       },
       {
-        id: 'nicht-dazu',
-        heading: { de: 'Was wir nicht anbieten', en: 'What we do not offer' },
-        body: { de: ['Bewusst nicht im Angebot sind:'], en: ['We deliberately do not offer:'] },
+        // 05.12.2026 (Nicki: Nutzen zuerst, nichts kleinreden): sagt, worauf man sich verlassen
+        // kann, statt aufzuzählen, was es nicht gibt. Weiter ohne Arzneimittel, ohne
+        // Gewichtsversprechen, ohne Pakete (§ 10 HWG, siehe Dateikopf).
+        id: 'verlassen',
+        heading: { de: 'Darauf können Sie sich verlassen', en: 'What you can rely on' },
+        body: { de: [], en: [] },
         list: {
           de: [
-            'Programm- oder Monatspreise, Pakete und Vorkasse,',
-            'Formula-Diäten, Nahrungsergänzung und den Verkauf von Produkten,',
-            'Infusionen und Kuren,',
-            'Behandlung von Essstörungen – hier vermitteln wir den passenden Weg.',
+            'In der Begleitung haben Sie feste Termine und dieselbe ärztliche Ansprechperson.',
+            'Die Ziele legen wir gemeinsam fest, und Sie erhalten Ihren Plan schriftlich.',
+            'Ihr Plan baut auf normalen Lebensmitteln auf und passt zu Ihrem Alltag.',
+            'Sie zahlen je Termin und nur für das, was stattfindet. Nach jedem Termin entscheiden Sie, ob und wie es weitergeht.',
+            'Belastet Sie das Essen selbst, zum Beispiel durch Essanfälle, helfen wir Ihnen, die passende Behandlung zu finden.',
           ],
           en: [
-            'programme or monthly prices, packages and prepayment,',
-            'meal-replacement diets, supplements and product sales,',
-            'infusions and cures,',
-            'treatment of eating disorders – here we help you find the right support.',
+            'During follow-up you have fixed appointments and the same doctor each time.',
+            'We set the goals together, and you receive your plan in writing.',
+            'Your plan is built on ordinary foods and fits your everyday life.',
+            'You pay per appointment and only for what takes place. After each appointment you decide whether and how to continue.',
+            'If eating itself is a burden for you, for example through binge eating, we help you find the right treatment.',
           ],
         },
       },
