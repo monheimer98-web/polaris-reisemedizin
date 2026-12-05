@@ -13,6 +13,7 @@
 import type { PreventionOffer } from '../types';
 import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
+import { laborprofileSichtbar } from '../../labor/schalter';
 
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
@@ -248,6 +249,7 @@ export const werteEinordnen: PreventionOffer = {
           },
         ],
         links: [
+          ...(laborprofileSichtbar ? [{ label: { de: 'Bluttest nach Thema', en: 'Blood tests by topic' }, path: '/bluttest' }] : []),
           { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
           { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
           { label: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, path: '/ratgeber/lipoprotein-a' },
