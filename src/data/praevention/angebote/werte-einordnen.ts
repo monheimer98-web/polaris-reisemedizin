@@ -5,12 +5,12 @@
  * am Telefon). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
  * („Blutabnahme“, „Blutentnahme“, „Blutwerte“),
  * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,
- * was wir tun (Nicki 04.12.2026: nichts kleinreden); keine Laborbeträge, nur
- * „zzgl. Laborkosten“. Dateiname und Exportname bleiben, damit `../index.ts`
+ * was wir tun (Nicki 04.12.2026: nichts kleinreden); die Werte wählt man frei, darum
+ * „zzgl. Laborkosten je nach Auswahl, Betrag vorab auf Anfrage“ (Nicki 05.12.2026). Dateiname und Exportname bleiben, damit `../index.ts`
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 
 export const werteEinordnen: PreventionOffer = {
@@ -38,8 +38,8 @@ export const werteEinordnen: PreventionOffer = {
       en: `Under the GOÄ. Typically for both appointments together: ${caEn(zweiTermineWeg.werte)}.`,
     },
     lab: {
-      de: 'kommen je nach Wert zum ärztlichen Honorar dazu, auf unserer Rechnung oder vom Labor; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich',
-      en: 'are added to the medical fee depending on the test, on our invoice or from the laboratory; you receive the expected costs in writing before any blood is taken',
+      de: `${zzglLaborDe()}; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich, die Rechnung dafür kommt von uns oder vom Labor`,
+      en: `${zzglLaborEn()}; you receive the expected costs in writing before any blood is taken, and the invoice comes from us or from the laboratory`,
     },
   },
   steps: [
@@ -259,8 +259,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Was kostet die Blutabnahme mit Blutwerten?', en: 'What does a blood test cost?' },
         a: {
-          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
-          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, plus lab costs depending on the test. You receive the expected costs in writing before any blood is taken.`,
+          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
+          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, ${zzglLaborEn()}. You receive the expected costs in writing before any blood is taken.`,
         },
       },
       {

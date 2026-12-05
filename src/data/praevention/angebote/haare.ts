@@ -13,13 +13,16 @@
  * ca. 20 €, sofort buchbar, `pv-haare-erst`); die Haarsprechstunde dauert 30 Min.
  * mit Mikroskopie (Nr. 1 + 7 + 750 + 250) und ist online für Termine ab 10.12.
  * buchbar. Nicht mehr schreiben, dass wir „keinen Haartest“ machen.
+ * Nicki 05.12.2026 (Preiskonzept Fassung 3): Verlaufstermin mit Auflichtmikroskop und
+ * Fotovergleich (Nr. 1 + 5 + 750, ca. 37 €), empfohlen nach drei und sechs Monaten;
+ * Laborkosten mit Betrag „(ca. 40 €)“.
  * Rezeptpflichtige Tabletten („für Männer, auf Rezept“) nicht genannt, weil
  * der Wirkstoff daraus erkennbar wäre (§ 10 HWG, BGH I ZR 74/25); es bleibt
  * „ein Mittel zum Auftragen“ oder „eine andere Behandlung“.
  */
 import type { ClinicalPage } from '../../types';
 import type { PreventionOffer } from '../types';
-import { haarPreis, prpPreis, caDe, caEn } from '../preise';
+import { haarPreis, laborCa, prpPreis, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { kostenVorab } from './zwei-termine';
 
 const beideTermine = haarPreis.sprechstunde + haarPreis.befund;
@@ -46,12 +49,12 @@ export const haare: PreventionOffer = {
       en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 10 December 2026; about a week later results and written treatment plan approx. 15 min.',
     },
     fee: {
-      de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}.`,
-      en: `Under the GOÄ. First consultation ${caEn(haarPreis.erstgespraech)}. Hair consultation with results and treatment plan: ${caEn(beideTermine)} for both appointments together; a later follow-up ${caEn(haarPreis.verlauf)}.`,
+      de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich ${caDe(haarPreis.verlauf)}.`,
+      en: `Under the GOÄ. First consultation ${caEn(haarPreis.erstgespraech)}. Hair consultation with results and treatment plan: ${caEn(beideTermine)} for both appointments together; a later follow-up with microscopy and photo comparison ${caEn(haarPreis.verlauf)}.`,
     },
     lab: {
-      de: 'zzgl. Laborkosten für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor',
-      en: 'plus lab costs for ferritin, basic blood count and TSH, on our invoice or from the laboratory, depending on the test',
+      de: `${zzglLaborDe(laborCa.haare)} für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor`,
+      en: `${zzglLaborEn(laborCa.haare)} for ferritin, basic blood count and TSH, on our invoice or from the laboratory, depending on the test`,
     },
   },
   steps: [
@@ -86,14 +89,14 @@ export const haare: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und schriftlichen Behandlungsplan kosten zusammen ${caDe(beideTermine)}. Das Erstgespräch Haarausfall, nur das Gespräch, kostet ${caDe(haarPreis.erstgespraech)}, ein späterer Verlaufstermin ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme und der Termin für Befund und schriftlichen Behandlungsplan kosten zusammen ${caDe(beideTermine)}. Das Erstgespräch Haarausfall, nur das Gespräch, kostet ${caDe(haarPreis.erstgespraech)}, ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich ${caDe(haarPreis.verlauf)}. Die Beträge sind Richtwerte.`,
       'Dazu kommen die Laborkosten für Ferritin, kleines Blutbild und TSH. Bei Frauen mit unregelmäßigem Zyklus oder unreiner Haut können weitere Hormonwerte sinnvoll sein; was das kostet, sagen wir Ihnen vorher.',
       `PRP rechnen wir getrennt ab: ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen, nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
       kostenVorab.de,
       'Private Krankenversicherungen und Beihilfe erstatten je nach Tarif. Gesetzlich Versicherte zahlen bei uns selbst.',
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The hair consultation with examination, microscopy and blood sample and the appointment for results and written treatment plan together cost ${caEn(beideTermine)}. The first consultation on hair loss, conversation only, costs ${caEn(haarPreis.erstgespraech)}, a later follow-up ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The hair consultation with examination, microscopy and blood sample and the appointment for results and written treatment plan together cost ${caEn(beideTermine)}. The first consultation on hair loss, conversation only, costs ${caEn(haarPreis.erstgespraech)}, a later follow-up with microscopy and photo comparison ${caEn(haarPreis.verlauf)}. The amounts are guide values.`,
       'Lab costs for ferritin, basic blood count and TSH come on top. For women with an irregular cycle or blemished skin, further hormone values can be useful; we tell you the cost beforehand.',
       `PRP is billed separately: ${caEn(prpPreis.sitzung)} per session, tubes included, under the GOÄ with a written fee agreement, which you receive before the treatment.`,
       kostenVorab.en,
@@ -233,12 +236,12 @@ export const haare: PreventionOffer = {
           de: [
             'Etwa eine Woche nach der Untersuchung besprechen wir alles mit Ihnen. Sie erhalten einen schriftlichen Befund: welche Form von Haarausfall vorliegt, was die Blutwerte zeigen und was wir Ihnen empfehlen.',
             'Was in Ihren Plan gehört, hängt von der Ursache ab. Das kann Eisen bei einem Mangel sein, ein Mittel zum Auftragen auf die Kopfhaut oder eine andere ärztliche Behandlung, die zu Ihrer Form von Haarausfall passt. Wenn es passt, sprechen wir auch über PRP. Wir sagen Ihnen offen, was eine Behandlung leisten kann, wie lange es bis zu einem Ergebnis dauert und welche Nebenwirkungen möglich sind.',
-            'Nach einigen Monaten vergleichen wir auf Wunsch den Verlauf mit den Fotos vom ersten Termin.',
+            'Wir empfehlen Kontrollen nach drei und nach sechs Monaten. Dann sehen wir uns die Kopfhaut wieder mit dem Auflichtmikroskop an und vergleichen sie mit den Fotos vom ersten Termin.',
           ],
           en: [
             'About a week after the examination we go through everything with you. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
             'What goes into your plan depends on the cause. It may be iron if you are deficient, a product to apply to the scalp or another medical treatment that suits your type of hair loss. If appropriate, we also talk about PRP. We tell you openly what a treatment can achieve, how long it takes to see a result and which side effects are possible.',
-            'After a few months we compare progress, if you wish, with the photos from the first appointment.',
+            'We recommend follow-ups after three and after six months. We then look at the scalp again under the microscope and compare it with the photos from the first appointment.',
           ],
         },
       },
@@ -247,12 +250,12 @@ export const haare: PreventionOffer = {
         heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
         body: {
           de: [
-            'Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.',
-            'Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten. Sie können sie auch gleich buchen.',
+            `Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen, für ${caDe(haarPreis.erstgespraech)}. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.`,
+            `Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten: ${caDe(beideTermine)} für beide Termine, ${zzglLaborDe(laborCa.haare)}. Sie können sie auch gleich buchen.`,
           ],
           en: [
-            'Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions. We discuss which causes may apply to you, what can be examined and which treatments exist.',
-            'If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows. You can also book it straight away.',
+            `Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions, for ${caEn(haarPreis.erstgespraech)}. We discuss which causes may apply to you, what can be examined and which treatments exist.`,
+            `If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows: ${caEn(beideTermine)} for both appointments, ${zzglLaborEn(laborCa.haare)}. You can also book it straight away.`,
           ],
         },
       },
@@ -303,8 +306,8 @@ export const haare: PreventionOffer = {
       {
         q: { de: 'Was kostet die Haarsprechstunde?', en: 'What does the hair consultation cost?' },
         a: {
-          de: `Haarsprechstunde mit Untersuchung und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(beideTermine)}, zzgl. Laborkosten. Das Erstgespräch ohne Untersuchung kostet ${caDe(haarPreis.erstgespraech)}. Wir rechnen nach GOÄ ab und nennen Ihnen die Kosten vorher schriftlich.`,
-          en: `The hair consultation with examination and the appointment for results and treatment plan together cost ${caEn(beideTermine)}, plus lab costs. The first consultation without examination costs ${caEn(haarPreis.erstgespraech)}. We bill under the GOÄ and tell you the costs in writing beforehand.`,
+          de: `Haarsprechstunde mit Untersuchung und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(beideTermine)}, ${zzglLaborDe(laborCa.haare)}. Das Erstgespräch ohne Untersuchung kostet ${caDe(haarPreis.erstgespraech)}. Wir rechnen nach GOÄ ab und nennen Ihnen die Kosten vorher schriftlich.`,
+          en: `The hair consultation with examination and the appointment for results and treatment plan together cost ${caEn(beideTermine)}, ${zzglLaborEn(laborCa.haare)}. The first consultation without examination costs ${caEn(haarPreis.erstgespraech)}. We bill under the GOÄ and tell you the costs in writing beforehand.`,
         },
       },
       {

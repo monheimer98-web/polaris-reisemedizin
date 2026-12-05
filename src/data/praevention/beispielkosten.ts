@@ -7,7 +7,7 @@
  * Stufe-2-Angebote (Schlaf, Muskel) erscheinen erst, wenn sie online gehen.
  */
 import type { Localized } from '../types';
-import { haarPreis, honorar, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis } from './preise';
+import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn } from './preise';
 
 
 export interface BeispielPosten {
@@ -27,7 +27,8 @@ export interface Beispielrechnung {
   hinweis?: Localized;
 }
 
-const ganz = (b: number) => Math.round(b);
+/** Ganze Euro, abgerundet wie `caDe` (Nicki 05.12.2026: höchstens 1 € unter dem Betrag). */
+const ganz = (b: number) => Math.floor(b);
 
 const dreischritt: BeispielPosten[] = [
   { label: { de: 'Kurztermin: welche Werte sinnvoll sind', en: 'Short appointment: which tests make sense' }, betrag: termin.kurz },
@@ -45,7 +46,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     posten: [
       { label: { de: 'Termin 1: Gesundheitsuntersuchung mit Gespräch, Untersuchung, Messungen und Blutabnahme', en: 'Appointment 1: health examination with consultation, examination, measurements and blood sample' }, betrag: zweiTermine.checkErst },
       {
-        label: { de: 'Termin 2: ausführliche Besprechung aller Werte, mit schriftlichem Befundbericht', en: 'Appointment 2: detailed discussion of all results, with written report' },
+        label: { de: 'Termin 2: Besprechung aller Werte, mit schriftlichem Befundbericht', en: 'Appointment 2: discussion of all results, with written report' },
         betrag: zweiTermine.checkBefund,
       },
     ],
@@ -55,12 +56,12 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: 'added to the medical fee: basic panel, at the first check-up with a one-off Lp(a) test if you wish',
     },
     typisch: {
-      de: `ca. ${ganz(zweiTermineWeg.check)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${ganz(zweiTermineWeg.check)} for both appointments, plus lab costs`,
+      de: `ca. ${ganz(zweiTermineWeg.check)} € für beide Termine, ${zzglLaborDe(laborCa.check)}`,
+      en: `approx. €${ganz(zweiTermineWeg.check)} for both appointments, ${zzglLaborEn(laborCa.check)}`,
     },
     hinweis: {
-      de: `Mit Ruhe-EKG auf Wunsch im ersten Termin kommen ca. ${euroDe(zweiTermine.ekg)} dazu.`,
-      en: `A resting ECG on request in the first appointment adds approx. ${euroEn(zweiTermine.ekg)}.`,
+      de: `Gesundheitscheck mit Ruhe-EKG und großem Labor: Im ersten Termin kommt das Ruhe-EKG dazu (${euroDe(zweiTermine.ekg)}), der zweite Termin ist eine ausführliche Besprechung (${euroDe(zweiTermine.checkBefundEingehend)}). Zusammen ca. ${ganz(zweiTermineWeg.checkMitEkg)} € für beide Termine, ${zzglLaborDe(laborCa.checkMitEkg)}.`,
+      en: `Health check-up with resting ECG and extended lab panel: the first appointment includes the resting ECG (${euroEn(zweiTermine.ekg)}), the second is a detailed discussion (${euroEn(zweiTermine.checkBefundEingehend)}). Together approx. €${ganz(zweiTermineWeg.checkMitEkg)} for both appointments, ${zzglLaborEn(laborCa.checkMitEkg)}.`,
     },
   },
   {
@@ -76,8 +77,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: 'added to the medical fee depending on the value, e.g. full blood count, vitamin D or iron stores',
     },
     typisch: {
-      de: `ca. ${ganz(zweiTermineWeg.werte)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${ganz(zweiTermineWeg.werte)} for both appointments, plus lab costs`,
+      de: `ca. ${ganz(zweiTermineWeg.werte)} € für beide Termine, ${zzglLaborDe()}`,
+      en: `approx. €${ganz(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}`,
     },
   },
   {
@@ -93,12 +94,12 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: 'added to the medical fee: blood lipids, long-term blood sugar, kidney and liver values, basic blood count, from a BMI of 30 with thyroid test',
     },
     typisch: {
-      de: `ca. ${ganz(zweiTermineWeg.gewicht)} € für den Start, zzgl. Laborkosten`,
-      en: `approx. €${ganz(zweiTermineWeg.gewicht)} for the start, plus lab costs`,
+      de: `ca. ${ganz(zweiTermineWeg.gewicht)} € für den Start, ${zzglLaborDe(laborCa.gewicht)}`,
+      en: `approx. €${ganz(zweiTermineWeg.gewicht)} for the start, ${zzglLaborEn(laborCa.gewicht)}`,
     },
     hinweis: {
-      de: 'Weitere Termine zur Begleitung vereinbaren wir nur, wenn Sie das möchten; jeder wird einzeln abgerechnet.',
-      en: 'Further follow-up appointments only if you wish; each is billed individually.',
+      de: `Weitere Termine zur Begleitung vereinbaren wir nur, wenn Sie das möchten; jeder wird einzeln abgerechnet. Ein Verlaufstermin kostet ${caDe(honorar.verlauf)}, mit Blutabnahme und Besprechung der neuen Werte ${caDe(weg.verlaufMitBefund)}, ${zzglLaborDe()}.`,
+      en: `Further follow-up appointments only if you wish; each is billed individually. A follow-up costs ${caEn(honorar.verlauf)}, with a blood sample and discussion of the new values ${caEn(weg.verlaufMitBefund)}, ${zzglLaborEn()}.`,
     },
   },
   {
@@ -114,12 +115,12 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: 'added to the medical fee: ferritin, basic blood count and TSH',
     },
     typisch: {
-      de: `ca. ${ganz(zweiTermineWeg.haare)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${ganz(zweiTermineWeg.haare)} for both appointments, plus lab costs`,
+      de: `ca. ${ganz(zweiTermineWeg.haare)} € für beide Termine, ${zzglLaborDe(laborCa.haare)}`,
+      en: `approx. €${ganz(zweiTermineWeg.haare)} for both appointments, ${zzglLaborEn(laborCa.haare)}`,
     },
     hinweis: {
-      de: `Ein späterer Verlaufstermin kostet ca. ${euroDe(haarPreis.verlauf)}. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
-      en: `A later follow-up costs approx. ${euroEn(haarPreis.verlauf)}. PRP costs ${caEn(prpPreis.sitzung)} per session, including the tubes. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
+      de: `Ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich kostet ${caDe(haarPreis.verlauf)}. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
+      en: `A later follow-up with microscopy and photo comparison costs ${caEn(haarPreis.verlauf)}. PRP costs ${caEn(prpPreis.sitzung)} per session, including the tubes. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
     },
   },
   {
@@ -247,15 +248,15 @@ export const beispielkostenSeite = {
     ],
   },
   fussnote: {
-    de: 'Beispiele zum Regelsatz der GOÄ, Stand November 2026, ausgenommen PRP (schriftliche Honorarvereinbarung). Berechnet wird nur, was stattfindet; weniger Termine oder Werte kosten weniger. Für Termine am Samstag sieht die GOÄ einen Zuschlag von ca. 6 € vor. Laborkosten kommen jeweils dazu; einfache Werte stehen auf unserer Rechnung, die übrigen berechnet das Labor selbst. Keine Umsatzsteuer.',
-    en: 'Examples at the standard GOÄ rate, as of November 2026, except PRP (written fee agreement). You only pay for what takes place; fewer appointments or tests cost less. For appointments on a Saturday, the GOÄ provides for a surcharge of approx. €6. Lab costs are added in each case; simple values appear on our invoice, the laboratory invoices the others itself. No VAT.',
+    de: 'Beispiele zum Regelsatz der GOÄ, Stand Dezember 2026, ausgenommen PRP (schriftliche Honorarvereinbarung). Berechnet wird nur, was stattfindet; weniger Termine oder Werte kosten weniger. Für Termine am Samstag sieht die GOÄ einen Zuschlag von ca. 6 € vor. Laborkosten kommen jeweils dazu; einfache Werte stehen auf unserer Rechnung, die übrigen berechnet das Labor selbst. Keine Umsatzsteuer.',
+    en: 'Examples at the standard GOÄ rate, as of December 2026, except PRP (written fee agreement). You only pay for what takes place; fewer appointments or tests cost less. For appointments on a Saturday, the GOÄ provides for a surcharge of approx. €6. Lab costs are added in each case; simple values appear on our invoice, the laboratory invoices the others itself. No VAT.',
   },
   faq: [
     {
       q: { de: 'Was kostet ein Check-up als Selbstzahler?', en: 'What does a self-pay check-up cost?' },
       a: {
-        de: `Bei uns gibt es keinen Paketpreis. Für den Gesundheitscheck in zwei Terminen sind es typisch ca. ${ganz(zweiTermineWeg.check)} € ärztliches Honorar nach GOÄ, mit Ruhe-EKG ca. ${ganz(zweiTermineWeg.checkMitEkg)} €, zzgl. Laborkosten. Wie viel es bei Ihnen wird, hängt davon ab, welche Werte wir gemeinsam für sinnvoll halten.`,
-        en: `We have no package price. For the health check-up in two appointments it is typically approx. €${ganz(zweiTermineWeg.check)} in medical fees under the GOÄ, with a resting ECG approx. €${ganz(zweiTermineWeg.checkMitEkg)}, plus lab costs. How much it is for you depends on which tests we agree make sense.`,
+        de: `Bei uns gibt es keinen Paketpreis. Für den Gesundheitscheck in zwei Terminen sind es typisch ca. ${ganz(zweiTermineWeg.check)} € ärztliches Honorar nach GOÄ, ${zzglLaborDe(laborCa.check)}; mit Ruhe-EKG und großem Labor ca. ${ganz(zweiTermineWeg.checkMitEkg)} €, ${zzglLaborDe(laborCa.checkMitEkg)}. Wie viel es bei Ihnen wird, hängt davon ab, welche Werte wir gemeinsam für sinnvoll halten.`,
+        en: `We have no package price. For the health check-up in two appointments it is typically approx. €${ganz(zweiTermineWeg.check)} in medical fees under the GOÄ, ${zzglLaborEn(laborCa.check)}; with a resting ECG and extended lab panel approx. €${ganz(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}. How much it is for you depends on which tests we agree make sense.`,
       },
     },
     {
@@ -307,8 +308,9 @@ export const beispielkostenSeite = {
  * Ungefährer Preis je Terminart für Karten, den Kopf der Angebotsseiten, die
  * Terminübersicht und /leistungen. Nicki 20./21.11.2026: „ungefähre Preise müssen
  * bei Prävention überall stehen“. Wie bei der Reisemedizin („ca. 38 € + Impfstoff“):
- * ärztliches Honorar zum Regelsatz für beide Termine, dahinter „zzgl. Laborkosten“ ohne Betrag
- * (Nicki 04.12.2026: genaue Laborkosten nicht öffentlich, sie können sich ändern).
+ * ärztliches Honorar zum Regelsatz für beide Termine, abgerundet; dahinter das Labor
+ * (Nicki 05.12.2026): bei festen Paketen „zzgl. Laborkosten (ca. X €)“, auf 5 € aufgerundet,
+ * bei freier Auswahl „je nach Auswahl, Betrag vorab auf Anfrage“ (`zzglLaborDe` in preise.ts).
  * Gleiche Zahlen wie die Beispielrechnungen oben; kein „ab“, kein „nur“, nie „inklusive Labor“.
  * Schlüssel ist die Terminart (`bookingType`), damit Seiten mit Buchungsknopf den Preis finden.
  */
@@ -321,31 +323,40 @@ export interface Richtpreis {
   lang: Localized;
 }
 
-const r = (b: number) => Math.round(b);
+const r = ganz;
 
 export const richtpreise: Record<string, Richtpreis> = {
   'pv-v1': {
     name: { de: 'Gesundheitscheck', en: 'Health check-up' },
-    kurz: { de: `ca. ${r(zweiTermineWeg.check)} € zzgl. Laborkosten`, en: `approx. €${r(zweiTermineWeg.check)} plus lab costs` },
+    kurz: { de: `ca. ${r(zweiTermineWeg.check)} € ${zzglLaborDe(laborCa.check)}`, en: `approx. €${r(zweiTermineWeg.check)} ${zzglLaborEn(laborCa.check)}` },
     lang: {
-      de: `ca. ${r(zweiTermineWeg.check)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${r(zweiTermineWeg.check)} for both appointments, plus lab costs`,
+      de: `ca. ${r(zweiTermineWeg.check)} € für beide Termine, ${zzglLaborDe(laborCa.check)}`,
+      en: `approx. €${r(zweiTermineWeg.check)} for both appointments, ${zzglLaborEn(laborCa.check)}`,
+    },
+  },
+  // Zweite Stufe (Nicki 05.12.2026): eigener Buchungsknopf auf der Check-Seite.
+  'pv-v1-ekg': {
+    name: { de: 'Gesundheitscheck mit Ruhe-EKG', en: 'Health check-up with resting ECG' },
+    kurz: { de: `ca. ${r(zweiTermineWeg.checkMitEkg)} € ${zzglLaborDe(laborCa.checkMitEkg)}`, en: `approx. €${r(zweiTermineWeg.checkMitEkg)} ${zzglLaborEn(laborCa.checkMitEkg)}` },
+    lang: {
+      de: `ca. ${r(zweiTermineWeg.checkMitEkg)} € für beide Termine, ${zzglLaborDe(laborCa.checkMitEkg)}`,
+      en: `approx. €${r(zweiTermineWeg.checkMitEkg)} for both appointments, ${zzglLaborEn(laborCa.checkMitEkg)}`,
     },
   },
   'pv-e2': {
     name: { de: 'Laborwerte-Check', en: 'Lab value check' },
-    kurz: { de: `ca. ${r(zweiTermineWeg.werte)} € zzgl. Laborkosten`, en: `approx. €${r(zweiTermineWeg.werte)} plus lab costs` },
+    kurz: { de: `ca. ${r(zweiTermineWeg.werte)} € ${zzglLaborDe()}`, en: `approx. €${r(zweiTermineWeg.werte)} ${zzglLaborEn()}` },
     lang: {
-      de: `ca. ${r(zweiTermineWeg.werte)} € für beide Termine, zzgl. Laborkosten je nach Wert`,
-      en: `approx. €${r(zweiTermineWeg.werte)} for both appointments, plus lab costs depending on the test`,
+      de: `ca. ${r(zweiTermineWeg.werte)} € für beide Termine, ${zzglLaborDe()}`,
+      en: `approx. €${r(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}`,
     },
   },
   'pv-v4': {
     name: { de: 'Ernährung, Gewicht und Stoffwechsel', en: 'Nutrition, weight and metabolism' },
-    kurz: { de: `ca. ${r(zweiTermineWeg.gewicht)} € zzgl. Laborkosten`, en: `approx. €${r(zweiTermineWeg.gewicht)} plus lab costs` },
+    kurz: { de: `ca. ${r(zweiTermineWeg.gewicht)} € ${zzglLaborDe(laborCa.gewicht)}`, en: `approx. €${r(zweiTermineWeg.gewicht)} ${zzglLaborEn(laborCa.gewicht)}` },
     lang: {
-      de: `ca. ${r(zweiTermineWeg.gewicht)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${r(zweiTermineWeg.gewicht)} for both appointments, plus lab costs`,
+      de: `ca. ${r(zweiTermineWeg.gewicht)} € für beide Termine, ${zzglLaborDe(laborCa.gewicht)}`,
+      en: `approx. €${r(zweiTermineWeg.gewicht)} for both appointments, ${zzglLaborEn(laborCa.gewicht)}`,
     },
   },
   'pv-haare-erst': {
@@ -355,10 +366,10 @@ export const richtpreise: Record<string, Richtpreis> = {
   },
   'pv-haare': {
     name: { de: 'Haarsprechstunde', en: 'Hair consultation' },
-    kurz: { de: `ca. ${r(zweiTermineWeg.haare)} € zzgl. Laborkosten`, en: `approx. €${r(zweiTermineWeg.haare)} plus lab costs` },
+    kurz: { de: `ca. ${r(zweiTermineWeg.haare)} € ${zzglLaborDe(laborCa.haare)}`, en: `approx. €${r(zweiTermineWeg.haare)} ${zzglLaborEn(laborCa.haare)}` },
     lang: {
-      de: `ca. ${r(zweiTermineWeg.haare)} € für beide Termine, zzgl. Laborkosten`,
-      en: `approx. €${r(zweiTermineWeg.haare)} for both appointments, plus lab costs`,
+      de: `ca. ${r(zweiTermineWeg.haare)} € für beide Termine, ${zzglLaborDe(laborCa.haare)}`,
+      en: `approx. €${r(zweiTermineWeg.haare)} for both appointments, ${zzglLaborEn(laborCa.haare)}`,
     },
   },
   'pv-prp-erst': {

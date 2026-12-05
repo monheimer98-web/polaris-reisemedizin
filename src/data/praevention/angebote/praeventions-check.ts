@@ -5,17 +5,23 @@
  * Blutabnahme mit Basislabor. Termin 2 = Befundbesprechung mit schriftlichem
  * Befundbericht (Nr. 1 + 75; seit 05.12.2026, damit beide Termine ohne Labor
  * unter 100 € bleiben). Nüchternwerte: eigener kurzer Termin.
+ * Seit 05.12.2026 abends (Preiskonzept Fassung 3) zwei Stufen: der Gesundheitscheck
+ * (ca. 91 €, Basislabor) und der „Gesundheitscheck mit Ruhe-EKG“ (ca. 127 €: Nr. 29 +
+ * 250 + 651, Termin 2 Nr. 3 + 75, großes Labor) mit eigenem Buchungsknopf (`pv-v1-ekg`).
  * Der Befundbericht ist das sichtbare Ergebnis und steht deshalb oben.
- * Kein Festpreis, kein „inklusive", kein Komplettlabor, kein Heilversprechen.
+ * Kein Festpreis, kein „inklusive", kein Heilversprechen. Kein Abschnitt „Was nicht dazugehört“
+ * (Nicki 04./05.12.2026: positiv formulieren, nichts kleinreden).
  */
 import type { PreventionOffer } from '../types';
-import { honorar, labor, zweiTermine, zweiTermineWeg, caDe, caEn } from '../preise';
+import { honorar, labor, laborCa, zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { kostenVorab } from './zwei-termine';
 import { gewichtUndStoffwechsel } from './gewicht-und-stoffwechsel';
 
 export const praeventionsCheck: PreventionOffer = {
   slug: 'gesundheitscheck',
   bookingType: 'pv-v1',
+  bookingLabel: { de: 'Gesundheitscheck buchen', en: 'Book the health check-up' },
+  secondaryBooking: { type: 'pv-v1-ekg', label: { de: 'Gesundheitscheck mit Ruhe-EKG buchen', en: 'Book the check-up with resting ECG' } },
   group: 'checks',
   stage: 1,
   shortName: { de: 'Gesundheitscheck', en: 'Health check-up' },
@@ -29,16 +35,16 @@ export const praeventionsCheck: PreventionOffer = {
       en: 'Adults without symptoms, privately insured or self-paying, who want to know where they stand with their health.',
     },
     appointments: {
-      de: 'Termin 1 ca. 40 Min. mit Gespräch, Untersuchung, Messungen und Blutabnahme; etwa eine Woche später Besprechung der Werte ca. 20 Min. Beide Termine in der Praxis.',
-      en: 'Appointment 1 approx. 40 min with consultation, examination, measurements and blood sample; about a week later discussion of results approx. 20 min. Both appointments at the practice.',
+      de: 'Termin 1 ca. 40 Min. mit Gespräch, Untersuchung, Messungen und Blutabnahme, mit Ruhe-EKG ca. 45 Min.; etwa eine Woche später Besprechung der Werte ca. 20 Min. Beide Termine in der Praxis.',
+      en: 'Appointment 1 approx. 40 min with consultation, examination, measurements and blood sample, approx. 45 min with a resting ECG; about a week later discussion of results approx. 20 min. Both appointments at the practice.',
     },
     fee: {
-      de: `Nach GOÄ, je nachdem, was Sie brauchen. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.check)}, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}.`,
-      en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.check)}, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}.`,
+      de: `Nach GOÄ, je nachdem, was Sie brauchen. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.check)}. Gesundheitscheck mit Ruhe-EKG und großem Labor: ${caDe(zweiTermineWeg.checkMitEkg)}.`,
+      en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.check)}. Health check-up with resting ECG and extended lab panel: ${caEn(zweiTermineWeg.checkMitEkg)}.`,
     },
     lab: {
-      de: 'zzgl. Laborkosten für das Basislabor, auf Wunsch mit einmaliger Lp(a)-Bestimmung',
-      en: 'plus lab costs for the basic panel, with a one-off Lp(a) test if you wish',
+      de: `${zzglLaborDe(laborCa.check)} für das Basislabor, mit Ruhe-EKG ${zzglLaborDe(laborCa.checkMitEkg)} für das große Labor; auf Wunsch einmalig Lp(a)`,
+      en: `${zzglLaborEn(laborCa.check)} for the basic panel, with a resting ECG ${zzglLaborEn(laborCa.checkMitEkg)} for the extended panel; a one-off Lp(a) test if you wish`,
     },
   },
   steps: [
@@ -52,8 +58,8 @@ export const praeventionsCheck: PreventionOffer = {
     {
       title: { de: 'Noch in Termin 1: Messungen und Blutabnahme', en: 'Still in appointment 1: measurements and blood sample' },
       text: {
-        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab für das Basislabor: Blutfette, Blutzucker-Langzeitwert (HbA1c) und Nierenwert, beim ersten Check auf Wunsch einmalig Lp(a). Sie müssen dafür in der Regel nicht nüchtern sein. Auf Wunsch schreiben wir ein Ruhe-EKG.',
-        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample for the basic panel: blood lipids, long-term blood sugar (HbA1c) and kidney value, and at the first check-up a one-off Lp(a) test if you wish. You usually do not need to fast. On request we record a resting ECG.',
+        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab für das Basislabor: Blutfette, Blutzucker-Langzeitwert (HbA1c) und Nierenwert, beim ersten Check auf Wunsch einmalig Lp(a). Sie müssen dafür in der Regel nicht nüchtern sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor.',
+        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample for the basic panel: blood lipids, long-term blood sugar (HbA1c) and kidney value, and at the first check-up a one-off Lp(a) test if you wish. You usually do not need to fast. In the check-up with resting ECG we also record an ECG and run the extended lab panel.',
       },
     },
     {
@@ -73,15 +79,17 @@ export const praeventionsCheck: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${caDe(zweiTermine.checkErst)}, Ruhe-EKG auf Wunsch ${caDe(zweiTermine.ekg)}; Termin 2, ausführliche Besprechung aller Werte mit Befundbericht, ${caDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}.`,
-      `Dazu kommen die Laborkosten für das Basislabor, auf Wunsch mit einmaliger Lp(a)-Bestimmung. Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
+      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${caDe(zweiTermine.checkErst)}; Termin 2, Besprechung aller Werte mit Befundbericht, ${caDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}.`,
+      `Gesundheitscheck mit Ruhe-EKG und großem Labor: Termin 1 wie oben, dazu das Ruhe-EKG ${caDe(zweiTermine.ekg)}; Termin 2 als ausführliche Besprechung aller Werte und des EKG mit Befundbericht ${caDe(zweiTermine.checkBefundEingehend)}. Zusammen ${caDe(zweiTermineWeg.checkMitEkg)}.`,
+      `Dazu kommen die Laborkosten: für das Basislabor ca. ${laborCa.check.von} €, für das große Labor ca. ${laborCa.checkMitEkg.von} €, auf Wunsch einmalig Lp(a). Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
       `Eine Impfung im selben Termin wird zusätzlich nach GOÄ berechnet, ${caDe(honorar.impfung)}, dazu kommt der Impfstoff.`,
       kostenVorab.de,
       'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif, häufig in den Abständen der gesetzlichen Gesundheitsuntersuchung (ab 35 Jahren alle drei Jahre). Bitte klären Sie die Erstattung vorab.',
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${caEn(zweiTermine.checkErst)}, resting ECG on request ${caEn(zweiTermine.ekg)}; appointment 2, detailed discussion of all results with written report, ${caEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}.`,
-      `Lab costs for the basic panel come on top, with a one-off Lp(a) test if you wish. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
+      `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${caEn(zweiTermine.checkErst)}; appointment 2, discussion of all results with written report, ${caEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}.`,
+      `Health check-up with resting ECG and extended lab panel: appointment 1 as above, plus the resting ECG ${caEn(zweiTermine.ekg)}; appointment 2 as a detailed discussion of all results and the ECG with written report ${caEn(zweiTermine.checkBefundEingehend)}. Together ${caEn(zweiTermineWeg.checkMitEkg)}.`,
+      `Lab costs come on top: approx. €${laborCa.check.von} for the basic panel, approx. €${laborCa.checkMitEkg.von} for the extended panel, plus a one-off Lp(a) test if you wish. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
       `A vaccination in the same appointment is billed additionally under the GOÄ, ${caEn(honorar.impfung)}, plus the vaccine.`,
       kostenVorab.en,
       'Private health insurers and civil-service allowances (Beihilfe) reimburse health check-ups depending on the tariff, often at the intervals of the statutory check-up (every three years from age 35). Please check reimbursement in advance.',
@@ -200,13 +208,25 @@ export const praeventionsCheck: PreventionOffer = {
       },
       {
         id: 'ekg',
-        heading: { de: 'Ruhe-EKG auf Wunsch', en: 'Resting ECG on request' },
+        heading: { de: 'Gesundheitscheck mit Ruhe-EKG und großem Labor', en: 'Health check-up with resting ECG and extended lab panel' },
         body: {
           de: [
-            'Ein Ruhe-EKG zeichnet die elektrische Tätigkeit des Herzens im Liegen auf, zum Beispiel Herzrhythmus und Herzfrequenz. Wir schreiben es im ersten Termin, wenn Sie es wünschen. Bei Menschen ohne Beschwerden ist es keine Pflicht; wir besprechen mit Ihnen, ob es für Sie etwas aussagt. Ein Belastungs-EKG gehört nicht zum Check.',
+            'Sie möchten es genauer wissen? Dann buchen Sie den Gesundheitscheck mit Ruhe-EKG. Der Ablauf in zwei Terminen ist derselbe, dazu kommt:',
           ],
           en: [
-            'A resting ECG records the electrical activity of the heart while you lie down, for example heart rhythm and heart rate. We record it in the first appointment if you wish. For people without symptoms it is not required; we discuss with you whether it is informative in your case. An exercise ECG is not part of the check-up.',
+            'Would you like a closer look? Then book the health check-up with resting ECG. The two appointments run the same way, with these additions:',
+          ],
+        },
+        list: {
+          de: [
+            'ein Ruhe-EKG im ersten Termin: Es zeichnet im Liegen die elektrische Tätigkeit des Herzens auf, zum Beispiel Herzrhythmus und Herzfrequenz,',
+            'das große Labor: großes Blutbild, Blutfette, Blutzucker und Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure, Leberwerte, Schilddrüsenwert (TSH) und eine Urinuntersuchung,',
+            'im zweiten Termin eine ausführliche Besprechung aller Werte und des EKG, mit Ihrem schriftlichen Befundbericht.',
+          ],
+          en: [
+            'a resting ECG in the first appointment: it records the electrical activity of the heart while you lie down, for example heart rhythm and heart rate,',
+            'the extended lab panel: full blood count, blood lipids, blood sugar and long-term blood sugar (HbA1c), kidney value, uric acid, liver values, thyroid value (TSH) and a urine test,',
+            'in the second appointment a detailed discussion of all results and the ECG, with your written report.',
           ],
         },
       },
@@ -220,38 +240,6 @@ export const praeventionsCheck: PreventionOffer = {
           en: [
             'Please bring your vaccination record to the first appointment. We check your standard vaccinations against the recommendations of the German Standing Committee on Vaccination (STIKO). If a vaccination is missing, you can catch up on it at our practice.',
           ],
-        },
-      },
-      {
-        id: 'nicht-dazu',
-        heading: { de: 'Was nicht dazugehört', en: 'What is not included' },
-        body: {
-          de: [
-            'Der Check ersetzt nicht die gesetzlichen Früherkennungsuntersuchungen. Untersuchungen ohne Konsequenz bieten wir bewusst nicht an.',
-          ],
-          en: [
-            'The check-up does not replace statutory screening examinations. We deliberately do not offer tests that would not change anything.',
-          ],
-        },
-        list: {
-          de: [
-            'kein „Komplettlabor“, keine Gentests und keine Tests auf ein „biologisches Alter“,',
-            'kein Ultraschall, keine Lungenfunktion und kein Belastungs-EKG als Routine,',
-            'keine Dauerbehandlung und keine Gutachten.',
-          ],
-          en: [
-            'no “full blood panel”, no genetic tests and no tests for a “biological age”,',
-            'no routine ultrasound, lung function test or exercise ECG,',
-            'no long-term treatment and no expert reports.',
-          ],
-        },
-        callout: {
-          variant: 'info',
-          title: { de: 'Dauerbehandlung bleibt bei Ihrer Hausarztpraxis', en: 'Long-term care stays with your GP' },
-          text: {
-            de: 'Ergibt der Check einen Befund, der eine Behandlung braucht, schreiben wir Ihrer Hausarztpraxis – mit Ihrem Einverständnis – und nennen Ihnen den nächsten Schritt.',
-            en: 'If the check-up reveals a finding that needs treatment, we write to your GP – with your consent – and tell you the next step.',
-          },
         },
       },
     ],
@@ -275,8 +263,8 @@ export const praeventionsCheck: PreventionOffer = {
       {
         q: { de: 'Muss ich zur Blutentnahme nüchtern sein?', en: 'Do I need to fast for the blood test?' },
         a: {
-          de: 'In der Regel nicht. Die Werte des Basislabors lassen sich ohne Nüchternheit bestimmen. Nehmen Sie Ihre Medikamente wie gewohnt ein. Braucht ein Wert doch Nüchternheit, nehmen wir dieses Blut in einem eigenen kurzen Termin ab.',
-          en: 'Usually not. The basic panel can be measured without fasting. Take your medication as usual. If a value does require fasting, we take that sample at a separate short appointment.',
+          de: 'In der Regel nicht. Die Werte des Basislabors lassen sich ohne Nüchternheit bestimmen. Nehmen Sie Ihre Medikamente wie gewohnt ein. Braucht ein Wert doch Nüchternheit, etwa der Blutzucker im großen Labor, nehmen wir dieses Blut in einem eigenen kurzen Termin am Morgen ab.',
+          en: 'Usually not. The basic panel can be measured without fasting. Take your medication as usual. If a value does require fasting, such as blood sugar in the extended panel, we take that sample at a separate short appointment in the morning.',
         },
       },
       {
