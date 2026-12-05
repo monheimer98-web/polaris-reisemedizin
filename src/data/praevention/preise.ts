@@ -176,12 +176,12 @@ export const weg = {
  * Laborkosten auf der Website (Nicki, 05.12.2026): bei festen Paketen „(ca. X €)“, auf volle 5 € aufgerundet,
  * weil sich Laborpreise ändern können; bei freier Auswahl „Betrag vorab auf Anfrage“. Werte wie die
  * Buchungskarten der Praxissoftware (PRAEVENTION_PREISZAHLEN).
- *   Gesundheitscheck 26,81 € (Basislabor) · mit Ruhe-EKG 65,68 € (großes Labor)
+ *   Gesundheitscheck 26,81 € (Basislabor) · mit Ruhe-EKG 63,00 € (Labor Komplett, ohne Glukose)
  *   Gewicht 36,19 € ohne, 52,95 € mit Schilddrüsenwert · Haare 37,54 €
  */
 export const laborCa = {
   check: { von: 30 },
-  checkMitEkg: { von: 70 },
+  checkMitEkg: { von: 65 },
   gewicht: { von: 40, bis: 55 },
   haare: { von: 40 },
 } as const;
