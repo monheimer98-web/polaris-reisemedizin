@@ -9,7 +9,7 @@
  * keine Arzneimittel- oder Wirkstoffnamen, keine Wirkversprechen.
  */
 import type { ClinicalPage, Localized } from '../types';
-import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, laborCa, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../praevention/preise';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const haarausfallFrauenSummary: Localized = {
@@ -144,12 +144,12 @@ export const haarausfallFrauenGuide: ClinicalPage = {
         de: [
           'In unserer Haarsprechstunde in Langenfeld nehmen wir uns etwa 30 Minuten Zeit: Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln mit dem Auflichtmikroskop, Fotos für den späteren Vergleich und eine Blutabnahme. Meist bestimmen wir Ferritin, kleines Blutbild und den Schilddrüsenwert TSH.',
           'Rund eine Woche später besprechen wir den Befund mit Ihnen. Sie erhalten einen schriftlichen Behandlungsplan: welche Form von Haarausfall vorliegt, was die Blutwerte zeigen und was wir Ihnen empfehlen.',
-          `Die Haarsprechstunde und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten. Eine Überweisung brauchen Sie nicht.`,
+          `Die Haarsprechstunde und der Termin für Befund und Behandlungsplan kosten zusammen ${caDe(zweiTermineWeg.haare)}, ${zzglLaborDe(laborCa.haare)}. Eine Überweisung brauchen Sie nicht.`,
         ],
         en: [
           'In our hair consultation in Langenfeld we take about 30 minutes: a conversation, examination of scalp, hair and nails with a dermatoscope, photos for later comparison and a blood sample. We usually measure ferritin, a basic blood count and the thyroid value TSH.',
           'About a week later we discuss the findings with you. You receive a written treatment plan: which type of hair loss you have, what the blood values show and what we recommend.',
-          `The hair consultation and the appointment for results and treatment plan together cost ${caEn(zweiTermineWeg.haare)}, plus lab costs. You do not need a referral.`,
+          `The hair consultation and the appointment for results and treatment plan together cost ${caEn(zweiTermineWeg.haare)}, ${zzglLaborEn(laborCa.haare)}. You do not need a referral.`,
         ],
       },
       links: [

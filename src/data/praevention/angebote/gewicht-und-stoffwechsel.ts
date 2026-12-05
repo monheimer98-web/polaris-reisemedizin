@@ -11,7 +11,7 @@
  */
 import type { Localized } from '../../types';
 import type { PreventionOffer } from '../types';
-import { honorar, labor, zweiTermine, zweiTermineWeg, caDe, caEn, euroDe, euroEn } from '../preise';
+import { honorar, labor, laborCa, weg, zweiTermine, zweiTermineWeg, caDe, caEn, euroDe, euroEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { erstattung, kostenVorab } from './zwei-termine';
 
 /**
@@ -43,16 +43,16 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       en: 'Adults with excess weight or raised metabolic values who want to make changes with medical support – including those who have already tried a lot.',
     },
     appointments: {
-      de: 'Ersttermin ca. 40 Min. in der Praxis, Befund und Plan ca. 30 Min., wenn alle Werte vorliegen, meist etwa eine Woche später. Danach auf Wunsch Verlaufstermine ca. 15–20 Min.',
-      en: 'First appointment approx. 40 min at the practice, results and plan approx. 30 min once all values are available, usually about a week later. After that, follow-ups of approx. 15–20 min if you wish.',
+      de: 'Ersttermin ca. 40 Min. in der Praxis, Befund und Plan ca. 30 Min., wenn alle Werte vorliegen, meist etwa eine Woche später. Danach drei Verlaufstermine je ca. 15 bis 20 Min.',
+      en: 'First appointment approx. 40 min at the practice, results and plan approx. 30 min once all values are available, usually about a week later. After that, three follow-ups of approx. 15 to 20 min each.',
     },
     fee: {
-      de: `Nach GOÄ, je nachdem, was Sie brauchen. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.gewicht)}; ein Verlaufstermin ${caDe(honorar.verlauf)}.`,
-      en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.gewicht)}; a follow-up ${caEn(honorar.verlauf)}.`,
+      de: `Nach GOÄ, je nachdem, was Sie brauchen. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.gewicht)}; ein Verlaufstermin ${caDe(honorar.verlauf)}, mit Blutabnahme und Besprechung der neuen Werte ${caDe(weg.verlaufMitBefund)}.`,
+      en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.gewicht)}; a follow-up ${caEn(honorar.verlauf)}, with a blood sample and discussion of the new values ${caEn(weg.verlaufMitBefund)}.`,
     },
     lab: {
-      de: 'zzgl. Laborkosten je nach Wert, auf unserer Rechnung oder vom Labor',
-      en: 'plus lab costs depending on the test, on our invoice or from the laboratory',
+      de: `${zzglLaborDe(laborCa.gewicht)}, je nach Wert auf unserer Rechnung oder vom Labor`,
+      en: `${zzglLaborEn(laborCa.gewicht)}, on our invoice or from the laboratory, depending on the test`,
     },
   },
   ruhig: {
@@ -97,8 +97,8 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `${caDe(zweiTermineWeg.gewicht)} für beide Termine, zzgl. Laborkosten. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung ${caDe(honorar.verlauf)}. Abrechnung nach GOÄ.`,
-          en: `${caEn(zweiTermineWeg.gewicht)} for both appointments, plus lab costs. A follow-up with conversation and brief examination ${caEn(honorar.verlauf)}. Billed under the GOÄ.`,
+          de: `${caDe(zweiTermineWeg.gewicht)} für beide Termine, ${zzglLaborDe(laborCa.gewicht)}. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung ${caDe(honorar.verlauf)}. Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.gewicht)} for both appointments, ${zzglLaborEn(laborCa.gewicht)}. A follow-up with conversation and brief examination ${caEn(honorar.verlauf)}. Billed under the GOÄ.`,
         },
       },
     ],
@@ -168,15 +168,15 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Gespräch, Messung, Untersuchung von Kopf bis Fuß und Blutabnahme ${caDe(zweiTermine.gewichtErst)}, Befund und Plan mit eingehender Besprechung, schriftlichem Befundbericht und persönlichem Ernährungsplan ${caDe(zweiTermine.gewichtBefund)}. Zusammen ${caDe(zweiTermineWeg.gewicht)}.`,
-      `Jeder weitere Termin ist freiwillig. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung kostet ${caDe(honorar.verlauf)}. Kontrollieren wir dabei Blutwerte, kommen die Blutabnahme, die Laborkosten und die Besprechung der Werte dazu; was das kostet, nennen wir Ihnen vorher.`,
+      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Gespräch, Messung, Untersuchung von Kopf bis Fuß und Blutabnahme ${euroDe(zweiTermine.gewichtErst)}, Befund und Plan mit eingehender Besprechung, schriftlichem Befundbericht und persönlichem Ernährungsplan ${euroDe(zweiTermine.gewichtBefund)}. Zusammen ${caDe(zweiTermineWeg.gewicht)}.`,
+      `Jeder weitere Termin ist freiwillig. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung kostet ${caDe(honorar.verlauf)}. Kontrollieren wir Blutwerte, sind es zwei Termine, die Blutabnahme und die Besprechung der neuen Werte mit Befundbericht: zusammen ${caDe(weg.verlaufMitBefund)}, ${zzglLaborDe()}.`,
       `Dazu kommen die Laborkosten, je nachdem, welche Werte wir gemeinsam auswählen. Kontrollen im Verlauf bestimmen wir nur, wenn sie für Ihren Plan etwas ändern.`,
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: first appointment with conversation, measurements, head-to-toe examination and blood sample ${caEn(zweiTermine.gewichtErst)}, results and plan with a detailed discussion, a written report and a personal nutrition plan ${caEn(zweiTermine.gewichtBefund)}. Together ${caEn(zweiTermineWeg.gewicht)}.`,
-      `Every further appointment is optional. A follow-up with conversation and brief examination costs ${caEn(honorar.verlauf)}. If we recheck blood values at that point, the blood sample, lab costs and the discussion of the results are added; we tell you beforehand what that costs.`,
+      `Medical fee under the GOÄ (standard rate), per appointment: first appointment with conversation, measurements, head-to-toe examination and blood sample ${euroEn(zweiTermine.gewichtErst)}, results and plan with a detailed discussion, a written report and a personal nutrition plan ${euroEn(zweiTermine.gewichtBefund)}. Together ${caEn(zweiTermineWeg.gewicht)}.`,
+      `Every further appointment is optional. A follow-up with a conversation and brief examination costs ${caEn(honorar.verlauf)}. If we recheck blood values, there are two appointments, the blood sample and the discussion of the new values with a written report: together ${caEn(weg.verlaufMitBefund)}, ${zzglLaborEn()}.`,
       `Lab costs come on top, depending on which tests we choose together. We only recheck values later if this changes something in your plan.`,
       kostenVorab.en,
       erstattung.en,

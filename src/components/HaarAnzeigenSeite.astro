@@ -11,12 +11,12 @@
  *
  * `noindex`, damit die Seite nicht mit /praevention/haare konkurriert; nicht in der Sitemap
  * (Filter in astro.config.mjs). Alle Aussagen stehen so auf der Seite Haarsprechstunde und im
- * Ratgeber „Haarausfall: Ursachen“. Beträge nur aus preise.ts.
+ * Ratgeber „Haarausfall: Ursachen“. Beträge nur aus preise.ts, die Laborangabe nur aus `laborCa`.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 import { site } from '../config/site';
-import { haarPreis, zweiTermineWeg, caDe, caEn } from '../data/praevention/preise';
+import { haarPreis, zweiTermineWeg, laborCa, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../data/praevention/preise';
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
@@ -45,7 +45,7 @@ const wege = [
   },
   {
     name: de ? 'Haarsprechstunde mit Untersuchung' : 'Hair consultation with examination',
-    preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine, zzgl. Laborkosten` : `${ca(zweiTermineWeg.haare)} for both appointments, plus lab costs`,
+    preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine, ${zzglLaborDe(laborCa.haare)}` : `${ca(zweiTermineWeg.haare)} for both appointments, ${zzglLaborEn(laborCa.haare)}`,
     text: de
       ? 'Etwa 30 Minuten in der Praxis: Gespräch, Untersuchung von Kopfhaut, Haaren und Nägeln, Blutabnahme. Etwa eine Woche später besprechen wir den Befund, und Sie erhalten Ihren schriftlichen Behandlungsplan.'
       : 'About 30 minutes at the practice: conversation, examination of scalp, hair and nails, blood sample. About a week later we discuss the findings, and you receive your written treatment plan.',

@@ -6,12 +6,12 @@
  * („Blutabnahme“, „Blutentnahme“, „Blutwerte“); die Seite läuft über die ruhige
  * Seitenvorlage (LeistungLayout, Feld `ruhig`),
  * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,
- * was wir tun (Nicki 04.12.2026: nichts kleinreden); keine Laborbeträge, nur
- * „zzgl. Laborkosten“. Dateiname und Exportname bleiben, damit `../index.ts`
+ * was wir tun (Nicki 04.12.2026: nichts kleinreden); die Werte wählt man frei, darum
+ * „zzgl. Laborkosten je nach Auswahl, Betrag vorab auf Anfrage“ (Nicki 05.12.2026). Dateiname und Exportname bleiben, damit `../index.ts`
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 
 export const werteEinordnen: PreventionOffer = {
@@ -40,8 +40,8 @@ export const werteEinordnen: PreventionOffer = {
       en: `Under the GOÄ. Typically for both appointments together: ${caEn(zweiTermineWeg.werte)}.`,
     },
     lab: {
-      de: 'kommen je nach Wert zum ärztlichen Honorar dazu, auf unserer Rechnung oder vom Labor; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich',
-      en: 'are added to the medical fee depending on the test, on our invoice or from the laboratory; you receive the expected costs in writing before any blood is taken',
+      de: `${zzglLaborDe()}; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich, die Rechnung dafür kommt von uns oder vom Labor`,
+      en: `${zzglLaborEn()}; you receive the expected costs in writing before any blood is taken, and the invoice comes from us or from the laboratory`,
     },
   },
   ruhig: {
@@ -86,8 +86,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, zzgl. Laborkosten. Abrechnung nach GOÄ.`,
-          en: `${caEn(zweiTermineWeg.werte)} for both appointments, plus lab costs. Billed under the GOÄ.`,
+          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}. Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}. Billed under the GOÄ.`,
         },
       },
     ],
@@ -145,14 +145,14 @@ export const werteEinordnen: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${caDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${caDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${euroDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${euroDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
       'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
       'Sie zahlen nur, was stattfindet: Entscheiden Sie sich im Ersttermin gegen eine Blutabnahme, berechnen wir nur die Beratung.',
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${caEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${caEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${euroEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${euroEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
       'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
       'You only pay for what takes place: if you decide against a blood sample at the first appointment, we only charge for the advice.',
       kostenVorab.en,
@@ -338,8 +338,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Was kostet die Blutabnahme mit Blutwerten?', en: 'What does a blood test cost?' },
         a: {
-          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
-          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, plus lab costs depending on the test. You receive the expected costs in writing before any blood is taken.`,
+          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
+          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, ${zzglLaborEn()}. You receive the expected costs in writing before any blood is taken.`,
         },
       },
       {

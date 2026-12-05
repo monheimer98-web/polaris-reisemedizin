@@ -49,7 +49,8 @@ ruhigen Systems beginnen mit `q-` und stehen in `src/styles/global.css`.
 8. **Preise** stehen sachlich an zwei Stellen: in „Auf einen Blick“ und im
    Abschnitt „Kosten“ (dazu einmal in den Fragen). Nie im Kopf, nie als
    Blickfang. Beträge kommen nur aus `src/data/praevention/preise.ts`;
-   Laborkosten nur als „zzgl. Laborkosten“.
+   Laborkosten nur über `zzglLaborDe`/`zzglLaborEn` mit `laborCa`: bei festen
+   Paketen „zzgl. Laborkosten (ca. X €)“, bei freier Auswahl „Betrag vorab auf Anfrage“.
 9. **Ablauf** als nummerierte Zeilen (`q-schritte`), **Fragen** als aufklappbare
    Zeilen (`q-fragen`), weiterführende Seiten in zwei kurzen Gruppen statt
    einer langen Liste.
