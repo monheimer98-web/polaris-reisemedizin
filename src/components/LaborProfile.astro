@@ -72,7 +72,7 @@ const karte = 'flex flex-col border-t border-line py-6';
 
 <BaseLayout title={title} description={description} schema={schema} noindex={noindex} welt="praevention">
   <div class="theme-praevention">
-    <PageHero eyebrow={profil ? laborBereich[lang] : hub.meta.eyebrow[lang]} title={profil ? profil.name[lang] : hub.meta.title[lang]} lead={profil ? profil.kurz[lang] : hub.meta.lead[lang]}>
+    <PageHero eyebrow={profil ? laborBereich[lang] : hub.meta.eyebrow[lang]} title={profil ? profil.titel[lang] : hub.meta.title[lang]} lead={profil ? profil.kurz[lang] : hub.meta.lead[lang]}>
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
     </PageHero>
 
