@@ -79,10 +79,36 @@ const hatHaare = preventionOffers.some((o) => o.slug === 'haare');
 
 // Anlässe wie im Menü „Ausland" (gleiche Reihenfolge, gleiche Bezeichnungen).
 const anlaesse = [...abroadOccasions, abroadPilgrimage];
+
+const sprungmarken = [
+  ...gruppen.map((gruppe) => ({ id: gruppe.id, label: gruppe.title, gruen: false })),
+  { id: 'praevention', label: t('nav.worldPrevention'), gruen: true },
+  { id: 'ausland', label: t('nav.groupAbroad'), gruen: false },
+];
 ---
 
 <article>
   <PageHero eyebrow={t('nav.services')} title={t('overview.servicesTitle')} lead={t('overview.servicesLead')} />
+
+  {/* Sprungmarken (05.12.2026): alle Bereiche auf einen Blick, die Prävention salbeigrün. */}
+  <nav class="border-b border-line bg-white/60" aria-label={de ? 'Bereiche auf dieser Seite' : 'Sections on this page'}>
+    <ul class="q-container flex flex-wrap items-center gap-x-2 gap-y-2 py-3 text-[0.9375rem]">
+      {sprungmarken.map((m) => (
+        <li>
+          <a
+            href={`#${m.id}`}
+            class:list={[
+              'inline-flex items-center gap-2 rounded-[6px] px-3 py-1.5 font-medium transition-colors',
+              m.gruen ? 'bg-[#e1ebdd] text-[#29402c] hover:bg-[#d3e2ce]' : 'text-petrol-800 hover:bg-white',
+            ]}
+          >
+            {m.gruen && <span class="h-2 w-2 rounded-full bg-[#6f9469]" aria-hidden="true"></span>}
+            {m.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <div class="q-container pb-4 pt-12 sm:pt-16">
     {
@@ -108,9 +134,14 @@ const anlaesse = [...abroadOccasions, abroadPilgrimage];
       ))
     }
 
-    {/* Prävention: zweiter Bereich der Praxis, in seiner eigenen Farbe. */}
-    <section id="praevention" class="theme-praevention mt-14 scroll-mt-36 border-t border-line pt-12 sm:mt-16" aria-labelledby="praevention-titel">
-      <h2 id="praevention-titel" class="q-h2">{de ? 'Blutabnahme, Prävention und Haarsprechstunde' : 'Blood tests, preventive care and hair consultation'}</h2>
+  </div>
+
+  {/* Prävention: zweiter Bereich der Praxis, in seiner eigenen Farbe. Seit 05.12.2026 als
+      salbeigrünes Band über die ganze Breite mit Kacheln; der Preis steht im Fuß jeder Kachel. */}
+  <section id="praevention" class="theme-praevention mt-14 scroll-mt-36 border-y border-[#c9dbc4] bg-[#eef4eb] py-12 sm:mt-16 sm:py-16" aria-labelledby="praevention-titel">
+    <div class="q-container">
+      <p class="q-kicker">{de ? 'Zweiter Bereich der Praxis' : 'The second area of the practice'}</p>
+      <h2 id="praevention-titel" class="q-h2 mt-2">{de ? 'Blutabnahme, Prävention und Haarsprechstunde' : 'Blood tests, preventive care and hair consultation'}</h2>
       <p class="mt-3 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">
         {
           de
@@ -118,26 +149,31 @@ const anlaesse = [...abroadOccasions, abroadPilgrimage];
             : `Alongside travel medicine we offer preventive appointments: blood tests without a referral, a health check-up with a written report${hatHaare ? ', a hair consultation' : ''}. Same practice, separate appointments.`
         }
       </p>
-      <div class="mt-7 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2">
         {praevention.map((karte) => (
-          <OverviewCard
-            variant={karte.variant}
-            title={karte.title}
-            text={karte.text}
-            cta={t('cta.serviceDetail')}
-            href={getLocalizedPath(karte.path, lang)}
-            headingLevel="h3"
-            price={karte.preis || undefined}
-          />
+          <li>
+            <OverviewCard
+              variant={karte.variant}
+              title={karte.title}
+              text={karte.text}
+              cta={t('cta.serviceDetail')}
+              href={getLocalizedPath(karte.path, lang)}
+              headingLevel="h3"
+              price={karte.preis || undefined}
+              kachel
+            />
+          </li>
         ))}
-      </div>
+      </ul>
       <p class="mt-8">
         <a href={getLocalizedPath(PREVENTION_PATH, lang)} class="q-link">{de ? 'Alles zur Prävention' : 'All about preventive care'}</a>
       </p>
-    </section>
+    </div>
+  </section>
 
+  <div class="q-container pb-4">
     {/* Anlässe: keine weiteren Leistungen, sondern der Einstieg nach Reiseanlass. */}
-    <section id="ausland" class="mt-14 scroll-mt-36 border-t border-line pt-12 sm:mt-16" aria-labelledby="ausland-titel">
+    <section id="ausland" class="scroll-mt-36 pt-12 sm:pt-16" aria-labelledby="ausland-titel">
       <h2 id="ausland-titel" class="q-h2">{t('overview.occasionTitle')}</h2>
       <p class="mt-3 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{t('overview.occasionLead')}</p>
       <ul class="mt-6 grid max-w-[42rem] border-b border-line sm:grid-cols-2 sm:gap-x-10">

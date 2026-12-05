@@ -7,8 +7,9 @@ jeweils auf der Bildseite geprüft. Keine Gesichter, keine Schrift, keine Marken
 
 | Datei | Inhalt | Herkunft | Lizenz |
 | --- | --- | --- | --- |
-| `../favicon.svg` | Marken-Signet „Polaris" (Kompass/Globus) | Eigenanfertigung für diese Praxis | © Praxisinhaber, alle Rechte vorbehalten |
+| `../favicon.svg` | Marken-Signet „Polaris" (Leitstern im Kreis) | Eigenanfertigung für diese Praxis | © Praxisinhaber, alle Rechte vorbehalten |
 | `../apple-touch-icon.png` | Home-Screen-Icon (180×180), abgeleitet vom Signet | Eigenanfertigung (generiert aus dem Signet) | © Praxisinhaber, alle Rechte vorbehalten |
+| `../app/icon.png`, `../app/icon-512.png`, `../pc/icon.png`, `../pc/icon-512.png` | Symbol der internen Team-Verknüpfungen /app und /pc (Leitstern auf Petrol, 180×180 und 512×512) | Eigenanfertigung (generiert aus dem Signet) | © Praxisinhaber, alle Rechte vorbehalten |
 | `og-default.png` | Open-Graph-Vorschaubild (1200×630) | Eigenanfertigung (Marke/Typografie) | © Praxisinhaber, alle Rechte vorbehalten |
 | `og-praevention.png` | Open-Graph-Vorschaubild der Präventionswelt (1200×630, Salbei) | Eigenanfertigung (Marke/Typografie) | © Praxisinhaber, alle Rechte vorbehalten |
 | `team/alexander-mayer.webp` | Porträt Alexander Mayer (Arzt) | Vom Auftraggeber bereitgestellt | Nutzungsrecht durch die abgebildete Person erteilt |
