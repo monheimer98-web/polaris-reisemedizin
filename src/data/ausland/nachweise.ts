@@ -15,8 +15,8 @@ export const auslandNachweisePage: ClinicalPage = {
     },
     eyebrow: { de: 'Nachweise und Atteste', en: 'Certificates and forms' },
     lead: {
-      de: 'Hochschulen, Organisationen und Reiseanbieter verlangen oft eine Bescheinigung auf Englisch oder ein eigenes Formular. Wir füllen Formulare aus, soweit wir die Angaben prüfen können, und sagen offen, was wir nicht ausstellen.',
-      en: 'Universities, organisations and travel providers often ask for a certificate in English or their own form. We complete forms as far as we can verify the details and are open about what we do not issue.',
+      de: 'Hochschulen, Organisationen und Reiseanbieter verlangen oft eine Bescheinigung auf Englisch oder ein eigenes Formular. Wir füllen Formulare aus, soweit wir die Angaben prüfen können, und nennen Ihnen die zuständige Stelle, wenn ein Land eine eigene Untersuchung verlangt.',
+      en: 'Universities, organisations and travel providers often ask for a certificate in English or their own form. We complete forms as far as we can verify the details, and tell you which body is responsible if a country requires its own examination.',
     },
   },
   sections: [
@@ -124,7 +124,7 @@ export const auslandNachweisePage: ClinicalPage = {
     },
     {
       id: 'nicht',
-      heading: { de: 'Was wir nicht ausstellen', en: 'What we do not issue' },
+      heading: { de: 'Wofür andere Stellen zuständig sind', en: 'What other bodies are responsible for' },
       body: {
         de: [
           'Verlangt ein Land eine Visa-Untersuchung durch zugelassene Stellen, dürfen wir sie nicht durchführen. Das kann auch befristete Visa betreffen. Die offiziellen Stellen finden Sie über die Quellen unten.',

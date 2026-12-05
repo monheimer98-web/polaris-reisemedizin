@@ -83,8 +83,8 @@ export const auslandKacheln: AuslandKachel[] = [
       {
         title: { de: 'Nachweise und Atteste', en: 'Certificates and forms' },
         text: {
-          de: 'Englische Impfbescheinigung, Impfpass-Prüfung und Formulare, und was wir nicht ausstellen.',
-          en: 'English vaccination certificate, record review and forms, and what we do not issue.',
+          de: 'Englische Impfbescheinigung, Impfpass-Prüfung und Formulare fürs Ausland.',
+          en: 'English vaccination certificate, record review and forms for time abroad.',
         },
         path: '/ausland/nachweise',
         variant: 'certificate',
@@ -237,10 +237,10 @@ export const auslandHubPage: ClinicalPage = {
       id: 'grenzen',
       heading: {
         de: NACHWEISE_IM_ANGEBOT
-          ? 'Was wir nicht ausstellen: Untersuchungen, die ein Land ernannten Ärztinnen und Ärzten vorbehält'
+          ? 'Visa-Untersuchungen, die ein Land ernannten Ärztinnen und Ärzten vorbehält'
           : 'Untersuchungen, die ein Land ernannten Ärztinnen und Ärzten vorbehält',
         en: NACHWEISE_IM_ANGEBOT
-          ? 'What we do not issue: examinations a country reserves for appointed doctors'
+          ? 'Visa examinations a country reserves for appointed doctors'
           : 'Examinations a country reserves for appointed doctors',
       },
       body: {

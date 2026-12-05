@@ -18,7 +18,7 @@ interface Props {
 const { label, class: className = '' } = Astro.props;
 ---
 
-<button type="button" data-print-trigger class:list={['btn-ghost no-print inline-flex items-center gap-2', className]}>
+<button type="button" data-print-trigger class:list={['q-link no-print inline-flex cursor-pointer items-center gap-2 text-[0.9375rem]', className]}>
   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M6 9V2h12v7" />
     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />

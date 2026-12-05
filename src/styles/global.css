@@ -535,6 +535,19 @@
     background: transparent !important;
   }
 
+  /* Kompakter Satz im Ausdruck (die Bildschirmgröße von 17 px wäre auf Papier zu groß). */
+  .is-printable .rich-text {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .is-printable .rich-text h2 {
+    font-size: 15pt;
+  }
+  .is-printable .q-abschnitt {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+  }
+
   /* Saubere Seitenumbrüche. */
   .is-printable section {
     break-inside: avoid;

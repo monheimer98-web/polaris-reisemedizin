@@ -2,10 +2,25 @@
 
 Polaris ist eine gut betreuende Privatpraxis. Die Website soll so wirken: ruhig,
 sorgfältig, konkret. Die Marke bleibt (Leitstern, Petrol, Salbei, Gold, Fraunces
-und Inter). Geändert wird, wie die Bausteine eingesetzt werden. Die neuen Klassen
-beginnen mit `q-` und stehen in `src/styles/global.css`; die Musterseiten sind die
-Startseite (`components/q/Startseite.astro`) und die Leistungsseiten über
-`layouts/LeistungLayout.astro` (Haarsprechstunde, Blutabnahme und Blutwerte).
+und Inter). Geändert wird, wie die Bausteine eingesetzt werden. Die Klassen des
+ruhigen Systems beginnen mit `q-` und stehen in `src/styles/global.css`.
+
+## Wo was liegt (seit Stufe 2 gelten die Regeln auf allen Seiten)
+
+- **Startseite:** `components/q/Startseite.astro`, Texte in `data/start.ts`.
+- **Angebote der Prävention:** `layouts/LeistungLayout.astro` mit Foto und
+  mitlaufender Merkliste; ein Angebot bekommt sie über das Feld `ruhig`
+  (`data/praevention/types.ts`). Inhalt: `components/q/AngebotInhalt.astro`.
+- **Alle übrigen Fachseiten** (Leistungen, Krankheitsbilder, Reiseziele, Ratgeber,
+  Ausland): `layouts/ContentLayout.astro`. Ein Foto im Kopf über die Eigenschaft
+  `kopfbild`. Abschnitte: `<section class="q-abschnitt">` mit `.rich-text`.
+- **Übersichten:** `components/PageHero.astro` als Kopf, Einträge über
+  `components/OverviewCard.astro` (Linie, Überschrift, Text, Link; kein Symbol).
+- **Abschluss:** `components/CTA.astro` (mit Buchungslogik) oder
+  `components/q/Abschluss.astro`.
+- **Hinweise:** `components/Callout.astro` (linke Linie). **Fragen:** `q-fragen`.
+- Schatten und große Rundungen sind an der Wurzel abgeschaltet (`@theme` in
+  `global.css`); neue Bausteine brauchen keine eigenen Schatten.
 
 ## Gestaltung
 

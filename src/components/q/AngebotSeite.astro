@@ -1,18 +1,19 @@
 ---
 /**
  * Eine Angebotsseite der Prävention, Deutsch und Englisch aus derselben Quelle.
- * Angebote mit `ruhig` laufen über die ruhige Seitenvorlage (LeistungLayout,
- * 12/2026), alle anderen bis zum Umbau weiter über ContentLayout.
+ * Angebote mit `ruhig` laufen über die Leistungsvorlage (LeistungLayout, mit
+ * Foto und mitlaufender Merkliste). Angebote ohne dieses Feld (z. B. später
+ * freigeschaltete) laufen über ContentLayout; ihr Steckbrief steht dann als
+ * Merkliste über dem Text.
  */
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import LeistungLayout from '../../layouts/LeistungLayout.astro';
-import PraeventionAngebot from '../PraeventionAngebot.astro';
 import AngebotInhalt from './AngebotInhalt.astro';
 import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
 import { getSources } from '../../data/sources';
 import { SITE_URL } from '../../config/site';
 import { praeventionThema } from '../../data/praevention/schema';
-import { allPreventionOffers, preventionHub, preventionPath } from '../../data/praevention';
+import { allPreventionOffers, preventionDoctor, preventionHub, preventionPath } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
 
 interface Props {
@@ -79,7 +80,17 @@ const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
       about={about}
       cta={{ title: preventionHub.ctaTitle[lang], lead: preventionHub.ctaLead[lang], note: preventionHub.ctaNote[lang] }}
     >
-      <PraeventionAngebot offer={offer} />
+      <section class="mb-10 max-w-[42rem]" aria-label={lang === 'de' ? 'Auf einen Blick' : 'At a glance'}>
+        <p class="text-[0.8125rem] font-semibold text-petrol-700">{lang === 'de' ? 'Auf einen Blick' : 'At a glance'}</p>
+        <dl class="q-merkliste mt-4">
+          <div><dt>{lang === 'de' ? 'Für wen' : 'Who it is for'}</dt><dd>{offer.facts.forWhom[lang]}</dd></div>
+          <div><dt>{lang === 'de' ? 'Termine' : 'Appointments'}</dt><dd>{offer.facts.appointments[lang]}</dd></div>
+          <div><dt>{lang === 'de' ? 'Ärztliches Honorar' : 'Medical fee'}</dt><dd>{offer.facts.fee[lang]}</dd></div>
+          <div><dt>{lang === 'de' ? 'Laborkosten' : 'Lab costs'}</dt><dd>{offer.facts.lab[lang]}</dd></div>
+          <div><dt>{lang === 'de' ? 'Wer Sie betreut' : 'Who looks after you'}</dt><dd>{preventionDoctor[lang]}</dd></div>
+        </dl>
+      </section>
+      <AngebotInhalt offer={offer} />
     </ContentLayout>
   )
 }
