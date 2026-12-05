@@ -102,10 +102,10 @@ export const kontaktPage: KontaktPage = {
   },
   intro: {
     de: [
-      'Wir freuen uns auf Ihre Nachricht. Für eine reisemedizinische Beratung oder Impfung buchen Sie am besten vorab einen Termin – online auf unserer Terminseite, telefonisch oder per E-Mail.',
+      'Wir freuen uns auf Ihre Nachricht. Für eine Beratung, eine Impfung, eine Blutabnahme oder einen Gesundheitscheck buchen Sie am besten vorab einen Termin: online auf unserer Terminseite, telefonisch oder per E-Mail.',
     ],
     en: [
-      'We look forward to hearing from you. For travel-medicine advice or a vaccination, it is best to book an appointment in advance – online on our appointments page, by phone or email.',
+      'We look forward to hearing from you. For a consultation, a vaccination, a blood sample or a health check-up, it is best to book an appointment in advance: online on our appointments page, by phone or email.',
     ],
   },
   labels: {
