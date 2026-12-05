@@ -301,8 +301,8 @@ export const seoTitles: Record<string, Localized> = {
     en: 'Hair Loss in Women: Causes, Blood Values, Assessment | Polaris',
   },
   '/ratgeber/blutabnahme-nuechtern': {
-    de: 'Blutabnahme: nüchtern oder nicht? Essen, Trinken | Polaris Langenfeld',
-    en: 'Blood Test: Fasting or Not? Eating, Drinking | Polaris Langenfeld',
+    de: 'Blutabnahme: nüchtern oder nicht? Essen, Trinken | Polaris',
+    en: 'Blood Test: Fasting or Not? Eating, Drinking | Polaris',
   },
   '/ratgeber/haarausfall-ursachen': {
     de: 'Haarausfall: Ursachen und was Sie tun können | Polaris',

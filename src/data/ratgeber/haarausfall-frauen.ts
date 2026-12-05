@@ -29,8 +29,8 @@ export const haarausfallFrauenGuide: ClinicalPage = {
     },
     eyebrow: { de: 'Ratgeber Prävention', en: 'Prevention guide' },
     lead: {
-      de: 'Bis zu 40 von 100 Frauen bemerken im Laufe ihres Lebens, dass ihr Haar dünner wird. Meist lässt sich eine Ursache finden, und bei Frauen spielen Eisen, Schilddrüse und Hormone häufiger eine Rolle als bei Männern. Hier lesen Sie, woran es liegen kann und wie die Abklärung abläuft.',
-      en: 'Up to 40 in 100 women notice over the course of their lives that their hair is getting thinner. In most cases a cause can be found, and in women iron, the thyroid and hormones play a role more often than in men. Here you can read what may be behind it and how it is assessed.',
+      de: 'Bis zu 40 von 100 Frauen bemerken im Laufe ihres Lebens, dass ihr Haar dünner wird. Meist lässt sich eine Ursache finden, und bei Frauen spielen Eisenmangel und die Schilddrüse häufiger eine Rolle als bei Männern. Hier lesen Sie, woran es liegen kann und wie die Abklärung abläuft.',
+      en: 'Up to 40 in 100 women notice over the course of their lives that their hair is getting thinner. In most cases a cause can be found, and in women iron deficiency and the thyroid play a role more often than in men. Here you can read what may be behind it and how it is assessed.',
     },
   },
   sections: [
@@ -82,8 +82,8 @@ export const haarausfallFrauenGuide: ClinicalPage = {
         {
           titel: { de: 'Schilddrüse', en: 'Thyroid' },
           text: {
-            de: 'Eine Über- oder Unterfunktion der Schilddrüse kann Haarausfall auslösen und lässt sich gut behandeln.',
-            en: 'An overactive or underactive thyroid can trigger hair loss and can be treated well.',
+            de: 'Eine Über- oder Unterfunktion der Schilddrüse kann Haarausfall auslösen. Das lässt sich messen und behandeln.',
+            en: 'An overactive or underactive thyroid can trigger hair loss. This can be measured and treated.',
           },
           link: { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
         },
@@ -162,10 +162,10 @@ export const haarausfallFrauenGuide: ClinicalPage = {
       heading: { de: 'Wann Sie bald zur Ärztin oder zum Arzt gehen', en: 'When to see a doctor soon' },
       body: {
         de: [
-          'Gehen Sie zeitnah zur Ärztin oder zum Arzt, wenn Haare in Büscheln ausfallen, kahle Stellen entstehen oder schnell größer werden oder die Kopfhaut schmerzt, brennt, stark schuppt oder entzündet ist.',
+          'Gehen Sie zeitnah zur Ärztin oder zum Arzt, wenn Haare in Büscheln ausfallen, kahle Stellen entstehen oder schnell größer werden oder die Kopfhaut schmerzt, stark schuppt oder entzündet ist.',
         ],
         en: [
-          'See a doctor promptly if hair falls out in clumps, bald patches appear or grow quickly, or the scalp hurts, burns, is very flaky or inflamed.',
+          'See a doctor promptly if hair falls out in clumps, bald patches appear or grow quickly, or the scalp hurts, is very flaky or inflamed.',
         ],
       },
     },
@@ -192,8 +192,8 @@ export const haarausfallFrauenGuide: ClinicalPage = {
     {
       q: { de: 'Ist Haarausfall bei Frauen anders als bei Männern?', en: 'Is hair loss different in women and men?' },
       a: {
-        de: 'Die Ursachen sind ähnlich, das Muster ist oft anders. Bei Frauen wird meist der Scheitel breiter, und häufiger spielen Eisenmangel, Schilddrüse, Hormone oder eine Geburt eine Rolle.',
-        en: 'The causes are similar, the pattern is often different. In women the parting usually widens, and iron deficiency, thyroid, hormones or childbirth play a role more often.',
+        de: 'Die Ursachen sind ähnlich, das Muster ist oft anders. Bei Frauen wird meist der Scheitel breiter, und Eisenmangel und die Schilddrüse spielen häufiger eine Rolle. Dazu kommen Hormone, eine Geburt und die Wechseljahre.',
+        en: 'The causes are similar, the pattern is often different. In women the parting usually widens, and iron deficiency and the thyroid play a role more often. Hormones, childbirth and menopause come on top.',
       },
     },
     {
