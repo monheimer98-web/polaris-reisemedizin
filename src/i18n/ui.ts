@@ -127,7 +127,7 @@ export const ui = {
 
     // Startseite — Hero
     'home.eyebrow': 'Privatpraxis für Prävention, Reisemedizin & Impfungen',
-    'home.heroTitle': 'Gut vorbereitet reisen.',
+    'home.heroTitle': 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     'home.heroLead':
       'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine auch abends und samstags, online buchbar.',
     // Kurztext für Suchmaschinen (04.12.2026): nennt beide Bereiche; der sichtbare Text im Kopf bleibt.
@@ -433,7 +433,7 @@ export const ui = {
 
     // Home — hero
     'home.eyebrow': 'Private practice for prevention, travel medicine & vaccinations',
-    'home.heroTitle': 'Travel well prepared.',
+    'home.heroTitle': 'Travel medicine, vaccinations and preventive care in Langenfeld',
     'home.heroLead':
       'We advise you before you travel and vaccinate, including against yellow fever. We take blood samples, explain your values and assess hair loss medically. Appointments also in the evening and on Saturdays, bookable online.',
     'home.metaDescription':
