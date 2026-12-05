@@ -10,7 +10,7 @@
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 
 export const werteEinordnen: PreventionOffer = {
@@ -67,14 +67,14 @@ export const werteEinordnen: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${caDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${caDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${euroDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${euroDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
       'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
       'Sie zahlen nur, was stattfindet: Entscheiden Sie sich im Ersttermin gegen eine Blutabnahme, berechnen wir nur die Beratung.',
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${caEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${caEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${euroEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${euroEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
       'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
       'You only pay for what takes place: if you decide against a blood sample at the first appointment, we only charge for the advice.',
       kostenVorab.en,

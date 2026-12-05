@@ -13,7 +13,7 @@
  * (Nicki 04./05.12.2026: positiv formulieren, nichts kleinreden).
  */
 import type { PreventionOffer } from '../types';
-import { honorar, labor, laborCa, zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
+import { honorar, labor, laborCa, zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
 import { kostenVorab } from './zwei-termine';
 import { gewichtUndStoffwechsel } from './gewicht-und-stoffwechsel';
 
@@ -79,16 +79,16 @@ export const praeventionsCheck: PreventionOffer = {
   ],
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${caDe(zweiTermine.checkErst)}; Termin 2, Besprechung aller Werte mit Befundbericht, ${caDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}.`,
-      `Gesundheitscheck mit Ruhe-EKG und großem Labor: Termin 1 wie oben, dazu das Ruhe-EKG ${caDe(zweiTermine.ekg)}; Termin 2 als ausführliche Besprechung aller Werte und des EKG mit Befundbericht ${caDe(zweiTermine.checkBefundEingehend)}. Zusammen ${caDe(zweiTermineWeg.checkMitEkg)}.`,
+      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${euroDe(zweiTermine.checkErst)}; Termin 2, Besprechung aller Werte mit Befundbericht, ${euroDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}.`,
+      `Gesundheitscheck mit Ruhe-EKG und großem Labor: Termin 1 wie oben, dazu das Ruhe-EKG ${euroDe(zweiTermine.ekg)}; Termin 2 als ausführliche Besprechung aller Werte und des EKG mit Befundbericht ${euroDe(zweiTermine.checkBefundEingehend)}. Zusammen ${caDe(zweiTermineWeg.checkMitEkg)}.`,
       `Dazu kommen die Laborkosten: für das Basislabor ca. ${laborCa.check.von} €, für das große Labor ca. ${laborCa.checkMitEkg.von} €, auf Wunsch einmalig Lp(a). Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
       `Eine Impfung im selben Termin wird zusätzlich nach GOÄ berechnet, ${caDe(honorar.impfung)}, dazu kommt der Impfstoff.`,
       kostenVorab.de,
       'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif, häufig in den Abständen der gesetzlichen Gesundheitsuntersuchung (ab 35 Jahren alle drei Jahre). Bitte klären Sie die Erstattung vorab.',
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${caEn(zweiTermine.checkErst)}; appointment 2, discussion of all results with written report, ${caEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}.`,
-      `Health check-up with resting ECG and extended lab panel: appointment 1 as above, plus the resting ECG ${caEn(zweiTermine.ekg)}; appointment 2 as a detailed discussion of all results and the ECG with written report ${caEn(zweiTermine.checkBefundEingehend)}. Together ${caEn(zweiTermineWeg.checkMitEkg)}.`,
+      `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${euroEn(zweiTermine.checkErst)}; appointment 2, discussion of all results with written report, ${euroEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}.`,
+      `Health check-up with resting ECG and extended lab panel: appointment 1 as above, plus the resting ECG ${euroEn(zweiTermine.ekg)}; appointment 2 as a detailed discussion of all results and the ECG with written report ${euroEn(zweiTermine.checkBefundEingehend)}. Together ${caEn(zweiTermineWeg.checkMitEkg)}.`,
       `Lab costs come on top: approx. €${laborCa.check.von} for the basic panel, approx. €${laborCa.checkMitEkg.von} for the extended panel, plus a one-off Lp(a) test if you wish. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
       `A vaccination in the same appointment is billed additionally under the GOÄ, ${caEn(honorar.impfung)}, plus the vaccine.`,
       kostenVorab.en,
