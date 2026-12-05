@@ -13,6 +13,7 @@
 import type { PreventionOffer } from '../types';
 import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
+import { bluttestVerweis } from '../../labor/schalter';
 
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
@@ -313,6 +314,7 @@ export const werteEinordnen: PreventionOffer = {
     sourceIds: ['igelVitaminD', 'igelVitaminB12', 'easLpa2022', 'awmfMuedigkeit', 'goae'],
     lastReviewed: new Date('2026-11-20'),
     related: [
+      ...bluttestVerweis,
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
