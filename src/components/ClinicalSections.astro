@@ -1,7 +1,9 @@
 ---
 /**
- * Abschnitts-Darstellung einer `ClinicalPage` (Fließtext, Liste, Callout,
- * „Mehr dazu"-Links) plus optionaler FAQ-Block. Gemeinsam genutzt von den
+ * Abschnitts-Darstellung einer `ClinicalPage` (Fließtext, Liste, Unterpunkte,
+ * Hinweis, Verweise) plus optionaler FAQ-Block, in der ruhigen Form (12/2026):
+ * Abschnitte trennt eine feine Linie, Verweise sind Textlinks, die Fragen
+ * klappen als Zeilen auf. Gemeinsam genutzt von den
  * Ratgeber- und Länderseiten; Sprache wird aus der URL abgeleitet.
  */
 import Callout from './Callout.astro';
@@ -23,10 +25,10 @@ const linkZiel = (path: string) =>
   path.startsWith('https://') ? path : path.endsWith('.pdf') ? withBase(path) : getLocalizedPath(path, lang);
 ---
 
-<div class="space-y-12 sm:space-y-14">
+<div>
   {
     page.bild && (
-      <figure class="overflow-hidden rounded-2xl border border-petrol-100 bg-petrol-50">
+      <figure class="q-foto mb-10 aspect-[16/10] sm:mb-12">
         <img
           src={withBase(page.bild.src)}
           srcset={`${withBase(page.bild.src.replace('-1600.', '-800.'))} 800w, ${withBase(page.bild.src)} 1600w`}
@@ -35,14 +37,13 @@ const linkZiel = (path: string) =>
           height={page.bild.height}
           alt={page.bild.alt[lang]}
           decoding="async"
-          class="block h-auto w-full"
         />
       </figure>
     )
   }
   {
-    page.sections.map((section) => (
-      <section id={section.id} class="scroll-mt-32">
+    page.sections.map((section, i) => (
+      <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
         <div class="rich-text">
           <h2>{section.heading[lang]}</h2>
           {section.body[lang].map((paragraph) => (
@@ -77,41 +78,26 @@ const linkZiel = (path: string) =>
           </Callout>
         )}
         {section.links && section.links.length > 0 && (
-          <div class="mt-5 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-ink-soft">{t('content.moreOnTopic')}</span>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
             {section.links.map((link) => (
-              <a
-                href={linkZiel(link.path)}
-                {...(istExtern(link.path) ? { target: '_blank', rel: 'noopener' } : {})}
-                class="group inline-flex items-center gap-1.5 rounded-full border border-petrol-100 bg-white px-3 py-1.5 text-sm font-medium text-petrol-800 transition-colors hover:border-gold-300 hover:bg-gold-50/50 hover:text-petrol-900"
-              >
+              <a href={linkZiel(link.path)} {...(istExtern(link.path) ? { target: '_blank', rel: 'noopener' } : {})} class="q-link">
                 {link.label[lang]}
-                <svg
-                  class="h-3.5 w-3.5 text-petrol-400 transition-transform group-hover:translate-x-0.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
               </a>
             ))}
-          </div>
+          </p>
         )}
       </section>
     ))
   }
   {
     page.termine && page.termine.length > 0 && (
-      <section id="termin" class="scroll-mt-32 no-print">
+      <section id="termin" class="q-abschnitt no-print">
         <div class="rich-text">
           <h2>{t('content.termineHeading')}</h2>
         </div>
-        <div class="mt-4 flex flex-wrap gap-3">
+        <div class="mt-5 flex flex-wrap gap-3">
           {page.termine.map((termin) => (
-            <a href={`${getLocalizedPath(BOOKING_PATH, lang)}?art=${termin.art}`} class="btn-gold inline-flex">
+            <a href={`${getLocalizedPath(BOOKING_PATH, lang)}?art=${termin.art}`} class="q-btn">
               {termin.label[lang]}
             </a>
           ))}
@@ -121,20 +107,15 @@ const linkZiel = (path: string) =>
   }
   {
     page.faq && page.faq.length > 0 && (
-      <section id="fragen" class="scroll-mt-32">
+      <section id="fragen" class:list={['q-abschnitt', page.sections.length === 0 && !page.termine?.length && 'border-t-0 !pt-0']}>
         <div class="rich-text">
           <h2>{t('content.faqHeading')}</h2>
         </div>
-        <div class="mt-4 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+        <div class="q-fragen mt-6 !max-w-none">
           {page.faq.map((item) => (
-            <details class="group px-5 py-4">
-              <summary class="cursor-pointer list-none font-semibold text-petrol-900 marker:hidden">
-                <span class="flex items-start justify-between gap-4">
-                  {item.q[lang]}
-                  <span class="mt-0.5 text-gold-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                </span>
-              </summary>
-              <p class="mt-3 text-ink-soft">{item.a[lang]}</p>
+            <details>
+              <summary>{item.q[lang]}</summary>
+              <p>{item.a[lang]}</p>
             </details>
           ))}
         </div>

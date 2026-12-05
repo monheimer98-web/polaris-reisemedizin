@@ -106,7 +106,7 @@ export default function ConsentEmbed({
             href={externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost mt-5 inline-flex"
+            className="q-link mt-5 inline-flex"
           >
             {labels.externalLabel}
           </a>
@@ -119,7 +119,7 @@ export default function ConsentEmbed({
   if (consented) {
     return (
       <div>
-        <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+        <div className="overflow-hidden rounded-[6px] border border-line bg-white/70">
           <iframe src={embedUrl} title={labels.iframeTitle} loading="lazy" className={frameClassName} />
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
@@ -162,7 +162,7 @@ export default function ConsentEmbed({
       <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
         {labels.consentPoints.map((point, i) => (
           <li key={i} className="flex gap-3">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-petrol-400" aria-hidden="true" />
             <span>{point}</span>
           </li>
         ))}
@@ -176,7 +176,7 @@ export default function ConsentEmbed({
               href={providerPrivacyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+              className="q-link"
             >
               {labels.providerPrivacyLabel}
             </a>
@@ -185,18 +185,18 @@ export default function ConsentEmbed({
         ) : null}
         <a
           href={ourPrivacyUrl}
-          className="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+          className="q-link"
         >
           {labels.ourPrivacyLabel}
         </a>
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button type="button" onClick={accept} className="btn-gold">
+        <button type="button" onClick={accept} className="q-btn">
           {labels.loadButton}
         </button>
         {externalUrl ? (
-          <a href={externalUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+          <a href={externalUrl} target="_blank" rel="noopener noreferrer" className="q-link">
             {labels.externalLabel}
           </a>
         ) : null}

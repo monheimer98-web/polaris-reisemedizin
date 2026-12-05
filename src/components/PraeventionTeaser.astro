@@ -11,24 +11,18 @@ const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
 ---
 
-<section class="theme-praevention u-container pt-12 sm:pt-14">
-  <div class="rounded-3xl border border-petrol-100 bg-petrol-50/80 p-6 sm:p-10">
-    <p class="eyebrow"><span class="rule-gold"></span>{de ? 'Prävention' : 'Prevention'}</p>
-    <h2 class="mt-4 text-2xl sm:text-3xl">{de ? 'Kosten in der Prävention' : 'Costs for prevention'}</h2>
-    <p class="mt-3 max-w-2xl text-ink-soft">{preventionHub.ctaNote[lang]}</p>
-    <dl class="mt-6 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+<section class="theme-praevention q-container pt-12 sm:pt-16">
+  <div class="max-w-[52rem] border-t border-line pt-10 sm:pt-12">
+    <h2 class="q-h2">{de ? 'Kosten in der Prävention' : 'Costs for prevention'}</h2>
+    <p class="mt-3 max-w-[42rem] text-[1rem] leading-[1.7] text-ink-soft">{preventionHub.ctaNote[lang]}</p>
+    <dl class="mt-6 border-b border-line">
       {
         preventionOffers.map((o) => (
-          <div class="grid gap-1 px-5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[15rem_1fr] sm:gap-8">
             <dt>
-              <a
-                href={getLocalizedPath(preventionPath(o.slug), lang)}
-                class="font-semibold text-petrol-900 underline decoration-gold-400/50 underline-offset-4"
-              >
-                {o.shortName[lang]}
-              </a>
+              <a href={getLocalizedPath(preventionPath(o.slug), lang)} class="q-link text-[1.0625rem]">{o.shortName[lang]}</a>
             </dt>
-            <dd class="text-sm leading-relaxed text-ink-soft">
+            <dd class="text-[0.9375rem] leading-[1.6] text-ink-soft">
               {o.facts.fee[lang]} {de ? 'Zusätzlich Laborkosten' : 'Additional lab costs'}: {o.facts.lab[lang]}.
             </dd>
           </div>
@@ -36,8 +30,8 @@ const de = lang === 'de';
       }
     </dl>
     <p class="mt-6">
-      <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="btn-ghost">
-        {de ? 'Beispielkosten für Gesundheitscheck, Laborwerte-Check, Gewicht und Haare' : 'Example fees for the health check-up, lab value check, weight and hair'}
+      <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">
+        {de ? 'Beispielkosten für Gesundheitscheck, Blutabnahme, Gewicht und Haare' : 'Example fees for the health check-up, blood tests, weight and hair'}
       </a>
     </p>
   </div>

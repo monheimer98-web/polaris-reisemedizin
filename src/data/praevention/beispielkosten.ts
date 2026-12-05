@@ -65,7 +65,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
   },
   {
     slug: 'laborwerte-check',
-    title: { de: 'Laborwerte-Check', en: 'Lab value check' },
+    title: { de: 'Blutabnahme & Blutwerte (Laborwerte-Check)', en: 'Blood tests (lab value check)' },
     posten: [
       { label: { de: 'Ersttermin: welche Werte, Blutabnahme', en: 'First appointment: which values, blood sample' }, betrag: zweiTermine.werteErst },
       { label: { de: 'Befundtermin: eingehende Besprechung mit schriftlichem Befundbericht', en: 'Results appointment: detailed discussion with written report' }, betrag: zweiTermine.befund },
@@ -333,7 +333,7 @@ export const richtpreise: Record<string, Richtpreis> = {
     },
   },
   'pv-e2': {
-    name: { de: 'Laborwerte-Check', en: 'Lab value check' },
+    name: { de: 'Blutabnahme & Blutwerte', en: 'Blood tests' },
     kurz: { de: `ca. ${r(zweiTermineWeg.werte)} € zzgl. Laborkosten`, en: `approx. €${r(zweiTermineWeg.werte)} plus lab costs` },
     lang: {
       de: `ca. ${r(zweiTermineWeg.werte)} € für beide Termine, zzgl. Laborkosten je nach Wert`,

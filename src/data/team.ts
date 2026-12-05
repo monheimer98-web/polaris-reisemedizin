@@ -52,18 +52,18 @@ export const teamPage: TeamPage = {
       en: 'About us',
     },
     lead: {
-      de: 'Ärztliche Kompetenz und ein persönliches Praxisteam mit einem klaren Anspruch: eine sorgfältige, persönliche Reiseimpfberatung auf dem Stand gesicherter Fachquellen. Lernen Sie die Praxis und unseren Ansatz kennen.',
-      en: 'Medical expertise and a personal practice team with one clear standard: careful, personal travel-vaccination advice based on trusted professional sources. Get to know the practice and our approach.',
+      de: 'Eine Privatpraxis in Langenfeld für Reisemedizin, Impfungen und Prävention. Wir nehmen uns Zeit für Ihre Fragen, und was wir besprechen, bekommen Sie schriftlich mit.',
+      en: 'A private practice in Langenfeld for travel medicine, vaccinations and preventive care. We take time for your questions, and you take home in writing what we discuss.',
     },
   },
   intro: {
     de: [
-      'Unsere Praxis ist auf Reisemedizin und Impfungen spezialisiert. Wir beraten Sie vor Reisen in Risikogebiete, führen die empfohlenen und vorgeschriebenen Impfungen durch und stellen die erforderlichen Nachweise aus – darunter den internationalen Impfnachweis für Gelbfieber.',
-      'Dabei nehmen wir uns Zeit: Sie sollen in Ruhe fragen können und am Ende genau wissen, welche Impfungen und Vorkehrungen für Ihre Reise sinnvoll sind.',
+      'Wir beraten Sie vor Reisen, führen die empfohlenen und vorgeschriebenen Impfungen durch und stellen die erforderlichen Nachweise aus, darunter den internationalen Impfnachweis für Gelbfieber. Dazu kommt die Prävention: Blutabnahme und Blutwerte ohne Überweisung, der Gesundheitscheck, die Sprechstunde zu Ernährung, Gewicht und Stoffwechsel und die Haarsprechstunde.',
+      'Dabei nehmen wir uns Zeit: Sie sollen in Ruhe fragen können und am Ende genau wissen, was für Sie sinnvoll ist. Das Ergebnis halten wir schriftlich fest, als Impf- und Reiseplan, Befundbericht oder Behandlungsplan.',
     ],
     en: [
-      'Our practice specialises in travel and vaccination medicine. We advise you ahead of trips to risk areas, administer the recommended and required vaccinations and issue the necessary certificates – including the international certificate for yellow fever.',
-      'We take our time: you should be able to ask your questions calmly and leave knowing exactly which vaccinations and precautions make sense for your trip.',
+      'We advise you before you travel, administer the recommended and required vaccinations and issue the necessary certificates, including the international certificate for yellow fever. We also offer preventive care: blood tests without a referral, the health check-up, the consultation on nutrition, weight and metabolism, and the hair consultation.',
+      'We take our time: you should be able to ask your questions calmly and leave knowing exactly what makes sense for you. We record the result in writing, as a vaccination and travel plan, a results report or a treatment plan.',
     ],
   },
   teamHeading: {
@@ -71,8 +71,8 @@ export const teamPage: TeamPage = {
     en: 'Your physician',
   },
   teamLead: {
-    de: 'Beratung, Aufklärung und Impfentscheidung erfolgen ärztlich. Um Ihre Termine und einen reibungslosen Ablauf kümmert sich unser Praxisteam.',
-    en: 'Advice, informed consent and the vaccination decision are handled by the physician. Our practice team looks after your appointments and a smooth visit.',
+    de: 'Beratung, Untersuchung und Aufklärung erfolgen ärztlich. Um Ihre Termine und einen reibungslosen Ablauf kümmert sich unser Praxisteam.',
+    en: 'Advice, examination and informed consent are handled by a physician. Our practice team looks after your appointments and a smooth visit.',
   },
   valuesHeading: {
     de: 'Unser Ansatz',
@@ -101,10 +101,10 @@ export const teamPage: TeamPage = {
     },
     {
       icon: 'calendar',
-      title: { de: 'Zeit für Ihre Reise', en: 'Time for your trip' },
+      title: { de: 'Zeit für Ihr Anliegen', en: 'Time for your concern' },
       text: {
-        de: 'Wir nehmen uns Zeit für eine persönliche Beratung, die Ihre Reiseroute, die Saison und Ihre gesundheitliche Situation berücksichtigt.',
-        en: 'We take time for a personal consultation that considers your route, the season and your state of health.',
+        de: 'Jeder Termin hat eine feste Dauer. Wir beraten Sie persönlich und berücksichtigen Ihre gesundheitliche Situation, vor einer Reise auch Route und Saison.',
+        en: 'Every appointment has a fixed length. We advise you personally and consider your state of health and, before a trip, your route and the season.',
       },
     },
     {
@@ -122,12 +122,12 @@ export const teamPage: TeamPage = {
   },
   practiceBody: {
     de: [
-      'Bei uns sollen Sie sich vom ersten Moment an gut aufgehoben fühlen. Wir beraten Reisende sorgfältig und unabhängig und richten jede Empfehlung an Ihrer konkreten Reise aus.',
-      'Die Praxis ist als Gelbfieberimpfstelle staatlich zugelassen und führt Reiseimpfungen wie die Gelbfieber- und die FSME-Impfung durch. Termine buchen Sie online, telefonisch oder per E-Mail; die persönliche Beratung findet in Ruhe vor Ort statt.',
+      'Bei uns sollen Sie sich vom ersten Moment an gut aufgehoben fühlen. Wir beraten sorgfältig und unabhängig und richten jede Empfehlung an Ihrer persönlichen Situation aus.',
+      'Die Praxis ist als Gelbfieberimpfstelle staatlich zugelassen. Termine buchen Sie online, telefonisch oder per E-Mail, auch für den Abend oder den Samstag. Als Privatpraxis rechnen wir nach der Gebührenordnung für Ärzte ab; was ein Termin kostet, erfahren Sie vorher.',
     ],
     en: [
-      'From the very first moment, you should feel in good hands with us. We advise travellers carefully and independently and tailor every recommendation to your specific trip.',
-      'The practice is licensed as a state-authorised yellow fever vaccination centre and provides travel vaccinations such as the yellow fever and TBE vaccination. You can book appointments online, by phone or email; the personal consultation takes place, unhurried, on site.',
+      'From the very first moment, you should feel in good hands with us. We advise carefully and independently and tailor every recommendation to your personal situation.',
+      'The practice is licensed as a state-authorised yellow fever vaccination centre. You can book appointments online, by phone or email, also for the evening or Saturday. As a private practice we bill under the German fee schedule for doctors; you learn what an appointment costs beforehand.',
     ],
   },
 };

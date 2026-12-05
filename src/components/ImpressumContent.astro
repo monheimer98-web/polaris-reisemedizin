@@ -34,15 +34,15 @@ const hasInsurer = (() => {
 
 <article>
   {/* Hero */}
-  <header class="border-b border-line bg-sand/40">
-    <div class="u-container py-14 sm:py-20">
+  <header class="border-b border-line bg-cream">
+    <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
       <div class="max-w-3xl">
         <p class="eyebrow">
           <span class="rule-gold"></span>
           {page.meta.eyebrow[lang]}
         </p>
-        <h1 class="mt-5 font-display text-4xl text-petrol-900 sm:text-5xl">{page.meta.title[lang]}</h1>
-        <p class="mt-5 text-lg leading-relaxed text-ink-soft">{page.meta.lead[lang]}</p>
+        <h1 class="q-h1 mt-3">{page.meta.title[lang]}</h1>
+        <p class="q-lead mt-5 sm:mt-6">{page.meta.lead[lang]}</p>
         <p class="mt-6 text-sm text-ink-soft">
           <span class="font-medium text-ink">{t('legal.lastUpdated')}</span>
           {formatReviewDate(page.lastUpdated, lang)}
@@ -56,7 +56,7 @@ const hasInsurer = (() => {
     <div class="space-y-12">
       {/* Diensteanbieter */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.providerHeading[lang]}</h2>
+        <h2 class="q-h2">{l.providerHeading[lang]}</h2>
         <address class="mt-4 space-y-0.5 not-italic leading-relaxed text-ink-soft">
           <p class="font-semibold text-petrol-900">{site.brand.legalName}</p>
           <p>{site.contact.street}</p>
@@ -68,7 +68,7 @@ const hasInsurer = (() => {
 
       {/* Vertretungsberechtigt / verantwortlicher Arzt */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.responsibleHeading[lang]}</h2>
+        <h2 class="q-h2">{l.responsibleHeading[lang]}</h2>
         <ul class="mt-4 space-y-1 leading-relaxed text-ink-soft">
           {
             physicians.map((member) => (
@@ -84,14 +84,14 @@ const hasInsurer = (() => {
 
       {/* Kontakt */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.contactHeading[lang]}</h2>
+        <h2 class="q-h2">{l.contactHeading[lang]}</h2>
         <dl class="mt-4 space-y-3">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wider text-gold-700">{l.phoneLabel[lang]}</dt>
             <dd class="mt-1">
               <a
                 href={site.contact.phoneHref}
-                class="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+                class="q-link"
               >
                 {site.contact.phone}
               </a>
@@ -102,7 +102,7 @@ const hasInsurer = (() => {
             <dd class="mt-1">
               <a
                 href={site.contact.emailHref}
-                class="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+                class="q-link"
               >
                 {site.contact.email}
               </a>
@@ -113,7 +113,7 @@ const hasInsurer = (() => {
 
       {/* Berufsbezeichnung & berufsrechtliche Regelungen */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.professionHeading[lang]}</h2>
+        <h2 class="q-h2">{l.professionHeading[lang]}</h2>
         <dl class="mt-4 space-y-4">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wider text-gold-700">{l.jobTitleLabel[lang]}</dt>
@@ -130,7 +130,7 @@ const hasInsurer = (() => {
                   <p>
                     <a
                       href={site.professional.chamberUrl}
-                      class="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+                      class="q-link"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -151,7 +151,7 @@ const hasInsurer = (() => {
                   <p class="mt-1">
                     <a
                       href={site.professional.professionalRulesUrl}
-                      class="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+                      class="q-link"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -167,7 +167,7 @@ const hasInsurer = (() => {
 
       {/* Zulassung als Gelbfieberimpfstelle */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.yellowFeverHeading[lang]}</h2>
+        <h2 class="q-h2">{l.yellowFeverHeading[lang]}</h2>
         <p class="mt-4 leading-relaxed text-ink-soft">{l.yellowFeverIntro[lang]}</p>
         <dl class="mt-4 space-y-3">
           <div>
@@ -197,7 +197,7 @@ const hasInsurer = (() => {
       {
         hasInsurer && (
           <section>
-            <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.insuranceHeading[lang]}</h2>
+            <h2 class="q-h2">{l.insuranceHeading[lang]}</h2>
             <dl class="mt-4 space-y-3">
               <div>
                 <dt class="text-xs font-semibold uppercase tracking-wider text-gold-700">{l.insurerLabel[lang]}</dt>
@@ -214,7 +214,7 @@ const hasInsurer = (() => {
 
       {/* Umsatzsteuer */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.vatHeading[lang]}</h2>
+        <h2 class="q-h2">{l.vatHeading[lang]}</h2>
         {
           site.professional.vatId ? (
             <p class="mt-4 leading-relaxed text-ink-soft">
@@ -228,7 +228,7 @@ const hasInsurer = (() => {
 
       {/* Redaktionell verantwortlich */}
       <section>
-        <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{l.editorHeading[lang]}</h2>
+        <h2 class="q-h2">{l.editorHeading[lang]}</h2>
         <ul class="mt-4 space-y-1 leading-relaxed text-ink-soft">
           {
             physicians.map((member) => (
@@ -243,7 +243,7 @@ const hasInsurer = (() => {
       {
         page.blocks.map((block) => (
           <section id={block.id}>
-            <h2 class="font-display text-2xl text-petrol-900 sm:text-3xl">{block.heading[lang]}</h2>
+            <h2 class="q-h2">{block.heading[lang]}</h2>
             <div class="mt-4 space-y-3 leading-relaxed text-ink-soft">
               {block.body[lang].map((paragraph) => (
                 <p>{paragraph}</p>

@@ -1,8 +1,9 @@
 ---
 /**
- * Abschluss-CTA der Startseite: Petrol-Band mit Terminbuchung als primärer
- * Handlungsaufforderung, Kontakt als Sekundärweg und Hinweis auf die
- * 10-Tage-Frist der Gelbfieberimpfung. Sprache aus der URL.
+ * Abschlussband, ruhige Form (12/2026, src/GESTALTUNG.md): eine dunkle Fläche in
+ * der Farbe des Bereichs, ohne Verlauf und Leuchtflecken. Links die Einladung,
+ * rechts der Weg in die Buchung und das Telefon; darunter, wo nötig, ein kurzer
+ * Hinweis (z. B. die 10-Tage-Frist der Gelbfieberimpfung). Sprache aus der URL.
  */
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
@@ -29,33 +30,28 @@ interface Props {
 const { bookingType, title, lead, note, bookingPath = BOOKING_PATH, bereich, neutral = false, label } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const de = lang === 'de';
 // Prävention: direkt in die Buchung erst, wenn die Praxissoftware die Terminarten online anbietet.
 const embedUrl = bereich === 'praevention' && !preventionOnlineBooking ? '' : site.booking.embedUrl;
 const bookingHref = bookingLink(getLocalizedPath(bookingPath, lang), bookingType, embedUrl, bereich);
+const hinweis = note ?? (neutral ? undefined : t('home.ctaNote'));
 ---
 
-<section class="no-print u-container pb-20 sm:pb-24">
-  <div class="relative overflow-hidden rounded-3xl bg-petrol-800 px-6 py-14 sm:px-12 sm:py-16">
-    <div class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-gold-400/10 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-petrol-300/10 blur-3xl" aria-hidden="true"></div>
-
-    <div class="relative mx-auto max-w-2xl text-center">
-      <h2 class="text-3xl text-cream sm:text-4xl">{title ?? t(neutral ? 'abroad.ctaTitle' : 'home.ctaTitle')}</h2>
-      <p class="mt-4 text-lg leading-relaxed text-cream/80">{lead ?? t(neutral ? 'abroad.ctaLead' : 'home.ctaLead')}</p>
-
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href={bookingHref} class="btn-gold" aria-label={label ? undefined : t('cta.bookAria')}>
-          {label ?? t('cta.book')}
-        </a>
-        <a
-          href={getLocalizedPath('/kontakt', lang)}
-          class="btn-ghost border-cream/30 bg-transparent text-cream hover:bg-white/10"
-        >
-          {t('nav.contact')}
-        </a>
-      </div>
-
-      {(note || !neutral) && <p class="mt-6 text-sm leading-relaxed text-cream/75">{note ?? t('home.ctaNote')}</p>}
+<section class="no-print -mb-24 mt-16 border-b border-cream/10 bg-petrol-800 text-cream sm:mt-20">
+  <div class="q-container grid gap-8 py-14 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:py-20">
+    <div class="max-w-[38rem]">
+      <h2 class="font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.015em] text-cream sm:text-[2.25rem]">{title ?? t(neutral ? 'abroad.ctaTitle' : 'home.ctaTitle')}</h2>
+      <p class="mt-4 text-[1.0625rem] leading-[1.7] text-cream/80">{lead ?? t(neutral ? 'abroad.ctaLead' : 'home.ctaLead')}</p>
+      {hinweis && <p class="mt-4 text-[0.875rem] leading-relaxed text-cream/70">{hinweis}</p>}
+    </div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+      <a href={bookingHref} class="q-btn-hell" aria-label={label ? undefined : t('cta.bookAria')}>{label ?? t('cta.book')}</a>
+      <a href={site.contact.phoneHref} class="text-center text-[0.9375rem] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:decoration-gold-300">
+        {de ? 'Telefon' : 'Phone'} {site.contact.phone}
+      </a>
+      <a href={getLocalizedPath('/kontakt', lang)} class="text-center text-[0.875rem] text-cream/80 underline decoration-cream/30 underline-offset-[5px] hover:decoration-gold-300">
+        {t('nav.contact')}
+      </a>
     </div>
   </div>
 </section>

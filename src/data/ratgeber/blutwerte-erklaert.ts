@@ -1,6 +1,6 @@
 /**
  * Ratgeber „Welche Blutwerte wofür?" (DE/EN), Bereich „Prävention & Lebensstil".
- * Je Wert kurz: was er sagt, für wen er sinnvoll ist, wann er wenig bringt.
+ * Je Wert kurz: was er sagt, für wen er sinnvoll ist, was man dazu wissen sollte.
  * Bewusst ohne Grenzwert-Tabellen zum Selbstdiagnostizieren, ohne Präparate,
  * Dosierungen oder Arzneimittelnamen (§ 3, § 10, § 11 HWG). Werte gehören ins
  * Gespräch; die Ärztin oder der Arzt ordnet ein. Quellen nur aus dem
@@ -22,13 +22,13 @@ export const blutwerteGuide: ClinicalPage = {
       en: 'Blood tests explained: what each value tells you',
     },
     description: {
-      de: 'Blutbild, Ferritin, Vitamin D, B12, TSH, HbA1c, Blutfette, Lp(a), Niere und Leber: was jeder Wert sagt, für wen er sinnvoll ist, wann er wenig bringt.',
-      en: 'Blood count, ferritin, vitamin D, B12, TSH, HbA1c, lipids, Lp(a), kidney and liver: what each value says, who it suits and when it tells you little.',
+      de: 'Blutbild, Ferritin, Vitamin D, B12, TSH, HbA1c, Blutfette, Lp(a), Niere und Leber: was jeder Wert sagt, für wen er sinnvoll ist und was man dazu wissen sollte.',
+      en: 'Blood count, ferritin, vitamin D, B12, TSH, HbA1c, lipids, Lp(a), kidney and liver: what each value says, who it suits and what is worth knowing about it.',
     },
     eyebrow: { de: 'Ratgeber Prävention', en: 'Prevention guide' },
     lead: {
-      de: 'Blutwerte sind leicht zu bekommen, ihre Bedeutung oft nicht. Hier lesen Sie für die häufigsten Werte, was sie sagen, für wen sie sinnvoll sind und wann sie wenig bringen. Grenzwerte zum Selbstvergleich finden Sie hier bewusst nicht: Werte gehören ins Gespräch.',
-      en: 'Blood tests are easy to get, their meaning often is not. Here you can read, for the most common values, what they tell you, who they are useful for and when they tell you little. You will deliberately not find cut-off values for self-checking here: results belong in a conversation.',
+      de: 'Blutwerte sind leicht zu bekommen, ihre Bedeutung oft nicht. Hier lesen Sie für die häufigsten Werte, was sie sagen, für wen sie sinnvoll sind und was man dazu wissen sollte. Was Ihre eigenen Werte bedeuten, besprechen wir mit Ihnen im Gespräch.',
+      en: 'Blood tests are easy to get, their meaning often is not. Here you can read, for the most common values, what they tell you, who they are useful for and what is worth knowing. What your own values mean is something we discuss with you in person.',
     },
   },
   sections: [
@@ -74,12 +74,12 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei anhaltender Müdigkeit, Blässe, Atemnot bei Belastung, starker Regelblutung oder häufigen Infekten. Bei anhaltender Müdigkeit gehört das Blutbild zu den ersten Werten, die die Leitlinie der Allgemeinmedizin empfiehlt.',
-          'Bringt wenig: ohne Beschwerden, denn dann ist es selten auffällig. Das große Blutbild sagt gegenüber dem kleinen meist nur dann mehr, wenn die weißen Blutkörperchen auffällig sind oder eine Entzündung vermutet wird.',
+          'Gut zu wissen: Ohne Beschwerden ist das Blutbild selten auffällig. Das große Blutbild sagt gegenüber dem kleinen meist nur dann mehr, wenn die weißen Blutkörperchen auffällig sind oder eine Entzündung vermutet wird.',
           'Gut zu wissen: Blutfette, Zucker, Leber- und Nierenwerte gehören nicht zum Blutbild und werden einzeln bestimmt.',
         ],
         en: [
           'Useful: with persistent tiredness, pallor, breathlessness on exertion, heavy periods or frequent infections. For persistent tiredness, the blood count is among the first tests the German general-practice guideline recommends.',
-          'Tells you little: without symptoms, because it is then rarely abnormal. The full blood count usually only adds something over the basic one when the white blood cells are abnormal or inflammation is suspected.',
+          'Good to know: without symptoms the blood count is rarely abnormal. The full blood count usually only adds something over the basic one when the white blood cells are abnormal or inflammation is suspected.',
           'Good to know: blood lipids, sugar, liver and kidney values are not part of the blood count and are measured separately.',
         ],
       },
@@ -100,12 +100,12 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei starker Regelblutung, nach einer Schwangerschaft, bei rein pflanzlicher Ernährung, regelmäßiger Blutspende, viel Ausdauersport oder vermehrtem Haarausfall.',
-          'Bringt wenig: das Eisen im Blut allein. Während eines Infekts oder einer Entzündung kann auch das Ferritin falsch hoch ausfallen.',
+          'Gut zu wissen: Das Eisen im Blut allein sagt wenig, entscheidend ist der Speicherwert. Während eines Infekts oder einer Entzündung kann auch das Ferritin falsch hoch ausfallen.',
           'Gut zu wissen: Ein niedriger Speicherwert bei Männern und bei Frauen nach den Wechseljahren braucht eine Abklärung der Ursache.',
         ],
         en: [
           'Useful: with heavy periods, after a pregnancy, with a purely plant-based diet, regular blood donation, a lot of endurance sport or increased hair loss.',
-          'Tells you little: iron in the blood on its own. During an infection or inflammation even ferritin can be falsely high.',
+          'Good to know: iron in the blood on its own says little; the storage value is what counts. During an infection or inflammation even ferritin can be falsely high.',
           'Good to know: low iron stores in men and in women after menopause need their cause investigated.',
         ],
       },
@@ -124,11 +124,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei einer Erkrankung, die die Aufnahme im Darm stört, bei einer Nierenerkrankung oder vor einer geplanten Behandlung wegen Knochenschwund.',
-          'Bringt wenig: ohne Beschwerden und ohne Risiko. Der IGeL-Monitor bewertet die Messung dann mit „unklar“: Ein Nutzen ist nicht belegt. Bei Müdigkeit ohne weiteren Hinweis gehört Vitamin D nicht zu den ersten Werten.',
+          'Gut zu wissen: Ohne Beschwerden und ohne Risiko bewertet der IGeL-Monitor die Messung mit „unklar“: Ein Nutzen ist dann nicht belegt. Bei Müdigkeit ohne weiteren Hinweis gehört Vitamin D nicht zu den ersten Werten.',
         ],
         en: [
           'Useful: with a condition that impairs absorption in the gut, with kidney disease or before planned treatment for bone loss.',
-          'Tells you little: without symptoms and without a risk. The IGeL-Monitor then rates testing as “unclear”: a benefit has not been shown. For tiredness without any other pointer, vitamin D is not among the first tests.',
+          'Good to know: without symptoms and without a risk, the IGeL-Monitor rates testing as “unclear”: a benefit has then not been shown. For tiredness without any other pointer, vitamin D is not among the first tests.',
         ],
       },
       links: [{ label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' }],
@@ -147,11 +147,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei rein pflanzlicher Ernährung, im höheren Alter, bei bestimmten Medikamenten, die Sie dauerhaft einnehmen, nach Operationen an Magen oder Darm, bei Taubheitsgefühl, Kribbeln, unsicherem Gang oder einer Blutarmut mit großen roten Blutkörperchen.',
-          'Bringt wenig: ohne Risiko und ohne Beschwerden; der IGeL-Monitor bewertet die Messung mit „unklar“. Liegt der Wert in einem Graubereich, sagt ein zweiter, genauerer Wert mehr, etwa das Holo-Transcobalamin.',
+          'Gut zu wissen: Ohne Risiko und ohne Beschwerden bewertet der IGeL-Monitor die Messung mit „unklar“. Liegt der Wert in einem Graubereich, sagt ein zweiter, genauerer Wert mehr, etwa das Holo-Transcobalamin.',
         ],
         en: [
           'Useful: with a purely plant-based diet, in older age, with certain medicines taken long term, after stomach or bowel surgery, with numbness, tingling, an unsteady gait or anaemia with large red blood cells.',
-          'Tells you little: without a risk and without symptoms; the IGeL-Monitor rates testing as “unclear”. If the value is in a grey zone, a second, more precise test says more, such as holotranscobalamin.',
+          'Good to know: without a risk and without symptoms, the IGeL-Monitor rates testing as “unclear”. If the value is in a grey zone, a second, more precise test says more, such as holotranscobalamin.',
         ],
       },
     },
@@ -170,11 +170,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei anhaltender Müdigkeit, Gewichtsveränderung ohne Erklärung, Herzrasen, innerer Unruhe, Haarausfall, Zyklusstörungen oder Kinderwunsch und zur Kontrolle einer bekannten Schilddrüsenerkrankung.',
-          'Bringt wenig: als Suchtest ohne Beschwerden. Leicht erhöhte Werte sind häufig, schwanken und normalisieren sich oft von selbst; meist folgt daraus nur eine spätere Kontrolle.',
+          'Gut zu wissen: Leicht erhöhte Werte sind auch ohne Beschwerden häufig, schwanken und normalisieren sich oft von selbst; meist folgt daraus nur eine spätere Kontrolle.',
         ],
         en: [
           'Useful: with persistent tiredness, unexplained weight change, palpitations, restlessness, hair loss, menstrual irregularities or when planning a pregnancy, and to monitor a known thyroid condition.',
-          'Tells you little: as a screening test without symptoms. Slightly raised values are common, fluctuate and often return to normal on their own; usually all that follows is a later recheck.',
+          'Good to know: slightly raised values are common even without symptoms, fluctuate and often return to normal on their own; usually all that follows is a later recheck.',
         ],
       },
     },
@@ -193,11 +193,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: ab 35 Jahren im Rahmen einer Gesundheitsuntersuchung, früher bei Übergewicht, Bluthochdruck, Diabetes in der Familie oder einem Schwangerschaftsdiabetes in der Vorgeschichte.',
-          'Bringt wenig: ein Zuckerwert kurz nach dem Essen. Der HbA1c kann bei Blutarmut, Eisenmangel, nach Blutverlust, in der Schwangerschaft und bei manchen angeborenen Varianten des roten Blutfarbstoffs falsch ausfallen.',
+          'Gut zu wissen: Ein Zuckerwert kurz nach dem Essen sagt wenig. Der HbA1c kann bei Blutarmut, Eisenmangel, nach Blutverlust, in der Schwangerschaft und bei manchen angeborenen Varianten des roten Blutfarbstoffs falsch ausfallen.',
         ],
         en: [
           'Useful: from age 35 as part of a check-up, earlier with excess weight, high blood pressure, diabetes in the family or a history of gestational diabetes.',
-          'Tells you little: a sugar value shortly after eating. HbA1c can be misleading with anaemia, iron deficiency, after blood loss, in pregnancy and with some inherited haemoglobin variants.',
+          'Good to know: a sugar value shortly after eating says little. HbA1c can be misleading with anaemia, iron deficiency, after blood loss, in pregnancy and with some inherited haemoglobin variants.',
         ],
       },
     },
@@ -216,12 +216,12 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: als Teil der Einschätzung des Herz-Kreislauf-Risikos, besonders ab etwa 40 Jahren; früher, wenn in der Familie früh Herzinfarkte oder Schlaganfälle vorkamen oder sehr hohe Cholesterinwerte bekannt sind.',
-          'Bringt wenig: das Gesamtcholesterin allein. Ein einzelner Blutfett-Wert ist nur ein Baustein; das Risiko ergibt sich erst zusammen mit Alter, Blutdruck, Rauchen, Blutzucker und Familie.',
+          'Gut zu wissen: Das Gesamtcholesterin allein sagt wenig. Ein einzelner Blutfett-Wert ist nur ein Baustein; das Risiko ergibt sich erst zusammen mit Alter, Blutdruck, Rauchen, Blutzucker und Familie.',
           'Gut zu wissen: Nüchtern müssen Sie meist nicht sein. Sind die Triglyzeride sehr hoch, wiederholen wir die Messung nüchtern.',
         ],
         en: [
           'Useful: as part of assessing cardiovascular risk, especially from about age 40; earlier if heart attacks or strokes occurred early in your family or very high cholesterol levels are known.',
-          'Tells you little: total cholesterol on its own. A single lipid value is only one building block; the risk only emerges together with age, blood pressure, smoking, blood sugar and family history.',
+          'Good to know: total cholesterol on its own says little. A single lipid value is only one building block; the risk only emerges together with age, blood pressure, smoking, blood sugar and family history.',
           'Good to know: you usually do not need to fast. If triglycerides are very high, we repeat the test after fasting.',
         ],
       },
@@ -241,11 +241,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: einmal im Leben bei jedem Erwachsenen, wie es die Europäische Atherosklerose-Gesellschaft empfiehlt, besonders wenn in der Familie früh Herz-Kreislauf-Erkrankungen vorkamen.',
-          'Bringt wenig: eine Wiederholung. Der Wert bleibt meist ein Leben lang ähnlich und lässt sich durch Ernährung und Bewegung kaum verändern. Ist er hoch, zählen die übrigen Risikofaktoren umso mehr.',
+          'Gut zu wissen: Eine Messung im Leben genügt meist. Der Wert bleibt meist ein Leben lang ähnlich und lässt sich durch Ernährung und Bewegung kaum verändern. Ist er hoch, zählen die übrigen Risikofaktoren umso mehr.',
         ],
         en: [
           'Useful: once in a lifetime in every adult, as the European Atherosclerosis Society recommends, especially if cardiovascular disease occurred early in your family.',
-          'Tells you little: a repeat test. The level usually stays similar for life and can hardly be changed by diet and exercise. If it is high, the other risk factors matter all the more.',
+          'Good to know: one measurement in a lifetime is usually enough. The level usually stays similar for life and can hardly be changed by diet and exercise. If it is high, the other risk factors matter all the more.',
         ],
       },
     },
@@ -287,11 +287,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei Übergewicht, Diabetes, regelmäßigem Alkohol, bei Medikamenten, die die Leber belasten können, und bei anhaltender Müdigkeit.',
-          'Bringt wenig: ein einzelner, leicht erhöhter Wert ist häufig und oft harmlos, etwa nach anstrengendem Sport. Umgekehrt schließen normale Werte eine Fettleber nicht aus.',
+          'Gut zu wissen: Ein einzelner, leicht erhöhter Wert ist häufig und oft harmlos, etwa nach anstrengendem Sport. Umgekehrt schließen normale Werte eine Fettleber nicht aus.',
         ],
         en: [
           'Useful: with excess weight, diabetes, regular alcohol, medicines that can strain the liver, and persistent tiredness.',
-          'Tells you little: a single, slightly raised value is common and often harmless, for example after strenuous exercise. Conversely, normal values do not rule out fatty liver.',
+          'Good to know: a single, slightly raised value is common and often harmless, for example after strenuous exercise. Conversely, normal values do not rule out fatty liver.',
         ],
       },
     },
@@ -309,11 +309,11 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei Verdacht auf Gicht, etwa einem plötzlich geröteten, geschwollenen und sehr schmerzhaften Gelenk, oft am großen Zeh, bei Nierensteinen und zur Kontrolle einer bekannten Gicht.',
-          'Bringt wenig: ohne Beschwerden. Eine erhöhte Harnsäure ohne Gicht und ohne Nierensteine braucht meist keine Behandlung. Während eines akuten Gichtanfalls kann der Wert sogar normal sein.',
+          'Gut zu wissen: Eine erhöhte Harnsäure ohne Gicht und ohne Nierensteine braucht meist keine Behandlung. Während eines akuten Gichtanfalls kann der Wert sogar normal sein.',
         ],
         en: [
           'Useful: if gout is suspected, for example a suddenly red, swollen and very painful joint, often the big toe, with kidney stones and to monitor known gout.',
-          'Tells you little: without symptoms. Raised uric acid without gout and without kidney stones usually needs no treatment. During an acute gout attack the level can even be normal.',
+          'Good to know: raised uric acid without gout and without kidney stones usually needs no treatment. During an acute gout attack the level can even be normal.',
         ],
       },
     },
@@ -331,12 +331,12 @@ export const blutwerteGuide: ClinicalPage = {
       list: {
         de: [
           'Sinnvoll: bei Beschwerden beim Wasserlassen, als einfacher Suchtest in der Gesundheitsuntersuchung ab 35 Jahren und bei Diabetes oder Bluthochdruck.',
-          'Bringt wenig: als alleiniger Beweis. Ein auffälliger Streifen braucht oft eine Kontrolle, denn Sport, die Regelblutung oder ein verunreinigter Urin können ihn verfälschen. Ein unauffälliger Streifen schließt einen Infekt nicht sicher aus.',
+          'Gut zu wissen: Ein auffälliger Streifen braucht oft eine Kontrolle, denn Sport, die Regelblutung oder ein verunreinigter Urin können ihn verfälschen. Ein unauffälliger Streifen schließt einen Infekt nicht sicher aus.',
           'Gut zu wissen: Für eine beginnende Nierenschädigung bei Diabetes oder Bluthochdruck ist ein genauerer Urintest auf Albumin besser geeignet.',
         ],
         en: [
           'Useful: with symptoms when passing urine, as a simple screening test in the check-up from age 35 and with diabetes or high blood pressure.',
-          'Tells you little: as the only proof. An abnormal strip often needs a recheck, because exercise, a period or a contaminated sample can distort it. A normal strip does not reliably rule out an infection.',
+          'Good to know: an abnormal strip often needs a recheck, because exercise, a period or a contaminated sample can distort it. A normal strip does not reliably rule out an infection.',
           'Good to know: for early kidney damage with diabetes or high blood pressure, a more precise urine test for albumin is better suited.',
         ],
       },
@@ -355,7 +355,7 @@ export const blutwerteGuide: ClinicalPage = {
         ],
       },
       links: [
-        { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
+        { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
         { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       ],
       callout: {
@@ -371,7 +371,7 @@ export const blutwerteGuide: ClinicalPage = {
   sourceIds: ['awmfMuedigkeit', 'igelVitaminD', 'igelVitaminB12', 'dvoOsteoporose', 'escEasLipide2019', 'escPraevention2021', 'easLpa2022', 'gbaGesundheitsuntersuchung', 'goae'],
   lastReviewed: new Date('2026-11-20'),
   related: [
-    { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
+    { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
@@ -388,8 +388,8 @@ export const blutwerteGuide: ClinicalPage = {
     {
       q: { de: 'Kann ich meine Werte mit einer Tabelle selbst prüfen?', en: 'Can I check my results myself with a table?' },
       a: {
-        de: 'Davon raten wir ab. Referenzbereiche unterscheiden sich je nach Labor, Methode, Alter und Geschlecht, und ein Wert knapp außerhalb ist oft ohne Bedeutung. Ob ein Wert für Sie wichtig ist, zeigt erst das Gespräch.',
-        en: 'We advise against it. Reference ranges differ by laboratory, method, age and sex, and a value just outside the range is often meaningless. Whether a value matters for you only becomes clear in a conversation.',
+        de: 'Eine Tabelle hilft nur begrenzt. Referenzbereiche unterscheiden sich je nach Labor, Methode, Alter und Geschlecht, und ein Wert knapp außerhalb ist oft ohne Bedeutung. Ob ein Wert für Sie wichtig ist, zeigt erst das Gespräch.',
+        en: 'A table only helps to a limited extent. Reference ranges differ by laboratory, method, age and sex, and a value just outside the range is often meaningless. Whether a value matters for you only becomes clear in a conversation.',
       },
     },
     {

@@ -27,10 +27,10 @@ const related = (page.related ?? []).map((item) => ({
   sources={sources}
   related={related}
 >
-  <div class="space-y-12 sm:space-y-14">
+  <div>
     {
-      page.sections.map((section) => (
-        <section id={section.id} class="scroll-mt-32">
+      page.sections.map((section, i) => (
+        <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
           <div class="rich-text">
             <h2>{section.heading[lang]}</h2>
             {section.body[lang].map((paragraph) => (

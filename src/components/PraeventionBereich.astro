@@ -50,32 +50,24 @@ const angebotsListe = {
   <div class="theme-praevention">
     <PageHero eyebrow={hub.meta.eyebrow[lang]} title={hub.meta.title[lang]} lead={hub.meta.lead[lang]}>
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href={getLocalizedPath(PREVENTION_BOOKING_PATH, lang)} class="btn-gold" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
-        <a href="#angebote" class="btn-ghost">{lang === 'de' ? 'Angebote ansehen' : 'View services'}</a>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href={getLocalizedPath(PREVENTION_BOOKING_PATH, lang)} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
+        <a href="#angebote" class="q-link text-[0.9375rem]">{lang === 'de' ? 'Angebote ansehen' : 'View services'}</a>
       </div>
-      <p class="mt-6 flex items-center gap-2 text-sm text-ink-soft">
-        <span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>
-        {preventionDoctor[lang]}
-      </p>
+      <p class="mt-6 text-[0.875rem] text-ink-soft">{preventionDoctor[lang]}</p>
     </PageHero>
 
     <PraeventionNav />
 
-    <section class="u-container py-14 sm:py-16" aria-labelledby="einstieg">
-      <h2 id="einstieg" class="text-2xl sm:text-3xl">{hub.entryTitle[lang]}</h2>
-      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="q-container py-12 sm:py-16" aria-labelledby="einstieg">
+      <h2 id="einstieg" class="q-h2">{hub.entryTitle[lang]}</h2>
+      <ul class="mt-6 grid gap-x-10 border-b border-line sm:grid-cols-2 lg:grid-cols-3">
         {
           entryPoints.map((e) => (
-            <li>
-              <a
-                href={getLocalizedPath(preventionPath(e.slug), lang)}
-                class="group flex h-full items-center justify-between gap-3 rounded-2xl border border-petrol-100 bg-white px-5 py-4 font-medium text-petrol-900 shadow-[var(--shadow-soft)] transition-colors hover:border-gold-300"
-              >
-                <span>{e.label[lang]}</span>
-                <svg class="h-4 w-4 shrink-0 text-gold-500 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+            <li class="border-t border-line">
+              <a href={getLocalizedPath(preventionPath(e.slug), lang)} class="group flex h-full items-center justify-between gap-4 py-4 text-[1.0625rem] font-medium text-petrol-900">
+                <span class="underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{e.label[lang]}</span>
+                <span class="text-petrol-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
               </a>
             </li>
           ))
@@ -83,24 +75,21 @@ const angebotsListe = {
       </ul>
     </section>
 
-    <section id="angebote" class="scroll-mt-32 border-y border-petrol-100 bg-petrol-50/60 py-14 sm:py-16">
-      <div class="u-container space-y-14">
+    <section id="angebote" class="scroll-mt-36 border-y border-line bg-white/60 py-12 sm:py-16">
+      <div class="q-container space-y-14">
         {
           groups.map((g) => (
             <div>
-              <p class="eyebrow"><span class="rule-gold" />{g.title[lang]}</p>
-              <p class="mt-3 max-w-2xl text-ink-soft">{g.lead[lang]}</p>
-              <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <h2 class="q-h2">{g.title[lang]}</h2>
+              <p class="mt-3 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{g.lead[lang]}</p>
+              <ul class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {g.offers.map((o) => (
                   <li>
-                    <a
-                      href={getLocalizedPath(preventionPath(o.slug), lang)}
-                      class="card group flex h-full flex-col transition-shadow hover:shadow-[var(--shadow-card-hover)]"
-                    >
-                      <h3 class="text-xl">{o.shortName[lang]}</h3>
-                      <p class="mt-3 flex-1 text-ink-soft">{o.teaser[lang]}</p>
+                    <a href={getLocalizedPath(preventionPath(o.slug), lang)} class="group flex h-full flex-col border-t border-line pb-2 pt-5">
+                      <h3 class="q-h3 underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{o.shortName[lang]}</h3>
+                      <p class="mt-2.5 flex-1 text-[1rem] leading-[1.7] text-ink-soft">{o.teaser[lang]}</p>
                       {[o.bookingType, o.secondaryBooking?.type].some((typ) => typ && richtpreise[typ]) && (
-                        <div class="mt-4 space-y-1 rounded-xl bg-petrol-50 px-3.5 py-2.5 text-sm leading-snug text-petrol-900">
+                        <div class="mt-3 space-y-1 text-[0.9375rem] leading-snug text-ink">
                           {[o.bookingType, o.secondaryBooking?.type].map((typ, i) =>
                             typ && richtpreise[typ] ? (
                               <p>
@@ -111,11 +100,9 @@ const angebotsListe = {
                           )}
                         </div>
                       )}
-                      <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-petrol-800">
+                      <span class="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-petrol-800">
                         {lang === 'de' ? 'Mehr erfahren' : 'Learn more'}
-                        <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
+                        <span class="text-petrol-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                       </span>
                     </a>
                   </li>
@@ -124,39 +111,31 @@ const angebotsListe = {
             </div>
           ))
         }
-        <p class="max-w-3xl text-sm text-ink-soft">
+        <p class="max-w-[42rem] text-[0.9375rem] leading-relaxed text-ink-soft">
           {preventionCostNote[lang]}{' '}
-          <a
-            href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)}
-            class="font-semibold text-petrol-800 underline decoration-gold-400/50 underline-offset-4"
-          >
+          <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">
             {lang === 'de' ? 'Beispielkosten ansehen' : 'View example fees'}
           </a>
         </p>
       </div>
     </section>
 
-    <section id="gesund-aelter" class="u-container scroll-mt-32 pt-14 sm:pt-16" aria-labelledby="gesund-aelter-titel">
-      <div class="max-w-3xl">
+    <section id="gesund-aelter" class="q-container scroll-mt-36 pt-12 sm:pt-16" aria-labelledby="gesund-aelter-titel">
+      <div class="max-w-[46rem]">
         <div class="rich-text">
           <h2 id="gesund-aelter-titel">{hub.gesundAelter.title[lang]}</h2>
           {hub.gesundAelter.body[lang].map((p) => <p>{p}</p>)}
         </div>
-        <ul class="mt-6 grid gap-3">
+        <ul class="mt-6 border-b border-line">
           {
             hub.gesundAelter.links.map((l) => (
-              <li>
-                <a
-                  href={getLocalizedPath(l.path, lang)}
-                  class="group flex items-start justify-between gap-4 rounded-2xl border border-petrol-100 bg-white px-5 py-4 shadow-[var(--shadow-soft)] transition-colors hover:border-gold-300"
-                >
+              <li class="border-t border-line">
+                <a href={getLocalizedPath(l.path, lang)} class="group flex items-start justify-between gap-4 py-4">
                   <span>
-                    <span class="block font-semibold text-petrol-900">{l.label[lang]}</span>
-                    <span class="mt-1 block text-ink-soft">{l.text[lang]}</span>
+                    <span class="block text-[1.0625rem] font-medium text-petrol-900 underline-offset-4 group-hover:underline group-hover:decoration-gold-500">{l.label[lang]}</span>
+                    <span class="mt-1 block text-[1rem] leading-[1.6] text-ink-soft">{l.text[lang]}</span>
                   </span>
-                  <svg class="mt-1 h-4 w-4 shrink-0 text-gold-500 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
+                  <span class="mt-1 text-petrol-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                 </a>
               </li>
             ))
@@ -165,58 +144,53 @@ const angebotsListe = {
       </div>
     </section>
 
-    <section class="u-container py-14 sm:py-16" aria-labelledby="arbeitsweise">
-      <h2 id="arbeitsweise" class="text-2xl sm:text-3xl">{hub.principlesTitle[lang]}</h2>
-      <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+    <section class="q-container py-12 sm:py-16" aria-labelledby="arbeitsweise">
+      <h2 id="arbeitsweise" class="q-h2">{hub.principlesTitle[lang]}</h2>
+      <dl class="mt-6 grid gap-x-12 sm:grid-cols-2">
         {
           hub.principles.map((p) => (
-            <li class="rounded-2xl border border-petrol-100 bg-white/70 p-6">
-              <p class="font-display text-lg font-semibold text-petrol-900">{p.title[lang]}</p>
-              <p class="mt-2 text-ink-soft">{p.text[lang]}</p>
-            </li>
+            <div class="border-t border-line py-6">
+              <dt class="q-h3">{p.title[lang]}</dt>
+              <dd class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">{p.text[lang]}</dd>
+            </div>
           ))
         }
-      </ul>
+      </dl>
 
-      <div class="mt-12 max-w-3xl rich-text">
-        <h2>{hub.notOfferedTitle[lang]}</h2>
-        <ul>
-          {hub.notOffered[lang].map((item) => <li>{item}</li>)}
-        </ul>
-        <p>
-          <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)}>{lang === 'de' ? 'Beispielkosten Prävention' : 'Example fees for preventive care'}</a>
-          {' · '}
-          <a href={getLocalizedPath('/kosten', lang)}>{lang === 'de' ? 'Kosten und Abrechnung' : 'Fees and billing'}</a>
-        </p>
+      <div class="q-abschnitt mt-6 max-w-[46rem]">
+        <div class="rich-text">
+          <h2>{hub.notOfferedTitle[lang]}</h2>
+          <ul>
+            {hub.notOffered[lang].map((item) => <li>{item}</li>)}
+          </ul>
+          <p>
+            <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)}>{lang === 'de' ? 'Beispielkosten Prävention' : 'Example fees for preventive care'}</a>
+            {' · '}
+            <a href={getLocalizedPath('/kosten', lang)}>{lang === 'de' ? 'Kosten und Abrechnung' : 'Fees and billing'}</a>
+          </p>
+        </div>
       </div>
 
-      <div id="fragen" class="mt-12 max-w-3xl scroll-mt-32">
+      <div id="fragen" class="q-abschnitt mt-10 max-w-[46rem] sm:mt-12">
         <div class="rich-text">
           <h2>{hub.faqTitle[lang]}</h2>
         </div>
-        <div class="mt-4 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+        <div class="q-fragen mt-6 !max-w-none">
           {
             hub.faq.map((item) => (
-              <details class="group px-5 py-4">
-                <summary class="cursor-pointer list-none font-semibold text-petrol-900 marker:hidden">
-                  <span class="flex items-start justify-between gap-4">
-                    {item.q[lang]}
-                    <span class="mt-0.5 text-gold-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                  </span>
-                </summary>
-                <p class="mt-3 text-ink-soft">{item.a[lang]}</p>
+              <details>
+                <summary>{item.q[lang]}</summary>
+                <p>{item.a[lang]}</p>
               </details>
             ))
           }
         </div>
       </div>
-    </section>
 
-    <div class="u-container pb-14 sm:pb-16">
-      <div class="max-w-3xl">
+      <div class="max-w-[46rem]">
         <PraeventionAnfahrt />
       </div>
-    </div>
+    </section>
 
     <CTA title={hub.ctaTitle[lang]} lead={hub.ctaLead[lang]} note={hub.ctaNote[lang]} bookingPath={PREVENTION_BOOKING_PATH} />
   </div>

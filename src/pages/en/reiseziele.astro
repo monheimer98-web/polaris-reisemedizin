@@ -47,32 +47,28 @@ const factorIcons: Record<string, string> = {
 <BaseLayout title={hub.meta.title[lang]} description={hub.meta.description[lang]}>
   <article>
     <PageHero eyebrow={hub.meta.eyebrow[lang]} title={hub.meta.title[lang]} lead={hub.meta.lead[lang]}>
-      <a href={getLocalizedPath(BOOKING_PATH, lang)} class="btn-gold mt-8 inline-flex" aria-label={t('cta.bookAria')}>
+      <a href={getLocalizedPath(BOOKING_PATH, lang)} class="q-btn mt-8" aria-label={t('cta.bookAria')}>
         {t('cta.book')}
       </a>
     </PageHero>
 
-    <div class="u-container space-y-16 py-14 sm:space-y-20 sm:py-16">
+    <div class="q-container space-y-14 py-12 sm:space-y-16 sm:py-16">
       {/* Planning framework: four factors */}
       <section aria-labelledby="planung-heading">
         <div class="max-w-3xl">
-          <h2 id="planung-heading" class="font-display text-2xl text-petrol-900 sm:text-3xl">{hub.planning.heading[lang]}</h2>
-          <p class="mt-3 text-ink-soft">{hub.planning.lead[lang]}</p>
+          <h2 id="planung-heading" class="q-h2">{hub.planning.heading[lang]}</h2>
+          <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{hub.planning.lead[lang]}</p>
         </div>
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl class="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
           {
             hub.planning.factors.map((factor) => (
-              <div class="card">
-                <span
-                  class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-petrol-50 to-petrol-100 text-petrol-700 ring-1 ring-inset ring-petrol-100"
-                  set:html={factorIcons[factor.icon]}
-                />
-                <h3 class="mt-4 font-display text-lg text-petrol-900">{factor.title[lang]}</h3>
-                <p class="mt-2 text-sm text-ink-soft">{factor.text[lang]}</p>
+              <div class="border-t border-line py-5">
+                <dt class="q-h3">{factor.title[lang]}</dt>
+                <dd class="mt-2 text-[0.9375rem] leading-[1.65] text-ink-soft">{factor.text[lang]}</dd>
               </div>
             ))
           }
-        </div>
+        </dl>
         <div class="mt-6 max-w-3xl">
           <Callout variant="info" title={hub.standardNote.title[lang]}>
             {hub.standardNote.text[lang]}
@@ -83,10 +79,10 @@ const factorIcons: Record<string, string> = {
       {/* Card navigation: world regions */}
       <section aria-labelledby="regionen-heading">
         <div class="max-w-3xl">
-          <h2 id="regionen-heading" class="font-display text-2xl text-petrol-900 sm:text-3xl">{hub.regions.heading[lang]}</h2>
-          <p class="mt-3 text-ink-soft">{hub.regions.lead[lang]}</p>
+          <h2 id="regionen-heading" class="q-h2">{hub.regions.heading[lang]}</h2>
+          <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{hub.regions.lead[lang]}</p>
         </div>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-7 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {
             regionList.map((region) => (
               <RegionCard
@@ -100,18 +96,15 @@ const factorIcons: Record<string, string> = {
         </div>
         {
           countryList.length > 0 && (
-            <div class="mt-8">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-soft">{t('content.countriesHeading')}</h3>
-              <div class="mt-3 flex flex-wrap gap-2">
+            <div class="mt-10 border-t border-line pt-6">
+              <h3 class="text-[0.8125rem] font-semibold text-petrol-700">{t('content.countriesHeading')}</h3>
+              <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
                 {countryList.map((c) => (
-                  <a
-                    href={getLocalizedPath(`/reiseziele/${c.region}/${c.slug}`, lang)}
-                    class="inline-flex items-center rounded-full border border-petrol-200 bg-white px-4 py-2 text-sm font-semibold text-petrol-800 transition-colors hover:border-gold-300 hover:text-petrol-900"
-                  >
+                  <a href={getLocalizedPath(`/reiseziele/${c.region}/${c.slug}`, lang)} class="q-link">
                     {c.name[lang]}
                   </a>
                 ))}
-              </div>
+              </p>
             </div>
           )
         }
@@ -120,32 +113,27 @@ const factorIcons: Record<string, string> = {
       {/* Classification: required vs. recommended */}
       <section aria-labelledby="einordnung-heading">
         <div class="max-w-3xl">
-          <h2 id="einordnung-heading" class="font-display text-2xl text-petrol-900 sm:text-3xl">{hub.classification.heading[lang]}</h2>
-          <p class="mt-3 text-ink-soft">{hub.classification.lead[lang]}</p>
+          <h2 id="einordnung-heading" class="q-h2">{hub.classification.heading[lang]}</h2>
+          <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{hub.classification.lead[lang]}</p>
         </div>
-        <div class="mt-8 grid gap-5 sm:grid-cols-2">
-          <div class="card">
-            <span class="inline-flex items-center gap-2 rounded-full bg-gold-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-700 ring-1 ring-inset ring-gold-300">
-              {hub.classification.required.title[lang]}
-            </span>
-            <p class="mt-4 text-ink-soft">{hub.classification.required.text[lang]}</p>
+        <dl class="mt-6 grid gap-x-12 sm:grid-cols-2">
+          <div class="border-t border-line py-5">
+            <dt class="q-h3">{hub.classification.required.title[lang]}</dt>
+            <dd class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">{hub.classification.required.text[lang]}</dd>
           </div>
-          <div class="card">
-            <span class="inline-flex items-center gap-2 rounded-full bg-petrol-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-petrol-700 ring-1 ring-inset ring-petrol-200">
-              {hub.classification.recommended.title[lang]}
-            </span>
-            <p class="mt-4 text-ink-soft">{hub.classification.recommended.text[lang]}</p>
+          <div class="border-t border-line py-5">
+            <dt class="q-h3">{hub.classification.recommended.title[lang]}</dt>
+            <dd class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">{hub.classification.recommended.text[lang]}</dd>
           </div>
-        </div>
+        </dl>
       </section>
 
       {/* Sources & medical disclaimer */}
       <div class="max-w-3xl">
         <SourceList sources={sources} lastReviewed={hub.lastReviewed} />
-        <aside class="mt-10 rounded-2xl border border-line bg-white/60 p-5 text-sm leading-relaxed text-ink-soft">
-          <p class="font-semibold text-petrol-900">{t('footer.disclaimerTitle')}</p>
-          <p class="mt-1">{t('footer.disclaimer')}</p>
-        </aside>
+        <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft">
+          <span class="font-semibold text-petrol-900">{t('footer.disclaimerTitle')}:</span>{' '}{t('footer.disclaimer')}
+        </p>
       </div>
     </div>
   </article>

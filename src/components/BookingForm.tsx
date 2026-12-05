@@ -358,7 +358,7 @@ export default function BookingForm({ endpoint, privacyUrl, bookableTypes, text 
           {consentParts[0]}
           <a
             href={privacyUrl}
-            className="font-medium text-petrol-800 underline decoration-gold-500 underline-offset-4 hover:text-petrol-900"
+            className="q-link"
           >
             {text.consentLinkLabel}
           </a>
@@ -380,7 +380,7 @@ export default function BookingForm({ endpoint, privacyUrl, bookableTypes, text 
       ) : null}
 
       <div className="mt-6">
-        <button type="submit" className="btn-gold w-full sm:w-auto" disabled={status === 'submitting'} aria-busy={status === 'submitting' || undefined}>
+        <button type="submit" className="q-btn w-full sm:w-auto" disabled={status === 'submitting'} aria-busy={status === 'submitting' || undefined}>
           {status === 'submitting' ? text.submitting : text.submit}
         </button>
       </div>

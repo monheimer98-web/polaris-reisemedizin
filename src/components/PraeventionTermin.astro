@@ -72,7 +72,8 @@ const preisText = (...typen: (string | undefined)[]) => {
 };
 // Angebote mit Preis; PRP als eigener Termin ohne Haarsprechstunde (Nicki 21.11.2026).
 const zeilen = [
-  ...preventionOffers.map((o) => ({ name: o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: preisText(o.bookingType, o.secondaryBooking?.type) })),
+  // In der Buchung heißt der Termin „Laborwerte-Check“; hier stehen beide Namen, damit man ihn dort wiederfindet.
+  ...preventionOffers.map((o) => ({ name: o.slug === 'laborwerte-check' ? `${o.shortName[lang]} (${de ? 'Termin „Laborwerte-Check“' : 'appointment “Laborwerte-Check”'})` : o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: preisText(o.bookingType, o.secondaryBooking?.type) })),
   ...(preventionOffers.some((o) => o.slug === 'haare')
     ? [
         {
@@ -97,9 +98,9 @@ const crumbs = [
   <div class="theme-praevention">
     <PageHero eyebrow={de ? 'Prävention' : 'Prevention'} title={title} lead={lead}>
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
-      <p class="mt-6 text-sm text-ink-soft">
+      <p class="mt-6 text-[0.9375rem] text-ink-soft">
         {de ? 'Im falschen Bereich gelandet? ' : 'In the wrong section? '}
-        <a href={getLocalizedPath(BOOKING_PATH, lang)} class="font-semibold text-petrol-700 underline decoration-gold-400/50 underline-offset-4">
+        <a href={getLocalizedPath(BOOKING_PATH, lang)} class="q-link">
           {de ? 'Termine für Reisemedizin und Impfungen finden Sie hier.' : 'Appointments for travel medicine and vaccinations are here.'}
         </a>
       </p>
@@ -107,94 +108,78 @@ const crumbs = [
 
     <PraeventionNav current="termin" />
 
-    <section class="u-container py-14 sm:py-16">
+    <section class="q-container py-12 sm:py-16">
       {
         preventionOnlineBooking ? (
           <BookingEmbed embedUrl={site.booking.embedUrl} title={title} bereich="praevention" />
         ) : (
-          <div class="card max-w-3xl">
-            <h2 class="text-2xl">{de ? 'Termin vereinbaren' : 'Arrange an appointment'}</h2>
-            <p class="mt-3 text-ink-soft">
+          <div class="max-w-[42rem]">
+            <h2 class="q-h2">{de ? 'Termin vereinbaren' : 'Arrange an appointment'}</h2>
+            <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">
               {de
                 ? 'Die Online-Buchung für diesen Bereich richten wir gerade ein. Rufen Sie uns bitte an oder schreiben Sie uns; wir finden gemeinsam den passenden Termin.'
                 : 'We are currently setting up online booking for this section. Please call or e-mail us and we will find a suitable appointment together.'}
             </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a href={site.contact.phoneHref} class="btn-primary">{site.contact.phone}</a>
-              <a href={site.contact.emailHref} class="btn-ghost">{site.contact.email}</a>
+            <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a href={site.contact.phoneHref} class="q-btn">{site.contact.phone}</a>
+              <a href={site.contact.emailHref} class="q-link">{site.contact.email}</a>
             </div>
           </div>
         )
       }
     </section>
 
-    <section class="u-container pb-14 sm:pb-16" aria-labelledby="ablauf">
-      <h2 id="ablauf" class="text-2xl sm:text-3xl">{de ? 'So läuft es mit Blutwerten ab' : 'How it works with blood tests'}</h2>
-      <ol class="mt-6 grid gap-4 md:grid-cols-2">
+    <section class="q-container pb-12 sm:pb-16" aria-labelledby="ablauf">
+      <h2 id="ablauf" class="q-h2">{de ? 'So läuft es mit Blutwerten ab' : 'How it works with blood tests'}</h2>
+      <ol class="q-schritte mt-7">
         {
-          schritte.map((s, i) => (
-            <li class="flex gap-4 rounded-2xl border border-petrol-100 bg-white/70 p-5">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-petrol-800 text-sm font-semibold text-cream tabular-nums">
-                {i + 1}
-              </span>
-              <div>
-                <p class="font-semibold text-petrol-900">{s.titel}</p>
-                <p class="mt-1 text-ink-soft">{s.text}</p>
-              </div>
+          schritte.map((s) => (
+            <li>
+              <p class="q-h3">{s.titel}</p>
+              <p class="mt-2 text-[1.0625rem] leading-[1.75] text-ink-soft">{s.text}</p>
             </li>
           ))
         }
       </ol>
     </section>
 
-    <section class="u-container pb-14 sm:pb-16">
-      <h2 class="text-2xl sm:text-3xl">{de ? 'Unsere Angebote' : 'Our services'}</h2>
-      <ul class="mt-6 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+    <section class="q-container pb-12 sm:pb-16">
+      <h2 class="q-h2">{de ? 'Unsere Angebote' : 'Our services'}</h2>
+      <ul class="mt-6 max-w-[52rem] border-b border-line">
         {
           zeilen.map((z) => (
-            <li class="grid gap-1 px-5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
-              <a
-                href={getLocalizedPath(z.path, lang)}
-                class="font-semibold text-petrol-900 underline decoration-gold-400/50 underline-offset-4"
-              >
+            <li class="grid gap-1 border-t border-line py-4 sm:grid-cols-[15rem_1fr] sm:gap-8">
+              <a href={getLocalizedPath(z.path, lang)} class="q-link self-start text-[1.0625rem]">
                 {z.name}
               </a>
               <div>
-                {z.preis && <p class="text-sm font-semibold text-petrol-900">{z.preis}</p>}
-                <p class="mt-0.5 text-sm leading-relaxed text-ink-soft">{z.text}</p>
+                {z.preis && <p class="text-[0.9375rem] font-semibold text-petrol-900">{z.preis}</p>}
+                <p class="mt-0.5 text-[0.9375rem] leading-[1.6] text-ink-soft">{z.text}</p>
               </div>
             </li>
           ))
         }
       </ul>
-      <p class="mt-5 max-w-3xl text-sm text-ink-soft">
+      <p class="mt-5 max-w-[42rem] text-[0.9375rem] leading-relaxed text-ink-soft">
         {preventionCostNote[lang]}{' '}
-        <a
-          href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)}
-          class="font-semibold text-petrol-800 underline decoration-gold-400/50 underline-offset-4"
-        >
+        <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">
           {de ? 'Beispielkosten ansehen' : 'View example fees'}
         </a>
       </p>
-      <p class="mt-3 max-w-3xl text-sm text-ink-soft">{preventionHub.ctaNote[lang]} {preventionDoctor[lang]}</p>
+      <p class="mt-3 max-w-[42rem] text-[0.9375rem] leading-relaxed text-ink-soft">{preventionHub.ctaNote[lang]} {preventionDoctor[lang]}</p>
     </section>
 
-    <section id="fragen" class="u-container scroll-mt-32 pb-16 sm:pb-20">
-      <div class="max-w-3xl">
+    <section id="fragen" class="q-container scroll-mt-36 pb-4">
+      <div class="max-w-[46rem]">
         <div class="rich-text">
           <h2>{t('content.faqHeading')}</h2>
         </div>
-        <div class="mt-4 divide-y divide-petrol-100 rounded-2xl border border-petrol-100 bg-white">
+        <div class="q-fragen mt-6 !max-w-none">
           {
             faq.map((item) => (
-              <details class="group px-5 py-4">
-                <summary class="cursor-pointer list-none font-semibold text-petrol-900 marker:hidden">
-                  <span class="flex items-start justify-between gap-4">
-                    {item.q}
-                    <span class="mt-0.5 text-gold-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                  </span>
-                </summary>
-                <p class="mt-3 text-ink-soft">{item.a}</p>
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
               </details>
             ))
           }

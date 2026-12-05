@@ -29,10 +29,10 @@ const related = (page.related ?? []).map((item) => ({
   related={related}
   printLabel={t('content.saveAsPdf')}
 >
-  <div class="space-y-12 sm:space-y-14">
+  <div>
     {
-      page.sections.map((section) => (
-        <section id={section.id} class="scroll-mt-32">
+      page.sections.map((section, i) => (
+        <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
           <div class="rich-text">
             <h2>{section.heading[lang]}</h2>
             {section.body[lang].map((paragraph) => (
@@ -52,27 +52,13 @@ const related = (page.related ?? []).map((item) => ({
             </Callout>
           )}
           {section.links && section.links.length > 0 && (
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-ink-soft">{t('content.moreOnTopic')}</span>
+            <p class="no-print mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
               {section.links.map((link) => (
-                <a
-                  href={getLocalizedPath(link.path, lang)}
-                  class="group inline-flex items-center gap-1.5 rounded-full border border-petrol-100 bg-white px-3 py-1.5 text-sm font-medium text-petrol-800 transition-colors hover:border-gold-300 hover:bg-gold-50/50 hover:text-petrol-900"
-                >
+                <a href={getLocalizedPath(link.path, lang)} class="q-link">
                   {link.label[lang]}
-                  <svg
-                    class="h-3.5 w-3.5 text-petrol-400 transition-transform group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
                 </a>
               ))}
-            </div>
+            </p>
           )}
         </section>
       ))

@@ -53,8 +53,8 @@ export const vitaminTestSummary: Localized = {
 export const vitaminTestGuide: ClinicalPage = {
   meta: {
     title: {
-      de: 'Vitamin D, B12 und Eisen testen lassen: wann es sinnvoll ist, was es kostet',
-      en: 'Testing vitamin D, B12 and iron: when it makes sense and what it costs',
+      de: 'Vitamin D, B12 und Eisen testen lassen in Langenfeld: Nutzen und Kosten',
+      en: 'Testing vitamin D, B12 and iron in Langenfeld: benefit and costs',
     },
     description: {
       de: 'Vitamin-D-Test beim Arzt in Langenfeld: wann eine Messung etwas ändert, wann die Krankenkasse zahlt und Beispielkosten für Vitamin D, B12 und Eisen.',
@@ -72,11 +72,11 @@ export const vitaminTestGuide: ClinicalPage = {
       heading: { de: 'Vitamin D: wann eine Messung etwas ändert', en: 'Vitamin D: when testing makes a difference' },
       body: {
         de: [
-          'Der Vitamin-D-Wert schwankt mit der Jahreszeit und ist im Winter meist niedriger als im Sommer. Für die meisten Menschen reicht eine Empfehlung ohne Messung. Der IGeL-Monitor bewertet die Messung ohne Beschwerden mit „unklar“: Ein Nutzen ist nicht belegt, ein Schaden auch nicht.',
+          'Der Vitamin-D-Wert schwankt mit der Jahreszeit und ist im Winter meist niedriger als im Sommer. Ob eine Messung für Sie sinnvoll ist, klären wir im Gespräch. Der IGeL-Monitor bewertet die Messung ohne Beschwerden mit „unklar“: Ein Nutzen ist nicht belegt, ein Schaden auch nicht.',
           'Sinnvoll ist die Messung, wenn das Ergebnis eine Entscheidung ändert, zum Beispiel:',
         ],
         en: [
-          'The vitamin D level varies with the season and is usually lower in winter than in summer. For most people, advice without testing is enough. The IGeL-Monitor rates testing without symptoms as “unclear”: a benefit has not been shown, nor has harm.',
+          'The vitamin D level varies with the season and is usually lower in winter than in summer. Whether testing makes sense for you is something we clarify in a conversation. The IGeL-Monitor rates testing without symptoms as “unclear”: a benefit has not been shown, nor has harm.',
           'Testing makes sense when the result changes a decision, for example:',
         ],
       },
@@ -203,7 +203,7 @@ export const vitaminTestGuide: ClinicalPage = {
   lastReviewed: new Date('2026-11-12'),
   related: [
     { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
-    { label: { de: 'Laborwerte-Check', en: 'Lab value check' }, path: '/praevention/laborwerte-check' },
+    { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
     { label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' },
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },

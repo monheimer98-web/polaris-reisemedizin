@@ -55,6 +55,80 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       en: 'plus lab costs depending on the test, on our invoice or from the laboratory',
     },
   },
+  ruhig: {
+    kicker: { de: 'Ärztliche Sprechstunde, in zwei Terminen', en: 'A medical consultation, in two appointments' },
+    kurz: name,
+    bild: {
+      src: '/images/praevention/ernaehrung-kueche-1600.webp',
+      width: 1600,
+      height: 1067,
+      alt: { de: 'Tomaten, Kräuter, Eier und Kohl auf einer Küchentheke aus Holz', en: 'Tomatoes, herbs, eggs and cabbage on a wooden kitchen counter' },
+      position: '36% 50%',
+    },
+    fakten: [
+      {
+        label: { de: 'Für wen', en: 'Who it is for' },
+        value: {
+          de: 'Erwachsene mit Übergewicht oder erhöhten Stoffwechselwerten, die mit ärztlicher Begleitung etwas ändern möchten',
+          en: 'Adults with excess weight or raised metabolic values who want to change something with medical support',
+        },
+      },
+      {
+        label: { de: 'Ihre Termine', en: 'Your appointments' },
+        value: {
+          de: 'Ersttermin mit Gespräch, Messung, Untersuchung und Blutabnahme, etwa 40 Minuten. Befund und Plan, etwa 30 Minuten, meist eine Woche später. Danach auf Wunsch Verlaufstermine.',
+          en: 'First appointment with conversation, measurements, examination and blood sample, about 40 minutes. Results and plan, about 30 minutes, usually a week later. After that follow-up appointments if you wish.',
+        },
+      },
+      {
+        label: { de: 'Das nehmen Sie mit', en: 'What you take home' },
+        value: {
+          de: 'Ihren schriftlichen Befundbericht und, auf Wunsch, Ihren persönlichen Ernährungsplan',
+          en: 'Your written report and, if you wish, your personal nutrition plan',
+        },
+      },
+      {
+        label: { de: 'Wer Sie betreut', en: 'Who looks after you' },
+        value: {
+          de: 'Unser ärztliches Team; in der Begleitung, wann immer es geht, dieselbe Ansprechperson',
+          en: 'Our medical team; during follow-up, whenever possible, the same doctor',
+        },
+      },
+      {
+        label: { de: 'Kosten', en: 'Costs' },
+        value: {
+          de: `${caDe(zweiTermineWeg.gewicht)} für beide Termine, zzgl. Laborkosten. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung ${caDe(honorar.verlauf)}. Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.gewicht)} for both appointments, plus lab costs. A follow-up with conversation and brief examination ${caEn(honorar.verlauf)}. Billed under the GOÄ.`,
+        },
+      },
+    ],
+    ablaufTitel: { de: 'So läuft die Sprechstunde ab', en: 'How the consultation works' },
+    weiter: [
+      {
+        titel: { de: 'Werte verstehen', en: 'Understanding your values' },
+        links: [
+          { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
+          { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+          { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
+        ],
+      },
+      {
+        titel: { de: 'Weitere Angebote', en: 'More services' },
+        links: [
+          { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
+          { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+          { label: { de: 'Kosten und Abrechnung', en: 'Fees and billing' }, path: '/kosten' },
+        ],
+      },
+    ],
+    abschluss: {
+      title: { de: 'Ein Plan, der zu Ihrem Alltag passt', en: 'A plan that fits your everyday life' },
+      lead: {
+        de: 'Buchen Sie online den Ersttermin. Wenn Sie vorher eine Frage haben, rufen Sie uns an.',
+        en: 'Book the first appointment online. If you have a question beforehand, give us a call.',
+      },
+    },
+  },
   steps: [
     {
       title: { de: 'Ersttermin: Ihre Geschichte', en: 'First appointment: your story' },
@@ -95,14 +169,14 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
   costs: {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Gespräch, Messung, Untersuchung von Kopf bis Fuß und Blutabnahme ${caDe(zweiTermine.gewichtErst)}, Befund und Plan mit eingehender Besprechung, schriftlichem Befundbericht und persönlichem Ernährungsplan ${caDe(zweiTermine.gewichtBefund)}. Zusammen ${caDe(zweiTermineWeg.gewicht)}.`,
-      `Jeder weitere Termin ist freiwillig. Ein Verlaufstermin kostet ${caDe(honorar.verlauf)}.`,
+      `Jeder weitere Termin ist freiwillig. Ein Verlaufstermin mit Gespräch und kurzer Untersuchung kostet ${caDe(honorar.verlauf)}. Kontrollieren wir dabei Blutwerte, kommen die Blutabnahme, die Laborkosten und die Besprechung der Werte dazu; was das kostet, nennen wir Ihnen vorher.`,
       `Dazu kommen die Laborkosten, je nachdem, welche Werte wir gemeinsam auswählen. Kontrollen im Verlauf bestimmen wir nur, wenn sie für Ihren Plan etwas ändern.`,
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: first appointment with conversation, measurements, head-to-toe examination and blood sample ${caEn(zweiTermine.gewichtErst)}, results and plan with a detailed discussion, a written report and a personal nutrition plan ${caEn(zweiTermine.gewichtBefund)}. Together ${caEn(zweiTermineWeg.gewicht)}.`,
-      `Every further appointment is optional. A follow-up costs ${caEn(honorar.verlauf)}.`,
+      `Every further appointment is optional. A follow-up with conversation and brief examination costs ${caEn(honorar.verlauf)}. If we recheck blood values at that point, the blood sample, lab costs and the discussion of the results are added; we tell you beforehand what that costs.`,
       `Lab costs come on top, depending on which tests we choose together. We only recheck values later if this changes something in your plan.`,
       kostenVorab.en,
       erstattung.en,
@@ -247,7 +321,7 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
     lastReviewed: new Date('2026-11-20'),
     related: [
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
-      { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
+      { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
       { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
       { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },

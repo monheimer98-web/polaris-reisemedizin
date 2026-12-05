@@ -41,6 +41,78 @@ export const praeventionsCheck: PreventionOffer = {
       en: 'plus lab costs for the basic panel, with a one-off Lp(a) test if you wish',
     },
   },
+  ruhig: {
+    kicker: { de: 'Vorsorge für Erwachsene, in zwei Terminen', en: 'Preventive care for adults, in two appointments' },
+    kurz: { de: 'Gesundheitscheck', en: 'Health check-up' },
+    bild: {
+      src: '/images/praevention/vorsorge-stethoskop-1600.webp',
+      width: 1600,
+      height: 1066,
+      alt: { de: 'Stethoskop auf einem hellen Tisch, dahinter eine kleine Pflanze', en: 'Stethoscope on a pale table with a small plant behind it' },
+      position: '58% 70%',
+    },
+    fakten: [
+      {
+        label: { de: 'Für wen', en: 'Who it is for' },
+        value: {
+          de: 'Erwachsene, die wissen möchten, wo sie gesundheitlich stehen: privat versichert oder als Selbstzahler',
+          en: 'Adults who want to know where they stand health-wise: privately insured or self-paying',
+        },
+      },
+      {
+        label: { de: 'Ihre Termine', en: 'Your appointments' },
+        value: {
+          de: 'Termin 1 mit Gespräch, Untersuchung, Messungen und Blutabnahme, etwa 40 Minuten. Rund eine Woche später Besprechung aller Werte, etwa 20 Minuten.',
+          en: 'Appointment 1 with conversation, examination, measurements and blood sample, about 40 minutes. About a week later a discussion of all results, about 20 minutes.',
+        },
+      },
+      {
+        label: { de: 'Das nehmen Sie mit', en: 'What you take home' },
+        value: {
+          de: 'Ihren schriftlichen Befundbericht: alle Werte mit Grafik und Einordnung',
+          en: 'Your written report: all values with a chart and an assessment',
+        },
+      },
+      {
+        label: { de: 'Wer Sie betreut', en: 'Who looks after you' },
+        value: { de: 'Unser ärztliches Team', en: 'Our medical team' },
+      },
+      {
+        label: { de: 'Kosten', en: 'Costs' },
+        value: {
+          de: `${caDe(zweiTermineWeg.check)} für beide Termine, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}, zzgl. Laborkosten. Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.check)} for both appointments, with resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}, plus lab costs. Billed under the GOÄ.`,
+        },
+      },
+    ],
+    ablaufTitel: { de: 'So läuft der Gesundheitscheck ab', en: 'How the health check-up works' },
+    weiter: [
+      {
+        titel: { de: 'Blutwerte verstehen', en: 'Understanding blood values' },
+        links: [
+          { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
+          { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+          { label: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, path: '/ratgeber/lipoprotein-a' },
+          { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
+        ],
+      },
+      {
+        titel: { de: 'Weitere Angebote', en: 'More services' },
+        links: [
+          { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+          { label: gewichtUndStoffwechsel.shortName, path: '/praevention/gewicht-und-stoffwechsel' },
+          { label: { de: 'Kosten und Abrechnung', en: 'Fees and billing' }, path: '/kosten' },
+        ],
+      },
+    ],
+    abschluss: {
+      title: { de: 'Wissen, wo Sie stehen', en: 'Know where you stand' },
+      lead: {
+        de: 'Buchen Sie online den ersten Termin des Gesundheitschecks. Wenn Sie unsicher sind, ob der Check oder einzelne Blutwerte besser passen, rufen Sie uns an.',
+        en: 'Book the first appointment of the health check-up online. If you are unsure whether the check-up or individual blood tests suit you better, give us a call.',
+      },
+    },
+  },
   steps: [
     {
       title: { de: 'Termin 1: Gesundheitsuntersuchung', en: 'Appointment 1: health examination' },
@@ -90,8 +162,8 @@ export const praeventionsCheck: PreventionOffer = {
   page: {
     meta: {
       title: {
-        de: 'Gesundheitscheck: zwei Termine, ein Befundbericht',
-        en: 'Health check-up: two appointments, one written report',
+        de: 'Gesundheitscheck in Langenfeld: zwei Termine, ein Befundbericht',
+        en: 'Health check-up in Langenfeld: two appointments, one written report',
       },
       description: {
         de: 'Gesundheitscheck für Privatversicherte und Selbstzahler in Langenfeld bei Düsseldorf: Messungen, Blutwerte, Untersuchung von Kopf bis Fuß und Befundbericht.',
@@ -195,7 +267,7 @@ export const praeventionsCheck: PreventionOffer = {
       { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
       { label: { de: 'Lipoprotein(a): einmal im Leben messen', en: 'Lipoprotein(a): measure once in a lifetime' }, path: '/ratgeber/lipoprotein-a' },
       { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
-          { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
+          { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
         ],
       },
       {
@@ -223,42 +295,26 @@ export const praeventionsCheck: PreventionOffer = {
         },
       },
       {
-        id: 'nicht-dazu',
-        heading: { de: 'Was nicht dazugehört', en: 'What is not included' },
+        // 05.12.2026 (Nicki: Nutzen zuerst, nichts kleinreden): statt „Was nicht dazugehört“ steht
+        // hier, wie es nach dem Check weitergeht; der Hinweis auf die gesetzliche Früherkennung bleibt.
+        id: 'danach',
+        heading: { de: 'Wie es nach dem Check weitergeht', en: 'What happens after the check-up' },
         body: {
           de: [
-            'Der Check ersetzt nicht die gesetzlichen Früherkennungsuntersuchungen. Untersuchungen ohne Konsequenz bieten wir bewusst nicht an.',
+            'Der Gesundheitscheck konzentriert sich auf das, woraus sich für Sie etwas ableiten lässt: Herz, Gefäße, Stoffwechsel und Impfschutz. Zeigt sich dabei etwas, das eine weitere Untersuchung oder eine Behandlung braucht, nennen wir Ihnen den nächsten Schritt und schreiben, mit Ihrem Einverständnis, Ihrer Hausarztpraxis.',
+            'Die gesetzlichen Früherkennungsuntersuchungen nehmen Sie weiter wie gewohnt wahr; der Check ergänzt sie.',
           ],
           en: [
-            'The check-up does not replace statutory screening examinations. We deliberately do not offer tests that would not change anything.',
+            'The health check-up focuses on what you can actually act on: heart, blood vessels, metabolism and vaccination status. If it reveals something that needs further investigation or treatment, we tell you the next step and, with your consent, write to your GP.',
+            'You continue to attend the statutory screening examinations as usual; the check-up complements them.',
           ],
-        },
-        list: {
-          de: [
-            'kein „Komplettlabor“, keine Gentests und keine Tests auf ein „biologisches Alter“,',
-            'kein Ultraschall, keine Lungenfunktion und kein Belastungs-EKG als Routine,',
-            'keine Dauerbehandlung und keine Gutachten.',
-          ],
-          en: [
-            'no “full blood panel”, no genetic tests and no tests for a “biological age”,',
-            'no routine ultrasound, lung function test or exercise ECG,',
-            'no long-term treatment and no expert reports.',
-          ],
-        },
-        callout: {
-          variant: 'info',
-          title: { de: 'Dauerbehandlung bleibt bei Ihrer Hausarztpraxis', en: 'Long-term care stays with your GP' },
-          text: {
-            de: 'Ergibt der Check einen Befund, der eine Behandlung braucht, schreiben wir Ihrer Hausarztpraxis – mit Ihrem Einverständnis – und nennen Ihnen den nächsten Schritt.',
-            en: 'If the check-up reveals a finding that needs treatment, we write to your GP – with your consent – and tell you the next step.',
-          },
         },
       },
     ],
     sourceIds: ['escPraevention2021', 'escEasLipide2019', 'easLpa2022', 'nvlHypertonie', 'gbaGesundheitsuntersuchung', 'whoBewegung2020', 'stikoImpfempfehlungen', 'goae'],
     lastReviewed: new Date('2026-11-20'),
     related: [
-      { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
+      { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
       { label: gewichtUndStoffwechsel.shortName, path: '/praevention/gewicht-und-stoffwechsel' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
       { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },

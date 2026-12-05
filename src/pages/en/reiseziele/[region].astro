@@ -48,10 +48,10 @@ const related = (page.related ?? []).map((item) => ({
   sources={sources}
   related={related}
 >
-  <div class="space-y-12 sm:space-y-14">
+  <div>
     {
-      page.sections.map((section) => (
-        <section id={section.id} class="scroll-mt-32">
+      page.sections.map((section, i) => (
+        <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
           <div class="rich-text">
             <h2>{section.heading[lang]}</h2>
             {section.body[lang].map((paragraph) => (
@@ -71,47 +71,30 @@ const related = (page.related ?? []).map((item) => ({
             </Callout>
           )}
           {section.links && section.links.length > 0 && (
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-ink-soft">{t('content.moreOnTopic')}</span>
+            <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
               {section.links.map((link) => (
-                <a
-                  href={getLocalizedPath(link.path, lang)}
-                  class="group inline-flex items-center gap-1.5 rounded-full border border-petrol-100 bg-white px-3 py-1.5 text-sm font-medium text-petrol-800 transition-colors hover:border-gold-300 hover:bg-gold-50/50 hover:text-petrol-900"
-                >
+                <a href={getLocalizedPath(link.path, lang)} class="q-link">
                   {link.label[lang]}
-                  <svg
-                    class="h-3.5 w-3.5 text-petrol-400 transition-transform group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
                 </a>
               ))}
-            </div>
+            </p>
           )}
         </section>
       ))
     }
     {
       countries.length > 0 && (
-        <section id="laender" class="scroll-mt-32">
+        <section id="laender" class="q-abschnitt">
           <div class="rich-text">
             <h2>{t('content.countriesHeading')}</h2>
           </div>
-          <div class="mt-4 flex flex-wrap gap-2">
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
             {countries.map((c) => (
-              <a
-                href={getLocalizedPath(`/reiseziele/${c.region}/${c.slug}`, lang)}
-                class="inline-flex items-center rounded-full border border-petrol-200 bg-white px-4 py-2 text-sm font-semibold text-petrol-800 transition-colors hover:border-gold-300 hover:text-petrol-900"
-              >
+              <a href={getLocalizedPath(`/reiseziele/${c.region}/${c.slug}`, lang)} class="q-link">
                 {c.name[lang]}
               </a>
             ))}
-          </div>
+          </p>
         </section>
       )
     }

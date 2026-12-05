@@ -20,7 +20,8 @@ export const werteEinordnen: PreventionOffer = {
   bookingLabel: { de: 'Termin zur Blutabnahme buchen', en: 'Book a blood test appointment' },
   group: 'checks',
   stage: 1,
-  shortName: { de: 'Laborwerte-Check', en: 'Blood test check' },
+  // Anzeigename seit 12/2026 wie in Menü und Überschrift; der Termin in der Buchung heißt weiter „Laborwerte-Check“.
+  shortName: { de: 'Blutabnahme & Blutwerte', en: 'Blood tests' },
   teaser: {
     de: 'Blut abnehmen und Blutwerte bestimmen lassen, ohne Überweisung: Wir besprechen vorher, welche Werte Ihre Frage beantworten, und erklären Ihnen jedes Ergebnis schriftlich und im Gespräch.',
     en: 'Have blood taken and blood values measured, no referral needed: we first discuss which values answer your question and then explain every result in writing and in person.',

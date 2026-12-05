@@ -11,7 +11,7 @@ const alternates = getAlternateLanguages(Astro.url.pathname);
 ---
 
 <div
-  class="inline-flex items-center rounded-full border border-line bg-white/70 p-0.5 text-xs font-semibold"
+  class="inline-flex items-center rounded-[6px] border border-line bg-white/70 p-0.5 text-xs font-semibold"
   role="group"
   aria-label={t('lang.label')}
 >
@@ -26,7 +26,7 @@ const alternates = getAlternateLanguages(Astro.url.pathname);
           aria-current={isActive ? 'true' : undefined}
           aria-label={l === 'en' ? t('lang.switchToEn') : t('lang.switchToDe')}
           class:list={[
-            'rounded-full px-3 py-1 uppercase tracking-wider transition-colors',
+            'rounded-[4px] px-2.5 py-1 uppercase tracking-wide transition-colors',
             isActive ? 'bg-petrol-800 text-cream' : 'text-petrol-700 hover:bg-cream',
           ]}
         >

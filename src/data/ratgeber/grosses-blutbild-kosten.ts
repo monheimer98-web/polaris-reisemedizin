@@ -71,11 +71,11 @@ export const grossesBlutbildGuide: ClinicalPage = {
       body: {
         de: [
           'Gesetzlich Versicherte haben ab 35 Jahren alle drei Jahre Anspruch auf die Gesundheitsuntersuchung in der Hausarztpraxis. Dazu gehören Blutzucker und Blutfette sowie eine Urinuntersuchung. Zwischen 18 und 34 Jahren gibt es die Untersuchung einmal, Blutwerte dabei nur bei erhöhtem Risiko. Ein Blutbild gehört nicht dazu.',
-          'Bei Beschwerden zahlt die Krankenkasse die Blutwerte, die zur Abklärung nötig sind. Ihre Hausarztpraxis ist dafür die richtige Adresse. Als Selbstzahler zahlen Sie, wenn Sie Werte ohne Beschwerden, außerhalb dieser Abstände oder zusätzlich wünschen.',
+          'Bei Beschwerden zahlt die Krankenkasse die Blutwerte, die zur Abklärung nötig sind. Das läuft über Ihre Hausarztpraxis. Als Selbstzahler zahlen Sie, wenn Sie Werte ohne Beschwerden, außerhalb dieser Abstände oder zusätzlich wünschen.',
         ],
         en: [
           'People with statutory insurance are entitled to the health check at their GP every three years from the age of 35. It includes blood sugar and blood lipids as well as a urine test. Between 18 and 34 the check is offered once, with blood tests only if your risk is raised. A blood count is not part of it.',
-          'If you have symptoms, statutory insurance pays for the blood tests needed to investigate them. Your GP is the right place for that. You pay yourself if you want tests without symptoms, outside these intervals or in addition.',
+          'If you have symptoms, statutory insurance pays for the blood tests needed to investigate them. That goes through your GP. You pay yourself if you want tests without symptoms, outside these intervals or in addition.',
         ],
       },
     },
@@ -121,12 +121,12 @@ export const grossesBlutbildGuide: ClinicalPage = {
       body: {
         de: [
           'Eine Liste zum Ankreuzen gibt es bei uns nicht. Welche Werte etwas aussagen, hängt von Alter, Vorgeschichte, Medikamenten und Beschwerden ab. Das klären wir im Gespräch, bevor wir Blut abnehmen.',
-          'Mehr Werte sind nicht automatisch besser. Mit jedem zusätzlichen Wert steigt die Wahrscheinlichkeit, dass einer zufällig außerhalb des Normbereichs liegt, auch bei Gesunden. Deshalb bestimmen wir Werte, aus denen sich etwas ableiten lässt. Ein „Komplettlabor“ bieten wir bewusst nicht an.',
+          'Mit jedem zusätzlichen Wert steigt die Wahrscheinlichkeit, dass einer zufällig außerhalb des Normbereichs liegt, auch bei Gesunden. Deshalb wählen wir mit Ihnen die Werte aus, aus denen sich für Sie etwas ableiten lässt.',
           'Wenn Sie ein Blutbild oder einen einzelnen Wert trotzdem wissen möchten, ist das möglich. Wir erklären vorher, was der Wert kann und was nicht.',
         ],
         en: [
           'We do not have a tick-box list. Which tests are informative depends on your age, history, medication and symptoms. We clarify that in a conversation before taking blood.',
-          'More tests are not automatically better. With each additional test, the chance rises that one result falls outside the normal range by coincidence, even in healthy people. That is why we measure values that lead to a decision. We deliberately do not offer a “full blood panel”.',
+          'With each additional test, the chance rises that one result falls outside the normal range by coincidence, even in healthy people. That is why we choose with you the values that lead to a decision for you.',
           'If you would still like a blood count or a single value, that is possible. We explain beforehand what the test can and cannot tell you.',
         ],
       },
@@ -150,7 +150,7 @@ export const grossesBlutbildGuide: ClinicalPage = {
   lastReviewed: new Date('2026-11-12'),
   related: [
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
-    { label: { de: 'Laborwerte-Check', en: 'Lab value check' }, path: '/praevention/laborwerte-check' },
+    { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
     { label: { de: 'Welche Blutwerte wofür?', en: 'Which blood values for what?' }, path: '/ratgeber/blutwerte-erklaert' },
     { label: { de: 'Vitamin D, B12 und Eisen testen lassen', en: 'Testing vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
@@ -188,8 +188,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     {
       q: { de: 'Kann ich einmal alles testen lassen?', en: 'Can I have everything tested at once?' },
       a: {
-        de: 'Ein „Komplettlabor“ bieten wir nicht an. Viele Werte ohne Anlass führen häufig zu Zufallsbefunden, die verunsichern und weitere Untersuchungen nach sich ziehen. Wir wählen mit Ihnen die Werte aus, die für Ihre Frage etwas aussagen.',
-        en: 'We do not offer a “full blood panel”. Many tests without a reason often produce chance findings that cause worry and lead to further tests. Together with you we choose the tests that are informative for your question.',
+        de: 'Wir stellen mit Ihnen die Werte zusammen, die für Ihre Frage etwas aussagen, auf Wunsch auch eine größere Auswahl. Viele Werte ohne Anlass führen häufig zu Zufallsbefunden, die verunsichern; deshalb besprechen wir die Auswahl vorher mit Ihnen.',
+        en: 'Together with you we put together the tests that are informative for your question, a larger selection too if you wish. Many tests without a reason often produce chance findings that cause worry; that is why we discuss the selection with you beforehand.',
       },
     },
     {
