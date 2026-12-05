@@ -61,7 +61,7 @@ export function praeventionLeistungen(lang: Locale, zuUrl: (pfad: string) => str
   const tests: Knoten[] = [
     {
       '@type': 'MedicalTest',
-      name: lang === 'de' ? 'Blutabnahme und Blutuntersuchung ohne Überweisung' : 'Blood draw and blood tests without a referral',
+      name: lang === 'de' ? 'Blutentnahme (Blutabnahme) und Blutuntersuchung ohne Überweisung' : 'Blood draw and blood tests without a referral',
       description:
         lang === 'de'
           ? 'Blutabnahme für Selbstzahler und Privatversicherte, auch am Abend und am Samstag, mit Blutuntersuchung im Labor und ärztlicher Einordnung der Werte.'
