@@ -1,24 +1,28 @@
 /**
- * Laborwerte-Check (DE/EN), vorher „Blutwerte besprechen". Seit 20.11.2026:
- * bestimmte Blutwerte auf Wunsch in zwei Terminen – Ersttermin (Nr. 1 + 250:
- * welche Werte, warum, Blutabnahme), Befundbesprechung (Nr. 1 + 75, auch am
- * Telefon) mit schriftlichem Werte-Bogen. Ehrlich sagen, wann ein Wert wenig
- * bringt; keine großen Profile ohne Frage, keine Präparate, keine Marken.
- * Dateiname und Exportname bleiben, damit `../index.ts` unverändert passt.
+ * Laborwerte-Check (DE/EN): die Seite für „Blutabnahme“ und „Blutwerte bestimmen
+ * lassen“. Zwei Termine – Ersttermin (Nr. 1 + 250: welche Werte, Blutabnahme),
+ * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, auch
+ * am Telefon). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
+ * („Blutabnahme“, „Blutentnahme“, „Blutwerte“),
+ * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,
+ * was wir tun (Nicki 04.12.2026: nichts kleinreden); keine Laborbeträge, nur
+ * „zzgl. Laborkosten“. Dateiname und Exportname bleiben, damit `../index.ts`
+ * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { laborwert, zweiTermine, zweiTermineWeg, caDe, caEn } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
   bookingType: 'pv-e2',
+  bookingLabel: { de: 'Termin zur Blutabnahme buchen', en: 'Book a blood test appointment' },
   group: 'checks',
   stage: 1,
   shortName: { de: 'Laborwerte-Check', en: 'Blood test check' },
   teaser: {
-    de: 'Bestimmte Blutwerte auf Wunsch: Wir besprechen vorher, welche Werte für Ihre Frage etwas aussagen, und ordnen die Ergebnisse schriftlich ein.',
-    en: 'Specific blood tests on request: we first discuss which values are informative for your question and then explain the results in writing.',
+    de: 'Blut abnehmen und Blutwerte bestimmen lassen, ohne Überweisung: Wir besprechen vorher, welche Werte Ihre Frage beantworten, und erklären Ihnen jedes Ergebnis schriftlich und im Gespräch.',
+    en: 'Have blood taken and blood values measured, no referral needed: we first discuss which values answer your question and then explain every result in writing and in person.',
   },
   facts: {
     forWhom: {
@@ -40,39 +44,39 @@ export const werteEinordnen: PreventionOffer = {
   },
   steps: [
     {
-      title: { de: 'Ersttermin: welche Werte passen', en: 'First appointment: which tests fit' },
+      title: { de: 'Ersttermin: Ihre Frage, Ihre Werte', en: 'First appointment: your question, your values' },
       text: {
-        de: 'Etwa 15 Minuten in der Praxis. Sie sagen uns, was Sie wissen möchten. Wir besprechen, welche Werte dazu etwas aussagen, warum, und was sie kosten. Wenn ein Wert für Sie nichts ändert, sagen wir das offen.',
-        en: 'About 15 minutes at the practice. You tell us what you would like to know. We discuss which values are informative, why, and what they cost. If a test would not change anything for you, we say so openly.',
+        de: 'Etwa 15 Minuten in der Praxis. Sie sagen uns, was Sie wissen möchten. Wir besprechen, welche Werte dazu etwas aussagen und was sie kosten.',
+        en: 'About 15 minutes at the practice. You tell us what you would like to know. We discuss which values are informative and what they cost.',
       },
     },
     {
       title: { de: 'Blutabnahme im selben Termin', en: 'Blood sample in the same appointment' },
       text: {
-        de: 'Direkt im Anschluss nehmen wir Blut ab, auch bei Terminen am Abend oder am Samstag. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt. Für die meisten Werte müssen Sie nicht nüchtern sein. Braucht ein Wert Nüchternheit, nehmen wir dieses Blut in einem eigenen kurzen Termin ab.',
-        en: 'We take the blood sample straight afterwards, also for appointments in the evening or on Saturday. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it. For most values you do not need to fast. If a value requires fasting, we take that sample at a separate short appointment.',
+        de: 'Direkt im Anschluss nehmen wir Blut ab, auch bei Terminen am Abend oder am Samstag. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
+        en: 'We take the blood sample straight afterwards, also for appointments in the evening or on Saturday. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
       },
     },
     {
-      title: { de: 'Befundbesprechung mit Werte-Bogen', en: 'Results discussion with results sheet' },
+      title: { de: 'Befundbesprechung mit schriftlichem Befundbericht', en: 'Results discussion with written report' },
       text: {
-        de: 'Wenn alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten, in der Praxis oder am Telefon. Zu jedem Wert halten wir fest: nichts tun, kontrollieren oder abklären. Sie erhalten einen schriftlichen Werte-Bogen.',
-        en: 'Once all values are available, we discuss them in about 15 minutes, at the practice or by phone. For each value we note: do nothing, recheck or investigate. You receive a written results sheet.',
+        de: 'Sobald alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten, in der Praxis oder am Telefon. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
+        en: 'Once all values are available, we discuss them in about 15 minutes, at the practice or by phone. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
       },
     },
   ],
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Ersttermin mit Beratung und Blutabnahme ${caDe(zweiTermine.werteErst)}, eingehende Befundbesprechung mit schriftlichem Befundbericht ${caDe(zweiTermine.befund)}. Zusammen ${caDe(zweiTermineWeg.werte)}.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${caDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${caDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
       'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
-      'Zeigt sich im Ersttermin, dass ein Wert für Sie nichts ändert, nehmen wir kein Blut ab. Dann zahlen Sie nur die Beratung.',
+      'Sie zahlen nur, was stattfindet: Entscheiden Sie sich im Ersttermin gegen eine Blutabnahme, berechnen wir nur die Beratung.',
       kostenVorab.de,
       erstattung.de,
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: first appointment with advice and blood sample ${caEn(zweiTermine.werteErst)}, detailed results discussion with written report ${caEn(zweiTermine.befund)}. Together ${caEn(zweiTermineWeg.werte)}.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${caEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${caEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
       'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
-      'If the first appointment shows that a test would not change anything for you, we do not take blood. You then only pay for the advice.',
+      'You only pay for what takes place: if you decide against a blood sample at the first appointment, we only charge for the advice.',
       kostenVorab.en,
       erstattung.en,
     ],
@@ -80,141 +84,151 @@ export const werteEinordnen: PreventionOffer = {
   page: {
     meta: {
       title: {
-        de: 'Blutuntersuchung auf Wunsch: Laborwerte-Check in Langenfeld',
-        en: 'Blood tests on request: lab value check in Langenfeld',
+        de: 'Blutabnahme und Blutwerte in Langenfeld',
+        en: 'Blood tests in Langenfeld',
       },
       description: {
-        de: 'Blutuntersuchung als Selbstzahler in Langenfeld bei Düsseldorf: Blutbild, Vitamin D, Eisen und mehr, ohne Überweisung. Blutabnahme auch abends und samstags.',
-        en: 'Self-pay blood tests in Langenfeld near Düsseldorf: blood count, vitamin D, iron and more, no referral needed. Blood samples also evenings and Saturdays.',
+        de: 'Blut abnehmen lassen in Langenfeld, ohne Überweisung, auch abends und samstags: Blutbild, Eisen, Vitamin D, Schilddrüse, mit ärztlicher Befundbesprechung.',
+        en: 'Have blood taken in Langenfeld near Düsseldorf, no referral, also evenings and Saturdays: blood count, iron, vitamin D, thyroid, with a doctor explaining the results.',
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       lead: {
-        de: 'Sie möchten bestimmte Blutwerte wissen, etwa Ihren Eisenspeicher, Vitamin D oder Ihre Blutfette? Im Laborwerte-Check besprechen wir zuerst, welche Werte für Ihre Frage etwas aussagen, und nehmen dann Blut ab. In der Befundbesprechung ordnen wir jeden Wert ein, und Sie erhalten einen schriftlichen Werte-Bogen.',
-        en: 'Would you like to know specific blood values, such as your iron stores, vitamin D or blood lipids? In the blood test check we first discuss which values are informative for your question and then take a blood sample. In the results discussion we explain each value, and you receive a written results sheet.',
+        de: 'Sie möchten Blut abnehmen und Werte bestimmen lassen, etwa Blutbild, Eisenspeicher, Vitamin D oder Schilddrüse? Bei uns geht das ohne Überweisung. Wir besprechen vorher, welche Werte Ihre Frage beantworten, nehmen im selben Termin Blut ab und erklären Ihnen jedes Ergebnis, im Gespräch und schriftlich.',
+        en: 'Would you like to have blood taken and values measured, such as blood count, iron stores, vitamin D or thyroid? With us you do not need a referral. We first discuss which values answer your question, take the blood sample in the same appointment and explain every result to you, in person and in writing.',
       },
     },
     sections: [
       {
-        id: 'welche-werte',
-        heading: { de: 'Welche Werte Sie bestimmen lassen können', en: 'Which values you can have measured' },
+        id: 'ohne-ueberweisung',
+        heading: { de: 'Blutentnahme ohne Überweisung', en: 'Having blood taken, no referral needed' },
         body: {
-          de: ['Häufige Wünsche sind zum Beispiel:'],
-          en: ['Common requests include:'],
-        },
-        list: {
           de: [
-            'kleines oder großes Blutbild,',
-            'Eisenspeicher (Ferritin),',
-            'Vitamin D und Vitamin B12,',
-            'Schilddrüsenwert (TSH),',
-            'Blutzucker-Langzeitwert (HbA1c),',
-            'Blutfette und, einmal im Leben, Lp(a),',
-            'Nieren- und Leberwerte.',
+            'Für eine Blutentnahme mit Blutuntersuchung brauchen Sie bei uns keine Überweisung und keinen besonderen Anlass. Sie buchen den Termin online oder am Telefon, auch für den Abend oder den Samstag, und kommen als Selbstzahlerin, Selbstzahler oder privat versichert. Gesetzlich Versicherte sind genauso willkommen.',
+            'Vor der Blutabnahme sprechen wir ärztlich mit Ihnen: Was möchten Sie wissen, welche Werte beantworten das, und was kostet es? Und nach der Untersuchung bleiben Sie mit den Zahlen nicht allein. Wir erklären jeden Wert und sagen Ihnen, ob etwas zu tun ist.',
           ],
           en: [
-            'basic or full blood count,',
-            'iron stores (ferritin),',
-            'vitamin D and vitamin B12,',
-            'thyroid value (TSH),',
-            'long-term blood sugar (HbA1c),',
-            'blood lipids and, once in a lifetime, Lp(a),',
-            'kidney and liver values.',
+            'For blood tests with us you need neither a referral nor a particular reason. You book the appointment online or by phone, also for the evening or Saturday, and come as a self-paying or privately insured patient. People with statutory insurance are just as welcome.',
+            'Before the blood sample a doctor talks with you: what would you like to know, which values answer that, and what does it cost? And after the test you are not left alone with the numbers. We explain every value and tell you whether anything needs to be done.',
           ],
         },
+        links: [{ label: { de: 'Blut abnehmen lassen: Wo, Kosten, nüchtern?', en: 'Having blood taken: where, costs, fasting?' }, path: '/ratgeber/blut-abnehmen-lassen' }],
+      },
+      {
+        id: 'welche-werte',
+        heading: { de: 'Welche Blutwerte Sie bestimmen lassen können', en: 'Which blood values you can have measured' },
+        body: {
+          de: ['Wir bestimmen einzelne Werte ebenso wie eine Auswahl zu einer bestimmten Frage. Am häufigsten gefragt sind:'],
+          en: ['We measure single values as well as a selection for a specific question. The most frequently requested are:'],
+        },
+        punkte: [
+          {
+            titel: { de: 'Kleines und großes Blutbild', en: 'Basic and full blood count' },
+            text: {
+              de: 'Das kleine Blutbild zählt rote und weiße Blutkörperchen und Blutplättchen. Das große Blutbild schlüsselt die weißen Blutkörperchen zusätzlich auf.',
+              en: 'The basic blood count counts red and white blood cells and platelets. The full blood count additionally breaks down the white blood cells.',
+            },
+            link: { label: { de: 'Großes Blutbild', en: 'Full blood count' }, path: '/ratgeber/grosses-blutbild-kosten' },
+          },
+          {
+            titel: { de: 'Eisenspeicher (Ferritin)', en: 'Iron stores (ferritin)' },
+            text: {
+              de: 'Ferritin zeigt, wie voll Ihr Eisenspeicher ist. Der Wert ist oft die Antwort bei Müdigkeit, Haarausfall, starker Regelblutung oder fleischarmer Ernährung.',
+              en: 'Ferritin shows how full your iron stores are. It often provides the answer for tiredness, hair loss, heavy periods or a diet low in meat.',
+            },
+            link: { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
+          },
+          {
+            titel: { de: 'Vitamin D und Vitamin B12', en: 'Vitamin D and vitamin B12' },
+            text: {
+              de: 'Der Vitamin-D-Wert schwankt mit der Jahreszeit und ist im Winter meist niedriger. Vitamin B12 braucht der Körper für die Blutbildung und die Nerven. Im Gespräch klären wir, was Ihr Ergebnis für Sie bedeutet.',
+              en: 'The vitamin D level varies with the season and is usually lower in winter. The body needs vitamin B12 for blood formation and the nerves. In the conversation we clarify what your result means for you.',
+            },
+            link: { label: { de: 'Vitamin D, B12 und Eisen', en: 'Vitamin D, B12 and iron' }, path: '/ratgeber/vitamin-d-test-beim-arzt' },
+          },
+          {
+            titel: { de: 'Schilddrüse (TSH)', en: 'Thyroid (TSH)' },
+            text: {
+              de: 'TSH ist der Steuerwert der Schilddrüse und der erste Schritt, wenn Sie wissen möchten, ob Ihre Schilddrüse richtig arbeitet.',
+              en: 'TSH is the control value of the thyroid and the first step if you want to know whether your thyroid is working properly.',
+            },
+            link: { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
+          },
+          {
+            titel: { de: 'Blutzucker und Blutfette', en: 'Blood sugar and blood lipids' },
+            text: {
+              de: 'Der Langzeitzucker HbA1c zeigt den Blutzucker der letzten Wochen. Cholesterin, LDL, HDL und Triglyzeride gehören zur Einschätzung des Herz-Kreislauf-Risikos, dazu einmal im Leben das Lipoprotein(a).',
+              en: 'Long-term blood sugar HbA1c shows your blood sugar over recent weeks. Cholesterol, LDL, HDL and triglycerides are part of assessing cardiovascular risk, plus lipoprotein(a) once in a lifetime.',
+            },
+            link: { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
+          },
+          {
+            titel: { de: 'Leber und Niere', en: 'Liver and kidneys' },
+            text: {
+              de: 'Die Leberwerte und der Nierenwert Kreatinin zeigen, wie beide Organe arbeiten.',
+              en: 'The liver values and the kidney value creatinine show how both organs are working.',
+            },
+          },
+        ],
         links: [
           { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
-          { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
-          { label: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' }, path: '/ratgeber/schilddruesenwert-tsh' },
           { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
-          { label: { de: 'Cholesterin und Blutfette', en: 'Cholesterol and blood lipids' }, path: '/ratgeber/cholesterin-blutfette' },
-          { label: { de: 'Lipoprotein(a): einmal im Leben messen', en: 'Lipoprotein(a): measure once in a lifetime' }, path: '/ratgeber/lipoprotein-a' },
+          { label: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' }, path: '/ratgeber/lipoprotein-a' },
         ],
-        callout: {
-          variant: 'info',
-          title: { de: 'Sie haben schon Werte?', en: 'Already have results?' },
-          text: {
-            de: 'Bringen Sie Befunde aus einem anderen Labor zum Ersttermin mit, ausgedruckt oder auf dem Handy. Manchmal zeigt sich dann, dass kein neuer Wert nötig ist. Gesundheitsdaten nehmen wir nicht per E-Mail an.',
-            en: 'Bring results from another laboratory to the first appointment, printed or on your phone. Sometimes it then turns out that no new test is needed. We do not accept health data by e-mail.',
-          },
-        },
       },
       {
-        id: 'wann-wenig',
-        heading: { de: 'Wann ein Wert wenig bringt', en: 'When a test tells you little' },
+        id: 'beratung',
+        heading: { de: 'Welche Werte zu Ihrer Frage passen', en: 'Which values fit your question' },
         body: {
-          de: ['Wir bestimmen gern, was Sie wissen möchten. Wir sagen aber offen, wenn ein Wert für Ihre Frage wenig aussagt, zum Beispiel:'],
-          en: ['We are happy to measure what you would like to know. But we say openly when a value tells you little for your question, for example:'],
-        },
-        list: {
           de: [
-            'Viele Werte auf einmal ohne Frage: Ein Referenzbereich umfasst die Werte von 95 von 100 gesunden Menschen. Wer viele Werte bestimmen lässt, hat deshalb oft mindestens einen auffälligen, ohne krank zu sein.',
-            'Vitamin D ohne Beschwerden und ohne Risiko: Der IGeL-Monitor bewertet diese Messung mit „unklar“.',
-            'Eisen im Blut allein: Es schwankt über den Tag stark. Aussagekräftig ist das Ferritin, und auch das kann während eines Infekts falsch hoch sein.',
-            'Lp(a) ein zweites Mal: Der Wert ist weitgehend vererbt; einmal im Leben reicht in der Regel.',
-            'Kontrollen in kurzen Abständen, aus denen nichts folgt.',
+            'Die meisten Menschen kommen mit einer Frage, nicht mit einer Liste: Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? Im Ersttermin wählen wir mit Ihnen die Werte aus, die diese Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
+            'Wenn Sie schon wissen, welche Werte Sie möchten, bestimmen wir genau diese. Haben Sie Befunde aus einem anderen Labor, bringen Sie sie bitte zum Termin mit, ausgedruckt oder auf dem Handy. Dann sehen wir gemeinsam, was neu bestimmt werden sollte.',
           ],
           en: [
-            'Many values at once without a question: a reference range covers the values of 95 out of 100 healthy people. Anyone who has many values measured will therefore often have one outside the range without being ill.',
-            'Vitamin D without symptoms and without a risk: the IGeL-Monitor rates this test as “unclear”.',
-            'Iron in the blood on its own: it varies strongly over the day. The informative value is ferritin, and even that can be falsely high during an infection.',
-            'Lp(a) a second time: the level is largely inherited; once in a lifetime is usually enough.',
-            'Rechecks at short intervals that do not change anything.',
+            'Most people come with a question, not a list: why am I always tired? Is my thyroid working properly? How is my heart doing? At the first appointment we choose with you the values that answer this question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
+            'If you already know which values you want, we measure exactly those. If you have results from another laboratory, please bring them to the appointment, printed or on your phone. Then we look together at what should be measured anew.',
           ],
-        },
-        callout: {
-          variant: 'info',
-          title: { de: 'Keine großen Profile ohne Frage', en: 'No large panels without a question' },
-          text: {
-            de: 'Ein „Komplettlabor“ ohne Frage bieten wir bewusst nicht an. Wir wählen mit Ihnen die Werte aus, die für Ihre Frage etwas aussagen.',
-            en: 'We deliberately do not offer a “full blood panel” without a question. Together with you we choose the values that are informative for your question.',
-          },
         },
       },
       {
-        id: 'werte-bogen',
-        heading: { de: 'Ihr Werte-Bogen', en: 'Your results sheet' },
+        id: 'befund',
+        heading: { de: 'Ihr schriftlicher Befund', en: 'Your written report' },
         body: {
           de: [
-            'Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Handlung: nichts tun, kontrollieren oder abklären. Ergibt sich ein Befund, der eine Behandlung braucht, schreiben wir – mit Ihrem Einverständnis – Ihrer Hausarztpraxis.',
+            'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in der Praxis oder am Telefon, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
+            'Braucht ein Befund eine Behandlung, besprechen wir die nächsten Schritte. Mit Ihrem Einverständnis schreiben wir auch Ihrer Hausarztpraxis.',
+          ],
+          en: [
+            'Once all values are in, we discuss them with you, at the practice or by phone, in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
+            'If a finding needs treatment, we discuss the next steps. With your consent we also write to your GP.',
+          ],
+        },
+      },
+      {
+        id: 'nuechtern',
+        heading: { de: 'Nüchtern oder nicht? So bereiten Sie sich vor', en: 'Fasting or not? How to prepare' },
+        body: {
+          de: [
+            'Für die meisten Werte müssen Sie nicht nüchtern sein, zum Beispiel für Blutbild, Eisenspeicher, Vitamin D, Schilddrüsenwert und Langzeitzucker. Deshalb können Sie auch am Abend oder am Samstag zur Blutabnahme kommen. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt; dafür vereinbaren wir einen eigenen kurzen Termin.',
             biotinHinweis.de,
           ],
           en: [
-            'For each value you receive a short assessment in plain language and one clear action: do nothing, recheck or investigate. If a finding needs treatment, we write to your GP – with your consent.',
+            'For most values you do not need to fast, for example for blood count, iron stores, vitamin D, thyroid value and long-term blood sugar. That is why you can also come for the blood sample in the evening or on Saturday. Fasting blood sugar needs at least eight hours without food, water is allowed; for that we arrange a separate short appointment.',
             biotinHinweis.en,
           ],
         },
       },
       {
         id: 'oder-gesundheitscheck',
-        heading: { de: 'Laborwerte-Check oder Gesundheitscheck?', en: 'Blood test check or health check-up?' },
+        heading: { de: 'Einzelne Werte oder gleich der Gesundheitscheck?', en: 'Single values or the full health check-up?' },
         body: {
           de: [
-            'Der Laborwerte-Check ist für einzelne Werte zu einer bestimmten Frage. Wer wissen möchte, wo er insgesamt steht, mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und Befundbericht, ist im Gesundheitscheck besser aufgehoben. Zeigt sich im Ersttermin, dass der Check besser passt, erklären wir den Unterschied, und Sie entscheiden.',
+            'Der Laborwerte-Check ist richtig, wenn Sie einzelne Werte oder die Antwort auf eine bestimmte Frage möchten. Wenn Sie wissen wollen, wo Sie insgesamt stehen, passt der Gesundheitscheck: mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und schriftlichem Befundbericht. Im Ersttermin können Sie sich noch entscheiden.',
           ],
           en: [
-            'The blood test check is for single values on a specific question. If you want to know where you stand overall, with a head-to-toe examination, an assessment of your cardiovascular risk and a written report, the health check-up is the better fit. If the first appointment shows that the check-up suits you better, we explain the difference and you decide.',
+            'The blood test check is right if you want single values or the answer to a specific question. If you want to know where you stand overall, the health check-up fits: with a head-to-toe examination, an assessment of your cardiovascular risk and a written report. You can still decide at the first appointment.',
           ],
         },
-        links: [{ label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' }],
-      },
-      {
-        id: 'nicht-dazu',
-        heading: { de: 'Was wir nicht anbieten', en: 'What we do not offer' },
-        body: { de: ['Bewusst nicht im Angebot sind:'], en: ['We deliberately do not offer:'] },
-        list: {
-          de: [
-            'Laborprofile „auf Verdacht“ und Tests auf ein „biologisches Alter“,',
-            'Mikrobiom-, Haar-, Speichel-Hormon- oder IgG-Nahrungsmitteltests,',
-            'die Deutung vorhersagender Gentests – dafür ist die Humangenetik zuständig,',
-            'Infusionen, Vitamin-Kuren und den Verkauf von Präparaten.',
-          ],
-          en: [
-            'lab panels “just in case” and tests for a “biological age”,',
-            'microbiome, hair, saliva hormone or IgG food tests,',
-            'interpretation of predictive genetic tests – this belongs in human genetics,',
-            'infusions, vitamin cures and the sale of supplements.',
-          ],
-        },
+        links: [{ label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' }],
       },
     ],
     sourceIds: ['igelVitaminD', 'igelVitaminB12', 'easLpa2022', 'awmfMuedigkeit', 'goae'],
@@ -229,17 +243,31 @@ export const werteEinordnen: PreventionOffer = {
     ],
     faq: [
       {
-        q: { de: 'Brauche ich eine Überweisung für die Blutuntersuchung?', en: 'Do I need a referral for the blood tests?' },
+        q: { de: 'Brauche ich eine Überweisung für die Blutentnahme?', en: 'Do I need a referral to have blood taken?' },
         a: {
-          de: 'Nein. Sie buchen den Ersttermin direkt, auch wenn Sie gesetzlich versichert sind. Sie kommen dann als Selbstzahlerin oder Selbstzahler.',
-          en: 'No. You book the first appointment directly, even if you have statutory health insurance. You then come as a self-paying patient.',
+          de: 'Nein. Sie buchen den Ersttermin direkt, online oder am Telefon.',
+          en: 'No. You book the first appointment directly, online or by phone.',
+        },
+      },
+      {
+        q: { de: 'Kann ich auch als gesetzlich Versicherte oder Versicherter kommen?', en: 'Can I come with statutory health insurance?' },
+        a: {
+          de: 'Ja. Sie kommen dann als Selbstzahlerin oder Selbstzahler und erhalten eine Rechnung nach der Gebührenordnung für Ärzte (GOÄ).',
+          en: 'Yes. You then come as a self-paying patient and receive an invoice under the German fee schedule for doctors (GOÄ).',
+        },
+      },
+      {
+        q: { de: 'Was kostet die Blutabnahme mit Blutwerten?', en: 'What does a blood test cost?' },
+        a: {
+          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
+          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, plus lab costs depending on the test. You receive the expected costs in writing before any blood is taken.`,
         },
       },
       {
         q: { de: 'Kann ich die Werte selbst auswählen?', en: 'Can I choose the tests myself?' },
         a: {
-          de: 'Sie sagen uns, was Sie wissen möchten, und wir besprechen, welche Werte dazu etwas aussagen. Wenn ein Wert für Ihre Frage wenig bringt, sagen wir es offen, bevor Blut abgenommen wird.',
-          en: 'You tell us what you would like to know, and we discuss which values are informative. If a test tells you little for your question, we say so openly before any blood is taken.',
+          de: 'Ja. Sie sagen uns, welche Werte Sie möchten oder welche Frage Sie haben, und wir beraten Sie dazu, bevor Blut abgenommen wird.',
+          en: 'Yes. You tell us which values you want or what your question is, and we advise you before any blood is taken.',
         },
       },
       {
@@ -250,10 +278,17 @@ export const werteEinordnen: PreventionOffer = {
         },
       },
       {
-        q: { de: 'Geht die Befundbesprechung am Telefon?', en: 'Can the results discussion take place by phone?' },
+        q: { de: 'Kann ich abends oder am Samstag Blut abnehmen lassen?', en: 'Can I have blood taken in the evening or on Saturday?' },
         a: {
-          de: 'Ja. Die Befundbesprechung geht in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Werte-Bogen erhalten Sie in jedem Fall schriftlich.',
-          en: 'Yes. The results discussion can take place at the practice or by phone, whichever you prefer. You receive the results sheet in writing either way.',
+          de: 'Ja. Wir nehmen auch bei Terminen am Abend und am Samstag Blut ab und lagern die Probe gekühlt, bis das Labor sie abholt.',
+          en: 'Yes. We also take blood at appointments in the evening and on Saturday and keep the sample refrigerated until the laboratory collects it.',
+        },
+      },
+      {
+        q: { de: 'Kann ich auch aus Düsseldorf, Monheim oder Hilden zur Blutentnahme kommen?', en: 'Can I come for a blood test from Düsseldorf, Monheim or Hilden?' },
+        a: {
+          de: 'Ja. Unsere Praxis liegt in Langenfeld-Richrath zwischen Düsseldorf und Köln, nah an der A59 und der A3, und ist mit der S6 gut erreichbar. Die Befundbesprechung geht auch am Telefon, dann kommen Sie nur einmal zu uns.',
+          en: 'Yes. Our practice is in Langenfeld-Richrath between Düsseldorf and Cologne, close to the A59 and A3 motorways, and easy to reach with the S6. The results discussion can also take place by phone, so you only need to come in once.',
         },
       },
       {
@@ -261,6 +296,13 @@ export const werteEinordnen: PreventionOffer = {
         a: {
           de: 'Das Blutbild liegt meist am selben oder am nächsten Werktag vor, einzelne andere Werte nach ein bis zwei Werktagen.',
           en: 'The blood count is usually available the same or the next working day, some other values after one to two working days.',
+        },
+      },
+      {
+        q: { de: 'Geht die Befundbesprechung am Telefon?', en: 'Can the results discussion take place by phone?' },
+        a: {
+          de: 'Ja. Die Befundbesprechung geht in der Praxis oder am Telefon, wie es Ihnen lieber ist. Den Befundbericht erhalten Sie in jedem Fall schriftlich.',
+          en: 'Yes. The results discussion can take place at the practice or by phone, whichever you prefer. You receive the report in writing either way.',
         },
       },
     ],
