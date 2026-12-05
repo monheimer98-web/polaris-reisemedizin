@@ -15,8 +15,8 @@
  * - Fahrrad: Radroute des FOSSGIS-Routings (wie openstreetmap.org), nur Kilometer.
  * - Bus und Bahn: VRR-Fahrplanauskunft für Dienstag, 8. 12., und Samstag,
  *   12. 12. 2026, jeweils ab 10 Uhr; Takt aus den Abfahrten in diesem Zeitraum.
- * - Gelbfieber: Zahl der Eintragungen je Stadt in der Liste des MAGS NRW
- *   (Stand September 2026), Stadtteile nach Postleitzahl.
+ * - Gelbfieber: nur die eigene Zulassung und der Weg zu uns; andere Impfstellen werden nicht
+ *   aufgezählt (Leitsitzung 05.12.2026: die Seite soll zu uns führen, nicht zur Konkurrenz).
  *
  * Parken: Es gibt keine geprüfte Angabe (`site.anfahrt.parken` ist leer). Sobald
  * die Praxis sie dort einträgt, erscheint sie auf allen Stadtseiten.
@@ -50,7 +50,7 @@ export interface Stadt {
   autoHinweis?: string;
   rad: string;
   oepnv: { von: string; text: string }[];
-  /** Eintragungen der Stadt in der MAGS-Liste (ein Satz). */
+  /** Weg zur Gelbfieberimpfung bei uns (ein Satz, je Stadt eigen). */
   gelbfieber: string;
   /** Warum sich der Weg gerade aus dieser Stadt lohnt (ein Satz). */
   lohnt: string;
@@ -108,7 +108,7 @@ export const staedte: Stadt[] = [
         text: 'Schnellbus SB59 ab Erich-Klausener-Straße zum S-Bahnhof Langenfeld (Rheinland), werktags alle 20 Minuten, dann 790 oder 785; rund 40 Minuten. Samstags nehmen Sie die 790 ab Kulturzentrum, ebenfalls im 20-Minuten-Takt.',
       },
     ],
-    gelbfieber: 'Die Landesliste der zugelassenen Gelbfieberimpfstellen (MAGS, Stand September 2026) führt für Monheim am Rhein zwei Eintragungen.',
+    gelbfieber: 'Aus Monheim am Rhein sind Sie für die Gelbfieberimpfung in rund 15 Minuten bei uns in Richrath, aus Baumberg in rund zehn.',
     lohnt: 'Für Monheimer liegt Richrath so nah, dass sich Beratung und Impfung gut an einen Feierabend oder einen Samstag hängen lassen.',
     faq: [
       {
@@ -120,8 +120,8 @@ export const staedte: Stadt[] = [
         a: 'Rund zehn Minuten für 5,7 Kilometer über die Berghausener Straße, ohne Verkehr gerechnet. Aus dem Berliner Viertel sind es 8,1 Kilometer und rund eine Viertelstunde.',
       },
       {
-        q: 'Gibt es in Monheim selbst eine Gelbfieberimpfstelle?',
-        a: 'Ja, die Landesliste nennt für Monheim am Rhein zwei Eintragungen. Wer für die Reiseberatung ohnehin nach Richrath kommt, kann sich bei uns im selben Besuch gegen Gelbfieber impfen lassen.',
+        q: 'Kann ich Reiseberatung und Gelbfieberimpfung in einem Termin erledigen?',
+        a: 'Ja. Wer für die Reiseberatung nach Richrath kommt, kann sich bei uns im selben Besuch gegen Gelbfieber impfen lassen; der Impfstoff ist vorrätig.',
       },
     ],
     cta: {
@@ -172,7 +172,7 @@ export const staedte: Stadt[] = [
       },
     ],
     gelbfieber:
-      'Die Landesliste der zugelassenen Gelbfieberimpfstellen (MAGS, Stand September 2026) führt für Leverkusen acht Eintragungen: drei in Opladen, zwei in Rheindorf, je eine in Wiesdorf und Schlebusch sowie eine im Chempark.',
+      'Aus Opladen und Rheindorf erreichen Sie uns für die Gelbfieberimpfung in rund einer Viertelstunde, aus Wiesdorf und Schlebusch in rund 20 Minuten.',
     lohnt: 'Aus Leverkusen lohnt sich der Weg vor allem, wenn Sie einen Termin am Abend oder am Samstag suchen oder Beratung und mehrere Impfungen in einem Besuch verbinden möchten.',
     faq: [
       {
@@ -184,8 +184,8 @@ export const staedte: Stadt[] = [
         a: 'Mit dem Auto über die A 542 in 15 bis 20 Minuten. Mit dem Bus 215 zum S-Bahnhof Rheindorf und der S6 nach Langenfeld sind Sie 45 bis 60 Minuten unterwegs.',
       },
       {
-        q: 'Gibt es in Leverkusen eigene Gelbfieberimpfstellen?',
-        a: 'Ja, die Landesliste nennt acht Eintragungen in Leverkusen, verteilt auf Opladen, Rheindorf, Wiesdorf, Schlebusch und den Chempark. Aus dem Leverkusener Norden ist unsere Praxis in Richrath eine nahe Möglichkeit, gerade für Termine am Abend oder am Samstag.',
+        q: 'Wo bekomme ich aus Leverkusen abends oder samstags eine Gelbfieberimpfung?',
+        a: 'Aus dem Leverkusener Norden ist unsere Praxis in Richrath nah, und wir vergeben Termine auch am Abend und am Samstag. Wir sind staatlich zugelassene Gelbfieberimpfstelle.',
       },
     ],
     cta: {
@@ -226,7 +226,7 @@ export const staedte: Stadt[] = [
         text: 'Ortsbus O3 zum Fritz-Gressard-Platz, zur Karnaper Straße oder zum Weidenweg und dort in die 785, insgesamt knapp 30 Minuten. Zu Fuß sind es vom Bahnhof zwölf Minuten bis zum Fritz-Gressard-Platz.',
       },
     ],
-    gelbfieber: 'Die Landesliste der zugelassenen Gelbfieberimpfstellen (MAGS, Stand September 2026) führt für Hilden drei Eintragungen.',
+    gelbfieber: 'Aus Hilden kommen Sie für die Gelbfieberimpfung mit dem Bus 785 ohne Umsteigen oder in einer Viertelstunde mit dem Auto zu uns.',
     lohnt: 'Aus Hilden bringt Sie eine einzige Buslinie in die Nähe der Praxis; so passt der Termin auch ohne Auto gut in den Tag.',
     faq: [
       {
@@ -238,8 +238,8 @@ export const staedte: Stadt[] = [
         a: 'Ja. Laut Fahrplanauskunft fährt die 785 auch am Samstagvormittag alle 20 Minuten von Hilden bis Winkelsweg, das passt zu unseren Samstagsterminen.',
       },
       {
-        q: 'Gibt es in Hilden eine Gelbfieberimpfstelle?',
-        a: 'Die Landesliste nennt für Hilden drei Eintragungen. Buchen Sie ohnehin eine Reiseberatung bei uns, erledigen Sie die Gelbfieberimpfung im selben Besuch.',
+        q: 'Kann ich die Gelbfieberimpfung mit der Reiseberatung verbinden?',
+        a: 'Ja. Buchen Sie eine Reiseberatung bei uns, erledigen Sie die Gelbfieberimpfung im selben Besuch.',
       },
     ],
     cta: {
@@ -288,7 +288,7 @@ export const staedte: Stadt[] = [
       },
     ],
     gelbfieber:
-      'Die Landesliste der zugelassenen Gelbfieberimpfstellen (MAGS, Stand September 2026) führt für Solingen fünf Eintragungen an vier Adressen, drei davon in Solingen-Mitte und zwei in Ohligs.',
+      'Aus Ohligs und Aufderhöhe sind Sie für die Gelbfieberimpfung in rund 15 Minuten bei uns, aus der Solinger Innenstadt in rund 20.',
     lohnt: 'Aus Ohligs und Aufderhöhe ist Richrath eine Viertelstunde Fahrt entfernt; so passt der Termin auch nach Feierabend oder an einen Samstag.',
     faq: [
       {
@@ -300,8 +300,8 @@ export const staedte: Stadt[] = [
         a: 'Mit dem Auto in rund 20 Minuten, aus Höhscheid über die B 229. Mit dem Bus geht es aus Wald mit der 682 zum Hauptbahnhof und weiter mit der 791 in rund einer Stunde; aus Höhscheid dauert es mit Bus und Bahn 75 Minuten und länger.',
       },
       {
-        q: 'Gibt es in Solingen Gelbfieberimpfstellen?',
-        a: 'Ja, die Landesliste nennt fünf Eintragungen in Solingen, in der Innenstadt und in Ohligs. Aus Aufderhöhe und dem Solinger Westen sind Sie bei uns in Richrath in rund 15 Minuten.',
+        q: 'Wie weit ist es aus Solingen bis zur Gelbfieberimpfung bei Ihnen?',
+        a: 'Aus Aufderhöhe und dem Solinger Westen sind Sie bei uns in Richrath in rund 15 Minuten, aus der Innenstadt in rund 20.',
       },
     ],
     cta: {
@@ -347,7 +347,7 @@ export const staedte: Stadt[] = [
         text: 'Mit Bus und Bahn sind Sie rund anderthalb Stunden unterwegs; mit dem Auto sind es über die L 294 rund 25 Minuten.',
       },
     ],
-    gelbfieber: 'Die Landesliste der zugelassenen Gelbfieberimpfstellen (MAGS, Stand September 2026) führt für Leichlingen eine Eintragung.',
+    gelbfieber: 'Aus Leichlingen fahren Sie für die Gelbfieberimpfung rund eine Viertelstunde bis zu uns nach Richrath.',
     lohnt: 'Aus Leichlingen sind Sie mit dem Auto in einer Viertelstunde bei uns, auch zu Terminen am Abend oder am Samstag.',
     faq: [
       {
@@ -359,8 +359,8 @@ export const staedte: Stadt[] = [
         a: 'Am einfachsten mit dem Auto über die L 294, rund 25 Minuten für 15,3 Kilometer. Mit Bus und Bahn sind Sie aus Witzhelden rund anderthalb Stunden unterwegs.',
       },
       {
-        q: 'Gibt es in Leichlingen eine Gelbfieberimpfstelle?',
-        a: 'Die Landesliste nennt für Leichlingen eine Eintragung. Bei uns in Richrath gibt es Termine nach Vereinbarung auch am Abend und am Samstag.',
+        q: 'Wann gibt es Termine für die Gelbfieberimpfung?',
+        a: 'Bei uns in Richrath gibt es Termine nach Vereinbarung, auch am Abend und am Samstag. Der Impfstoff ist vorrätig.',
       },
     ],
     cta: {
