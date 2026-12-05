@@ -51,8 +51,9 @@ export const zweiTermine = {
    * Neben Nr. 29 keine Nr. 1 bis 8 am selben Tag.
    */
   checkErst: 63.19,
-  /** Termin 2 Nr. 3 + 75 – eingehende Befundbesprechung mit schriftlichem Befundbericht (Nicki 05.12.2026: immer normaler Faktor) */
-  checkBefund: 37.54,
+  /** Termin 2 Nr. 1 + 75 – Befundbesprechung mit schriftlichem Befundbericht (Nicki 05.12.2026 nachmittags:
+   *  der Gesundheitscheck soll ohne Laborkosten unter 100 € bleiben, immer normaler Faktor) */
+  checkBefund: 28.15,
   /** Nr. 651 (1,8) – Ruhe-EKG auf Wunsch im Termin 1 (Gerät in der Praxis vorhanden) */
   ekg: 26.54,
   /** Nr. 3 + 75 – eingehende Befundbesprechung mit schriftlichem Befundbericht (Laborwerte-Check; Nicki 05.12.2026) */

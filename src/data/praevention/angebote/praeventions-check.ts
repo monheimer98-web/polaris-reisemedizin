@@ -2,9 +2,9 @@
  * Gesundheitscheck (DE/EN). Nickis Ablauf vom 20.11.2026 (ca. 18:50):
  * Termin 1 = Gesundheitsuntersuchung (Nr. 29 + 250, Ruhe-EKG Nr. 651 auf
  * Wunsch): Anamnese, Risikoprofil, Untersuchung von Kopf bis Fuß, Messungen,
- * Blutabnahme mit Basislabor. Termin 2 = Befundbesprechung als eingehende
- * Beratung (Nr. 3, allein); den Befundbericht gibt es dort ohne eigene Ziffer
- * (Nr. 75 geht nicht neben Nr. 3). Nüchternwerte: eigener kurzer Termin.
+ * Blutabnahme mit Basislabor. Termin 2 = Befundbesprechung mit schriftlichem
+ * Befundbericht (Nr. 1 + 75; seit 05.12.2026, damit beide Termine ohne Labor
+ * unter 100 € bleiben). Nüchternwerte: eigener kurzer Termin.
  * Der Befundbericht ist das sichtbare Ergebnis und steht deshalb oben.
  * Kein Festpreis, kein „inklusive", kein Komplettlabor, kein Heilversprechen.
  */

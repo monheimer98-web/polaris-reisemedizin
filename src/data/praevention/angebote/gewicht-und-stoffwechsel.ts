@@ -140,8 +140,8 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
     {
       title: { de: 'Messen und untersuchen', en: 'Measurements and examination' },
       text: {
-        de: 'Wir messen Gewicht, Größe, Taille und Blutdruck und untersuchen Sie von Kopf bis Fuß. Dazu kommen zwei einfache Kraftmessungen: Handkraft und Aufstehen vom Stuhl.',
-        en: 'We measure weight, height, waist and blood pressure and examine you from head to toe. We add two simple strength tests: grip strength and rising from a chair.',
+        de: 'Wir messen Gewicht, Größe, Taille und Blutdruck und untersuchen Sie von Kopf bis Fuß. Aus Taille und Körpergröße ergibt sich ein Maß, das mehr über Ihr Risiko sagt als das Gewicht allein.',
+        en: 'We measure weight, height, waist and blood pressure and examine you from head to toe. Waist and height together give a measure that says more about your risk than weight alone.',
       },
     },
     {
@@ -225,14 +225,12 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
             'Gewicht, Größe, Taillenumfang und das Verhältnis von Taille zu Körpergröße,',
             'Blutdruck, mehrfach in Ruhe gemessen, und eine Untersuchung von Kopf bis Fuß,',
             'Blutzucker-Langzeitwert (HbA1c), Blutfette, Leber- und Nierenwerte, kleines Blutbild, bei Bedarf der Schilddrüsenwert,',
-            'Handkraft und Aufstehen vom Stuhl als einfache Maße für Ihre Muskelkraft,',
             'Essen, Bewegung, Schlaf, Belastung und was Sie bisher versucht haben.',
           ],
           en: [
             'weight, height, waist circumference and waist-to-height ratio,',
             'blood pressure, measured several times at rest, and a head-to-toe examination,',
             'long-term blood sugar (HbA1c), blood lipids, liver and kidney values, a basic blood count and, if needed, the thyroid value,',
-            'grip strength and rising from a chair as simple measures of muscle strength,',
             'eating, activity, sleep, stress and what you have tried so far.',
           ],
         },
@@ -259,10 +257,10 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
         heading: { de: 'Bewegung und Muskeln', en: 'Activity and muscles' },
         body: {
           de: [
-            'Krafttraining an zwei bis drei Tagen pro Woche erhält die Muskulatur und hilft Herz, Stoffwechsel und Knochen. Ausgehend von Ihren Kraftmessungen erhalten Sie ein Bewegungsrezept, das zu Ihrem Ausgangspunkt passt.',
+            'Krafttraining an zwei bis drei Tagen pro Woche erhält die Muskulatur und hilft Herz, Stoffwechsel und Knochen. Wir besprechen, welche Bewegung zu Ihrem Alltag und Ihrem Ausgangspunkt passt und womit Sie am besten anfangen.',
           ],
           en: [
-            'Strength training on two to three days a week preserves muscle and helps the heart, metabolism and bones. Based on your strength tests you receive an exercise prescription that fits your starting point.',
+            'Strength training on two to three days a week preserves muscle and helps the heart, metabolism and bones. We discuss which kind of activity fits your everyday life and your starting point, and what to begin with.',
           ],
         },
       },
