@@ -17,18 +17,22 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Gesundheitscheck & Prävention, Langenfeld bei Düsseldorf | Polaris',
     en: 'Preventive Health & Check-ups near Düsseldorf | Polaris',
   },
+  // 05.12.2026: „Blutentnahme“ stand in keinem Titel; die Seite ist die Leistungsseite für
+  // „Blutentnahme/Blutabnahme Langenfeld“, der Ratgeber unten beantwortet „Blut abnehmen lassen“.
   '/praevention/laborwerte-check': {
-    de: 'Blutuntersuchung privat in Langenfeld bei Düsseldorf | Polaris',
-    en: 'Private Blood Tests in Langenfeld near Düsseldorf | Polaris',
+    de: 'Blutentnahme & Blutwerte in Langenfeld bei Düsseldorf | Polaris',
+    en: 'Blood Tests in Langenfeld near Düsseldorf, No Referral | Polaris',
   },
   // 04.12.2026: Gesucht wird „haarausfall arzt“, kaum „haarsprechstunde“; beides steht jetzt vorn.
   '/praevention/haare': {
-    de: 'Haarausfall: Haarsprechstunde, Langenfeld bei Düsseldorf | Polaris',
+    de: 'Haarausfall: Arzt & Haarsprechstunde in Langenfeld | Polaris',
     en: 'Hair Loss Consultation in Langenfeld near Düsseldorf | Polaris',
   },
   // 04.12.2026: „blutabnahme“ und „blut abnehmen lassen“ standen in keinem Titel.
+  // 05.12.2026: Der Ratgeber zielt auf die Frage („Blut abnehmen lassen: wo, Kosten, nüchtern“),
+  // die Leistungsseite auf „Blutentnahme/Blutabnahme Langenfeld“; so stehen sich beide nicht im Weg.
   '/ratgeber/blut-abnehmen-lassen': {
-    de: 'Blutabnahme in Langenfeld: ohne Überweisung, auch abends | Polaris',
+    de: 'Blut abnehmen lassen in Langenfeld: Wo, Kosten, nüchtern? | Polaris',
     en: 'Blood Draw in Langenfeld near Düsseldorf, No Referral | Polaris',
   },
   '/praevention/haare/prp': {
@@ -283,7 +287,7 @@ export const seoTitles: Record<string, Localized> = {
     en: 'Full Blood Count: Costs for Self-Payers | Polaris Langenfeld',
   },
   '/ratgeber/vitamin-d-test-beim-arzt': {
-    de: 'Vitamin-D-Test beim Arzt: Kosten & Nutzen | Polaris Langenfeld',
+    de: 'Vitamin D testen lassen in Langenfeld: Kosten & Nutzen | Polaris',
     en: 'Vitamin D Test at the Doctor: Cost & Benefit | Polaris',
   },
   // 04.12.2026: Überblick zu „was tun bei haarausfall“, „haarausfall behandlung“, „haarausfall untersuchung“.

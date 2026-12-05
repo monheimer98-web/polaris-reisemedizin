@@ -11,8 +11,8 @@ import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
 export const blutwerteSummary: Localized = {
-  de: 'Was Blutbild, Ferritin, Vitamin D und B12, TSH, Zucker, Blutfette, Lp(a), Niere, Leber, Harnsäure und Urin sagen – und wann ein Wert wenig bringt.',
-  en: 'What blood count, ferritin, vitamin D and B12, TSH, sugar, lipids, Lp(a), kidney, liver, uric acid and urine tests tell you – and when a test tells you little.',
+  de: 'Was Blutbild, Ferritin, Vitamin D und B12, TSH, Zucker, Blutfette, Lp(a), Niere, Leber, Harnsäure und Urin sagen und wofür man sie bestimmt.',
+  en: 'What blood count, ferritin, vitamin D and B12, TSH, sugar, lipids, Lp(a), kidney, liver, uric acid and urine tests tell you and what each one is measured for.',
 };
 
 export const blutwerteGuide: ClinicalPage = {
