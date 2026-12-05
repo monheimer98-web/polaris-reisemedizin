@@ -355,7 +355,7 @@ export const seoTitles: Record<string, Localized> = {
     en: 'Travel & Yellow Fever Vaccination for Leichlingen | Polaris',
   },
   '/leistungen/reiseimpfung-duesseldorf-sued': {
-    de: 'Reiseimpfung & Gelbfieberimpfung für den Düsseldorfer Süden | Polaris',
+    de: 'Reiseimpfung & Gelbfieberimpfung Düsseldorf-Süd | Polaris',
     en: 'Travel & Yellow Fever Vaccination for South Düsseldorf | Polaris',
   },
 };
