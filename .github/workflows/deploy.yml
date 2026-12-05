@@ -44,6 +44,8 @@ jobs:
       # Buchungs-Embed fest auf den permanenten Cloudflare-Named-Tunnel
       # (buchung.polaris-reisemedizin.de) – ersetzt die alte app-url.json-Krücke.
       PUBLIC_BOOKING_EMBED_URL: https://buchung.polaris-reisemedizin.de/buchung
+      # Bluttest nach Thema (/bluttest): von Nicki am 05.12.2026 freigegeben, Schlussprüfung Leitsitzung.
+      PUBLIC_LABORPROFILE: an
     steps:
       - name: Checkout
         uses: actions/checkout@v6
