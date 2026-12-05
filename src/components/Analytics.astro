@@ -9,7 +9,7 @@
  * Analyse-Hosts aktivieren.
  *
  * Privacy-first by design:
- * - cookielos (Plausible von Haus aus; Matomo via `disableCookies`),
+ * - cookielos (Cloudflare Web Analytics und Plausible von Haus aus; Matomo via `disableCookies`),
  * - respektiert „Do-Not-Track" und „Global Privacy Control" (GPC): bei
  *   gesetztem Signal wird das Skript erst gar nicht geladen,
  * - keine personenbezogenen Profile, keine Drittanbieter-Werbung.
@@ -21,7 +21,7 @@
 import { site } from '../config/site';
 
 const a = site.analytics;
-const active = a.enabled && a.scriptUrl !== '' && a.domain !== '';
+const active = Boolean(a.enabled) && String(a.scriptUrl) !== '' && String(a.domain) !== '';
 
 const cfg = JSON.stringify({
   provider: a.provider,
@@ -38,8 +38,12 @@ const loader =
   // Do-Not-Track / Global Privacy Control respektieren → nicht laden.
   'if(c.dnt){var n=navigator||{};' +
   "if(n.doNotTrack=='1'||n.doNotTrack=='yes'||window.doNotTrack=='1'||n.globalPrivacyControl===true){return;}}" +
+  // Cloudflare Web Analytics (cookielos, kein Fingerprinting; Token = öffentliches Site-Token)
+  "if(c.provider==='Cloudflare'){var s=document.createElement('script');s.type='module';" +
+  "s.src=c.scriptUrl;s.setAttribute('data-cf-beacon',JSON.stringify({token:c.siteId}));" +
+  'document.head.appendChild(s);}' +
   // Matomo (cookielos konfiguriert)
-  "if(c.provider==='Matomo'){var u=c.scriptUrl.replace(/matomo\\.js.*$/,'');" +
+  "else if(c.provider==='Matomo'){var u=c.scriptUrl.replace(/matomo\\.js.*$/,'');" +
   'window._paq=window._paq||[];' +
   "_paq.push(['disableCookies']);_paq.push(['setDoNotTrack',true]);" +
   "_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);" +

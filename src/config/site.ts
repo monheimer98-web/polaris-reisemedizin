@@ -343,20 +343,25 @@ export const site = {
    * Consent-Banner nötig (siehe README).
    */
   analytics: {
-    /** Master-Schalter. `false` = kein Skript, kein Datenschutz-Abschnitt (Default). */
-    enabled: false,
-    /** Anbieter (für die Datenschutzerklärung & die Lade-Logik): 'Plausible' | 'Matomo'. */
-    provider: 'Plausible',
-    /** URL des Analyse-Skripts (Plausible: …/js/script.js, Matomo: …/matomo.js). Leer = aus. */
-    scriptUrl: '',
-    /** Plausible: `data-domain` (die Domain). Matomo: ebenfalls hier die Domain. Leer = aus. */
-    domain: '',
-    /** Matomo: numerische `siteId` (bei Plausible leer lassen). */
-    siteId: '',
+    /** Master-Schalter. `false` = kein Skript, kein Datenschutz-Abschnitt. */
+    enabled: true,
+    /**
+     * Anbieter (für die Datenschutzerklärung & die Lade-Logik): 'Cloudflare' | 'Plausible' | 'Matomo'.
+     * Seit 05.12.2026 Cloudflare Web Analytics (Nicki: „ja“ zur Zählung ohne Cookies). In Cloudflare steht
+     * die Zählung auf „Enable with JS Snippet installation“: Cloudflare fügt selbst NICHTS ein, gezählt wird
+     * nur über den Loader in Analytics.astro, also nur auf dieser Website und nicht auf der Buchungsseite.
+     */
+    provider: 'Cloudflare',
+    /** URL des Analyse-Skripts (Cloudflare: beacon.min.js, Plausible: …/js/script.js, Matomo: …/matomo.js). Leer = aus. */
+    scriptUrl: 'https://static.cloudflareinsights.com/beacon.min.js',
+    /** Plausible/Matomo: die Domain. Cloudflare: nur zur Kennzeichnung, muss gefüllt sein. Leer = aus. */
+    domain: 'www.polaris-reisemedizin.de',
+    /** Cloudflare: öffentliches Site-Token der Web Analytics (steht ohnehin im Seitenquelltext). Matomo: `siteId`. */
+    siteId: 'fe0aad385b5f4f0f821bcb1b71d8dfad',
     /** „Do-Not-Track"/GPC des Browsers respektieren (empfohlen: true). */
     respectDoNotTrack: true,
-    /** Anzeigename/Standort des Analyse-Hosts (für AVV/Datenschutz), z. B. „[EU-Hoster]". */
-    host: '[PLATZHALTER: EU-Analyse-Hoster]',
+    /** Anzeigename des Analyse-Anbieters (für die Datenschutzerklärung). */
+    host: 'Cloudflare, Inc.',
   },
 
   /** Soziale Profile (optional). */
