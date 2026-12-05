@@ -1,0 +1,16 @@
+---
+/**
+ * Seiten für die Nachbarstädte (/leistungen/reiseimpfung-<stadt>). Inhalt in
+ * src/data/staedte.ts, Vorlage in components/StadtSeite.astro.
+ */
+import StadtSeite from '../../components/StadtSeite.astro';
+import { staedte } from '../../data/staedte';
+
+export function getStaticPaths() {
+  return staedte.map((s) => ({ params: { stadtseite: s.slug } }));
+}
+
+const { stadtseite } = Astro.params;
+---
+
+<StadtSeite slug={stadtseite} />

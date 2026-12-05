@@ -1,0 +1,172 @@
+---
+/**
+ * Seite für eine Nachbarstadt (/leistungen/reiseimpfung-<stadt>), nur Deutsch:
+ * Reiseimpfung, Reiseberatung und Gelbfieberimpfung für Menschen aus Monheim am
+ * Rhein, Leverkusen, Hilden, Solingen oder Leichlingen. Der Ortsteil (Wege,
+ * Linien, Takt, Gelbfieberliste, Fragen, Abschlussband, Quellenvermerke) ist je
+ * Stadt eigen; der gemeinsame Teil bleibt bei wenigen Sätzen und verweist auf die
+ * Leistungsseiten. Inhalt in `src/data/staedte.ts`.
+ */
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { sources as quellen, type SourceWithId } from '../data/sources';
+import { site } from '../config/site';
+import { getLocalizedPath } from '../i18n/utils';
+import { BOOKING_PATH, bookingHref } from '../config/nav';
+import { BUCHUNG_BERATUNG, BUCHUNG_GELBFIEBER, stadtTermine, staedte } from '../data/staedte';
+import { laborprofileSichtbar } from '../data/labor/schalter';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const stadt = staedte.find((s) => s.slug === slug);
+if (!stadt) throw new Error(`Unbekannte Stadtseite: ${slug}`);
+const L = (pfad: string) => getLocalizedPath(pfad, 'de');
+const gelbfieberBuchen = bookingHref(L(BOOKING_PATH), BUCHUNG_GELBFIEBER, site.booking.embedUrl);
+const { beratung, gelbfieber } = stadtTermine;
+
+const vermerk = (de: string) => ({ de, en: de });
+const sources: SourceWithId[] = [
+  {
+    ...quellen.magsGelbfieberListe,
+    id: 'magsGelbfieberListe',
+    note: vermerk('Liste der zugelassenen Gelbfieberimpfstellen, Stand September 2026; unsere Praxis ist dort eingetragen'),
+  },
+  {
+    ...quellen.vrrFahrplan,
+    id: 'vrrFahrplan',
+    note: vermerk(`Verbindungen ab ${stadt.quellen.oepnv} zum Leipziger Weg 5 in Langenfeld, abgefragt für Dienstag, 8., und Samstag, 12. Dezember 2026, jeweils ab 10 Uhr`),
+  },
+  {
+    ...quellen.osmRouting,
+    id: 'osmRouting',
+    note: vermerk(`Auto- und Radrouten ab ${stadt.quellen.routen}; Fahrzeiten ohne Verkehr, auf volle fünf Minuten aufgerundet`),
+  },
+];
+---
+
+<ContentLayout
+  title={`Reiseimpfung und Gelbfieberimpfung für ${stadt.langName}`}
+  description={stadt.description}
+  eyebrow={`Reisemedizin in Langenfeld · aus ${stadt.name} rund ${stadt.auto[0].minuten} Minuten`}
+  lead={stadt.lead}
+  lastReviewed={new Date('2026-12-05')}
+  sources={sources}
+  related={[
+    { label: 'Reiseimpfungen', path: L('/leistungen/reiseimpfungen') },
+    { label: 'Reisemedizinische Beratung', path: L('/leistungen/reiseberatung') },
+    { label: 'Gelbfieberimpfung', path: L('/leistungen/gelbfieberimpfung') },
+    { label: 'Kontakt und Anfahrt', path: L('/kontakt') },
+  ]}
+  bookingType={BUCHUNG_BERATUNG}
+  secondaryBooking={{ type: BUCHUNG_GELBFIEBER, label: 'Termin für die Gelbfieberimpfung' }}
+  faq={stadt.faq}
+  cta={stadt.cta}
+  kopfbild={stadt.kopfbild}
+>
+  <div>
+    <section id="praxis" class="q-abschnitt border-t-0 !pt-0">
+      <div class="rich-text">
+        <h2>Aus {stadt.langName} zu uns nach Langenfeld</h2>
+        {stadt.einstieg.map((p) => <p>{p}</p>)}
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={L('/leistungen/reiseimpfungen')}>Reiseimpfungen</a>
+        <a class="q-link" href={L('/leistungen/reiseberatung')}>Reisemedizinische Beratung</a>
+        <a class="q-link" href={L('/leistungen/gelbfieberimpfung')}>Gelbfieberimpfung</a>
+      </p>
+    </section>
+
+    <section id="auto" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Mit dem Auto aus {stadt.name}</h2>
+        <ul>
+          {
+            stadt.auto.map((w) => (
+              <li>
+                <strong>{w.von}:</strong> {w.km} Kilometer, rund {w.minuten} Minuten über {w.ueber}.
+              </li>
+            ))
+          }
+        </ul>
+        {stadt.autoHinweis && <p>{stadt.autoHinweis}</p>}
+        {site.anfahrt.parken.de && <p>{site.anfahrt.parken.de}</p>}
+      </div>
+    </section>
+
+    <section id="fahrrad" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Mit dem Fahrrad aus {stadt.name}</h2>
+        <p>{stadt.rad}</p>
+      </div>
+    </section>
+
+    <section id="bus-und-bahn" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Mit Bus und Bahn aus {stadt.name}</h2>
+        <ul>
+          {
+            stadt.oepnv.map((o) => (
+              <li>
+                <strong>{o.von}:</strong> {o.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={L('/kontakt')}>Haltestellen in der Nähe der Praxis</a>
+      </p>
+    </section>
+
+    <section id="gelbfieber" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Gelbfieberimpfung für {stadt.name}</h2>
+        <p>{stadt.gelbfieber}</p>
+        <p>
+          Wir sind staatlich zugelassene Gelbfieberimpfstelle und haben den Impfstoff vorrätig; Impfung und Eintrag in den internationalen Impfausweis dauern einen kurzen Termin, der Nachweis gilt ab
+          dem zehnten Tag danach.
+        </p>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={gelbfieberBuchen}>Termin für die Gelbfieberimpfung</a>
+        <a class="q-link" href={L('/leistungen/gelbfieberimpfung')}>Mehr zur Gelbfieberimpfung</a>
+      </p>
+    </section>
+
+    <section id="termin" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Termin und Kosten</h2>
+        <p>{stadt.lohnt}</p>
+        <p>
+          Termine gibt es nach Vereinbarung, auch abends und samstags; meist impfen wir im selben Termin und geben Ihnen den Impfplan schriftlich mit.
+          {beratung && gelbfieber && ` Die reisemedizinische Beratung kostet ${beratung.price?.de}, die Gelbfieberimpfung ${gelbfieber.price?.de}.`}
+        </p>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+        <a class="q-link" href={L('/kosten')}>Alle Kosten</a>
+        <a class="q-link" href={L('/praevention/laborwerte-check')}>Blutabnahme und Blutwerte</a>
+        {laborprofileSichtbar && <a class="q-link" href={L('/bluttest')}>Bluttest nach Thema</a>}
+        <a class="q-link" href={L('/praevention/gesundheitscheck')}>Gesundheitscheck</a>
+        <a class="q-link" href={L('/praevention/haare')}>Haarsprechstunde</a>
+      </p>
+    </section>
+
+    <section id="fragen" class="q-abschnitt">
+      <div class="rich-text">
+        <h2>Fragen aus {stadt.name}</h2>
+      </div>
+      <div class="q-fragen mt-6 !max-w-none">
+        {
+          stadt.faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</ContentLayout>

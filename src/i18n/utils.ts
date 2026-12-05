@@ -76,9 +76,17 @@ export function getLocalizedPath(path: string, lang: Locale): string {
 }
 
 /** Alle Sprachvarianten eines Pfads (für hreflang & Sprachumschalter). */
+/**
+ * Seiten ohne englische Fassung (logischer Pfad): die fünf Seiten für die
+ * Nachbarstädte (`data/staedte.ts`). Hreflang und Sprachumschalter nennen dort
+ * nur Deutsch, damit kein Verweis ins Leere zeigt.
+ */
+const NUR_DEUTSCH = /^\/leistungen\/reiseimpfung-(monheim|leverkusen|hilden|solingen|leichlingen)\/?$/;
+
 export function getAlternateLanguages(pathname: string): { lang: Locale; path: string }[] {
   const logical = getLogicalPath(pathname);
-  return LOCALES.map((lang) => ({ lang, path: getLocalizedPath(logical, lang) }));
+  const sprachen = NUR_DEUTSCH.test(logical) ? LOCALES.filter((l) => l === 'de') : LOCALES;
+  return sprachen.map((lang) => ({ lang, path: getLocalizedPath(logical, lang) }));
 }
 
 /** BCP-47-Codes für hreflang/lang-Attribute. */
