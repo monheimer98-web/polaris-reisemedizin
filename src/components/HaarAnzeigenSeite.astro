@@ -102,8 +102,8 @@ const gut = de
           wege.map((w) => (
             <div class="flex flex-col border-t border-line pt-6">
               <h3 class="q-h3">{w.name}</h3>
-              <p class="mt-1 text-[0.9375rem] font-semibold text-petrol-900">{w.preis}</p>
               <p class="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft">{w.text}</p>
+              <p class="mt-3 text-[0.9375rem] leading-snug text-ink-soft">{de ? 'Kosten' : 'Cost'}: {w.preis}</p>
               <p class="mt-auto pt-6">
                 <a href={buchung(w.art)} class="q-btn">{w.knopf}</a>
               </p>

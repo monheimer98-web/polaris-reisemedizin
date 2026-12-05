@@ -74,7 +74,7 @@ const preisText = (...typen: (string | undefined)[]) => {
 // Angebote mit Preis; PRP als eigener Termin ohne Haarsprechstunde (Nicki 21.11.2026).
 const zeilen = [
   // In der Buchung heißt der Termin „Laborwerte-Check“; hier stehen beide Namen, damit man ihn dort wiederfindet.
-  ...preventionOffers.map((o) => ({ name: o.slug === 'laborwerte-check' ? `${o.shortName[lang]} (${de ? 'Termin „Laborwerte-Check“' : 'appointment “Laborwerte-Check”'})` : o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: preisText(o.bookingType, o.secondaryBooking?.type) })),
+  ...preventionOffers.map((o) => ({ name: o.slug === 'laborwerte-check' ? `${o.shortName[lang]} (${de ? 'Termin „Laborwerte-Check“' : 'appointment “Laborwerte-Check”'})` : o.shortName[lang], path: preventionPath(o.slug), text: o.facts.appointments[lang], preis: preisText(o.bookingType, o.secondaryBooking?.type), mehrerePreise: [o.bookingType, o.secondaryBooking?.type].filter((typ) => typ && richtpreise[typ]).length > 1 })),
   ...(preventionOffers.some((o) => o.slug === 'haare')
     ? [
         {
@@ -182,8 +182,8 @@ const crumbs = [
                 {z.name}
               </a>
               <div>
-                {z.preis && <p class="text-[0.9375rem] font-semibold text-petrol-900">{z.preis}</p>}
-                <p class="mt-0.5 text-[0.9375rem] leading-[1.6] text-ink-soft">{z.text}</p>
+                <p class="text-[0.9375rem] leading-[1.6] text-ink-soft">{z.text}</p>
+                {z.preis && <p class="mt-1.5 text-[0.9375rem] leading-snug text-ink-soft">{'mehrerePreise' in z && z.mehrerePreise ? '' : `${de ? 'Kosten' : 'Cost'}: `}{z.preis}</p>}
               </div>
             </li>
           ))
