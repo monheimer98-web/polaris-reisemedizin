@@ -12,6 +12,8 @@ export type PreventionGroup = 'checks' | 'begleitung' | 'einordnen';
 export interface PreventionStep {
   title: Localized;
   text: Localized;
+  /** Weiterführender Link unter dem Schritt, z. B. zu Bögen zum Ausdrucken (optional). */
+  link?: { label: Localized; path: string; hash?: string };
 }
 
 export interface PreventionOffer {

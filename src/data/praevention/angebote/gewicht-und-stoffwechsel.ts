@@ -13,6 +13,7 @@ import type { Localized } from '../../types';
 import type { PreventionOffer } from '../types';
 import { honorar, labor, laborCa, weg, zweiTermine, zweiTermineWeg, caDe, caEn, euroDe, euroEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { erstattung, kostenVorab } from './zwei-termine';
+import { BOEGEN_PFAD } from '../boegen';
 
 /**
  * Name des Angebots – nur hier ändern (Kachel, Navigation, Überschrift, Verweise).
@@ -57,6 +58,18 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
   },
   steps: [
     {
+      // Nicki 05.12.2026: Bögen für zu Hause, damit im Termin mehr Zeit für Gespräch und Plan bleibt.
+      title: { de: 'Vor dem Termin: Fragebogen und Ernährungsprotokoll', en: 'Before the appointment: questionnaire and food diary' },
+      text: {
+        de: 'Zu Hause füllen Sie in Ruhe einen Fragebogen aus und schreiben drei Tage lang auf, was Sie essen und trinken. Beides bringen Sie zum ersten Termin mit. So bleibt mehr Zeit für das Gespräch.',
+        en: 'At home you fill in a questionnaire at your own pace and write down for three days what you eat and drink. You bring both to the first appointment. That leaves more time for the conversation.',
+      },
+      link: {
+        label: { de: 'Fragebogen und Ernährungsprotokoll zum Ausdrucken', en: 'Questionnaire and food diary to print' },
+        path: BOEGEN_PFAD,
+      },
+    },
+    {
       title: { de: 'Ersttermin: Ihre Geschichte', en: 'First appointment: your story' },
       text: {
         de: 'Etwa 40 Minuten in der Praxis. Sie erzählen uns Ihre Gewichtsgeschichte: was Sie schon versucht haben, was geholfen hat und was nicht. Wir fragen nach Alltag, Essen, Bewegung, Schlaf und Belastung und nach Ihren Zielen.',
@@ -87,8 +100,13 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
     {
       title: { de: 'Begleitung, wenn Sie möchten', en: 'Ongoing support if you wish' },
       text: {
-        de: 'Auf Wunsch sehen wir uns danach etwa einmal im Monat: Was hat funktioniert, was nicht? Wir passen den Plan an, und ein Verlaufsbogen zeigt, was sich verändert. Blutwerte kontrollieren wir etwa nach drei und nach zwölf Monaten.',
-        en: 'If you wish, we then meet about once a month: what worked, what did not? We adjust the plan, and a progress chart shows what is changing. We recheck blood values after about three and twelve months.',
+        de: 'Auf Wunsch sehen wir uns danach etwa einmal im Monat: Was hat funktioniert, was nicht? Zu Hause halten Sie auf einem Wochenbogen fest, wie es läuft, und bringen ihn mit. Wir passen den Plan an, und ein Verlaufsbogen zeigt, was sich verändert. Blutwerte kontrollieren wir etwa nach drei und nach zwölf Monaten.',
+        en: 'If you wish, we then meet about once a month: what worked, what did not? At home you keep a weekly sheet on how things are going and bring it along. We adjust the plan, and a progress chart shows what is changing. We recheck blood values after about three and twelve months.',
+      },
+      link: {
+        label: { de: 'Wochenbogen zum Ausdrucken', en: 'Weekly sheet to print' },
+        path: BOEGEN_PFAD,
+        hash: 'wochenbogen',
       },
     },
   ],
@@ -244,6 +262,7 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
     sourceIds: ['awmfAdipositas', 'dgeEmpfehlungen', 'dgeProtein', 'whoBewegung2020', 'awmfSchlafapnoe', 'escPraevention2021'],
     lastReviewed: new Date('2026-11-20'),
     related: [
+      { label: { de: 'Fragebogen und Ernährungsprotokoll zum Ausdrucken', en: 'Questionnaire and food diary to print' }, path: BOEGEN_PFAD },
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       { label: { de: 'Laborwerte-Check', en: 'Blood test check' }, path: '/praevention/laborwerte-check' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
@@ -257,6 +276,13 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
         a: {
           de: 'Das versprechen wir nicht. Jeder Körper und jeder Alltag ist anders. Wir achten nicht nur auf die Waage, sondern auch auf Taille, Blutdruck, Blutwerte, Kraft und Schlaf.',
           en: 'We do not promise that. Every body and every everyday life is different. We look not only at the scales but also at waist, blood pressure, blood values, strength and sleep.',
+        },
+      },
+      {
+        q: { de: 'Was bringe ich zum ersten Termin mit?', en: 'What should I bring to the first appointment?' },
+        a: {
+          de: 'Den ausgefüllten Fragebogen und Ihr Ernährungsprotokoll über drei Tage; beide Bögen finden Sie auf unserer Seite zum Ausdrucken. Dazu eine Liste Ihrer Medikamente und frühere Blutwerte, wenn Sie welche haben.',
+          en: 'The completed questionnaire and your three-day food diary; you will find both sheets on our website to print. Also a list of your medication and earlier blood results if you have any.',
         },
       },
       {

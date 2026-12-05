@@ -61,6 +61,16 @@ const { faq, ...rest } = offer.page;
           <div>
             <p class="font-semibold text-petrol-900">{step.title[lang]}</p>
             <p class="mt-1 text-ink-soft">{step.text[lang]}</p>
+            {step.link && (
+              <p class="no-print mt-2">
+                <a
+                  href={getLocalizedPath(step.link.path, lang) + (step.link.hash ? `#${step.link.hash}` : '')}
+                  class="font-medium text-petrol-700 underline decoration-gold-400/50 underline-offset-4 hover:text-petrol-900"
+                >
+                  {step.link.label[lang]}
+                </a>
+              </p>
+            )}
           </div>
         </li>
       ))

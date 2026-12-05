@@ -15,8 +15,8 @@ interface Props {
 
 const { eyebrow, title, lead, motif = true } = Astro.props;
 
-// „Gesundheits…"-Komposita passen bei 375 px nicht in eine H1-Zeile: bedingte Trennstelle.
-const heading = title.replace(/Gesundheits(?=\p{L})/gu, 'Gesundheits­');
+// „Gesundheits…"- und „Ernährungs…"-Komposita passen bei 375 px nicht in eine H1-Zeile: bedingte Trennstelle.
+const heading = title.replace(/(Gesundheits|Ernährungs)(?=\p{L})/gu, '$1­');
 ---
 
 <header class="relative overflow-hidden border-b border-petrol-100/70">
