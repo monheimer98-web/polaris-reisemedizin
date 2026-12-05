@@ -66,6 +66,11 @@ interface Props {
   bookingLabel?: string;
   /** Zweiter Buchungsknopf im Kopf (Terminart-ID und Beschriftung in der Seitensprache). */
   secondaryBooking?: { type: string; label: string };
+  /**
+   * Ruhige Preiszeile direkt unter dem ersten Buchungsknopf (W4, 05.12.2026): 13 px, grau, nicht
+   * fett, im Stil des Kachelfußes. Bereits in der Seitensprache, Beträge aus data/kosten.ts.
+   */
+  preisHinweis?: string;
   /** Hauptthema der Seite für das JSON-LD (`about`), z. B. die Präventionsleistung. */
   about?: Record<string, unknown>;
   /**
@@ -75,7 +80,7 @@ interface Props {
   kopfbild?: { src: string; width: number; height: number; alt: string; position?: string };
 }
 
-const { title, description, eyebrow, lead, lastReviewed, sources, related = [], image, noindex, bookingType, printLabel, faq = [], parent, area, areaCurrent, cta, noBooking = false, neutralCta = false, bookingLabel, secondaryBooking, about, kopfbild } = Astro.props;
+const { title, description, eyebrow, lead, lastReviewed, sources, related = [], image, noindex, bookingType, printLabel, faq = [], parent, area, areaCurrent, cta, noBooking = false, neutralCta = false, bookingLabel, secondaryBooking, preisHinweis, about, kopfbild } = Astro.props;
 const areaClass = area === 'praevention' ? 'theme-praevention' : undefined;
 const lang = getLangFromUrl(Astro.url);
 const bookingPath = area === 'praevention' ? PREVENTION_BOOKING_PATH : BOOKING_PATH;
@@ -206,6 +211,7 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
               </div>
             )
           }
+          {!noBooking && preisHinweis && <p class="no-print mt-3 max-w-[34rem] text-[0.8125rem] leading-snug text-[#5a6b6a]">{preisHinweis}</p>}
           <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft lg:hidden">
             <span class="font-medium text-ink">{t('content.lastReviewedLabel')}</span>
             {' '}{formatReviewDate(lastReviewed, lang)}

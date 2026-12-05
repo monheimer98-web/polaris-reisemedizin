@@ -6,6 +6,7 @@
 import ContentLayout from '../../../layouts/ContentLayout.astro';
 import Callout from '../../../components/Callout.astro';
 import { getLangFromUrl, getLocalizedPath } from '../../../i18n/utils';
+import { preisHinweis } from '../../../data/kosten';
 import { getSources } from '../../../data/sources';
 import { reiseimpfungenService as page } from '../../../data/services/reiseimpfungen';
 
@@ -27,6 +28,7 @@ const related = (page.related ?? []).map((item) => ({
   sources={sources}
   related={related}
   bookingType="vollberatung"
+  preisHinweis={preisHinweis.reiseimpfungen[lang]}
 >
   <div>
     {

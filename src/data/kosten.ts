@@ -49,6 +49,28 @@ export interface KostenPage {
   lastReviewed: Date;
 }
 
+/**
+ * Beträge, die außer in der Tabelle auch als ruhige Zeile unter dem ersten Buchungsknopf stehen
+ * (Agentur-Prüfung W4, Nicki 05.12.2026: Preis auffindbar, aber nicht im Mittelpunkt). Nur hier ändern.
+ */
+const betrag = {
+  reiseberatung: { de: 'ca. 38 €', en: 'approx. €38' },
+  beratungMitImpfung: { de: 'ca. 50 € + Impfstoff', en: 'approx. €50 + vaccine' },
+  gelbfieber: { de: 'ca. 38 € + Impfstoff (derzeit ca. 73 €)', en: 'approx. €38 + vaccine (currently approx. €73)' },
+} satisfies Record<string, Localized>;
+
+/** Ruhige Preiszeile unter dem ersten Buchungsknopf (13 px, grau): nur Reiseimpfungen und Gelbfieberimpfung. */
+export const preisHinweis = {
+  reiseimpfungen: {
+    de: `Reiseberatung ${betrag.reiseberatung.de}, mit Impfung im selben Termin ${betrag.beratungMitImpfung.de}. Häufige Impfstoffe haben wir vorrätig.`,
+    en: `Travel consultation ${betrag.reiseberatung.en}, with vaccination in the same appointment ${betrag.beratungMitImpfung.en}. We keep common vaccines in stock.`,
+  },
+  gelbfieberimpfung: {
+    de: `Gelbfieberimpfung ${betrag.gelbfieber.de}. Impfstoff vorrätig, Impfung im selben Termin.`,
+    en: `Yellow-fever vaccination ${betrag.gelbfieber.en}. Vaccine in stock, vaccination in the same appointment.`,
+  },
+} satisfies Record<string, Localized>;
+
 export const kostenPage: KostenPage = {
   meta: {
     title: {
@@ -95,7 +117,7 @@ export const kostenPage: KostenPage = {
             de: 'Eingehende Beratung (ca. 15–20 Minuten) für Fernreisen, mehrere Länder oder eine besondere Vorgeschichte – mit persönlichem, schriftlichem Reise- und Impfplan und, falls sinnvoll, Malaria-Rezept.',
             en: 'An in-depth consultation (approx. 15–20 minutes) for long-haul trips, multiple countries or a particular medical history – with a personal written travel and vaccination plan and, where useful, a malaria prescription.',
           },
-          price: { de: 'ca. 38 €', en: 'approx. €38' },
+          price: betrag.reiseberatung,
         },
         {
           service: { de: 'Reiseberatung kompakt (Europa)', en: 'Compact travel consultation (Europe)' },
@@ -141,7 +163,7 @@ export const kostenPage: KostenPage = {
             de: 'Ist der Impfstoff bei uns vorrätig, impfen wir auf Wunsch direkt im Anschluss an die Beratung – mit Reiseplan, kurzer Impf-Untersuchung und Impfung. Gilt für bis zu zwei Impfungen.',
             en: 'If the vaccine is in stock, we can vaccinate you directly after the consultation – including the travel plan, a brief pre-vaccination check and the vaccination. Applies to up to two vaccinations.',
           },
-          price: { de: 'ca. 50 € + Impfstoff', en: 'approx. €50 + vaccine' },
+          price: betrag.beratungMitImpfung,
         },
         {
           service: { de: 'Impftermin (nach Ihrer Beratung)', en: 'Vaccination appointment (after your consultation)' },
@@ -244,7 +266,7 @@ export const kostenPage: KostenPage = {
             de: 'Ärztliches Honorar für Aufklärung, kurze Impf-Untersuchung, Impfung und internationalen Impfnachweis. Den Gelbfieber-Impfstoff berechnen wir wie in der GOÄ vorgesehen 1:1 zum Einkaufspreis – derzeit ca. 73 €. Insgesamt also rund 110 €.',
             en: 'Medical fee for the briefing, a brief pre-vaccination check, the vaccination and the international certificate. As provided for in the GOÄ, we charge the yellow-fever vaccine 1:1 at cost – currently approx. €73. In total roughly €110.',
           },
-          price: { de: 'ca. 38 € + Impfstoff (derzeit ca. 73 €)', en: 'approx. €38 + vaccine (currently approx. €73)' },
+          price: betrag.gelbfieber,
         },
       ],
     },
