@@ -91,6 +91,13 @@ const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
         <li>
           <p class="q-h3">{step.title[lang]}</p>
           <p class="mt-2 text-[1.0625rem] leading-[1.75] text-ink-soft">{step.text[lang]}</p>
+          {step.link && (
+            <p class="no-print mt-2">
+              <a href={getLocalizedPath(step.link.path, lang) + (step.link.hash ? `#${step.link.hash}` : '')} class="q-link">
+                {step.link.label[lang]}
+              </a>
+            </p>
+          )}
         </li>
       ))
     }

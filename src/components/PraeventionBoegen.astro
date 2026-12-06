@@ -1,0 +1,587 @@
+---
+/**
+ * Seite „Bögen zum Ausdrucken“ der Sprechstunde Ernährung, Gewicht und Stoffwechsel
+ * (/praevention/gewicht-und-stoffwechsel/vorbereitung, DE und EN gleich): Fragebogen,
+ * Ernährungsprotokoll über drei Tage, Wochenbogen. Inhalt in data/praevention/boegen.ts.
+ *
+ * Auf dem Bildschirm eine Vorschau mit Druckknöpfen, im Druck nur die Bögen: Jeder Knopf setzt
+ * am <body> `data-bogen-druck`, das Druck-Stylesheet blendet dann die anderen Bögen aus. Derselbe
+ * Wert lässt sich über `?bogen=fragebogen|protokoll|wochenbogen` vorwählen. Es gibt keine
+ * Eingabefelder: Die Seite speichert und überträgt nichts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import PraeventionNav from './PraeventionNav.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CTA from './CTA.astro';
+import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
+import { site } from '../config/site';
+import { PREVENTION_BOOKING_PATH, PREVENTION_PATH, preventionHub, preventionOffers, preventionPath } from '../data/praevention';
+import { boegenSeite as seite, fragebogen, protokoll, wochenbogen, type BogenFeld } from '../data/praevention/boegen';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const de = lang === 'de';
+const SLUG = 'gewicht-und-stoffwechsel';
+const angebot = preventionOffers.find((o) => o.slug === SLUG);
+const crumbs = [
+  { label: t('nav.home'), path: getLocalizedPath('/', lang) },
+  { label: t('nav.preventionArea'), path: getLocalizedPath(PREVENTION_PATH, lang) },
+  ...(angebot ? [{ label: angebot.shortName[lang], path: getLocalizedPath(preventionPath(SLUG), lang) }] : []),
+  { label: seite.crumb[lang] },
+];
+const reihe = (n: number) => Array.from({ length: n }, (_, i) => i);
+const tage = [1, 2, 3];
+const felder = (liste: BogenFeld[]) => liste;
+---
+
+<BaseLayout title={seite.meta.title[lang]} description={seite.meta.description[lang]}>
+  <div class="theme-praevention bogen-seite">
+    <div class="no-print">
+      <PageHero eyebrow={seite.meta.eyebrow[lang]} title={seite.meta.title[lang]} lead={seite.meta.lead[lang]}>
+        <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
+      </PageHero>
+      <PraeventionNav current={SLUG} />
+    </div>
+
+    <div class="u-container py-14 sm:py-16">
+      <section class="no-print" aria-labelledby="so-geht-es">
+        <div class="max-w-3xl rich-text">
+          <h2 id="so-geht-es">{seite.soGehtEs.titel[lang]}</h2>
+          {seite.soGehtEs.text[lang].map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="mt-6 grid gap-5 lg:grid-cols-3">
+          {
+            seite.karten.map((k) => (
+              <li class="flex flex-col rounded-2xl border border-petrol-100 bg-white p-6 shadow-[var(--shadow-soft)]">
+                <p class="text-xs font-semibold uppercase tracking-wider text-petrol-500">{k.wann[lang]}</p>
+                <h3 class="mt-2 text-xl">
+                  <a href={`#${k.id}`} class="underline decoration-gold-400/50 underline-offset-4">{k.titel[lang]}</a>
+                </h3>
+                <p class="mt-3 flex-1 text-ink-soft">{k.text[lang]}</p>
+                <button type="button" class="btn-gold mt-5 inline-flex self-start" data-bogen-drucken={k.id}>
+                  {k.knopf[lang]}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6">
+          <button type="button" class="btn-ghost inline-flex" data-bogen-drucken="alle">{seite.soGehtEs.alle[lang]}</button>
+        </p>
+      </section>
+
+      {/* ---------- 1. Fragebogen ---------- */}
+      <section id="fragebogen" class="bogen-abschnitt scroll-mt-32" data-bogen="fragebogen">
+        <div class="bogen-papier">
+          <div class="bogen-blatt">
+            <header class="bogen-kopf">
+              <div class="bogen-kopf-leiste">
+                <span>{site.brand.name} · {seite.kopf.praxis[lang]}</span>
+                <span>{site.brand.domain}</span>
+              </div>
+              <h2 class="bogen-titel">{fragebogen.titel[lang]}</h2>
+              <p class="bogen-hinweis">{fragebogen.hinweis[lang]}</p>
+              <div class="bf bf-kurz bogen-person">
+                <span class="bf-kurzfeld bf-kurzfeld--lang"><span class="bf-label">{seite.kopf.name[lang]}</span><span class="bf-linie"></span></span>
+                <span class="bf-kurzfeld"><span class="bf-label">{seite.kopf.geburt[lang]}</span><span class="bf-linie"></span></span>
+                <span class="bf-kurzfeld"><span class="bf-label">{seite.kopf.datum[lang]}</span><span class="bf-linie"></span></span>
+              </div>
+            </header>
+            {
+              fragebogen.abschnitte.map((a) => (
+                <section class="bogen-teil">
+                  <h3 class="bogen-teil-titel">{a.titel[lang]}</h3>
+                  {felder(a.felder).map((f) => (
+                    <>
+                      {f.art === 'zeile' && (
+                        <div class="bf bf-zeile">
+                          <span class="bf-label">{f.label[lang]}</span>
+                          <span class="bf-linie" />
+                        </div>
+                      )}
+                      {f.art === 'zeilen' && (
+                        <div class="bf bf-zeilen">
+                          {f.label[lang] && <span class="bf-label">{f.label[lang]}</span>}
+                          {reihe(f.zeilen).map(() => (
+                            <span class="bf-linie-voll" />
+                          ))}
+                        </div>
+                      )}
+                      {f.art === 'kurz' && (
+                        <div class="bf bf-kurz">
+                          {f.felder.map((k) => (
+                            <span class="bf-kurzfeld">
+                              <span class="bf-label">{k.label[lang]}</span>
+                              <span class="bf-linie" />
+                              {k.einheit && <span class="bf-einheit">{k.einheit[lang]}</span>}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {f.art === 'auswahl' && (
+                        <div class="bf bf-auswahl">
+                          <span class="bf-label">{f.label[lang]}</span>
+                          <ul class="bf-optionen">
+                            {f.optionen[lang].map((o) => (
+                              <li>
+                                <span class="bf-kasten" aria-hidden="true" />
+                                <span>{o}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          {f.frei && (
+                            <div class="bf-zeile bf-frei">
+                              <span class="bf-label">{f.frei[lang]}</span>
+                              <span class="bf-linie" />
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ))}
+                </section>
+              ))
+            }
+            <p class="bogen-fuss">{fragebogen.mitbringen[lang]}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 2. Ernährungsprotokoll: ein Blatt je Tag ---------- */}
+      <section id="protokoll" class="bogen-abschnitt scroll-mt-32" data-bogen="protokoll">
+        <div class="bogen-papier">
+          {
+            tage.map((tag) => (
+              <div class:list={['bogen-blatt', tag > 1 && 'bogen-nur-druck']}>
+                <header class="bogen-kopf">
+                  <div class="bogen-kopf-leiste">
+                    <span>{site.brand.name} · {seite.kopf.praxis[lang]}</span>
+                    <span>{site.brand.domain}</span>
+                  </div>
+                  <h2 class="bogen-titel">
+                    {protokoll.titel[lang]}: {protokoll.tag[lang]} {tag}
+                  </h2>
+                  <div class="bf bf-kurz bogen-person">
+                    <span class="bf-kurzfeld bf-kurzfeld--lang"><span class="bf-label">{seite.kopf.name[lang]}</span><span class="bf-linie"></span></span>
+                    <span class="bf-kurzfeld"><span class="bf-label">{seite.kopf.datum[lang]}</span><span class="bf-linie"></span></span>
+                    <span class="bf-kurzfeld bf-kurzfeld--wahl">
+                      {protokoll.tagArt[lang].map((art) => (
+                        <span class="bf-wahl"><span class="bf-kasten" aria-hidden="true"></span>{art}</span>
+                      ))}
+                    </span>
+                  </div>
+                  {tag === 1 && (
+                    <ul class="bogen-tipps">
+                      {protokoll.tipps[lang].map((tipp) => (
+                        <li>{tipp}</li>
+                      ))}
+                    </ul>
+                  )}
+                </header>
+                <div class="bogen-tabelle-rahmen">
+                  <table class="bogen-tabelle bogen-tabelle--protokoll">
+                    <thead>
+                      <tr>
+                        {protokoll.spalten[lang].map((s) => (
+                          <th scope="col">{s}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reihe(tag === 1 ? protokoll.zeilenErsterTag : protokoll.zeilen).map(() => (
+                        <tr>
+                          {protokoll.spalten[lang].map(() => (
+                            <td />
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {protokoll.fuss.map((f) => (
+                  <div class="bf bf-zeile">
+                    <span class="bf-label">{f[lang]}</span>
+                    <span class="bf-linie" />
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <p class="no-print mt-3 text-sm text-ink-soft">
+          {de ? 'Tag 2 und Tag 3 sehen genauso aus und werden mitgedruckt.' : 'Day 2 and day 3 look the same and are printed as well.'}
+        </p>
+      </section>
+
+      {/* ---------- 3. Wochenbogen ---------- */}
+      <section id="wochenbogen" class="bogen-abschnitt scroll-mt-32" data-bogen="wochenbogen">
+        <div class="bogen-papier">
+          <div class="bogen-blatt">
+            <header class="bogen-kopf">
+              <div class="bogen-kopf-leiste">
+                <span>{site.brand.name} · {seite.kopf.praxis[lang]}</span>
+                <span>{site.brand.domain}</span>
+              </div>
+              <h2 class="bogen-titel">{wochenbogen.titel[lang]}</h2>
+              <p class="bogen-hinweis">{wochenbogen.hinweis[lang]}</p>
+              <div class="bf bf-kurz bogen-person">
+                <span class="bf-kurzfeld bf-kurzfeld--lang"><span class="bf-label">{seite.kopf.name[lang]}</span><span class="bf-linie"></span></span>
+                <span class="bf-kurzfeld"><span class="bf-label">{seite.kopf.geburt[lang]}</span><span class="bf-linie"></span></span>
+              </div>
+            </header>
+            <div class="bogen-tabelle-rahmen">
+              <table class="bogen-tabelle bogen-tabelle--woche">
+                <thead>
+                  <tr>
+                    <th scope="col">{wochenbogen.woche[lang]}</th>
+                    {wochenbogen.spalten[lang].map((s) => (
+                      <th scope="col">{s}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {reihe(wochenbogen.wochen).map((w) => (
+                    <tr>
+                      <th scope="row">{w + 1}</th>
+                      {wochenbogen.spalten[lang].map(() => (
+                        <td />
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="bogen-hinweis bogen-hinweis--klein">{wochenbogen.messen[lang]}</p>
+            {wochenbogen.fragen.map((f) => (
+              <div class="bf bf-zeilen">
+                <span class="bf-label">{f[lang]}</span>
+                {reihe(wochenbogen.zeilenJeFrage).map(() => (
+                  <span class="bf-linie-voll" />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <CTA
+      bookingType={angebot?.bookingType}
+      title={preventionHub.ctaTitle[lang]}
+      lead={preventionHub.ctaLead[lang]}
+      note={preventionHub.ctaNote[lang]}
+      bookingPath={PREVENTION_BOOKING_PATH}
+      bereich="praevention"
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  // Druckknöpfe: gewählten Bogen am <body> merken, drucken, danach wieder alle zeigen.
+  const BOEGEN = ['fragebogen', 'protokoll', 'wochenbogen'];
+  const waehle = (wahl: string | null | undefined) => {
+    if (wahl && BOEGEN.includes(wahl)) document.body.dataset.bogenDruck = wahl;
+    else delete document.body.dataset.bogenDruck;
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-bogen-drucken]').forEach((knopf) => {
+    if (knopf.dataset.bogenGebunden) return;
+    knopf.dataset.bogenGebunden = '1';
+    knopf.addEventListener('click', () => {
+      waehle(knopf.dataset.bogenDrucken);
+      window.print();
+    });
+  });
+  window.addEventListener('afterprint', () => waehle(null));
+  // Vorwahl über die Adresse, z. B. …/vorbereitung/?bogen=wochenbogen
+  waehle(new URLSearchParams(window.location.search).get('bogen'));
+</script>
+
+<style is:global>
+  /* Bögen: auf dem Bildschirm ein Blatt Papier als Vorschau, im Druck nur das Blatt. */
+  .bogen-abschnitt {
+    margin-top: 3.5rem;
+  }
+  .bogen-papier {
+    max-width: 52rem;
+    border: 1px solid #d9dfda;
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.25rem;
+    color: #1a1a1a;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    box-shadow: var(--shadow-soft);
+  }
+  @media (min-width: 640px) {
+    .bogen-papier {
+      padding: 2rem 2.25rem;
+    }
+  }
+  .bogen-nur-druck {
+    display: none;
+  }
+  .bogen-kopf-leiste {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    border-bottom: 2px solid #1f3d33;
+    padding-bottom: 0.3rem;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #1f3d33;
+  }
+  .bogen-titel {
+    margin: 0.7rem 0 0.2rem;
+    font-size: 1.35em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1f3d33;
+  }
+  .bogen-hinweis {
+    margin: 0.2rem 0 0;
+    color: #333;
+  }
+  .bogen-hinweis--klein {
+    margin-top: 0.6rem;
+    font-size: 0.92em;
+  }
+  .bogen-person {
+    margin-top: 0.7rem;
+  }
+  .bogen-teil {
+    margin-top: 0.9rem;
+  }
+  .bogen-teil-titel {
+    margin: 0 0 0.15rem;
+    border-bottom: 1px solid #9aa7a0;
+    padding-bottom: 0.1rem;
+    font-size: 1.02em;
+    font-weight: 700;
+    color: #1f3d33;
+  }
+  .bogen-fuss {
+    margin-top: 0.9rem;
+    border-top: 1px solid #9aa7a0;
+    padding-top: 0.4rem;
+    font-weight: 600;
+  }
+  .bogen-tipps {
+    margin: 0.6rem 0 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+  .bogen-tipps li {
+    margin: 0.1rem 0;
+  }
+
+  /* Felder */
+  .bf {
+    margin-top: 0.45rem;
+  }
+  .bf-label {
+    font-weight: 600;
+  }
+  .bf-zeile {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+  .bf-zeile .bf-label {
+    flex: 0 1 auto;
+  }
+  .bf-linie {
+    flex: 1 1 4rem;
+    min-width: 4rem;
+    height: 1.35em;
+    border-bottom: 1px solid #555;
+  }
+  .bf-zeilen {
+    display: flex;
+    flex-direction: column;
+  }
+  .bf-linie-voll {
+    display: block;
+    height: 1.75em;
+    border-bottom: 1px solid #555;
+  }
+  .bf-kurz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+  }
+  .bf-kurzfeld {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+  .bf-kurzfeld .bf-linie {
+    flex: 0 0 4.2rem;
+    min-width: 4.2rem;
+  }
+  .bf-kurzfeld--lang {
+    flex: 1 1 14rem;
+  }
+  .bf-kurzfeld--lang .bf-linie {
+    flex: 1 1 6rem;
+  }
+  .bf-kurzfeld--wahl {
+    gap: 1rem;
+  }
+  .bf-wahl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .bf-optionen {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem 1.2rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 560px) {
+    .bf-optionen {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .bf-optionen li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .bf-kasten {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-top: 0.22em;
+    border: 1.2px solid #333;
+    border-radius: 2px;
+  }
+  .bf-frei {
+    margin-top: 0.25rem;
+  }
+
+  /* Tabellen */
+  .bogen-tabelle-rahmen {
+    margin-top: 0.7rem;
+    overflow-x: auto;
+  }
+  .bogen-tabelle {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .bogen-tabelle th,
+  .bogen-tabelle td {
+    border: 1px solid #555;
+    padding: 0.25rem 0.4rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .bogen-tabelle thead th {
+    background: #eef2ee;
+    font-size: 0.92em;
+    font-weight: 700;
+  }
+  .bogen-tabelle td,
+  .bogen-tabelle tbody th {
+    height: 2.1rem;
+  }
+  .bogen-tabelle--protokoll th:nth-child(1) {
+    width: 12%;
+  }
+  .bogen-tabelle--protokoll th:nth-child(2) {
+    width: 44%;
+  }
+  .bogen-tabelle--protokoll th:nth-child(3) {
+    width: 15%;
+  }
+  .bogen-tabelle--woche th:nth-child(1) {
+    width: 9%;
+  }
+  .bogen-tabelle--woche th:nth-child(2),
+  .bogen-tabelle--woche th:nth-child(3),
+  .bogen-tabelle--woche th:nth-child(4) {
+    width: 13%;
+  }
+  .bogen-tabelle--woche th:nth-child(5) {
+    width: 20%;
+  }
+  .bogen-tabelle--woche td,
+  .bogen-tabelle--woche tbody th {
+    height: 3.4rem;
+  }
+
+  @media print {
+    .bogen-seite .u-container {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+    .bogen-abschnitt {
+      margin-top: 0;
+    }
+    .bogen-papier {
+      max-width: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+    .bogen-nur-druck {
+      display: block;
+    }
+    /* Jedes Blatt beginnt auf einer neuen Seite, im Format A4 mit eigenem Rand. */
+    @page bogen {
+      size: A4;
+      margin: 1.4cm 1.5cm;
+    }
+    .bogen-blatt {
+      page: bogen;
+      break-before: page;
+    }
+    .bf,
+    .bogen-teil-titel,
+    .bogen-tabelle tr {
+      break-inside: avoid;
+    }
+    .bogen-teil-titel {
+      break-after: avoid;
+    }
+    .bf-optionen {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bogen-tabelle {
+      min-width: 0;
+    }
+    .bogen-tabelle-rahmen {
+      overflow: visible;
+    }
+    .bogen-tabelle thead th {
+      background: transparent;
+    }
+    .bogen-tabelle--protokoll td {
+      height: 1.2cm;
+    }
+    .bogen-tabelle--woche td,
+    .bogen-tabelle--woche tbody th {
+      height: 1.7cm;
+    }
+    .bf-linie-voll {
+      height: 0.72cm;
+    }
+    /* Ein Knopf wählt einen Bogen: die anderen verschwinden im Druck. */
+    body[data-bogen-druck='fragebogen'] .bogen-abschnitt:not([data-bogen='fragebogen']),
+    body[data-bogen-druck='protokoll'] .bogen-abschnitt:not([data-bogen='protokoll']),
+    body[data-bogen-druck='wochenbogen'] .bogen-abschnitt:not([data-bogen='wochenbogen']) {
+      display: none !important;
+    }
+  }
+</style>
