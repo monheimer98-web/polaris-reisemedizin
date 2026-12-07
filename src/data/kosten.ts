@@ -8,6 +8,8 @@
  */
 import type { Localized } from './types';
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from './ausland/stand';
+import { sprechstundeSichtbar } from './praevention/sprechstunde';
+import { sprechstundePreis, caDe, caEn } from './praevention/preise';
 
 /** Eine Zeile in der Preisübersicht. */
 export interface PriceItem {
@@ -383,6 +385,31 @@ export const kostenPage: KostenPage = {
         },
       ],
     },
+    // Privatärztliche Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE), Formulierung B der Vorlage vom 07.12.2026.
+    ...(sprechstundeSichtbar
+      ? [
+          {
+            id: 'sprechstunde',
+            heading: { de: 'Ärztliche Sprechstunde für Privatversicherte und Selbstzahler', en: 'Medical consultation for privately insured and self-paying patients' },
+            note: {
+              de: 'Beratung zu Ihren Gesundheitsfragen nach der GOÄ zum Regelsatz. Untersuchung, Blutdruck, Blutwerte und Ruhe-EKG sind bei uns möglich. Bei Notfällen und akuten Beschwerden wählen Sie bitte 112 oder den ärztlichen Bereitschaftsdienst 116117.',
+              en: 'Advice on your health questions under the GOÄ at the standard rate. Examination, blood pressure, blood values and resting ECG are available with us. In an emergency or with acute symptoms, please call 112 or the medical on-call service on 116117.',
+            },
+            items: [
+              {
+                service: { de: 'Privatärztliche Sprechstunde, Gespräch', en: 'Private consultation, conversation' },
+                detail: { de: 'Etwa 15 Minuten für Ihre Gesundheitsfrage, ohne Überweisung.', en: 'About 15 minutes for your health question, no referral needed.' },
+                price: { de: caDe(sprechstundePreis.gespraech), en: caEn(sprechstundePreis.gespraech) },
+              },
+              {
+                service: { de: 'Mit körperlicher Untersuchung', en: 'With physical examination' },
+                detail: { de: 'Wenn eine Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'If an examination is needed and fits into the appointment; we tell you beforehand.' },
+                price: { de: caDe(sprechstundePreis.mitUntersuchung), en: caEn(sprechstundePreis.mitUntersuchung) },
+              },
+            ],
+          },
+        ]
+      : []),
   ],
 
   notes: [

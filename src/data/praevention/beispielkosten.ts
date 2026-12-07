@@ -7,7 +7,8 @@
  * Stufe-2-Angebote (Schlaf, Muskel) erscheinen erst, wenn sie online gehen.
  */
 import type { Localized } from '../types';
-import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention } from './preise';
+import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention, sprechstundePreis } from './preise';
+import { SPRECHSTUNDE_ART } from './sprechstunde';
 import { laborprofileSichtbar } from '../labor/schalter';
 import { erstgespraechSichtbar } from './erstgespraech';
 
@@ -132,6 +133,29 @@ export const beispielrechnungen: Beispielrechnung[] = [
     hinweis: {
       de: `Ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich kostet ${caDe(haarPreis.verlauf)}. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung, die Röhrchen eingeschlossen. Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung, die Sie vor der Behandlung erhalten.`,
       en: `A later follow-up with microscopy and photo comparison costs ${caEn(haarPreis.verlauf)}. PRP costs ${caEn(prpPreis.sitzung)} per session, including the tubes. Billed under the GOÄ with a written fee agreement, which you receive before the treatment.`,
+    },
+  },
+  // Privatärztliche Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE; erscheint nur, wenn das Angebot Stufe 1 ist).
+  // Text nach Formulierung B der Vorlage vom 07.12.2026 (sachlich, für die Kostenseite).
+  {
+    slug: 'sprechstunde',
+    title: { de: 'Privatärztliche Sprechstunde', en: 'Private medical consultation' },
+    posten: [
+      { label: { de: 'Gespräch zu Ihrer Gesundheitsfrage, etwa 15 Minuten', en: 'Conversation about your health question, about 15 minutes' }, betrag: sprechstundePreis.gespraech },
+      { label: { de: 'Körperliche Untersuchung, wenn nötig (vorher angesagt)', en: 'Physical examination, if needed (announced beforehand)' }, betrag: sprechstundePreis.mitUntersuchung - sprechstundePreis.gespraech },
+    ],
+    praxis: sprechstundePreis.mitUntersuchung,
+    labor: {
+      de: 'keine; sind Blutwerte sinnvoll, bestimmen wir sie im Laborwerte-Check',
+      en: 'none; if blood values make sense, we measure them in the blood test check',
+    },
+    typisch: {
+      de: `Gespräch ${caDe(sprechstundePreis.gespraech)}, mit körperlicher Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`,
+      en: `Conversation ${caEn(sprechstundePreis.gespraech)}, with physical examination ${caEn(sprechstundePreis.mitUntersuchung)}`,
+    },
+    hinweis: {
+      de: 'Ärztliche Sprechstunde für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. Untersuchung, Blutdruck, Blutwerte und Ruhe-EKG sind bei uns möglich. Bei Notfällen und akuten Beschwerden wählen Sie bitte 112 oder den ärztlichen Bereitschaftsdienst 116117.',
+      en: 'Medical consultation for privately insured and self-paying patients, billed under the GOÄ at the standard rate. Examination, blood pressure, blood values and resting ECG are available with us. In an emergency or with acute symptoms, please call 112 or the medical on-call service on 116117.',
     },
   },
   {
@@ -368,6 +392,15 @@ export const richtpreise: Record<string, Richtpreis> = {
     lang: {
       de: `ca. ${r(zweiTermineWeg.gewicht)} € für beide Termine, ${zzglLaborDe(laborCa.gewicht)}`,
       en: `approx. €${r(zweiTermineWeg.gewicht)} for both appointments, ${zzglLaborEn(laborCa.gewicht)}`,
+    },
+  },
+  // Privatärztliche Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE): ein Termin, Gespräch oder mit Untersuchung.
+  [SPRECHSTUNDE_ART]: {
+    name: { de: 'Privatärztliche Sprechstunde', en: 'Private consultation' },
+    kurz: { de: `${caDe(sprechstundePreis.gespraech)}, mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`, en: `${caEn(sprechstundePreis.gespraech)}, with examination ${caEn(sprechstundePreis.mitUntersuchung)}` },
+    lang: {
+      de: `Gespräch ${caDe(sprechstundePreis.gespraech)}, mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`,
+      en: `Conversation ${caEn(sprechstundePreis.gespraech)}, with examination ${caEn(sprechstundePreis.mitUntersuchung)}`,
     },
   },
   'pv-haare-erst': {

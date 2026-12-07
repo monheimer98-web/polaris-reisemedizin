@@ -8,6 +8,7 @@
  */
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
 import { laborprofileSichtbar } from '../data/labor/schalter';
+import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
 
 export interface NavItem {
   labelKey: string;
@@ -71,6 +72,7 @@ const preventionServiceGroup: NavGroup = {
     { labelKey: 'nav.pvLab', path: '/praevention/laborwerte-check' },
     { labelKey: 'nav.pvWeightLong', path: '/praevention/gewicht-und-stoffwechsel' },
     { labelKey: 'nav.pvHairLong', path: '/praevention/haare' },
+    ...(sprechstundeSichtbar ? [{ labelKey: 'nav.pvConsult' as const, path: '/praevention/sprechstunde' }] : []),
   ],
 };
 
@@ -222,6 +224,7 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
         { labelKey: 'nav.pvLab', path: '/praevention/laborwerte-check' },
         { labelKey: 'nav.pvWeightLong', path: '/praevention/gewicht-und-stoffwechsel' },
         ...(hatHaare ? [{ labelKey: 'nav.pvHairLong', path: '/praevention/haare' }] : []),
+        ...(sprechstundeSichtbar ? [{ labelKey: 'nav.pvConsult' as const, path: '/praevention/sprechstunde' }] : []),
         { labelKey: 'nav.servicesTravel', path: '/leistungen', tone: 'reise' as const },
       ],
     },

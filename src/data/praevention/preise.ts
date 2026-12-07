@@ -298,6 +298,14 @@ export function laborCaAus(...betraege: number[]): { von: number } {
  */
 export const erstgespraechPraevention = 20.11;
 
+/**
+ * Privatärztliche Sprechstunde (Schalter `PUBLIC_SPRECHSTUNDE=an`, siehe sprechstunde.ts), Regelsatz:
+ * Gespräch Nr. 3 (150 Punkte × 5,82873 Cent × 2,3) = 20,11 €; mit symptombezogener Untersuchung
+ * Nr. 3 + Nr. 7 (160 Punkte) = 41,56 €. Nr. 3 nicht neben einer Blutabnahme am selben Tag
+ * (dafür der Laborwerte-Check).
+ */
+export const sprechstundePreis = { gespraech: 20.11, mitUntersuchung: 41.56 };
+
 /** „80,62 €" */
 export function euroDe(betrag: number): string {
   const ganz = Number.isInteger(betrag);
