@@ -167,10 +167,10 @@ export const site = {
   team: [
     {
       name: 'Alexander Mayer',
-      role: { de: 'Arzt', en: 'Physician' },
+      role: { de: 'Approbierter Arzt', en: 'Licensed physician' },
       bio: {
-        de: 'Als Arzt der Praxis verantwortet er Beratung und Impfungen. Er nimmt sich Zeit für Ihre Reisepläne und erklärt jede Empfehlung verständlich.',
-        en: 'As the practice’s physician, he is responsible for consultations and vaccinations. He takes time for your travel plans and explains every recommendation clearly.',
+        de: 'Als Arzt der Praxis ist er für Sie da: in der Reiseberatung und bei Impfungen genauso wie beim Gesundheitscheck, bei der Besprechung Ihrer Blutwerte, in der Sprechstunde zu Ernährung, Gewicht und Stoffwechsel und in der Haarsprechstunde. Er nimmt sich Zeit für Ihre Fragen und erklärt jeden Befund und jede Empfehlung so, dass Sie wissen, wie es weitergeht.',
+        en: 'As the practice’s physician, he is there for you in travel consultations and vaccinations just as in the health check-up, the discussion of your blood values, the consultation on nutrition, weight and metabolism, and the hair consultation. He takes time for your questions and explains every result and every recommendation so that you know what comes next.',
       },
       photo: '/images/team/alexander-mayer.webp',
       focal: 'center 20%',

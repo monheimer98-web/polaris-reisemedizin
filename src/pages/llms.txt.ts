@@ -12,7 +12,7 @@ import { haarePrp } from '../data/praevention/angebote/haare';
 import { PRP_PFAD, hatPrp } from '../data/praevention/schema';
 import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
 import { bookingHref } from '../config/nav';
-import { zweiTermineWeg, caDe } from '../data/praevention/preise';
+import { zweiTermineWeg, caDe, prpPreis } from '../data/praevention/preise';
 import { staedte, stadtPfad } from '../data/staedte';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
@@ -21,7 +21,7 @@ const zeile = (name: string, pfad: string, text: string) => `- [${name}](${url(p
 const praevention = [
   ...preventionOffers.map((o) => zeile(o.page.meta.title.de, preventionPath(o.slug), `${o.teaser.de} Kosten: ${richtpreise[o.bookingType]?.lang.de ?? 'nach GOÄ, siehe Beispielkosten'}.`)),
   ...(hatPrp
-    ? [zeile(haarePrp.meta.title.de, PRP_PFAD, 'Plasma aus dem eigenen Blut bei erblich bedingtem Haarausfall, ca. 260 € je Sitzung, Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung. Direkt buchbar, ohne Haarsprechstunde davor; vor der ersten Behandlung Aufklärung, und passt PRP nicht, wird nicht behandelt.')]
+    ? [zeile(haarePrp.meta.title.de, PRP_PFAD, `Plasma aus dem eigenen Blut bei erblich bedingtem Haarausfall, ${caDe(prpPreis.sitzung)} je Sitzung, Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung. Direkt buchbar, ohne Haarsprechstunde davor; vor der ersten Behandlung Aufklärung, und passt PRP nicht, wird nicht behandelt.`)]
     : []),
   zeile('Beispielkosten Prävention', '/praevention/kosten', 'Richtwerte nach der Gebührenordnung für Ärzte (GOÄ), je Termin und mit Laborwerten.'),
   zeile('Termin Prävention', '/praevention/termin', 'Ersttermine direkt über die Website buchen, auch am Abend und am Samstag.'),

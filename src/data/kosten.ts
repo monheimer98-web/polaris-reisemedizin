@@ -277,8 +277,8 @@ export const kostenPage: KostenPage = {
       wide: true,
       heading: NACHWEISE_IM_ANGEBOT ? { de: 'Auslandsaufenthalt und Nachweise', en: 'Time abroad and certificates' } : { de: 'Auslandsaufenthalt', en: 'Time abroad' },
       note: {
-        de: 'Beispiele nach GOÄ, Faktor 2,3, ohne Impfstoff. Die Kosten hängen davon ab, was Sie brauchen. Vor der Behandlung nennen wir Ihnen den Betrag schriftlich. Blutwerte bieten wir derzeit nicht an.',
-        en: 'Examples under the GOÄ, factor 2.3, excluding vaccine. The cost depends on what you need. Before treatment we tell you the amount in writing. We do not currently offer blood tests.',
+        de: 'Beispiele nach GOÄ, Faktor 2,3, ohne Impfstoff. Die Kosten hängen davon ab, was Sie brauchen. Vor der Behandlung nennen wir Ihnen den Betrag schriftlich. Verlangt Ihr Formular Blutwerte, sagen Sie es uns vor dem Termin: Blut abnehmen und Werte bestimmen lassen ist bei uns möglich, die Kosten nennen wir Ihnen vorab.',
+        en: 'Examples under the GOÄ, factor 2.3, excluding vaccine. The cost depends on what you need. Before treatment we tell you the amount in writing. If your form asks for blood tests, let us know before the appointment: we can take blood and have the values determined, and we tell you the costs in advance.',
       },
       items: [
         {
@@ -390,11 +390,11 @@ export const kostenPage: KostenPage = {
       heading: { de: 'Wie sich die Kosten zusammensetzen', en: 'How the fees are calculated' },
       body: {
         de: [
-          'Die Abrechnung folgt der amtlichen Gebührenordnung für Ärzte (GOÄ) und bleibt beim Regelsatz (2,3-fach) – ohne erhöhte Faktoren und ohne gesonderte Honorarvereinbarung. Der ausgewiesene Betrag ergibt sich aus den einzelnen, tatsächlich erbrachten Leistungen.',
+          'Die Abrechnung folgt der amtlichen Gebührenordnung für Ärzte (GOÄ) und bleibt beim Regelsatz (ärztliche Leistungen 2,3-fach) – ohne erhöhte Faktoren und ohne gesonderte Honorarvereinbarung. Der ausgewiesene Betrag ergibt sich aus den einzelnen, tatsächlich erbrachten Leistungen. Einzige Ausnahme ist die PRP-Behandlung bei Haarausfall: Dafür erhalten Sie vor der ersten Sitzung eine schriftliche Honorarvereinbarung nach § 2 GOÄ.',
           'Die Beratung umfasst das ausführliche ärztliche Gespräch und den schriftlichen, individuellen Impf- und Reiseplan – den Sie unabhängig davon erhalten, ob Sie sich anschließend impfen lassen.',
         ],
         en: [
-          'Billing follows the official German Medical Fee Schedule (GOÄ) and stays at the standard rate (2.3×) – without increased factors or a separate fee agreement. The amount shown reflects the individual services actually provided.',
+          'Billing follows the official German Medical Fee Schedule (GOÄ) and stays at the standard rate (2.3× for medical services) – without increased factors or a separate fee agreement. The amount shown reflects the individual services actually provided. The only exception is PRP treatment for hair loss: for this you receive a written fee agreement under section 2 GOÄ before the first session.',
           'The consultation comprises the in-depth medical conversation and the written, individual vaccination and travel plan – which you receive regardless of whether you go on to be vaccinated.',
         ],
       },
