@@ -46,6 +46,7 @@ jobs:
       PUBLIC_BOOKING_EMBED_URL: https://buchung.polaris-reisemedizin.de/buchung
       # Bluttest nach Thema (/bluttest): von Nicki am 05.12.2026 freigegeben, Schlussprüfung Leitsitzung.
       PUBLIC_LABORPROFILE: an
+      PUBLIC_ERSTGESPRAECH: an
     steps:
       - name: Checkout
         uses: actions/checkout@v6
