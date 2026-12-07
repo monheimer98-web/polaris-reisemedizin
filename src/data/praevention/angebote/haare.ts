@@ -45,8 +45,8 @@ export const haare: PreventionOffer = {
       en: 'Women and men whose hair is slowly getting thinner or who have noticeably more hair falling out for some weeks.',
     },
     appointments: {
-      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 10.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min.',
-      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 10 December 2026; about a week later results and written treatment plan approx. 15 min.',
+      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 12.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min.',
+      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 12 December 2026; about a week later results and written treatment plan approx. 15 min.',
     },
     fee: {
       de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich ${caDe(haarPreis.verlauf)}.`,
@@ -78,8 +78,8 @@ export const haare: PreventionOffer = {
       {
         label: { de: 'Ihre Termine', en: 'Your appointments' },
         value: {
-          de: 'Haarsprechstunde mit Untersuchung, etwa 30 Minuten, Termine ab dem 10.12.2026. Rund eine Woche später Befund und Behandlungsplan, etwa 15 Minuten.',
-          en: 'Hair consultation with examination, about 30 minutes, appointments from 10 December 2026. About a week later results and treatment plan, about 15 minutes.',
+          de: 'Haarsprechstunde mit Untersuchung, etwa 30 Minuten, Termine ab dem 12.12.2026. Rund eine Woche später Befund und Behandlungsplan, etwa 15 Minuten.',
+          en: 'Hair consultation with examination, about 30 minutes, appointments from 12 December 2026. About a week later results and treatment plan, about 15 minutes.',
         },
       },
       {
