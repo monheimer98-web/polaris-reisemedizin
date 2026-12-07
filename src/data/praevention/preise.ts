@@ -246,7 +246,54 @@ export const laborwert = {
   tsh: 16.76,
   /** Nr. 3730 – Lipoprotein(a), einmal im Leben */
   lpa: 20.11,
+  /*
+   * Weitere Einzelwerte für die Themen unter /bluttest (07.12.2026). Beträge wie die Bausteine der
+   * Praxissoftware (Verwaltung → „Labor und Untersuchungen“, Migration 66; Punkte × 5,82873 Ct × 1,15).
+   */
+  /** Nr. 3560 – Blutzucker (Glukose) */
+  glukose: 2.68,
+  /** Nr. 3585 – Kreatinin mit eGFR */
+  kreatinin: 2.68,
+  /** Nr. 3583 – Harnsäure */
+  harnsaeure: 2.68,
+  /** Nr. 3594 bzw. 3595 bzw. 3592 – je ein Leberwert (GOT, GPT, Gamma-GT) */
+  leberEinzel: 2.68,
+  /** Nr. 3587 – alkalische Phosphatase */
+  ap: 2.68,
+  /** Nr. 3581 – Bilirubin */
+  bilirubin: 2.68,
+  /** Nr. 4023 – fT4 */
+  ft4: 16.76,
+  /** Nr. 3742 – Ferritin allein */
+  ferritin: 16.76,
+  /** Nr. 3741 – CRP aus dem Labor */
+  crp: 13.41,
+  /** Nr. 3620 + 3575 – Eisen und Transferrin */
+  eisenTransferrin: 9.38,
+  /** Nr. 3558 + 3557 – Natrium und Kalium */
+  natriumKalium: 4.02,
+  /** Nr. 3555 – Calcium */
+  calcium: 2.68,
+  /** Nr. 3621 – Magnesium */
+  magnesium: 2.68,
+  /** Nr. 4135 – Zink */
+  zink: 6.03,
 } as const;
+
+/**
+ * Laborkosten eines Themas unter /bluttest (Leitsitzung 07.12.2026, ersetzt „ohne Laborbeträge je Thema“):
+ * Summe der Richtwerte, auf volle 5 € aufgerundet, Ausgabe über `zzglLaborDe`/`zzglLaborEn`.
+ */
+export function laborCaAus(...betraege: number[]): { von: number } {
+  return { von: Math.ceil(summe(...betraege) / 5) * 5 };
+}
+
+/**
+ * Erstgespräch Prävention (Terminart `pv-erst`, 15 Minuten, nur Gespräch, Nr. 3): für Menschen, die noch
+ * nicht wissen, welche Blutwerte oder welche Untersuchung zu ihnen passt (Leitsitzung 07.12.2026).
+ * Sichtbar erst mit dem Schalter `PUBLIC_ERSTGESPRAECH=an` (siehe erstgespraech.ts).
+ */
+export const erstgespraechPraevention = 20.11;
 
 /** „80,62 €" */
 export function euroDe(betrag: number): string {

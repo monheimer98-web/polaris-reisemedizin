@@ -1,0 +1,43 @@
+---
+/**
+ * Haltung der Praxis mit dem Zitat aus der WHO-Verfassung (Texte in src/data/haltung.ts).
+ * Präventions-Startseite und „Die Praxis“. Optional ein Knopf darunter (z. B. Erstgespräch).
+ */
+import { getLangFromUrl } from '../../i18n/utils';
+import { haltung } from '../../data/haltung';
+
+interface Props {
+  /** Optionaler Weg in die Buchung unter dem Text. */
+  knopf?: { href: string; label: string; text?: string };
+  class?: string;
+}
+
+const { knopf, class: klasse } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+---
+
+<section class:list={['grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]', klasse]} aria-labelledby="haltung">
+  <div class="max-w-[42rem]">
+    <h2 id="haltung" class="q-h2">{haltung.titel[lang]}</h2>
+    <p class="mt-5 text-[1.0625rem] leading-[1.75] text-ink-soft">{haltung.text[lang]}</p>
+    <p class="mt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">{haltung.nachsatz[lang]}</p>
+    {
+      knopf && (
+        <div class="mt-7 border-t border-line pt-5">
+          {knopf.text && <p class="text-[1rem] leading-[1.7] text-ink-soft">{knopf.text}</p>}
+          <p class="mt-4">
+            <a href={knopf.href} class="q-btn">{knopf.label}</a>
+          </p>
+        </div>
+      )
+    }
+  </div>
+  <figure class="self-center border-l-2 border-gold-500 pl-6 sm:pl-8">
+    <blockquote cite={haltung.quelleUrl[lang]} lang={lang}>
+      <p class="font-display text-[1.375rem] leading-[1.45] text-petrol-900 sm:text-[1.5rem]">{lang === 'de' ? `„${haltung.zitat.de}“` : `“${haltung.zitat.en}”`}</p>
+    </blockquote>
+    <figcaption class="mt-4 text-[0.875rem] leading-relaxed text-ink-soft">
+      <a href={haltung.quelleUrl[lang]} class="q-link" target="_blank" rel="noopener noreferrer">{haltung.quelle[lang]}</a>
+    </figcaption>
+  </figure>
+</section>

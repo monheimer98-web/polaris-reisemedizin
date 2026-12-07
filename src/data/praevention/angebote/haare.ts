@@ -24,6 +24,7 @@ import type { ClinicalPage } from '../../types';
 import type { PreventionOffer } from '../types';
 import { haarPreis, laborCa, prpPreis, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { kostenVorab } from './zwei-termine';
+import { haarErstgespraech, haarFrauen, haarKurzAblauf, haarMaenner } from '../haare-einstieg';
 
 const beideTermine = haarPreis.sprechstunde + haarPreis.befund;
 
@@ -101,7 +102,7 @@ export const haare: PreventionOffer = {
         },
       },
     ],
-    ablaufTitel: { de: 'So läuft die Haarsprechstunde ab', en: 'How the hair consultation works' },
+    ablaufTitel: { de: 'Die Haarsprechstunde im Einzelnen', en: 'The hair consultation in detail' },
     weiter: [
       {
         titel: { de: 'Haarausfall verstehen', en: 'Understanding hair loss' },
@@ -129,6 +130,7 @@ export const haare: PreventionOffer = {
       },
     },
   },
+  kurzAblauf: haarKurzAblauf,
   steps: [
     {
       title: { de: 'Vor dem Termin', en: 'Before the appointment' },
@@ -184,46 +186,41 @@ export const haare: PreventionOffer = {
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       lead: {
-        de: 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. In der Haarsprechstunde untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.',
-        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for some weeks? In most cases a cause can be found. In the hair consultation we examine scalp and hair, measure the relevant blood values and give you a written treatment plan to take home.',
+        de: 'Ihr Haar wird dünner, oder es fallen seit Wochen deutlich mehr Haare aus? Das belastet, und wir nehmen es ernst. Meist lässt sich eine Ursache finden. Im Erstgespräch besprechen wir in Ruhe, was möglich ist; in der Haarsprechstunde untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.',
+        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for weeks? That weighs on you, and we take it seriously. In most cases a cause can be found. In the first conversation we calmly discuss what is possible; in the hair consultation we examine scalp and hair, measure the relevant blood values and give you a written treatment plan to take home.',
       },
     },
     sections: [
       {
         id: 'ursachen',
-        heading: { de: 'Haarausfall hat meist eine erkennbare Ursache', en: 'Hair loss usually has an identifiable cause' },
+        heading: { de: 'Haarausfall bei Frauen und bei Männern', en: 'Hair loss in women and in men' },
         body: {
           de: [
-            'Jeder Mensch verliert täglich Haare, meist 50 bis 100. Fallen über Wochen deutlich mehr aus, wird der Scheitel breiter oder weicht die Stirn zurück, lohnt sich eine ärztliche Abklärung. Denn welche Behandlung sinnvoll ist, hängt von der Ursache ab. Diese drei Formen sehen wir am häufigsten:',
+            'Jeder Mensch verliert täglich Haare, meist 50 bis 100. Fallen über Wochen deutlich mehr aus, wird der Scheitel breiter oder weicht die Stirn zurück, lohnt sich eine ärztliche Abklärung. Denn welche Behandlung sinnvoll ist, hängt von der Ursache ab.',
           ],
           en: [
-            'Everyone loses hair every day, usually 50 to 100 hairs. If noticeably more fall out over weeks, the parting widens or the hairline recedes, it is worth having it assessed by a doctor, because the right treatment depends on the cause. These are the three forms we see most often:',
+            'Everyone loses hair every day, usually 50 to 100 hairs. If noticeably more fall out over weeks, the parting widens or the hairline recedes, it is worth having it assessed by a doctor, because the right treatment depends on the cause.',
           ],
         },
         punkte: [
-          {
-            titel: { de: 'Erblich bedingter Haarausfall', en: 'Hereditary hair loss' },
-            text: {
-              de: 'Die häufigste Form, bei Frauen wie bei Männern. Das Haar wird über Jahre dünner, bei Männern meist an Stirn und Oberkopf, bei Frauen am Scheitel. Je früher die Form feststeht, desto mehr Möglichkeiten gibt es.',
-              en: 'The most common form, in women as in men. The hair becomes thinner over years, in men mostly at the hairline and crown, in women along the parting. The earlier the type is identified, the more options there are.',
-            },
-          },
-          {
-            titel: { de: 'Vermehrter Haarausfall über Wochen', en: 'Increased shedding over weeks' },
-            text: {
-              de: 'Zwei bis drei Monate nach einem Infekt, einer Geburt, einer strengen Diät oder einer belastenden Zeit fallen oft deutlich mehr Haare aus, gleichmäßig am ganzen Kopf. Auch ein leerer Eisenspeicher, die Schilddrüse oder ein Medikament können dahinterstecken.',
-              en: 'Two to three months after an infection, a birth, a strict diet or a stressful period, noticeably more hair often falls out, evenly across the whole head. Empty iron stores, the thyroid or a medication can also be behind it.',
-            },
-          },
-          {
-            titel: { de: 'Veränderungen in den Wechseljahren', en: 'Changes during menopause' },
-            text: {
-              de: 'Mit der Hormonumstellung verändert sich das Haar bei vielen Frauen. Wir klären, ob zusätzlich etwas anderes mitspielt, zum Beispiel Eisen oder die Schilddrüse.',
-              en: 'With the hormonal transition, hair changes for many women. We find out whether something else is also involved, for example iron or the thyroid.',
-            },
-          },
+          { titel: haarFrauen.titel, text: haarFrauen.text },
+          { titel: haarMaenner.titel, text: haarMaenner.text },
         ],
         links: [{ label: { de: 'Alle Ursachen im Überblick', en: 'All causes at a glance' }, path: '/ratgeber/haarausfall-ursachen' }],
+      },
+      {
+        id: 'erstgespraech',
+        heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
+        body: {
+          de: [
+            `Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch, für ${caDe(haarPreis.erstgespraech)}: ${haarErstgespraech.de}`,
+            `Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten: ${caDe(beideTermine)} für beide Termine, ${zzglLaborDe(laborCa.haare)}. Sie können sie auch gleich buchen.`,
+          ],
+          en: [
+            `Would you first like to know what is possible for hair loss? That is what the first consultation is for, for ${caEn(haarPreis.erstgespraech)}: ${haarErstgespraech.en}`,
+            `If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows: ${caEn(beideTermine)} for both appointments, ${zzglLaborEn(laborCa.haare)}. You can also book it straight away.`,
+          ],
+        },
       },
       {
         id: 'untersuchung',
@@ -314,20 +311,6 @@ export const haare: PreventionOffer = {
             'About a week after the examination we go through everything with you. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
             'What goes into your plan depends on the cause. It may be iron if you are deficient, a product to apply to the scalp or another medical treatment that suits your type of hair loss. If appropriate, we also talk about PRP. We tell you openly what a treatment can achieve, how long it takes to see a result and which side effects are possible.',
             'We recommend follow-ups after three and after six months. We then look at the scalp again under the microscope and compare it with the photos from the first appointment.',
-          ],
-        },
-      },
-      {
-        id: 'erstgespraech',
-        heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
-        body: {
-          de: [
-            `Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: 15 Minuten nur für Ihre Fragen, für ${caDe(haarPreis.erstgespraech)}. Wir besprechen, welche Ursachen bei Ihnen in Frage kommen, was sich untersuchen lässt und welche Behandlungen es gibt.`,
-            `Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten: ${caDe(beideTermine)} für beide Termine, ${zzglLaborDe(laborCa.haare)}. Sie können sie auch gleich buchen.`,
-          ],
-          en: [
-            `Would you first like to know what is possible for hair loss? That is what the first consultation is for: 15 minutes just for your questions, for ${caEn(haarPreis.erstgespraech)}. We discuss which causes may apply to you, what can be examined and which treatments exist.`,
-            `If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows: ${caEn(beideTermine)} for both appointments, ${zzglLaborEn(laborCa.haare)}. You can also book it straight away.`,
           ],
         },
       },

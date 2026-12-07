@@ -91,7 +91,7 @@ export const praeventionsCheck: PreventionOffer = {
         },
       },
     ],
-    ablaufTitel: { de: 'So läuft der Gesundheitscheck ab', en: 'How the health check-up works' },
+    ablaufTitel: { de: 'Der Gesundheitscheck im Einzelnen', en: 'The health check-up in detail' },
     weiter: [
       {
         titel: { de: 'Blutwerte verstehen', en: 'Understanding blood values' },
@@ -119,6 +119,20 @@ export const praeventionsCheck: PreventionOffer = {
       },
     },
   },
+  kurzAblauf: [
+    {
+      de: 'Online den ersten Termin buchen, auch abends oder samstags.',
+      en: 'Book the first appointment online, also in the evening or on Saturday.',
+    },
+    {
+      de: 'Etwa 40 Minuten: Gespräch, Untersuchung von Kopf bis Fuß, Messungen und Blutabnahme.',
+      en: 'About 40 minutes: conversation, head-to-toe examination, measurements and blood sample.',
+    },
+    {
+      de: 'Etwa eine Woche später besprechen wir alle Werte. Ihren Befundbericht bekommen Sie schriftlich.',
+      en: 'About a week later we go through all results. You receive your written report.',
+    },
+  ],
   steps: [
     {
       title: { de: 'Termin 1: Gesundheitsuntersuchung', en: 'Appointment 1: health examination' },

@@ -22,13 +22,20 @@
  * ehrlich bleibt, zeigt der Kopf direkt unter der Überschrift beide Stufen gleich gut lesbar, die
  * günstige zuerst. Der Betrag „ab“ ist der abgerundete kleinste Betrag aus preise.ts. Das „ab“ gilt
  * nur auf dieser Anzeigen-Zielseite; überall sonst bleibt „ca.“.
+ *
+ * 07.12.2026 (Nicki: Klicks, aber keine Buchung): Die Seite holt sofort ab. Erst ein Satz, der die Sorge
+ * ernst nimmt, dann das Erstgespräch als Einstieg (Hauptknopf) und die Haarsprechstunde als zweiter
+ * Weg, darunter „Haarausfall bei Frauen“ und „Haarausfall bei Männern“ mit den häufigen Ursachen und
+ * der kurze Ablauf. Texte gemeinsam mit /praevention/haare aus `haare-einstieg.ts`.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KurzAblauf from './q/KurzAblauf.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 import { site } from '../config/site';
 import { bookingHref } from '../config/nav';
 import { PREVENTION_BOOKING_PATH } from '../data/praevention';
 import { haarPreis, zweiTermineWeg, laborCa, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../data/praevention/preise';
+import { haarErstgespraech, haarFrauen, haarKurzAblauf, haarMaenner, haarSorge } from '../data/praevention/haare-einstieg';
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
@@ -44,17 +51,22 @@ const ueberschrift = de ? `Haarsprechstunde ab ${abBetrag} €` : `Hair consulta
 const beschreibung = de
   ? 'Beratung bei Haarausfall in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
   : 'Hair loss consultation in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
-const einstieg = de
-  ? 'Ihr Haar wird dünner, oder es fallen seit einigen Wochen deutlich mehr Haare aus? Meist lässt sich eine Ursache finden. In der Sprechstunde bei Haarausfall untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.'
-  : 'Is your hair getting thinner, or have you been losing noticeably more hair for a few weeks? In most cases a cause can be found. In the hair loss consultation we examine scalp and hair, measure the important blood values and give you a written treatment plan.';
 
+const erstgespraech = {
+  name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
+  preis: ca(haarPreis.erstgespraech),
+  kurz: de ? '15 Minuten, nur Gespräch: Wir besprechen, was möglich ist, und entscheiden zusammen, was wir uns ansehen.' : '15 minutes, conversation only: we discuss what is possible and decide together what we look at.',
+  text: haarErstgespraech[lang],
+  knopf: de ? 'Erstgespräch buchen' : 'Book the first conversation',
+  art: 'pv-haare-erst',
+};
 const sprechstunde = {
   name: de ? 'Haarsprechstunde' : 'Hair consultation',
   preis: de ? `${ca(zweiTermineWeg.haare)} für beide Termine` : `${ca(zweiTermineWeg.haare)} for both appointments`,
   labor: de ? zzglLaborDe(laborCa.haare) : zzglLaborEn(laborCa.haare),
   kurz: de
-    ? 'mit Untersuchung, Mikroskopie, Blutwerten, Befund und schriftlichem Behandlungsplan'
-    : 'with examination, microscopy, blood values, findings and a written treatment plan',
+    ? 'mit Mikroskopie, Blutwerten und schriftlichem Behandlungsplan'
+    : 'with microscopy, blood values and a written treatment plan',
   dazu: de
     ? [
         'Termin 1, etwa 30 Minuten: Gespräch und ärztliche Untersuchung von Kopfhaut, Haaren und Nägeln mit Mikroskopie und Fotos für den späteren Vergleich.',
@@ -70,28 +82,6 @@ const sprechstunde = {
   knopf: de ? 'Haarsprechstunde buchen' : 'Book the hair consultation',
   art: 'pv-haare',
 };
-const erstgespraech = {
-  frage: de ? 'Noch unsicher?' : 'Not sure yet?',
-  name: de ? 'Erstgespräch Haarausfall' : 'First conversation about hair loss',
-  preis: ca(haarPreis.erstgespraech),
-  kurz: de ? '15 Minuten, Ihre Fragen, ohne Untersuchung' : '15 minutes, your questions, without an examination',
-  text: de
-    ? 'Sie wissen noch nicht, ob es überhaupt Haarausfall ist oder wo Sie stehen? Im Erstgespräch hören wir zu, ordnen ein, was dahinterstecken kann, und sagen Ihnen, welcher nächste Schritt sinnvoll ist.'
-    : 'You are not sure whether it is hair loss at all, or where you stand? In the first conversation we listen, put into context what may be behind it and tell you which next step makes sense.',
-  knopf: de ? 'Erstgespräch buchen' : 'Book the first conversation',
-  art: 'pv-haare-erst',
-};
-const ursachen = de
-  ? [
-      'Erblich bedingter Haarausfall: die häufigste Form, bei Männern und bei Frauen. Er verläuft langsam, über Jahre.',
-      'Plötzlich mehr Haare im Kamm: oft zwei bis drei Monate nach Fieber, einer Operation, einer Geburt, einer strengen Diät oder großer Belastung. Das Haar erholt sich meist von allein.',
-      'Eisenmangel oder die Schilddrüse: Beides lässt sich mit wenigen Blutwerten klären.',
-    ]
-  : [
-      'Inherited hair loss: the most common form, in men and in women. It progresses slowly, over years.',
-      'Suddenly more hair in the comb: often two to three months after fever, an operation, childbirth, a strict diet or major stress. The hair usually recovers by itself.',
-      'Iron deficiency or the thyroid: both can be clarified with a few blood values.',
-    ];
 const gut = de
   ? [
       'Sie brauchen keine Überweisung.',
@@ -113,7 +103,8 @@ const gut = de
         <div class="max-w-[44rem]">
           <p class="q-kicker">{de ? 'Beratung bei Haarausfall · Privatpraxis in Langenfeld' : 'Hair loss consultation · private practice in Langenfeld'}</p>
           <h1 class="q-h1 mt-3">{ueberschrift}</h1>
-          {/* Beide Stufen direkt unter der Überschrift, gleich gut lesbar, die günstige zuerst. */}
+          <p class="q-lead mt-5">{haarSorge[lang]}</p>
+          {/* Beide Stufen direkt unter der Überschrift, gleich gut lesbar, der Einstieg zuerst. */}
           <ul class="mt-7 max-w-[40rem] border-t border-line">
             <li class="border-b border-line py-3.5">
               <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.name}: {erstgespraech.preis}</p>
@@ -125,77 +116,90 @@ const gut = de
             </li>
           </ul>
           <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
-            <a href={buchung(erstgespraech.art)} class="q-link text-[0.9375rem]">{de ? `Erstgespräch für ${erstgespraech.preis} buchen` : `Book the first conversation for ${erstgespraech.preis}`}</a>
+            <a href={buchung(erstgespraech.art)} class="q-btn">{de ? `Erstgespräch für ${erstgespraech.preis} buchen` : `Book the first conversation for ${erstgespraech.preis}`}</a>
+            <a href={buchung(sprechstunde.art)} class="q-link text-[0.9375rem]">{de ? 'Gleich die Haarsprechstunde buchen' : 'Book the hair consultation straight away'}</a>
           </div>
           <p class="mt-5 text-[0.9375rem] text-ink-soft">
-            {de ? 'Fragen vorab? Telefon' : 'Questions first? Phone'}{' '}
+            {de ? 'Termine auch abends und samstags. Fragen vorab? Telefon' : 'Appointments also in the evening and on Saturdays. Questions first? Phone'}{' '}
             <a href={site.contact.phoneHref} class="q-link">{site.contact.phone}</a>
           </p>
-          <p class="q-lead mt-8 max-w-[40rem]">{einstieg}</p>
         </div>
       </div>
     </header>
 
-    <section class="q-container py-12 sm:py-16" aria-labelledby="wege">
-      <h2 id="wege" class="q-h2">{de ? 'Was zur Beratung bei Haarausfall gehört' : 'What the hair loss consultation includes'}</h2>
-      <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[1.25fr_1fr]">
-        <div class="flex flex-col border-t border-line pt-6">
-          <h3 class="q-h3">{sprechstunde.name}</h3>
-          <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{sprechstunde.preis}, {sprechstunde.labor}</p>
-          <div class="q-text mt-4">
-            <ul>{sprechstunde.dazu.map((z) => <li>{z}</li>)}</ul>
-          </div>
-          <p class="mt-3 text-[0.9375rem] text-ink-soft">{`${sprechstunde.hinweis} ${de ? 'Abrechnung nach GOÄ.' : 'Billed under the GOÄ.'}`}</p>
-          <p class="mt-auto pt-6">
-            <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
-          </p>
-        </div>
-        <div class="flex flex-col border-t border-line pt-6">
-          <p class="text-[0.9375rem] font-medium text-ink-soft">{erstgespraech.frage}</p>
-          <h3 class="q-h3 mt-1">{erstgespraech.name}</h3>
-          <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{erstgespraech.preis}</p>
-          <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{erstgespraech.text}</p>
-          <p class="mt-auto pt-6">
-            <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>
-          </p>
-        </div>
+    <section class="q-container grid gap-x-16 gap-y-10 py-12 sm:py-16 md:grid-cols-2" aria-label={de ? 'Häufige Ursachen' : 'Common causes'}>
+      <div class="border-t border-line pt-6">
+        <h2 class="q-h2">{haarFrauen.titel[lang]}</h2>
+        <p class="mt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">{haarFrauen.text[lang]}</p>
       </div>
-    </section>
-
-    <section class="border-y border-line bg-white/60">
-      <div class="q-container grid gap-x-16 gap-y-12 py-12 sm:py-16 md:grid-cols-2">
-        <div>
-          <h2 class="q-h2">{de ? 'Was oft dahintersteckt' : 'What is often behind it'}</h2>
-          <div class="q-text mt-5">
-            <ul>{ursachen.map((u) => <li>{u}</li>)}</ul>
-          </div>
-          <p class="mt-5">
-            <a href={getLocalizedPath('/ratgeber/haarausfall-ursachen', lang)} class="q-link">{de ? 'Ratgeber: Ursachen von Haarausfall' : 'Guide: causes of hair loss'}</a>
-          </p>
-        </div>
-        <div>
-          <h2 class="q-h2">{de ? 'Gut zu wissen' : 'Good to know'}</h2>
-          <div class="q-text mt-5">
-            <ul>{gut.map((g) => <li>{g}</li>)}</ul>
-          </div>
-          <p class="mt-5">
-            <a href={getLocalizedPath('/kontakt', lang)} class="q-link">{de ? 'Anfahrt und Kontakt' : 'Directions and contact'}</a>
-          </p>
-        </div>
+      <div class="border-t border-line pt-6">
+        <h2 class="q-h2">{haarMaenner.titel[lang]}</h2>
+        <p class="mt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">{haarMaenner.text[lang]}</p>
       </div>
-    </section>
-
-    <section class="q-container py-12 sm:py-16">
-      <h2 class="q-h2">{de ? 'Termin online buchen' : 'Book online'}</h2>
-      <p class="mt-3 max-w-xl text-[1.0625rem] leading-[1.7] text-ink-soft">
-        {de
-          ? `Haarsprechstunde ${sprechstunde.preis}, ${sprechstunde.labor}, oder zuerst das Erstgespräch für ${erstgespraech.preis}. Wenn Sie vorher eine Frage haben, rufen Sie uns an.`
-          : `Hair consultation ${sprechstunde.preis}, ${sprechstunde.labor}, or first the conversation for ${erstgespraech.preis}. If you have a question beforehand, give us a call.`}
+      <p class="md:col-span-2">
+        <a href={getLocalizedPath('/ratgeber/haarausfall-ursachen', lang)} class="q-link">{de ? 'Ratgeber: Ursachen von Haarausfall' : 'Guide: causes of hair loss'}</a>
       </p>
-      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
-        <a href={buchung(erstgespraech.art)} class="q-link">{erstgespraech.knopf}</a>
+    </section>
+
+    <div class="q-container pb-12 sm:pb-16">
+      <KurzAblauf
+        schritte={haarKurzAblauf.map((s) => s[lang])}
+        knopf={{ href: buchung(erstgespraech.art), label: erstgespraech.knopf }}
+        zweit={{ href: buchung(sprechstunde.art), label: sprechstunde.knopf }}
+        class="max-w-4xl"
+      />
+    </div>
+
+    <section class="border-y border-line bg-white/60" aria-labelledby="wege">
+      <div class="q-container py-12 sm:py-16">
+        <h2 id="wege" class="q-h2">{de ? 'Was zur Beratung bei Haarausfall gehört' : 'What the hair loss consultation includes'}</h2>
+        <div class="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1.25fr]">
+          <div class="flex flex-col border-t border-line pt-6">
+            <p class="text-[0.9375rem] font-medium text-ink-soft">{de ? 'Der Einstieg' : 'The first step'}</p>
+            <h3 class="q-h3 mt-1">{erstgespraech.name}</h3>
+            <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{erstgespraech.preis}</p>
+            <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{erstgespraech.text}</p>
+            <p class="mt-auto pt-6">
+              <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>
+            </p>
+          </div>
+          <div class="flex flex-col border-t border-line pt-6">
+            <p class="text-[0.9375rem] font-medium text-ink-soft">{de ? 'Danach oder gleich' : 'Afterwards, or straight away'}</p>
+            <h3 class="q-h3 mt-1">{sprechstunde.name}</h3>
+            <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{sprechstunde.preis}, {sprechstunde.labor}</p>
+            <div class="q-text mt-4">
+              <ul>{sprechstunde.dazu.map((z) => <li>{z}</li>)}</ul>
+            </div>
+            <p class="mt-3 text-[0.9375rem] text-ink-soft">{`${sprechstunde.hinweis} ${de ? 'Abrechnung nach GOÄ.' : 'Billed under the GOÄ.'}`}</p>
+            <p class="mt-auto pt-6">
+              <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="q-container grid gap-x-16 gap-y-12 py-12 sm:py-16 md:grid-cols-2">
+      <div>
+        <h2 class="q-h2">{de ? 'Gut zu wissen' : 'Good to know'}</h2>
+        <div class="q-text mt-5">
+          <ul>{gut.map((g) => <li>{g}</li>)}</ul>
+        </div>
+        <p class="mt-5">
+          <a href={getLocalizedPath('/kontakt', lang)} class="q-link">{de ? 'Anfahrt und Kontakt' : 'Directions and contact'}</a>
+        </p>
+      </div>
+      <div>
+        <h2 class="q-h2">{de ? 'Termin online buchen' : 'Book online'}</h2>
+        <p class="mt-3 max-w-xl text-[1.0625rem] leading-[1.7] text-ink-soft">
+          {de
+            ? `Zum Einstieg das Erstgespräch für ${erstgespraech.preis}, oder gleich die Haarsprechstunde: ${sprechstunde.preis}, ${sprechstunde.labor}. Wenn Sie vorher eine Frage haben, rufen Sie uns an.`
+            : `Start with the first conversation for ${erstgespraech.preis}, or book the hair consultation straight away: ${sprechstunde.preis}, ${sprechstunde.labor}. If you have a question beforehand, give us a call.`}
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>
+          <a href={buchung(sprechstunde.art)} class="q-link">{sprechstunde.knopf}</a>
+        </div>
       </div>
     </section>
   </div>

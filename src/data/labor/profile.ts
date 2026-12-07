@@ -7,9 +7,10 @@
  * Ärztin und Patientin oder Patient im Laborwerte-Check gemeinsam aus, in der
  * Praxissoftware über die Pakete der Karte „Labor und Untersuchungen“. Online
  * buchen oder zusammenstellen kann man nichts. Die Website informiert nur, der
- * Knopf führt zum Laborwerte-Check (`beratungTerminart`). Laborkosten stehen hier
- * ohne Betrag je Thema: „zzgl. Laborkosten je nach Auswahl, Betrag vorab auf
- * Anfrage“ (`zzglLaborDe` in `praevention/preise.ts`).
+ * Knopf führt zum Laborwerte-Check (`beratungTerminart`). Seit 07.12.2026 (Leitsitzung,
+ * Nickis Wunsch nach mehr Klarheit für Anzeigen-Besucher) steht je Thema der Laborbetrag
+ * „zzgl. Laborkosten (ca. X €)“, Summe der Werte oben auf 5 € aufgerundet (`profilLaborCa`),
+ * immer zusammen mit dem ärztlichen Honorar des Laborwerte-Checks.
  *
  * Werte und „Wofür“-Sätze stammen aus `02-medizin-labor-menues.md` Teil 6 und den
  * Themen-Paketen aus Auftrag 14 (P1). „Je nach Frage dazu“ nennt nur Werte, die
@@ -32,7 +33,7 @@ import type { Localized } from '../types';
 import { site } from '../../config/site';
 import { bookingHref } from '../../config/nav';
 import { preventionOffers } from '../praevention';
-import { caDe, caEn, zweiTermineWeg, zzglLaborDe, zzglLaborEn } from '../praevention/preise';
+import { caDe, caEn, laborCaAus, laborwert, zweiTermineWeg, zzglLaborDe, zzglLaborEn } from '../praevention/preise';
 
 export const LABOR_PFAD = '/bluttest';
 
@@ -49,15 +50,6 @@ export const beratungAngebot = preventionOffers.find((o) => o.slug === 'laborwer
 export const beratungTerminart = beratungAngebot?.bookingType;
 
 /**
- * Kosten wie auf der Seite des Laborwerte-Checks: Honorar beider Termine „ca.“, abgerundet, Labor ohne Betrag
- * je Thema (Auftrag 14: „ohne Laborbeträge je Thema“).
- */
-export const laborKosten: Localized = {
-  de: `Laborwerte-Check: ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-  en: `Blood test check: medical fee for both appointments ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}. You receive the expected costs in writing beforehand.`,
-};
-
-/**
  * Abschnitt der GOÄ, zu dem ein Laborwert gehört (nur intern, wird nicht angezeigt).
  * Nicki, 04.12.2026: verdient wird nur an M I und M II (Basislabor, steht auf der
  * Praxisrechnung), nicht an M III (Speziallabor, das Labor rechnet selbst ab).
@@ -70,6 +62,8 @@ export interface LaborWert {
   name: Localized;
   /** GOÄ-Abschnitt, nur intern. */
   abschnitt: LaborAbschnitt;
+  /** Laborrichtwert in Euro (Faktor 1,15) aus `laborwert` in preise.ts; öffentlich nur als Summe je Thema, „ca.“ auf 5 € aufgerundet. */
+  richtpreis: number;
   /** Ein Satz: was der Wert zeigt. */
   wofuer: Localized;
   /** Braucht dieser Wert Nüchternheit (auch „empfohlen“)? */
@@ -120,6 +114,7 @@ export interface LaborProfil {
 const kleinesBlutbild: LaborWert = {
   name: { de: 'Kleines Blutbild', en: 'Small blood count' },
   abschnitt: 'M II',
+  richtpreis: laborwert.kleinesBlutbild,
   wofuer: {
     de: 'Zeigt, ob rote und weiße Blutkörperchen, Blutplättchen und roter Blutfarbstoff im Normbereich liegen, zum Beispiel bei Blutarmut.',
     en: 'Shows whether red and white blood cells, platelets and haemoglobin are within the normal range, for example in anaemia.',
@@ -129,6 +124,7 @@ const kleinesBlutbild: LaborWert = {
 const grossesBlutbild: LaborWert = {
   name: { de: 'Großes Blutbild', en: 'Full blood count' },
   abschnitt: 'M II',
+  richtpreis: laborwert.grossesBlutbild,
   wofuer: {
     de: 'Das kleine Blutbild und dazu die Unterscheidung der weißen Blutkörperchen.',
     en: 'The small blood count plus the differentiation of the white blood cells.',
@@ -139,6 +135,7 @@ const grossesBlutbild: LaborWert = {
 const blutfette: LaborWert = {
   name: { de: 'Blutfette: Gesamtcholesterin, HDL, LDL und Triglyzeride', en: 'Blood lipids: total cholesterol, HDL, LDL and triglycerides' },
   abschnitt: 'M II',
+  richtpreis: laborwert.blutfette,
   wofuer: {
     de: 'Grundlage für die Einschätzung des Risikos für Herz und Gefäße.',
     en: 'The basis for assessing the risk to the heart and blood vessels.',
@@ -149,6 +146,7 @@ const blutfette: LaborWert = {
 const gesamtcholesterin: LaborWert = {
   name: { de: 'Gesamtcholesterin', en: 'Total cholesterol' },
   abschnitt: 'M II',
+  richtpreis: laborwert.blutfette / 4,
   wofuer: {
     de: 'Gesamtmenge des Cholesterins; Grundlage für die Einschätzung des Risikos für Herz und Gefäße.',
     en: 'The total amount of cholesterol; the basis for assessing the risk to the heart and blood vessels.',
@@ -158,6 +156,7 @@ const gesamtcholesterin: LaborWert = {
 const hdl: LaborWert = {
   name: { de: 'HDL-Cholesterin', en: 'HDL cholesterol' },
   abschnitt: 'M II',
+  richtpreis: laborwert.blutfette / 4,
   wofuer: {
     de: 'Der Anteil des Cholesterins, der aus den Gefäßen abtransportiert wird.',
     en: 'The share of cholesterol that is carried away from the vessels.',
@@ -167,6 +166,7 @@ const hdl: LaborWert = {
 const ldl: LaborWert = {
   name: { de: 'LDL-Cholesterin', en: 'LDL cholesterol' },
   abschnitt: 'M II',
+  richtpreis: laborwert.blutfette / 4,
   wofuer: {
     de: 'Der Anteil, der sich am ehesten in den Gefäßwänden ablagert; nach ihm richten sich die meisten Empfehlungen.',
     en: 'The share most likely to build up in the vessel walls; most recommendations are based on it.',
@@ -177,6 +177,7 @@ const ldl: LaborWert = {
 const triglyzeride: LaborWert = {
   name: { de: 'Triglyzeride', en: 'Triglycerides' },
   abschnitt: 'M II',
+  richtpreis: laborwert.blutfette / 4,
   wofuer: {
     de: 'Blutfette, die deutlich auf Zucker, Alkohol und Bewegung reagieren.',
     en: 'Blood fats that respond clearly to sugar, alcohol and exercise.',
@@ -186,6 +187,7 @@ const triglyzeride: LaborWert = {
 const blutzucker: LaborWert = {
   name: { de: 'Blutzucker nüchtern', en: 'Fasting blood sugar' },
   abschnitt: 'M II',
+  richtpreis: laborwert.glukose,
   wofuer: {
     de: 'Momentaufnahme des Blutzuckers; nüchtern zeigt er, wie gut der Körper den Zucker über Nacht regelt.',
     en: 'A snapshot of blood sugar; when fasting it shows how well the body regulates sugar overnight.',
@@ -196,6 +198,7 @@ const blutzucker: LaborWert = {
 const hba1c: LaborWert = {
   name: { de: 'Langzeitzucker (HbA1c)', en: 'Long-term blood sugar (HbA1c)' },
   abschnitt: 'M II',
+  richtpreis: laborwert.hba1c,
   wofuer: {
     de: 'Zeigt den durchschnittlichen Blutzucker der letzten zwei bis drei Monate.',
     en: 'Shows the average blood sugar over the last two to three months.',
@@ -206,6 +209,7 @@ const hba1c: LaborWert = {
 const kreatinin: LaborWert = {
   name: { de: 'Kreatinin mit Nierenfilterleistung', en: 'Creatinine with kidney filtration rate' },
   abschnitt: 'M II',
+  richtpreis: laborwert.kreatinin,
   wofuer: {
     de: 'Daraus wird berechnet, wie gut die Nieren filtern.',
     en: 'Used to calculate how well the kidneys filter.',
@@ -215,6 +219,7 @@ const kreatinin: LaborWert = {
 const harnsaeure: LaborWert = {
   name: { de: 'Harnsäure', en: 'Uric acid' },
   abschnitt: 'M II',
+  richtpreis: laborwert.harnsaeure,
   wofuer: {
     de: 'Wichtig bei Gicht oder Nierensteinen; häufig erhöht bei Übergewicht.',
     en: 'Important in gout or kidney stones; often raised with excess weight.',
@@ -224,6 +229,7 @@ const harnsaeure: LaborWert = {
 const leberwerte: LaborWert = {
   name: { de: 'Leberwerte GOT, GPT und Gamma-GT', en: 'Liver values AST, ALT and gamma-GT' },
   abschnitt: 'M II',
+  richtpreis: laborwert.leberwerte,
   wofuer: {
     de: 'Zeigen, ob die Leber belastet ist, zum Beispiel durch Fett, Alkohol oder Medikamente.',
     en: 'Show whether the liver is under strain, for example from fat, alcohol or medication.',
@@ -233,6 +239,7 @@ const leberwerte: LaborWert = {
 const got: LaborWert = {
   name: { de: 'Leberwert GOT', en: 'Liver value AST (GOT)' },
   abschnitt: 'M II',
+  richtpreis: laborwert.leberEinzel,
   wofuer: {
     de: 'Leberwert, der auch aus Muskeln stammt; zusammen mit GPT aussagekräftig.',
     en: 'A liver value that also comes from muscle; meaningful together with ALT.',
@@ -242,6 +249,7 @@ const got: LaborWert = {
 const gpt: LaborWert = {
   name: { de: 'Leberwert GPT', en: 'Liver value ALT (GPT)' },
   abschnitt: 'M II',
+  richtpreis: laborwert.leberEinzel,
   wofuer: {
     de: 'Der Leberwert, der am genauesten zeigt, ob Leberzellen belastet sind.',
     en: 'The liver value that shows most precisely whether liver cells are under strain.',
@@ -251,6 +259,7 @@ const gpt: LaborWert = {
 const ggt: LaborWert = {
   name: { de: 'Leberwert Gamma-GT', en: 'Liver value gamma-GT' },
   abschnitt: 'M II',
+  richtpreis: laborwert.leberEinzel,
   wofuer: {
     de: 'Reagiert empfindlich auf Alkohol, Medikamente und Fett in der Leber.',
     en: 'Reacts sensitively to alcohol, medication and fat in the liver.',
@@ -260,6 +269,7 @@ const ggt: LaborWert = {
 const gotGpt: LaborWert = {
   name: { de: 'Leberwerte GOT und GPT', en: 'Liver values AST and ALT' },
   abschnitt: 'M II',
+  richtpreis: 2 * laborwert.leberEinzel,
   wofuer: {
     de: 'Zeigen, ob die Leber belastet ist; zusammen mit den Blutplättchen ergibt sich ein Hinweis auf eine Fettleber mit Vernarbung (FIB-4-Wert).',
     en: 'Show whether the liver is under strain; together with the platelets they give an indication of fatty liver with scarring (FIB-4 score).',
@@ -269,6 +279,7 @@ const gotGpt: LaborWert = {
 const gptGgt: LaborWert = {
   name: { de: 'Leberwerte GPT und Gamma-GT', en: 'Liver values ALT and gamma-GT' },
   abschnitt: 'M II',
+  richtpreis: 2 * laborwert.leberEinzel,
   wofuer: {
     de: 'Zeigen, ob die Leber belastet ist, zum Beispiel durch Fett oder Alkohol.',
     en: 'Show whether the liver is under strain, for example from fat or alcohol.',
@@ -278,6 +289,7 @@ const gptGgt: LaborWert = {
 const ap: LaborWert = {
   name: { de: 'Alkalische Phosphatase', en: 'Alkaline phosphatase' },
   abschnitt: 'M II',
+  richtpreis: laborwert.ap,
   wofuer: {
     de: 'Hinweis auf Gallenwege und Knochenstoffwechsel.',
     en: 'An indicator for the bile ducts and bone metabolism.',
@@ -287,6 +299,7 @@ const ap: LaborWert = {
 const bilirubin: LaborWert = {
   name: { de: 'Bilirubin', en: 'Bilirubin' },
   abschnitt: 'M II',
+  richtpreis: laborwert.bilirubin,
   wofuer: {
     de: 'Abbauprodukt des roten Blutfarbstoffs; zeigt, wie Leber und Galle es ausscheiden.',
     en: 'A breakdown product of haemoglobin; shows how the liver and bile excrete it.',
@@ -296,6 +309,7 @@ const bilirubin: LaborWert = {
 const tsh: LaborWert = {
   name: { de: 'Schilddrüsenwert TSH', en: 'Thyroid value TSH' },
   abschnitt: 'M III',
+  richtpreis: laborwert.tsh,
   wofuer: {
     de: 'Der Leitwert, um zu prüfen, ob die Schilddrüse den Körper ausreichend versorgt.',
     en: 'The key value to check whether the thyroid supplies the body adequately.',
@@ -306,6 +320,7 @@ const tsh: LaborWert = {
 const ft4: LaborWert = {
   name: { de: 'Schilddrüsenhormon fT4', en: 'Thyroid hormone fT4' },
   abschnitt: 'M III',
+  richtpreis: laborwert.ft4,
   wofuer: {
     de: 'Zeigt, wie viel Schilddrüsenhormon tatsächlich im Blut ist.',
     en: 'Shows how much thyroid hormone is actually in the blood.',
@@ -315,6 +330,7 @@ const ft4: LaborWert = {
 const ferritin: LaborWert = {
   name: { de: 'Ferritin (Eisenspeicher)', en: 'Ferritin (iron stores)' },
   abschnitt: 'M III',
+  richtpreis: laborwert.ferritin,
   wofuer: {
     de: 'Zeigt, wie gut die Eisenspeicher gefüllt sind.',
     en: 'Shows how well the iron stores are filled.',
@@ -325,6 +341,7 @@ const ferritin: LaborWert = {
 const crp: LaborWert = {
   name: { de: 'Entzündungswert CRP', en: 'Inflammation marker CRP' },
   abschnitt: 'M III',
+  richtpreis: laborwert.crp,
   wofuer: {
     de: 'Steigt bei Entzündungen im Körper.',
     en: 'Rises with inflammation in the body.',
@@ -334,6 +351,7 @@ const crp: LaborWert = {
 const lpa: LaborWert = {
   name: { de: 'Lipoprotein(a)', en: 'Lipoprotein(a)' },
   abschnitt: 'M III',
+  richtpreis: laborwert.lpa,
   wofuer: {
     de: 'Vererbter Risikowert für Herz und Gefäße, der sich im Leben kaum ändert; einmal messen genügt.',
     en: 'An inherited risk value for the heart and vessels that hardly changes over a lifetime; measuring it once is enough.',
@@ -344,6 +362,7 @@ const lpa: LaborWert = {
 const vitaminD: LaborWert = {
   name: { de: 'Vitamin D', en: 'Vitamin D' },
   abschnitt: 'M III',
+  richtpreis: laborwert.vitaminD,
   wofuer: {
     de: 'Zeigt die Versorgung mit Vitamin D, das Knochen und Muskeln brauchen.',
     en: 'Shows the supply of vitamin D, which bones and muscles need.',
@@ -354,6 +373,7 @@ const vitaminD: LaborWert = {
 const b12: LaborWert = {
   name: { de: 'Vitamin B12 und Folsäure', en: 'Vitamin B12 and folic acid' },
   abschnitt: 'M III',
+  richtpreis: laborwert.vitaminB12,
   wofuer: {
     de: 'Vitamin B12 und Folsäure braucht der Körper für Blutbildung und Nerven.',
     en: 'The body needs vitamin B12 and folic acid for blood formation and the nerves.',
@@ -363,6 +383,7 @@ const b12: LaborWert = {
 const eisenTransferrin: LaborWert = {
   name: { de: 'Eisen und Transferrin', en: 'Iron and transferrin' },
   abschnitt: 'M II',
+  richtpreis: laborwert.eisenTransferrin,
   wofuer: {
     de: 'Zeigen zusammen mit dem Ferritin, wie viel Eisen gerade verfügbar ist (Transferrinsättigung).',
     en: 'Together with ferritin they show how much iron is currently available (transferrin saturation).',
@@ -373,6 +394,7 @@ const eisenTransferrin: LaborWert = {
 const natriumKalium: LaborWert = {
   name: { de: 'Natrium und Kalium', en: 'Sodium and potassium' },
   abschnitt: 'M II',
+  richtpreis: laborwert.natriumKalium,
   wofuer: {
     de: 'Blutsalze; zeigen den Wasser- und Salzhaushalt und sind wichtig für Herz und Muskeln.',
     en: 'Blood salts; they show the water and salt balance and are important for the heart and muscles.',
@@ -382,6 +404,7 @@ const natriumKalium: LaborWert = {
 const calcium: LaborWert = {
   name: { de: 'Calcium', en: 'Calcium' },
   abschnitt: 'M II',
+  richtpreis: laborwert.calcium,
   wofuer: {
     de: 'Wichtig für Knochen, Muskeln und Nerven.',
     en: 'Important for bones, muscles and nerves.',
@@ -391,6 +414,7 @@ const calcium: LaborWert = {
 const magnesium: LaborWert = {
   name: { de: 'Magnesium', en: 'Magnesium' },
   abschnitt: 'M II',
+  richtpreis: laborwert.magnesium,
   wofuer: {
     de: 'Wichtig für Muskeln und Nerven; ein niedriger Wert ist aussagekräftig.',
     en: 'Important for muscles and nerves; a low value is meaningful.',
@@ -400,6 +424,7 @@ const magnesium: LaborWert = {
 const zink: LaborWert = {
   name: { de: 'Zink', en: 'Zinc' },
   abschnitt: 'M III',
+  richtpreis: laborwert.zink,
   wofuer: {
     de: 'Spurenelement, das Haut, Haare und Abwehr brauchen; der Wert schwankt mit Tageszeit und Mahlzeiten.',
     en: 'A trace element needed by the skin, hair and immune system; the value varies with the time of day and meals.',
@@ -701,6 +726,32 @@ export function laborProfilPfad(slug: string): string {
   return `${LABOR_PFAD}/${slug}`;
 }
 
+/**
+ * Laborkosten eines Themas (Leitsitzung 07.12.2026): Summe der Werte oben, auf volle 5 € aufgerundet. Werte,
+ * die je nach Frage dazukommen, sind nicht enthalten; ihren Betrag nennen wir vorher schriftlich.
+ */
+export function profilLaborCa(p: LaborProfil): { von: number } {
+  return laborCaAus(...p.werte.map((w) => w.richtpreis));
+}
+
+/** Kostenzeile eines Themas: Laborkosten mit Betrag und klar dazu das ärztliche Honorar des Laborwerte-Checks. */
+export function profilKosten(p: LaborProfil): Localized {
+  const labor = profilLaborCa(p);
+  return {
+    de: `Laborwerte-Check zu diesem Thema: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(labor)} für die Werte oben. Kommen je nach Frage Werte dazu, nennen wir Ihnen den Betrag vorher schriftlich.`,
+    en: `Blood test check for this topic: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(labor)} for the values above. If further values are added for your question, we tell you the amount in writing beforehand.`,
+  };
+}
+
+/** Kurze Kostenzeile für die Karten der Übersicht. */
+export function profilKostenKurz(p: LaborProfil): Localized {
+  const labor = profilLaborCa(p);
+  return {
+    de: `Honorar ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe(labor)}`,
+    en: `Fee ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn(labor)}`,
+  };
+}
+
 /** Ein Thema ist fertig, sobald seine Werte eingetragen sind. */
 export function profilFertig(p: LaborProfil): boolean {
   return p.werte.length > 0;
@@ -709,6 +760,21 @@ export function profilFertig(p: LaborProfil): boolean {
 /** Adresse des Knopfs zum Laborwerte-Check. */
 export function beratungHref(terminPfad: string): string {
   return bookingHref(terminPfad, beratungTerminart, site.booking.embedUrl, 'praevention');
+}
+
+/** Spannweite der Laborkosten über alle Themen, z. B. „(ca. 20 bis 65 €)“. */
+export function laborCaSpanne(): { von: number; bis: number } {
+  const alle = laborProfile.filter(profilFertig).map((p) => profilLaborCa(p).von);
+  return { von: Math.min(...alle), bis: Math.max(...alle) };
+}
+
+/** Kostenzeile der Übersicht: Honorar und Laborkosten je nach Thema. */
+export function hubKosten(): Localized {
+  const spanne = laborCaSpanne();
+  return {
+    de: `Laborwerte-Check: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(spanne)} je nach Thema. Den Betrag für jedes Thema sehen Sie auf seiner Seite; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
+    en: `Blood test check: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(spanne)} depending on the topic. You can see the amount for each topic on its page; you receive the expected costs in writing before any blood is taken.`,
+  };
 }
 
 /** Texte der Übersicht /bluttest/. */
@@ -769,8 +835,8 @@ export const laborHub = {
     {
       q: { de: 'Was kostet der Bluttest?', en: 'What does the blood test cost?' },
       a: {
-        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}. Die Laborkosten hängen davon ab, welche Werte wir bestimmen; den Betrag nennen wir Ihnen vorab auf Anfrage. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The medical fee for both appointments of the blood test check is ${caEn(zweiTermineWeg.werte)}. The lab costs depend on which values we measure; we tell you the amount in advance on request. You receive the expected costs in writing beforehand.`,
+        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}. Dazu kommen die Laborkosten, je nach Thema ca. ${laborCaSpanne().von} bis ${laborCaSpanne().bis} €; den Betrag für jedes Thema sehen Sie auf seiner Seite. Die voraussichtlichen Kosten Ihrer Auswahl erhalten Sie vor der Blutabnahme schriftlich.`,
+        en: `The medical fee for both appointments of the blood test check is ${caEn(zweiTermineWeg.werte)}. Lab costs come on top, depending on the topic approx. €${laborCaSpanne().von}–${laborCaSpanne().bis}; you can see the amount for each topic on its page. You receive the expected costs of your selection in writing before any blood is taken.`,
       },
     },
     {

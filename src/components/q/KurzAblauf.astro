@@ -1,0 +1,46 @@
+---
+/**
+ * Kurzer Block „So läuft es ab“ (07.12.2026): auf allen Leistungsseiten der Prävention und auf der
+ * Haar-Zielseite gleich aufgebaut. Drei feste Schritte (Termin wählen, zu uns kommen, Ergebnis
+ * besprechen) mit je einem Satz der Seite, darunter der Buchungsknopf. Steht direkt unter dem Kopf,
+ * damit man am Handy ohne langes Scrollen sieht, was passiert und wie man bucht.
+ */
+import { getLangFromUrl } from '../../i18n/utils';
+
+interface Props {
+  /** Je ein Satz zu den drei Schritten, bereits in der Seitensprache. */
+  schritte: string[];
+  knopf: { href: string; label: string };
+  /** Zweiter Weg in die Buchung als Textlink. */
+  zweit?: { href: string; label: string };
+  /** Überschrift (sonst „So läuft es ab“). */
+  titel?: string;
+  class?: string;
+}
+
+const { schritte, knopf, zweit, titel, class: klasse } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const namen = de ? ['Termin wählen', 'Zu uns kommen', 'Ergebnis besprechen'] : ['Choose an appointment', 'Come to the practice', 'Discuss your results'];
+---
+
+<section class:list={['no-print', klasse]} aria-labelledby="so-laeuft-es">
+  <h2 id="so-laeuft-es" class="q-h3">{titel ?? (de ? 'So läuft es ab' : 'How it works')}</h2>
+  <ol class="mt-4 grid gap-x-8 sm:grid-cols-3">
+    {
+      schritte.slice(0, 3).map((text, i) => (
+        <li class="flex gap-3 border-t border-line py-3.5 sm:block sm:py-4">
+          <span class="font-display text-[1.5rem] font-medium leading-none text-gold-600 sm:text-[1.75rem]" aria-hidden="true">{i + 1}</span>
+          <span class="block">
+            <span class="block text-[1rem] font-semibold leading-snug text-petrol-900 sm:mt-2">{namen[i]}</span>
+            <span class="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">{text}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-5">
+    <a href={knopf.href} class="q-btn">{knopf.label}</a>
+    {zweit && <a href={zweit.href} class="q-link text-[0.9375rem]">{zweit.label}</a>}
+  </div>
+</section>

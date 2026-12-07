@@ -1,0 +1,81 @@
+---
+/**
+ * Abschnitt „Was buche ich?“ (07.12.2026) ganz oben im Lesetext einer Angebotsseite: je Weg ein kurzer
+ * Text und ein Knopf direkt in die Buchung. Mit `themenKosten` (Blutwerte) und eingeschaltetem
+ * `PUBLIC_LABORPROFILE` folgt eine kleine Liste der Themen mit ihren Laborkosten, immer mit dem Hinweis,
+ * dass das ärztliche Honorar dazukommt. Beträge nur aus preise.ts bzw. den Laborwerten der Themen.
+ */
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { site } from '../../config/site';
+import { bookingHref } from '../../config/nav';
+import { PREVENTION_BOOKING_PATH, preventionOnlineBooking } from '../../data/praevention';
+import { laborprofileSichtbar } from '../../data/labor/schalter';
+import { laborProfile, laborProfilPfad, profilFertig, profilLaborCa } from '../../data/labor/profile';
+import { caDe, caEn, zweiTermineWeg, zzglLaborDe, zzglLaborEn } from '../../data/praevention/preise';
+import type { PreventionOffer } from '../../data/praevention/types';
+
+interface Props {
+  offer: PreventionOffer;
+}
+
+const { offer } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const wb = offer.wasBuchen!;
+const embed = preventionOnlineBooking ? site.booking.embedUrl : '';
+const href = (art: string) => bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), art, embed, 'praevention');
+const themen =
+  wb.themenKosten && laborprofileSichtbar
+    ? laborProfile
+        .filter(profilFertig)
+        .map((p) => ({ name: p.name[lang], pfad: getLocalizedPath(laborProfilPfad(p.slug), lang), ca: profilLaborCa(p).von }))
+        .sort((a, b) => a.ca - b.ca)
+    : [];
+---
+
+<section id="was-buchen" class="q-abschnitt border-t-0 !pt-0">
+  <h2 class="q-h2">{wb.titel[lang]}</h2>
+  {wb.lead && <p class="mt-4 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{wb.lead[lang]}</p>}
+  <div class="mt-7 max-w-[42rem] space-y-8">
+    {
+      wb.wege.map((weg) => (
+        <div class="border-t border-line pt-5">
+          <h3 class="q-h3">{weg.titel[lang]}</h3>
+          <p class="mt-2 text-[1.0625rem] leading-[1.7] text-ink-soft">{weg.text[lang]}</p>
+          {weg.knopf && (
+            <p class="mt-4">
+              <a href={href(weg.knopf.art)} class="q-btn">{weg.knopf.label[lang]}</a>
+            </p>
+          )}
+          {weg.link && (
+            <p class="mt-3">
+              <a href={getLocalizedPath(weg.link.path, lang)} class="q-link">{weg.link.label[lang]}</a>
+            </p>
+          )}
+        </div>
+      ))
+    }
+  </div>
+  {
+    themen.length > 0 && (
+      <div class="mt-10 max-w-[42rem]">
+        <h3 class="q-h3">{de ? 'Laborkosten nach Thema' : 'Lab costs by topic'}</h3>
+        <p class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">
+          {de
+            ? `Richtwerte für die üblichen Werte eines Themas, auf 5 € aufgerundet. Dazu kommt immer das ärztliche Honorar des Laborwerte-Checks, ${caDe(zweiTermineWeg.werte)} für beide Termine.`
+            : `Guide values for the usual tests of a topic, rounded up to €5. The medical fee for the blood test check always comes on top, ${caEn(zweiTermineWeg.werte)} for both appointments.`}
+        </p>
+        <dl class="q-merkliste mt-4">
+          {themen.map((th) => (
+            <div>
+              <dt>
+                <a href={th.pfad} class="q-link">{th.name}</a>
+              </dt>
+              <dd>{de ? zzglLaborDe({ von: th.ca }) : zzglLaborEn({ von: th.ca })}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
+</section>

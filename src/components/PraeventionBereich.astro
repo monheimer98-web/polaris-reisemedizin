@@ -7,6 +7,9 @@
  * (Salbei, über die Klasse am <body>). Sprache aus der URL.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Haltung from './q/Haltung.astro';
+import { erstgespraechSichtbar, ERSTGESPRAECH_ART, erstgespraechKnopf } from '../data/praevention/erstgespraech';
+import { caDe, caEn, erstgespraechPraevention } from '../data/praevention/preise';
 import PageHero from './PageHero.astro';
 import PraeventionNav from './PraeventionNav.astro';
 import CTA from './CTA.astro';
@@ -42,6 +45,17 @@ const preisZeile = (o: (typeof preventionOffers)[number]) =>
     .map((typ, i) => (typ && richtpreise[typ] ? `${i > 0 ? `${richtpreise[typ].name[lang]}: ` : ''}${richtpreise[typ].lang[lang]}` : ''))
     .filter(Boolean)
     .join(' · ');
+// Erstgespräch (Schalter PUBLIC_ERSTGESPRAECH): für alle, die noch nicht wissen, was zu ihnen passt.
+const erstgespraechKnopfDaten = erstgespraechSichtbar
+  ? {
+      href: bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), ERSTGESPRAECH_ART, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention'),
+      label: erstgespraechKnopf[lang],
+      text:
+        lang === 'de'
+          ? `Noch unsicher, was zu Ihnen passt? Im Erstgespräch, 15 Minuten für ${caDe(erstgespraechPraevention)}, besprechen wir, welche Blutwerte oder welche Untersuchung für Sie sinnvoll sind.`
+          : `Not sure yet what suits you? In the first conversation, 15 minutes for ${caEn(erstgespraechPraevention)}, we discuss which blood values or which examination make sense for you.`,
+    }
+  : undefined;
 const entryPoints = preventionEntryPoints.filter((e) => preventionOffers.some((o) => o.slug === e.slug));
 const crumbs = [{ label: t('nav.home'), path: getLocalizedPath('/', lang) }, { label: t('nav.preventionArea') }];
 // Liste aller Präventionsleistungen mit Adresse, damit Suchmaschinen und KI-Dienste
@@ -79,6 +93,10 @@ const angebotsListe = {
     </PageHero>
 
     <PraeventionNav />
+
+    <div class="q-container pt-12 sm:pt-16">
+      <Haltung knopf={erstgespraechKnopfDaten} />
+    </div>
 
     <section class="q-container py-12 sm:py-16" aria-labelledby="einstieg">
       <h2 id="einstieg" class="q-h2">{hub.entryTitle[lang]}</h2>

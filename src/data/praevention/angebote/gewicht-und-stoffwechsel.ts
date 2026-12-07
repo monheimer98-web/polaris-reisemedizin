@@ -103,7 +103,7 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
         },
       },
     ],
-    ablaufTitel: { de: 'So läuft die Sprechstunde ab', en: 'How the consultation works' },
+    ablaufTitel: { de: 'Die Sprechstunde im Einzelnen', en: 'The consultation in detail' },
     weiter: [
       {
         titel: { de: 'Werte verstehen', en: 'Understanding your values' },
@@ -130,6 +130,20 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       },
     },
   },
+  kurzAblauf: [
+    {
+      de: 'Online den Ersttermin buchen. Fragebogen und Ernährungsprotokoll füllen Sie vorher zu Hause aus.',
+      en: 'Book the first appointment online. You fill in the questionnaire and food diary at home beforehand.',
+    },
+    {
+      de: 'Etwa 40 Minuten: Gespräch, Messung, Untersuchung und Blutabnahme.',
+      en: 'About 40 minutes: conversation, measurements, examination and blood sample.',
+    },
+    {
+      de: 'Etwa eine Woche später besprechen wir die Werte und machen mit Ihnen Ihren persönlichen Plan.',
+      en: 'About a week later we discuss the results and draw up your personal plan with you.',
+    },
+  ],
   steps: [
     {
       // Nicki 05.12.2026: Bögen für zu Hause, damit im Termin mehr Zeit für Gespräch und Plan bleibt.

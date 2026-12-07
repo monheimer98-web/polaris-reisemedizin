@@ -11,14 +11,24 @@
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention, laborCaAus, laborwert } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 import { laborprofileSichtbar } from '../../labor/schalter';
+import { erstgespraechSichtbar, ERSTGESPRAECH_ART, erstgespraechKnopf } from '../erstgespraech';
 
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
   bookingType: 'pv-e2',
   bookingLabel: { de: 'Termin zur Blutabnahme buchen', en: 'Book a blood test appointment' },
+  // Mit Schalter: zweiter Weg für alle, die noch nicht wissen, welche Werte passen (Leitsitzung 07.12.2026).
+  ...(erstgespraechSichtbar
+    ? {
+        secondaryBooking: {
+          type: ERSTGESPRAECH_ART,
+          label: { de: `Noch unsicher? Erstgespräch für ${caDe(erstgespraechPraevention)}`, en: `Not sure yet? First conversation for ${caEn(erstgespraechPraevention)}` },
+        },
+      }
+    : {}),
   group: 'checks',
   stage: 1,
   // Anzeigename seit 12/2026 wie in Menü und Überschrift; der Termin in der Buchung heißt weiter „Laborwerte-Check“.
@@ -92,7 +102,7 @@ export const werteEinordnen: PreventionOffer = {
         },
       },
     ],
-    ablaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
+    ablaufTitel: { de: 'Die Blutabnahme im Einzelnen', en: 'The blood test in detail' },
     weiter: [
       {
         titel: { de: 'Rund um die Blutabnahme', en: 'About having blood taken' },
@@ -120,6 +130,59 @@ export const werteEinordnen: PreventionOffer = {
         en: 'Book the first appointment with blood sample online, also for the evening or Saturday. If you have a question beforehand, give us a call.',
       },
     },
+  },
+  kurzAblauf: [
+    {
+      de: 'Online den Ersttermin buchen, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
+      en: 'Book the first appointment online, also in the evening or on Saturday. You do not need a referral.',
+    },
+    {
+      de: 'Etwa 15 Minuten: Wir wählen mit Ihnen die Werte aus, nennen die Kosten und nehmen gleich Blut ab.',
+      en: 'About 15 minutes: we choose the values with you, tell you the costs and take the blood sample straight away.',
+    },
+    {
+      de: 'Sobald alle Werte da sind, erklären wir sie Ihnen. Den Befundbericht bekommen Sie schriftlich.',
+      en: 'Once all values are in, we explain them to you. You receive the written report.',
+    },
+  ],
+  wasBuchen: {
+    titel: { de: 'Was buche ich?', en: 'What should I book?' },
+    wege: [
+      {
+        titel: { de: 'Sie wissen, welchen Wert Sie möchten', en: 'You know which value you want' },
+        text: {
+          de: `Zum Beispiel Vitamin D, den Eisenspeicher oder den Schilddrüsenwert: Buchen Sie den Laborwerte-Check. Im Ersttermin bestätigen wir kurz Ihre Auswahl, nennen Ihnen die Kosten und nehmen gleich Blut ab. Beispiel Vitamin D: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(laborCaAus(laborwert.vitaminD))}.`,
+          en: `For example vitamin D, iron stores or the thyroid value: book the blood test check. At the first appointment we briefly confirm your selection, tell you the costs and take the blood sample straight away. Example vitamin D: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(laborCaAus(laborwert.vitaminD))}.`,
+        },
+        knopf: { art: 'pv-e2', label: { de: 'Laborwerte-Check buchen', en: 'Book the blood test check' } },
+      },
+      erstgespraechSichtbar
+        ? {
+            titel: { de: 'Sie wissen noch nicht, welche Werte sinnvoll sind', en: 'You do not know yet which values make sense' },
+            text: {
+              de: `Dann beginnen Sie mit dem Erstgespräch: 15 Minuten, nur Gespräch, ${caDe(erstgespraechPraevention)}. Wir hören zu, besprechen, welche Blutwerte oder welche Untersuchung zu Ihnen passen, und sagen Ihnen vorher, was es kostet. Danach entscheiden Sie in Ruhe.`,
+              en: `Then start with the first conversation: 15 minutes, conversation only, ${caEn(erstgespraechPraevention)}. We listen, discuss which blood values or which examination suit you and tell you the cost beforehand. Then you decide at your own pace.`,
+            },
+            knopf: { art: ERSTGESPRAECH_ART, label: erstgespraechKnopf },
+          }
+        : {
+            titel: { de: 'Sie wissen noch nicht, welche Werte sinnvoll sind', en: 'You do not know yet which values make sense' },
+            text: {
+              de: 'Das geht den meisten so. Buchen Sie ebenfalls den Laborwerte-Check: Im Ersttermin hören wir zu, wählen mit Ihnen die Werte aus, die Ihre Frage beantworten, und sagen Ihnen vorher, was sie kosten. Entscheiden Sie sich gegen eine Blutabnahme, zahlen Sie nur die Beratung.',
+              en: 'Most people feel the same. Book the blood test check as well: at the first appointment we listen, choose with you the values that answer your question and tell you beforehand what they cost. If you decide against a blood sample, you only pay for the advice.',
+            },
+            knopf: { art: 'pv-e2', label: { de: 'Ersttermin buchen', en: 'Book the first appointment' } },
+          },
+      {
+        titel: { de: 'Sie möchten wissen, wo Sie insgesamt stehen', en: 'You want to know where you stand overall' },
+        text: {
+          de: 'Dann passt der Gesundheitscheck: Untersuchung von Kopf bis Fuß, Blutwerte, Einschätzung des Herz-Kreislauf-Risikos und schriftlicher Befundbericht.',
+          en: 'Then the health check-up fits: a head-to-toe examination, blood values, an assessment of your cardiovascular risk and a written report.',
+        },
+        link: { label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' },
+      },
+    ],
+    themenKosten: true,
   },
   steps: [
     {

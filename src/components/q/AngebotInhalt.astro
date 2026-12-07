@@ -9,6 +9,7 @@
 import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
 import { PREVENTION_COSTS_PATH } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
+import WasBuchen from './WasBuchen.astro';
 
 interface Props {
   offer: PreventionOffer;
@@ -23,9 +24,11 @@ const ziel = (path: string) => (path.startsWith('https://') ? path : path.endsWi
 const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
 ---
 
+{offer.wasBuchen && <WasBuchen offer={offer} />}
+
 {
   page.sections.map((section, i) => (
-    <section id={section.id} class:list={['q-abschnitt', i === 0 && 'border-t-0 !pt-0']}>
+    <section id={section.id} class:list={['q-abschnitt', i === 0 && !offer.wasBuchen && 'border-t-0 !pt-0']}>
       <h2 class="q-h2">{section.heading[lang]}</h2>
       <div class="q-text mt-5">
         {section.body[lang].map((p) => (

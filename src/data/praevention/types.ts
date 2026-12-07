@@ -46,8 +46,26 @@ export interface PreventionOffer {
     fee: Localized;
     lab: Localized;
   };
-  /** „So läuft es ab" in 3–5 Schritten. */
+  /** „So läuft es ab" in 3–5 Schritten (ausführlich, weiter unten auf der Seite). */
   steps: PreventionStep[];
+  /**
+   * Kurzer Block „So läuft es ab“ direkt unter dem Kopf, auf allen Leistungsseiten gleich aufgebaut
+   * (07.12.2026): je ein Satz zu „Termin wählen“, „Zu uns kommen“ und „Ergebnis besprechen“, dazu der Knopf.
+   */
+  kurzAblauf?: [Localized, Localized, Localized];
+  /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */
+  wasBuchen?: {
+    titel: Localized;
+    lead?: Localized;
+    wege: {
+      titel: Localized;
+      text: Localized;
+      knopf?: { art: string; label: Localized };
+      link?: { label: Localized; path: string };
+    }[];
+    /** Laborkosten je Thema aus /bluttest darunter zeigen (nur mit PUBLIC_LABORPROFILE=an). */
+    themenKosten?: boolean;
+  };
   /** Kosten-Absätze (Richtwerte nach GOÄ, Regelsatz). */
   costs: Localized<string[]>;
   page: ClinicalPage;

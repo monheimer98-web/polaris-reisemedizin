@@ -16,6 +16,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PraeventionNav from '../components/PraeventionNav.astro';
 import Abschluss from '../components/q/Abschluss.astro';
+import KurzAblauf from '../components/q/KurzAblauf.astro';
 import { getLangFromUrl, useTranslations, formatReviewDate, getLocalizedPath, getLogicalPath, withBase, HREFLANG } from '../i18n/utils';
 import { SITE_URL, site } from '../config/site';
 import { BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
@@ -49,10 +50,12 @@ interface Props {
   about?: Record<string, unknown>;
   /** Texte des Abschlussbands (bereits in der Seitensprache). */
   abschluss?: { title: string; lead: string };
+  /** Kurzer Block „So läuft es ab“ unter dem Kopf: je ein Satz zu den drei Schritten (bereits in der Seitensprache). */
+  kurzAblauf?: string[];
   noindex?: boolean;
 }
 
-const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, noindex } = Astro.props;
+const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const de = lang === 'de';
@@ -153,6 +156,16 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
 
     <div class="q-container grid gap-x-16 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:pb-24 lg:pt-16 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div class="min-w-0">
+        {/* Gleich unter dem Kopf: was passiert und wie man bucht (07.12.2026) */}
+        {kurzAblauf && kurzAblauf.length >= 3 && (
+          <KurzAblauf
+            schritte={kurzAblauf}
+            knopf={{ href: bookingHref, label: knopf }}
+            zweit={secondaryBooking ? { href: secondaryHref, label: secondaryBooking.label } : undefined}
+            class="mb-10 lg:mb-12"
+          />
+        )}
+
         {/* Handy und Tablet: Merkliste direkt unter dem Kopf */}
         <section class="mb-10 lg:hidden" aria-label={de ? 'Auf einen Blick' : 'At a glance'}>
           <h2 class="q-h3">{de ? 'Auf einen Blick' : 'At a glance'}</h2>

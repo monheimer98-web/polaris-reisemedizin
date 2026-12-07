@@ -11,6 +11,7 @@
 import { getLangFromUrl, withBase } from '../i18n/utils';
 import { site } from '../config/site';
 import { teamPage as page } from '../data/team';
+import Haltung from './q/Haltung.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const team = site.team;
@@ -33,6 +34,8 @@ const values = page.values;
     <div class="q-text">
       {page.intro[lang].map((paragraph) => <p>{paragraph}</p>)}
     </div>
+
+    <Haltung class="mt-12 border-t border-line pt-10 sm:mt-14 sm:pt-12" />
 
     <div class="mt-12 border-t border-line pt-10 sm:mt-14 sm:pt-12">
       <h2 class="q-h2">{page.teamHeading[lang]}</h2>
