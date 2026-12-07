@@ -62,8 +62,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: `approx. €${ganz(zweiTermineWeg.check)} for both appointments, ${zzglLaborEn(laborCa.check)}`,
     },
     hinweis: {
-      de: `Gesundheitscheck mit Ruhe-EKG und großem Labor: Im ersten Termin kommt das Ruhe-EKG dazu (${euroDe(zweiTermine.ekg)}), der zweite Termin ist eine ausführliche Besprechung (${euroDe(zweiTermine.checkBefundEingehend)}). Zusammen ca. ${ganz(zweiTermineWeg.checkMitEkg)} € für beide Termine, ${zzglLaborDe(laborCa.checkMitEkg)}; das große Labor bestimmt zusätzlich Blutzucker, weitere Leberwerte, Kalium und Calcium, dafür nüchtern.`,
-      en: `Health check-up with resting ECG and extended lab panel: the first appointment includes the resting ECG (${euroEn(zweiTermine.ekg)}), the second is a detailed discussion (${euroEn(zweiTermine.checkBefundEingehend)}). Together approx. €${ganz(zweiTermineWeg.checkMitEkg)} for both appointments, ${zzglLaborEn(laborCa.checkMitEkg)}; the extended panel adds blood sugar, further liver values, potassium and calcium, taken fasting.`,
+      de: `Gesundheitscheck mit Ruhe-EKG und großem Labor: Im ersten Termin kommt das Ruhe-EKG dazu (${euroDe(zweiTermine.ekg)}), der zweite Termin ist eine ausführliche Besprechung (${euroDe(zweiTermine.checkBefundEingehend)}). Zusammen ca. ${ganz(zweiTermineWeg.checkMitEkg)} € für beide Termine, ${zzglLaborDe(laborCa.checkMitEkg)}; das große Labor bestimmt zusätzlich Blutzucker, weitere Leberwerte, Kalium und Calcium.`,
+      en: `Health check-up with resting ECG and extended lab panel: the first appointment includes the resting ECG (${euroEn(zweiTermine.ekg)}), the second is a detailed discussion (${euroEn(zweiTermine.checkBefundEingehend)}). Together approx. €${ganz(zweiTermineWeg.checkMitEkg)} for both appointments, ${zzglLaborEn(laborCa.checkMitEkg)}; the extended panel adds blood sugar, further liver values, potassium and calcium.`,
     },
   },
   {

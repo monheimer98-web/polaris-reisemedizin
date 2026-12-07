@@ -177,7 +177,8 @@ export const weg = {
  * weil sich Laborpreise ändern können; bei freier Auswahl „Betrag vorab auf Anfrage“. Werte wie die
  * Buchungskarten der Praxissoftware (PRAEVENTION_PREISZAHLEN).
  *   Gesundheitscheck 37,53 € („Kleiner Check“: Blutbild, HbA1c, Blutfette, Kreatinin, Harnsäure, GPT)
- *   mit Ruhe-EKG 52,94 € („Großer Check“: dazu Glukose, GOT, GGT, AP, Kalium, Calcium; nüchtern)
+ *   mit Ruhe-EKG 52,94 € („Großer Check“: dazu Glukose, GOT, GGT, AP, Kalium, Calcium; Glukose nüchtern, Patienten
+ *   kommen aber nicht eigens nüchtern: sonst eigener Abnahmetermin oder ohne)
  *   (Nicki 07.12.2026; vorher 26,81 € und 63,00 €, auf der Website ca. 30 € und ca. 65 €)
  *   Gewicht 36,19 € ohne, 52,95 € mit Schilddrüsenwert · Haare 37,54 €
  */

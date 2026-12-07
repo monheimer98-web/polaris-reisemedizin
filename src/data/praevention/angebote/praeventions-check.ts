@@ -7,7 +7,7 @@
  * unter 100 € bleiben). Nüchternwerte: eigener kurzer Termin.
  * Seit 05.12.2026 abends (Preiskonzept Fassung 3) zwei Stufen: der Gesundheitscheck
  * (ca. 91 €, Kleiner Check) und der „Gesundheitscheck mit Ruhe-EKG“ (ca. 127 €: Nr. 29 +
- * 250 + 651, Termin 2 Nr. 3 + 75, „Großer Check“, nüchtern) mit eigenem Buchungsknopf (`pv-v1-ekg`).
+ * 250 + 651, Termin 2 Nr. 3 + 75, „Großer Check“; Patienten kommen nicht eigens nüchtern, s. Frage „nüchtern?“) mit eigenem Buchungsknopf (`pv-v1-ekg`).
  * Der Befundbericht ist das sichtbare Ergebnis und steht deshalb oben.
  * Kein Festpreis, kein „inklusive", kein Heilversprechen. Kein Abschnitt „Was nicht dazugehört“
  * (Nicki 04./05.12.2026: positiv formulieren, nichts kleinreden).
@@ -145,8 +145,8 @@ export const praeventionsCheck: PreventionOffer = {
     {
       title: { de: 'Noch in Termin 1: Messungen und Blutabnahme', en: 'Still in appointment 1: measurements and blood sample' },
       text: {
-        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab: Blutbild, Blutfette, Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure und ein Leberwert, beim ersten Check auf Wunsch einmalig Lp(a). Nüchtern müssen Sie dafür nicht sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor; dafür kommen Sie bitte nüchtern.',
-        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample: blood count, blood lipids, long-term blood sugar (HbA1c), kidney value, uric acid and a liver value, and at the first check-up a one-off Lp(a) test if you wish. You do not need to fast for this. In the check-up with resting ECG we also record an ECG and run the extended lab panel; for this, please come fasting.',
+        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab: Blutbild, Blutfette, Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure und ein Leberwert, beim ersten Check auf Wunsch einmalig Lp(a). Nüchtern müssen Sie dafür nicht sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor.',
+        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample: blood count, blood lipids, long-term blood sugar (HbA1c), kidney value, uric acid and a liver value, and at the first check-up a one-off Lp(a) test if you wish. You do not need to fast for this. In the check-up with resting ECG we also record an ECG and run the extended lab panel.',
       },
     },
     {
@@ -307,12 +307,12 @@ export const praeventionsCheck: PreventionOffer = {
         list: {
           de: [
             'ein Ruhe-EKG im ersten Termin: Es zeichnet im Liegen die elektrische Tätigkeit des Herzens auf, zum Beispiel Herzrhythmus und Herzfrequenz,',
-            'das große Labor: alle Werte des Gesundheitschecks, dazu Blutzucker, weitere Leberwerte, Kalium und Calcium; dafür kommen Sie bitte nüchtern (mindestens acht Stunden nichts essen, Wasser ist erlaubt),',
+            'das große Labor: alle Werte des Gesundheitschecks, dazu Blutzucker, weitere Leberwerte, Kalium und Calcium,',
             'im zweiten Termin eine ausführliche Besprechung aller Werte und des EKG, mit Ihrem schriftlichen Befundbericht.',
           ],
           en: [
             'a resting ECG in the first appointment: it records the electrical activity of the heart while you lie down, for example heart rhythm and heart rate,',
-            'the extended lab panel: all values of the health check-up, plus blood sugar, further liver values, potassium and calcium; for this, please come fasting (nothing to eat for at least eight hours, water is fine),',
+            'the extended lab panel: all values of the health check-up, plus blood sugar, further liver values, potassium and calcium,',
             'in the second appointment a detailed discussion of all results and the ECG, with your written report.',
           ],
         },
@@ -368,8 +368,8 @@ export const praeventionsCheck: PreventionOffer = {
       {
         q: { de: 'Muss ich zur Blutentnahme nüchtern sein?', en: 'Do I need to fast for the blood test?' },
         a: {
-          de: 'Für den Gesundheitscheck nicht: Seine Werte lassen sich ohne Nüchternheit bestimmen. Nehmen Sie Ihre Medikamente wie gewohnt ein. Beim Gesundheitscheck mit Ruhe-EKG bestimmen wir auch den Blutzucker; dafür kommen Sie bitte nüchtern zum ersten Termin: mindestens acht Stunden nichts essen, Wasser ist erlaubt.',
-          en: 'Not for the health check-up: its values can be measured without fasting. Take your medication as usual. In the check-up with resting ECG we also measure blood sugar; for this, please come to the first appointment fasting: nothing to eat for at least eight hours, water is fine.',
+          de: 'Nein. Sie können auch abends buchen und essen vorher ganz normal. Die Werte des Gesundheitschecks lassen sich ohne Nüchternheit bestimmen; nehmen Sie Ihre Medikamente wie gewohnt ein. Nur der Blutzucker im großen Labor des Gesundheitschecks mit Ruhe-EKG braucht Nüchternheit. Sind Sie zum Termin nicht nüchtern, besprechen wir mit Ihnen, ob wir dieses Blut in einem eigenen kurzen Termin abnehmen oder es bei den übrigen Werten bleibt.',
+          en: 'No. You can book an evening appointment too and eat as usual beforehand. The values of the health check-up can be measured without fasting; take your medication as usual. Only the blood sugar in the extended panel of the check-up with resting ECG needs fasting. If you have eaten before the appointment, we discuss with you whether we take this blood in a separate short appointment or stick with the other values.',
         },
       },
       {
