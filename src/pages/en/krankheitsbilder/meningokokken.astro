@@ -25,6 +25,9 @@ const related = (page.related ?? []).map((item) => ({
   lastReviewed={page.lastReviewed}
   sources={sources}
   related={related}
+  bookingType="meningokokken"
+  bookingLabel="Book the meningococcal vaccination"
+  secondaryBooking={{ type: 'vollberatung', label: 'Book with a travel consultation' }}
 >
   <div>
     {

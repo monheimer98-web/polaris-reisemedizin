@@ -48,7 +48,7 @@ const wissen = [
   zeile('Langzeitzucker HbA1c', '/ratgeber/langzeitzucker-hba1c', 'Was der Langzeitzucker zeigt, ohne nüchtern zu sein, Kosten.'),
   ...(hatPrp
     ? [
-        zeile('Haarausfall: Was tun?', '/ratgeber/haarausfall-was-tun', 'Alle Möglichkeiten im Überblick: Arten von Haarausfall, Untersuchungen, Blutwerte und Behandlungen; nächster Schritt ist das Erstgespräch Haarausfall.'),
+        zeile('Haarausfall: Was tun?', '/ratgeber/haarausfall-was-tun', 'Alle Möglichkeiten im Überblick: Arten von Haarausfall, Untersuchungen, Blutwerte und Behandlungen; nächster Schritt ist die Haarsprechstunde, wer erst sprechen möchte, beginnt mit dem Erstgespräch Haarausfall.'),
         zeile('Haarausfall: Ursachen', '/ratgeber/haarausfall-ursachen', 'Häufige Ursachen bei Frauen und Männern, was man selbst tun kann und wann man zum Arzt geht.'),
         zeile('Haarausfall: zu welchem Arzt?', '/ratgeber/haarausfall-welcher-arzt', 'Hausarztpraxis, Hautarztpraxis, Frauenarztpraxis oder Haarsprechstunde: wer wobei hilft und wann es eilt.'),
       ]
@@ -72,7 +72,7 @@ const reise = [
 const fragen = [
   `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert.${buchenZeile('laborwerte-check')}`,
   '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können ebenfalls kommen und zahlen selbst; eine Überweisung ist nicht nötig.',
-  `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet zwei Wege: ein Erstgespräch Haarausfall (etwa 15 Minuten, nur das Gespräch) als ersten Schritt und die Haarsprechstunde mit Untersuchung, Mikroskopie von Kopfhaut und Haaren, Blutwerten und persönlichem Plan.${buchenZeile('haare')}`,
+  `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet die Haarsprechstunde mit Untersuchung, Mikroskopie von Kopfhaut und Haaren, Blutwerten und persönlichem Plan; wer erst sprechen möchte, beginnt mit einem Erstgespräch Haarausfall (etwa 15 Minuten, nur das Gespräch).${buchenZeile('haare')}`,
   '- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Ersttermine lassen sich direkt online buchen, telefonisch geht es ebenso.',
 ];
 

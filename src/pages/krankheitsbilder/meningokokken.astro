@@ -2,6 +2,10 @@
 /**
  * Krankheitsbild Meningokokken (Deutsch). Inhalt stammt aus dem typisierten
  * Daten-Modul; die Seite bleibt dünn und identisch zur EN-Variante.
+ *
+ * Buchung (07.12.2026, Anzeigengruppe Meningokokken): Hauptknopf in den kurzen Termin
+ * „Meningokokken-Impfung“ (ACWY mit Eintrag in den internationalen Impfausweis), die
+ * Reiseberatung als zweiter Weg; ohne Angabe ginge die Seite in die Reiseberatung.
  */
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import Callout from '../../components/Callout.astro';
@@ -25,6 +29,9 @@ const related = (page.related ?? []).map((item) => ({
   lastReviewed={page.lastReviewed}
   sources={sources}
   related={related}
+  bookingType="meningokokken"
+  bookingLabel="Meningokokken-Impfung buchen"
+  secondaryBooking={{ type: 'vollberatung', label: 'Mit Reiseberatung buchen' }}
 >
   <div>
     {

@@ -24,15 +24,16 @@ import type { ClinicalPage } from '../../types';
 import type { PreventionOffer } from '../types';
 import { haarPreis, laborCa, prpPreis, caDe, caEn, zzglLaborDe, zzglLaborEn } from '../preise';
 import { kostenVorab } from './zwei-termine';
-import { haarErstgespraech, haarFrauen, haarKurzAblauf, haarMaenner } from '../haare-einstieg';
+import { haarErstgespraech, haarFrauen, haarKnoepfe, haarKurzAblauf, haarMaenner } from '../haare-einstieg';
 
 const beideTermine = haarPreis.sprechstunde + haarPreis.befund;
 
 export const haare: PreventionOffer = {
   slug: 'haare',
-  bookingType: 'pv-haare-erst',
-  bookingLabel: { de: 'Erstgespräch Haarausfall buchen', en: 'Book a first consultation on hair loss' },
-  secondaryBooking: { type: 'pv-haare', label: { de: 'Haarsprechstunde mit Untersuchung buchen', en: 'Book the hair consultation with examination' } },
+  // Nicki 07.12.2026: Hauptknopf zur vollen Leistung, das Erstgespräch als ruhige zweite Möglichkeit.
+  bookingType: haarKnoepfe.sprechstunde.art,
+  bookingLabel: haarKnoepfe.sprechstunde.label,
+  secondaryBooking: { type: haarKnoepfe.erstgespraech.art, label: haarKnoepfe.erstgespraech.label },
   group: 'begleitung',
   stage: 1,
   shortName: { de: 'Haarsprechstunde', en: 'Hair consultation' },
@@ -46,12 +47,12 @@ export const haare: PreventionOffer = {
       en: 'Women and men whose hair is slowly getting thinner or who have noticeably more hair falling out for some weeks.',
     },
     appointments: {
-      de: 'Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch. Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 12.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min.',
-      en: 'First consultation on hair loss approx. 15 min, conversation only. Hair consultation with examination approx. 30 min at the practice, appointments from 12 December 2026; about a week later results and written treatment plan approx. 15 min.',
+      de: 'Haarsprechstunde mit Untersuchung ca. 30 Min. in der Praxis, Termine ab dem 12.12.2026; etwa eine Woche später Befund und schriftlicher Behandlungsplan ca. 15 Min. Wer erst sprechen möchte: Erstgespräch Haarausfall ca. 15 Min., nur das Gespräch.',
+      en: 'Hair consultation with examination approx. 30 min at the practice, appointments from 12 December 2026; about a week later results and written treatment plan approx. 15 min. If you would like to talk first: first consultation on hair loss approx. 15 min, conversation only.',
     },
     fee: {
-      de: `Nach GOÄ. Erstgespräch ${caDe(haarPreis.erstgespraech)}. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich ${caDe(haarPreis.verlauf)}.`,
-      en: `Under the GOÄ. First consultation ${caEn(haarPreis.erstgespraech)}. Hair consultation with results and treatment plan: ${caEn(beideTermine)} for both appointments together; a later follow-up with microscopy and photo comparison ${caEn(haarPreis.verlauf)}.`,
+      de: `Nach GOÄ. Haarsprechstunde mit Befund und Behandlungsplan: ${caDe(beideTermine)} für beide Termine zusammen; Erstgespräch ${caDe(haarPreis.erstgespraech)}; ein späterer Verlaufstermin mit Auflichtmikroskop und Fotovergleich ${caDe(haarPreis.verlauf)}.`,
+      en: `Under the GOÄ. Hair consultation with results and treatment plan: ${caEn(beideTermine)} for both appointments together; first consultation ${caEn(haarPreis.erstgespraech)}; a later follow-up with microscopy and photo comparison ${caEn(haarPreis.verlauf)}.`,
     },
     lab: {
       de: `${zzglLaborDe(laborCa.haare)} für Ferritin, kleines Blutbild und TSH, je nach Wert auf unserer Rechnung oder vom Labor`,
@@ -125,8 +126,8 @@ export const haare: PreventionOffer = {
     abschluss: {
       title: { de: 'Haarausfall in Ruhe abklären', en: 'Have your hair loss assessed properly' },
       lead: {
-        de: 'Buchen Sie online das Erstgespräch oder gleich die Haarsprechstunde mit Untersuchung. Wenn Sie unsicher sind, welcher Termin passt, rufen Sie uns an.',
-        en: 'Book the first consultation online, or the hair consultation with examination straight away. If you are unsure which appointment fits, give us a call.',
+        de: 'Buchen Sie online die Haarsprechstunde mit Untersuchung. Wenn Sie erst reden möchten, beginnen Sie mit dem Erstgespräch; bei Fragen rufen Sie uns an.',
+        en: 'Book the hair consultation with examination online. If you would like to talk first, start with the first consultation; if you have questions, give us a call.',
       },
     },
   },
@@ -187,8 +188,8 @@ export const haare: PreventionOffer = {
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       lead: {
-        de: 'Ihr Haar wird dünner, oder es fallen seit Wochen deutlich mehr Haare aus? Das belastet, und wir nehmen es ernst. Meist lässt sich eine Ursache finden. Im Erstgespräch besprechen wir in Ruhe, was möglich ist; in der Haarsprechstunde untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.',
-        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for weeks? That weighs on you, and we take it seriously. In most cases a cause can be found. In the first conversation we calmly discuss what is possible; in the hair consultation we examine scalp and hair, measure the relevant blood values and give you a written treatment plan to take home.',
+        de: 'Ihr Haar wird dünner, oder es fallen seit Wochen deutlich mehr Haare aus? Das belastet, und wir nehmen es ernst. Meist lässt sich eine Ursache finden. In der Haarsprechstunde untersuchen wir Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit. Wenn Sie erst einmal nur sprechen möchten, beginnen Sie mit dem Erstgespräch.',
+        en: 'Is your hair getting thinner, or has noticeably more hair been falling out for weeks? That weighs on you, and we take it seriously. In most cases a cause can be found. In the hair consultation we examine scalp and hair, measure the relevant blood values and give you a written treatment plan to take home. If you would just like to talk first, start with the first conversation.',
       },
     },
     sections: [
@@ -208,20 +209,6 @@ export const haare: PreventionOffer = {
           { titel: haarMaenner.titel, text: haarMaenner.text },
         ],
         links: [{ label: { de: 'Alle Ursachen im Überblick', en: 'All causes at a glance' }, path: '/ratgeber/haarausfall-ursachen' }],
-      },
-      {
-        id: 'erstgespraech',
-        heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
-        body: {
-          de: [
-            `Sie möchten zuerst wissen, was bei Haarausfall möglich ist? Dafür gibt es das Erstgespräch: ${haarErstgespraech.de}`,
-            'Wenn Sie danach mehr möchten, folgt die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutwerten. Sie können sie auch gleich buchen.',
-          ],
-          en: [
-            `Would you first like to know what is possible for hair loss? That is what the first consultation is for: ${haarErstgespraech.en}`,
-            'If you would like more afterwards, the hair consultation with examination, microscopy and blood tests follows. You can also book it straight away.',
-          ],
-        },
       },
       {
         id: 'untersuchung',
@@ -312,6 +299,20 @@ export const haare: PreventionOffer = {
             'About a week after the examination we go through everything with you. You receive a written report: which type of hair loss you have, what the blood values show and what we recommend.',
             'What goes into your plan depends on the cause. It may be iron if you are deficient, a product to apply to the scalp or another medical treatment that suits your type of hair loss. If appropriate, we also talk about PRP. We tell you openly what a treatment can achieve, how long it takes to see a result and which side effects are possible.',
             'We recommend follow-ups after three and after six months. We then look at the scalp again under the microscope and compare it with the photos from the first appointment.',
+          ],
+        },
+      },
+      {
+        id: 'erstgespraech',
+        heading: { de: 'Erst einmal nur sprechen: das Erstgespräch Haarausfall', en: 'Just talk first: the first consultation on hair loss' },
+        body: {
+          de: [
+            `Sie möchten vor der Haarsprechstunde erst einmal nur sprechen? Dafür gibt es das Erstgespräch: ${haarErstgespraech.de}`,
+            'Ob danach die Haarsprechstunde sinnvoll ist, entscheiden Sie in Ruhe.',
+          ],
+          en: [
+            `Would you like to just talk before the hair consultation? That is what the first consultation is for: ${haarErstgespraech.en}`,
+            'Whether the hair consultation makes sense afterwards is for you to decide at your own pace.',
           ],
         },
       },

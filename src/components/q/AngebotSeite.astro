@@ -15,6 +15,7 @@ import { SITE_URL } from '../../config/site';
 import { praeventionThema } from '../../data/praevention/schema';
 import { allPreventionOffers, preventionDoctor, preventionHub, preventionPath } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
+import { richtpreise } from '../../data/praevention/beispielkosten';
 
 interface Props {
   offer: PreventionOffer;
@@ -61,6 +62,7 @@ const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
       abschluss={{ title: ruhig.abschluss.title[lang], lead: ruhig.abschluss.lead[lang] }}
       kurzAblauf={offer.kurzAblauf?.map((s) => s[lang])}
       kurzAblaufTitel={offer.kurzAblaufTitel?.[lang]}
+      preisZeile={offer.preisImKopf ? richtpreise[offer.bookingType]?.lang[lang] : undefined}
     >
       <AngebotInhalt offer={offer} />
     </LeistungLayout>

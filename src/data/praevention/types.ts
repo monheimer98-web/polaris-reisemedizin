@@ -53,6 +53,8 @@ export interface PreventionOffer {
    * (07.12.2026): je ein Satz zu „Termin wählen“, „Zu uns kommen“ und „Ergebnis besprechen“, dazu der Knopf.
    */
   /** Überschrift des Kurzablaufs; ohne Angabe „So läuft es ab“. Trägt die frühere, genauere Ablauf-Überschrift weiter (Suche). */
+  /** Anzeigen-Zielseite: ruhige Preiszeile (Richtpreis der Terminart) unter dem ersten Knopf, mit Verweis auf „Kosten“. */
+  preisImKopf?: boolean;
   kurzAblaufTitel?: Localized;
   kurzAblauf?: [Localized, Localized, Localized];
   /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */

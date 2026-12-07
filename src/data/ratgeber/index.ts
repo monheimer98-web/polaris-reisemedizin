@@ -24,6 +24,7 @@ import { haarausfallWasTunGuide, haarausfallWasTunSummary } from './haarausfall-
 import { haarausfallFrauenGuide, haarausfallFrauenSummary } from './haarausfall-frauen';
 import { nuechternGuide, nuechternSummary } from './blutabnahme-nuechtern';
 import { preventionOffers } from '../praevention/index';
+import { haarKnoepfe } from '../praevention/haare-einstieg';
 
 /** Die Haarausfall-Ratgeber verweisen auf die Haarsprechstunde; ohne sie gibt es sie nicht. */
 const hatHaare = preventionOffers.some((o) => o.slug === 'haare');
@@ -37,6 +38,10 @@ export interface Guide {
   area?: 'praevention';
   /** Terminart-ID, die der Buchungsknopf vorbelegt (`?art=`). */
   bookingType?: string;
+  /** Eigener Text für den Buchungsknopf. */
+  bookingLabel?: Localized;
+  /** Zweiter, ruhiger Weg neben dem Hauptknopf (Textlink), z. B. das Erstgespräch. */
+  secondaryBooking?: { type: string; label: Localized };
   /** Seite über einen einzelnen Blutwert: Name und Satz für die strukturierten Daten (`about` = MedicalTest). */
   test?: { name: Localized; description: Localized };
 }
@@ -157,28 +162,36 @@ export const guides: Guide[] = [
           summary: haarausfallWasTunSummary,
           page: haarausfallWasTunGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare-erst',
+          bookingType: haarKnoepfe.sprechstunde.art,
+          bookingLabel: haarKnoepfe.sprechstunde.label,
+          secondaryBooking: { type: haarKnoepfe.erstgespraech.art, label: haarKnoepfe.erstgespraech.label },
         },
         {
           slug: 'haarausfall-ursachen',
           summary: haarausfallUrsachenSummary,
           page: haarausfallUrsachenGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare-erst',
+          bookingType: haarKnoepfe.sprechstunde.art,
+          bookingLabel: haarKnoepfe.sprechstunde.label,
+          secondaryBooking: { type: haarKnoepfe.erstgespraech.art, label: haarKnoepfe.erstgespraech.label },
         },
         {
           slug: 'haarausfall-frauen',
           summary: haarausfallFrauenSummary,
           page: haarausfallFrauenGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare-erst',
+          bookingType: haarKnoepfe.sprechstunde.art,
+          bookingLabel: haarKnoepfe.sprechstunde.label,
+          secondaryBooking: { type: haarKnoepfe.erstgespraech.art, label: haarKnoepfe.erstgespraech.label },
         },
         {
           slug: 'haarausfall-welcher-arzt',
           summary: haarausfallArztSummary,
           page: haarausfallArztGuide,
           area: 'praevention' as const,
-          bookingType: 'pv-haare-erst',
+          bookingType: haarKnoepfe.sprechstunde.art,
+          bookingLabel: haarKnoepfe.sprechstunde.label,
+          secondaryBooking: { type: haarKnoepfe.erstgespraech.art, label: haarKnoepfe.erstgespraech.label },
         },
       ]
     : []),

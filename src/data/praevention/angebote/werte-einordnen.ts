@@ -131,6 +131,8 @@ export const werteEinordnen: PreventionOffer = {
       },
     },
   },
+  // Anzeigen-Zielseite: eine ruhige Preiszeile unter dem ersten Knopf, mit Verweis auf „Kosten“.
+  preisImKopf: true,
   kurzAblaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
   kurzAblauf: [
     {
@@ -166,15 +168,6 @@ export const werteEinordnen: PreventionOffer = {
           de: 'Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? So geht es den meisten. Auch dann ist der Laborwerte-Check richtig: Im Ersttermin wählen wir mit Ihnen die Werte aus, die Ihre Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
           en: 'Why am I always tired? Is my thyroid working properly? How is my heart doing? That is how most people come to us. The blood test check is right for this too: at the first appointment we choose with you the values that answer your question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
         },
-        ...(erstgespraechSichtbar
-          ? {
-              zusatz: {
-                de: 'Möchten Sie zuerst nur sprechen, ohne Blutabnahme? Dann beginnen Sie mit dem Erstgespräch: 15 Minuten nur für Ihre Fragen, danach entscheiden Sie in Ruhe.',
-                en: 'Would you rather just talk first, without a blood sample? Then start with the first conversation: 15 minutes just for your questions, then decide at your own pace.',
-              },
-              zweit: { art: ERSTGESPRAECH_ART, label: erstgespraechKnopf },
-            }
-          : {}),
       },
       {
         titel: { de: 'Sie möchten wissen, wo Sie insgesamt stehen', en: 'You want to know where you stand overall' },
@@ -184,6 +177,20 @@ export const werteEinordnen: PreventionOffer = {
         },
         link: { label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' },
       },
+      // Nicki 07.12.2026: Die vollen Leistungen stehen vorn, das Erstgespräch ist der letzte Weg
+      // und nur ein Textlink. Erscheint erst mit dem Schalter PUBLIC_ERSTGESPRAECH.
+      ...(erstgespraechSichtbar
+        ? [
+            {
+              titel: { de: 'Sie möchten zuerst nur sprechen', en: 'You would rather just talk first' },
+              text: {
+                de: 'Ohne Blutabnahme, 15 Minuten nur für Ihre Fragen. Danach entscheiden Sie in Ruhe, ob und welche Werte Sie bestimmen lassen.',
+                en: 'Without a blood sample, 15 minutes just for your questions. Afterwards you decide at your own pace whether and which values you would like measured.',
+              },
+              zweit: { art: ERSTGESPRAECH_ART, label: erstgespraechKnopf },
+            },
+          ]
+        : []),
     ],
   },
   steps: [
@@ -236,9 +243,10 @@ export const werteEinordnen: PreventionOffer = {
         en: 'Have blood taken in Langenfeld near Düsseldorf, no referral, also evenings and Saturdays: blood count, iron, vitamin D, thyroid, with a doctor explaining the results.',
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
+      // Kopf der Anzeigen-Zielseite (07.12.2026): sofort „ohne Überweisung“ und was passiert.
       lead: {
-        de: 'Sie möchten Blut abnehmen und Werte bestimmen lassen, etwa Blutbild, Eisenspeicher, Vitamin D oder Schilddrüse? Bei uns geht das ohne Überweisung. Wir besprechen vorher, welche Werte Ihre Frage beantworten, nehmen im selben Termin Blut ab und erklären Ihnen jedes Ergebnis, im Gespräch und schriftlich.',
-        en: 'Would you like to have blood taken and values measured, such as blood count, iron stores, vitamin D or thyroid? With us you do not need a referral. We first discuss which values answer your question, take the blood sample in the same appointment and explain every result to you, in person and in writing.',
+        de: 'Blut abnehmen lassen ohne Überweisung: Im ersten Termin wählen wir mit Ihnen die passenden Werte aus und nehmen gleich Blut ab. Im zweiten erklären wir Ihnen jedes Ergebnis, im Gespräch und schriftlich.',
+        en: 'Have blood taken without a referral: at the first appointment we choose the right values with you and take the blood sample straight away. At the second we explain every result to you, in conversation and in writing.',
       },
     },
     sections: [

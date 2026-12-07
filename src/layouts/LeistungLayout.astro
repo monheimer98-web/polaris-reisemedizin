@@ -7,7 +7,8 @@
  * einen Blick“ mit dem Buchungsknopf und den Sprungmarken. Am Handy steht
  * „Auf einen Blick“ direkt unter dem Kopf. Keine Verläufe, keine Kästen mit
  * Schatten, keine Symbole; Preise stehen sachlich in der Merkliste und im
- * Abschnitt „Kosten“, nicht im Kopf.
+ * Abschnitt „Kosten“, nicht im Kopf. Ausnahme Anzeigen-Zielseiten (`preisZeile`): eine graue
+ * 13-px-Zeile unter dem ersten Knopf wie `preisHinweis` auf den Reiseimpfungen.
  *
  * Strukturierte Daten wie ContentLayout: MedicalWebPage mit Prüfdatum und
  * Hauptthema, dazu FAQPage; Brotkrumen über die gemeinsame Komponente.
@@ -52,11 +53,13 @@ interface Props {
   abschluss?: { title: string; lead: string };
   /** Kurzer Block „So läuft es ab“ unter dem Kopf: je ein Satz zu den drei Schritten (bereits in der Seitensprache). */
   kurzAblauf?: string[];
+  /** Ruhige Preiszeile unter dem ersten Knopf (nur Anzeigen-Zielseiten), mit Verweis auf den Abschnitt „Kosten“. */
+  preisZeile?: string;
   kurzAblaufTitel?: string;
   noindex?: boolean;
 }
 
-const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, kurzAblaufTitel, noindex } = Astro.props;
+const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, kurzAblaufTitel, preisZeile, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const de = lang === 'de';
@@ -131,6 +134,11 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
             <a href={bookingHref} class="q-btn">{knopf}</a>
             {secondaryBooking && <a href={secondaryHref} class="q-link text-[0.9375rem]">{secondaryBooking.label}</a>}
           </div>
+          {preisZeile && (
+            <p class="no-print mt-3 max-w-[34rem] text-[0.8125rem] leading-snug text-[#5a6b6a]">
+              {preisZeile}{' · '}<a href="#kosten" class="underline decoration-petrol-300 underline-offset-4">{de ? 'Kosten im Einzelnen' : 'Costs in detail'}</a>
+            </p>
+          )}
           <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft">
             {de ? 'Termine auch abends und samstags.' : 'Appointments also in the evening and on Saturdays.'}
             {' '}

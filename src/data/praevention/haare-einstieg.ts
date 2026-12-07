@@ -36,18 +36,28 @@ export const haarErstgespraech: Localized = {
   en: '15 minutes just for your questions, without an examination. We discuss what may be behind it in your case and what is possible, and decide together what we look at.',
 };
 
-/** Kurzer Ablauf (Baustein „So läuft es ab“), gleich auf Zielseite und Haar-Seite. */
+/**
+ * Kurzer Ablauf (Baustein „So läuft es ab“), gleich auf Zielseite und Haar-Seite.
+ * Nicki 07.12.2026: Hauptweg ist die Haarsprechstunde; das Erstgespräch ist die ruhige zweite
+ * Möglichkeit für alle, die erst reden möchten, nie die erste oder größere Wahl.
+ */
 export const haarKurzAblauf: [Localized, Localized, Localized] = [
   {
-    de: 'Zum Einstieg das Erstgespräch, 15 Minuten nur für Ihre Fragen. Wenn Sie schon sicher sind, gleich die Haarsprechstunde.',
-    en: 'Start with the first conversation, 15 minutes just for your questions. If you are already sure, book the hair consultation straight away.',
+    de: 'Die Haarsprechstunde, auch abends oder samstags. Wenn Sie erst reden möchten, zuerst das Erstgespräch, 15 Minuten nur für Ihre Fragen.',
+    en: 'The hair consultation, also in the evening or on Saturdays. If you would like to talk first, start with the first conversation, 15 minutes just for your questions.',
   },
   {
-    de: 'Im Erstgespräch besprechen wir, was möglich ist. In der Haarsprechstunde untersuchen wir Kopfhaut und Haare unter dem Mikroskop und nehmen Blut ab.',
-    en: 'In the first conversation we discuss what is possible. In the hair consultation we examine scalp and hair under the microscope and take a blood sample.',
+    de: 'In der Haarsprechstunde untersuchen wir Kopfhaut und Haare unter dem Mikroskop und nehmen Blut ab, etwa 30 Minuten.',
+    en: 'In the hair consultation we examine scalp and hair under the microscope and take a blood sample, about 30 minutes.',
   },
   {
     de: 'Etwa eine Woche nach der Haarsprechstunde besprechen wir den Befund. Ihren Behandlungsplan bekommen Sie schriftlich.',
     en: 'About a week after the hair consultation we discuss the findings. You receive your treatment plan in writing.',
   },
 ];
+
+/** Buchungsknöpfe überall gleich: Haarsprechstunde als Hauptknopf, Erstgespräch als Textlink. */
+export const haarKnoepfe = {
+  sprechstunde: { art: 'pv-haare', label: { de: 'Haarsprechstunde buchen', en: 'Book the hair consultation' } as Localized },
+  erstgespraech: { art: 'pv-haare-erst', label: { de: 'Noch unsicher? Erstgespräch buchen', en: 'Not sure yet? Book the first conversation' } as Localized },
+};

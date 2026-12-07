@@ -3,8 +3,9 @@
  *
  * Nicki, 04.12.2026 (über die Leitsitzung): Die Website soll bei Haarausfall
  * zeigen, „was es theoretisch alles für Möglichkeiten gibt" – Ursachen,
- * Untersuchungen, Behandlungen – lesbar wie ein Ratgeber, mit dem Erstgespräch
- * Haarausfall (`pv-haare-erst`) als nächstem Schritt.
+ * Untersuchungen, Behandlungen – lesbar wie ein Ratgeber. Nächster Schritt seit 07.12.2026
+ * (Nicki): die Haarsprechstunde; das Erstgespräch Haarausfall (`pv-haare-erst`) ist der
+ * ruhige zweite Weg für alle, die erst reden möchten.
  *
  * Suchbefund 04.12.2026 (Google-Vorschläge): „was tun bei haarausfall" mit
  * Wechseljahre, Frau, nach Schwangerschaft, durch Medikamente, wegen Stress;
@@ -41,8 +42,8 @@ export const haarausfallWasTunGuide: ClinicalPage = {
     },
     eyebrow: { de: 'Ratgeber Haarausfall', en: 'Hair loss guide' },
     lead: {
-      de: 'Ihr Haar wird dünner, oder es fallen mehr Haare aus als sonst? Dahinter steckt oft etwas, das man erkennen und behandeln kann. Hier finden Sie alle Möglichkeiten im Überblick: welche Art von Haarausfall es sein kann, welche Untersuchungen weiterhelfen und welche Behandlungen es gibt. Wenn Sie es für sich genau wissen möchten, klären wir es im Erstgespräch Haarausfall.',
-      en: 'Is your hair getting thinner, or is more hair falling out than usual? Often there is something behind it that can be identified and treated. Here you will find all options at a glance: which type of hair loss it may be, which examinations help and which treatments exist. If you want to know exactly what applies to you, we clarify it in a first consultation on hair loss.',
+      de: 'Ihr Haar wird dünner, oder es fallen mehr Haare aus als sonst? Dahinter steckt oft etwas, das man erkennen und behandeln kann. Hier finden Sie alle Möglichkeiten im Überblick: welche Art von Haarausfall es sein kann, welche Untersuchungen weiterhelfen und welche Behandlungen es gibt. Wenn Sie es für sich genau wissen möchten, klären wir es in unserer Haarsprechstunde.',
+      en: 'Is your hair getting thinner, or is more hair falling out than usual? Often there is something behind it that can be identified and treated. Here you will find all options at a glance: which type of hair loss it may be, which examinations help and which treatments exist. If you want to know exactly what applies to you, we clarify it in our hair consultation.',
     },
   },
   sections: [
@@ -180,16 +181,16 @@ export const haarausfallWasTunGuide: ClinicalPage = {
     },
     {
       id: 'naechster-schritt',
-      heading: { de: 'Ihr nächster Schritt: das Erstgespräch Haarausfall', en: 'Your next step: the first consultation on hair loss' },
+      heading: { de: 'Ihr nächster Schritt: die Haarsprechstunde', en: 'Your next step: the hair consultation' },
       body: {
         de: [
-          `Im Erstgespräch nehmen wir uns etwa 15 Minuten nur für Ihre Fragen. Sie schildern, was Sie beobachten. Wir ordnen ein, welche Form von Haarausfall wahrscheinlich ist, welche Untersuchung sich für Sie lohnt und welche Behandlungen in Frage kommen. Ärztliches Honorar nach GOÄ: ${caDe(haarPreis.erstgespraech)}.`,
-          `Sie möchten es gleich genau wissen? Dann buchen Sie die Haarsprechstunde mit Untersuchung, Mikroskopie und Blutabnahme. Haarsprechstunde und Termin für Befund und schriftlichen Behandlungsplan zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung.`,
+          `In der Haarsprechstunde untersuchen wir Kopfhaut und Haare unter dem Mikroskop und nehmen Blut ab. Etwa eine Woche später besprechen wir den Befund, und Sie bekommen Ihren schriftlichen Behandlungsplan. Beide Termine zusammen ${caDe(zweiTermineWeg.haare)}, zzgl. Laborkosten. PRP kostet ${caDe(prpPreis.sitzung)} je Sitzung.`,
+          `Sie möchten erst einmal nur sprechen? Dann beginnen Sie mit dem Erstgespräch: etwa 15 Minuten nur für Ihre Fragen. Sie schildern, was Sie beobachten. Wir ordnen ein, welche Form von Haarausfall wahrscheinlich ist, welche Untersuchung sich für Sie lohnt und welche Behandlungen in Frage kommen. Ärztliches Honorar nach GOÄ: ${caDe(haarPreis.erstgespraech)}.`,
           kostenVorab.de,
         ],
         en: [
-          `In the first consultation we take about 15 minutes just for your questions. You describe what you have noticed. We assess which type of hair loss is likely, which examination is worthwhile for you and which treatments may be suitable. Medical fee under the GOÄ: ${caEn(haarPreis.erstgespraech)}.`,
-          `Would you like to know exactly straight away? Then book the hair consultation with examination, microscopy and blood sample. The hair consultation and the appointment for results and written treatment plan together ${caEn(zweiTermineWeg.haare)}, plus lab costs. PRP costs ${caEn(prpPreis.sitzung)} per session.`,
+          `In the hair consultation we examine scalp and hair under the microscope and take a blood sample. About a week later we discuss the findings, and you receive your written treatment plan. Both appointments together ${caEn(zweiTermineWeg.haare)}, plus lab costs. PRP costs ${caEn(prpPreis.sitzung)} per session.`,
+          `Would you like to just talk first? Then start with the first consultation: about 15 minutes just for your questions. You describe what you have noticed. We assess which type of hair loss is likely, which examination is worthwhile for you and which treatments may be suitable. Medical fee under the GOÄ: ${caEn(haarPreis.erstgespraech)}.`,
           kostenVorab.en,
         ],
       },
