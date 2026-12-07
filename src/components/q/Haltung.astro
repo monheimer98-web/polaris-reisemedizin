@@ -1,18 +1,16 @@
 ---
 /**
  * Haltung der Praxis mit dem Zitat aus der WHO-Verfassung (Texte in src/data/haltung.ts).
- * Präventions-Startseite und „Die Praxis“. Optional ein Knopf darunter (z. B. Erstgespräch).
+ * Präventions-Startseite und „Die Praxis“.
  */
 import { getLangFromUrl } from '../../i18n/utils';
 import { haltung } from '../../data/haltung';
 
 interface Props {
-  /** Optionaler Weg in die Buchung unter dem Text. */
-  knopf?: { href: string; label: string; text?: string };
   class?: string;
 }
 
-const { knopf, class: klasse } = Astro.props;
+const { class: klasse } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 ---
 
@@ -21,16 +19,6 @@ const lang = getLangFromUrl(Astro.url);
     <h2 id="haltung" class="q-h2">{haltung.titel[lang]}</h2>
     <p class="mt-5 text-[1.0625rem] leading-[1.75] text-ink-soft">{haltung.text[lang]}</p>
     <p class="mt-4 text-[1.0625rem] leading-[1.75] text-ink-soft">{haltung.nachsatz[lang]}</p>
-    {
-      knopf && (
-        <div class="mt-7 border-t border-line pt-5">
-          {knopf.text && <p class="text-[1rem] leading-[1.7] text-ink-soft">{knopf.text}</p>}
-          <p class="mt-4">
-            <a href={knopf.href} class="q-btn">{knopf.label}</a>
-          </p>
-        </div>
-      )
-    }
   </div>
   <figure class="self-center border-l-2 border-gold-500 pl-6 sm:pl-8">
     <blockquote cite={haltung.quelleUrl[lang]} lang={lang}>

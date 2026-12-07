@@ -59,11 +59,11 @@ export const teamPage: TeamPage = {
   intro: {
     de: [
       'Polaris ist eine Privatpraxis für Prävention, Reisemedizin und Impfungen in Langenfeld. Wir beraten Sie vor Fernreisen, führen die empfohlenen und vorgeschriebenen Impfungen durch und stellen die erforderlichen Nachweise aus, darunter den internationalen Impfnachweis für Gelbfieber. Und wir kümmern uns um Ihre Gesundheit im Alltag: mit dem Gesundheitscheck, der Bestimmung und Besprechung Ihrer Blutwerte, der Sprechstunde zu Ernährung, Gewicht und Stoffwechsel und der Haarsprechstunde.',
-      'Dabei nehmen wir uns Zeit: Sie sollen in Ruhe fragen können und am Ende genau wissen, was Ihre Werte bedeuten, welche Impfungen und Vorkehrungen für Ihre Reise sinnvoll sind und was der nächste Schritt ist. Das Wichtigste geben wir Ihnen schriftlich mit, zum Beispiel Ihren Impfplan oder Ihren Befundbericht.',
+      'Sie sollen am Ende genau wissen, welche Impfungen und Vorkehrungen für Ihre Reise sinnvoll sind, was Ihre Werte bedeuten und was der nächste Schritt ist. Das Wichtigste geben wir Ihnen schriftlich mit, zum Beispiel Ihren Impfplan oder Ihren Befundbericht.',
     ],
     en: [
       'Polaris is a private practice for prevention, travel medicine and vaccinations in Langenfeld. We advise you ahead of long-distance trips, administer the recommended and required vaccinations and issue the necessary certificates, including the international certificate for yellow fever. And we look after your everyday health: with the health check-up, blood tests and a personal discussion of your values, the consultation on nutrition, weight and metabolism, and the hair consultation.',
-      'We take our time: you should be able to ask your questions calmly and leave knowing exactly what your values mean, which vaccinations and precautions make sense for your trip, and what the next step is. You take the essentials home in writing, for example your vaccination plan or your written report.',
+      'You should leave knowing exactly which vaccinations and precautions make sense for your trip, what your values mean and what the next step is. You take the essentials home in writing, for example your vaccination plan or your written report.',
     ],
   },
   teamHeading: {
@@ -79,8 +79,8 @@ export const teamPage: TeamPage = {
     en: 'Our approach',
   },
   valuesLead: {
-    de: 'Vier Grundsätze prägen unsere Arbeit.',
-    en: 'Four principles shape our work.',
+    de: 'Drei Grundsätze prägen unsere Arbeit.',
+    en: 'Three principles shape our work.',
   },
   values: [
     {
@@ -97,14 +97,6 @@ export const teamPage: TeamPage = {
       text: {
         de: 'Als staatlich zugelassene Gelbfieberimpfstelle dürfen wir die Gelbfieberimpfung durchführen und den international gültigen Impfnachweis ausstellen.',
         en: 'As a state-authorised yellow fever vaccination centre, we may administer the yellow fever vaccination and issue the internationally valid certificate.',
-      },
-    },
-    {
-      icon: 'calendar',
-      title: { de: 'Zeit für Sie', en: 'Time for you' },
-      text: {
-        de: 'Wir nehmen uns Zeit für eine persönliche Beratung: für Ihre Reiseroute und die Saison genauso wie für Ihre Blutwerte, Ihre Vorgeschichte und Ihre Fragen.',
-        en: 'We take time for a personal consultation: for your route and the season just as for your blood values, your medical history and your questions.',
       },
     },
     {

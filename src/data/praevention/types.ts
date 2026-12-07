@@ -52,6 +52,8 @@ export interface PreventionOffer {
    * Kurzer Block „So läuft es ab“ direkt unter dem Kopf, auf allen Leistungsseiten gleich aufgebaut
    * (07.12.2026): je ein Satz zu „Termin wählen“, „Zu uns kommen“ und „Ergebnis besprechen“, dazu der Knopf.
    */
+  /** Überschrift des Kurzablaufs; ohne Angabe „So läuft es ab“. Trägt die frühere, genauere Ablauf-Überschrift weiter (Suche). */
+  kurzAblaufTitel?: Localized;
   kurzAblauf?: [Localized, Localized, Localized];
   /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */
   wasBuchen?: {
@@ -62,9 +64,10 @@ export interface PreventionOffer {
       text: Localized;
       knopf?: { art: string; label: Localized };
       link?: { label: Localized; path: string };
+      /** Leiser zweiter Weg unter dem Knopf, z. B. das Erstgespräch (nur mit Schalter). */
+      zusatz?: Localized;
+      zweit?: { art: string; label: Localized };
     }[];
-    /** Laborkosten je Thema aus /bluttest darunter zeigen (nur mit PUBLIC_LABORPROFILE=an). */
-    themenKosten?: boolean;
   };
   /** Kosten-Absätze (Richtwerte nach GOÄ, Regelsatz). */
   costs: Localized<string[]>;

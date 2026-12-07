@@ -16,7 +16,8 @@
  * Preise hier bewusst gleich sichtbar (Nicki 05.12.2026 abends): Für die Haarsprechstunde mit
  * Betrag und dem, was dazugehört, werben; wer unsicher ist, sieht sofort das Erstgespräch für
  * ca. 20 €. Kein „inklusive“, weil die Laborkosten dazukommen. Auf den übrigen Seiten gilt:
- * Inhalt zuerst, Preis als ruhige Zeile.
+ * Inhalt zuerst, Preis als ruhige Zeile. 07.12.2026 (Nicki: Preise ruhig halten): Beträge nur noch in der
+ * Liste unter der Überschrift und auf den beiden Kacheln, nicht in Knöpfen und nicht im Abschluss-Text.
  *
  * Seit 05.12.2026, 19:25 wirbt die Anzeige mit „Haarsprechstunde ab 20 €“ (Nicki). Damit das „ab“
  * ehrlich bleibt, zeigt der Kopf direkt unter der Überschrift beide Stufen gleich gut lesbar, die
@@ -116,7 +117,7 @@ const gut = de
             </li>
           </ul>
           <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={buchung(erstgespraech.art)} class="q-btn">{de ? `Erstgespräch für ${erstgespraech.preis} buchen` : `Book the first conversation for ${erstgespraech.preis}`}</a>
+            <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>
             <a href={buchung(sprechstunde.art)} class="q-link text-[0.9375rem]">{de ? 'Gleich die Haarsprechstunde buchen' : 'Book the hair consultation straight away'}</a>
           </div>
           <p class="mt-5 text-[0.9375rem] text-ink-soft">
@@ -193,8 +194,8 @@ const gut = de
         <h2 class="q-h2">{de ? 'Termin online buchen' : 'Book online'}</h2>
         <p class="mt-3 max-w-xl text-[1.0625rem] leading-[1.7] text-ink-soft">
           {de
-            ? `Zum Einstieg das Erstgespräch für ${erstgespraech.preis}, oder gleich die Haarsprechstunde: ${sprechstunde.preis}, ${sprechstunde.labor}. Wenn Sie vorher eine Frage haben, rufen Sie uns an.`
-            : `Start with the first conversation for ${erstgespraech.preis}, or book the hair consultation straight away: ${sprechstunde.preis}, ${sprechstunde.labor}. If you have a question beforehand, give us a call.`}
+            ? 'Zum Einstieg das Erstgespräch, oder gleich die Haarsprechstunde. Termine auch abends und samstags. Wenn Sie vorher eine Frage haben, rufen Sie uns an.'
+            : 'Start with the first conversation, or book the hair consultation straight away. Appointments also in the evening and on Saturdays. If you have a question beforehand, give us a call.'}
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
           <a href={buchung(erstgespraech.art)} class="q-btn">{erstgespraech.knopf}</a>

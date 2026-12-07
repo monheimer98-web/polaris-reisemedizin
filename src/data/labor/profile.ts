@@ -743,15 +743,6 @@ export function profilKosten(p: LaborProfil): Localized {
   };
 }
 
-/** Kurze Kostenzeile für die Karten der Übersicht. */
-export function profilKostenKurz(p: LaborProfil): Localized {
-  const labor = profilLaborCa(p);
-  return {
-    de: `Honorar ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe(labor)}`,
-    en: `Fee ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn(labor)}`,
-  };
-}
-
 /** Ein Thema ist fertig, sobald seine Werte eingetragen sind. */
 export function profilFertig(p: LaborProfil): boolean {
   return p.werte.length > 0;

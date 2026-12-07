@@ -10,6 +10,7 @@ import PageHero from './PageHero.astro';
 import PraeventionNav from './PraeventionNav.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CTA from './CTA.astro';
+import LaborkostenThemen from './q/LaborkostenThemen.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { PREVENTION_BOOKING_PATH, PREVENTION_PATH, preventionDoctor, preventionHub, preventionOffers, preventionPath } from '../data/praevention';
 import { beispielkostenSeite as seite, beispielrechnungen } from '../data/praevention/beispielkosten';
@@ -95,6 +96,9 @@ const crumbs = [
       <section class="q-abschnitt mt-10 max-w-[46rem] rich-text sm:mt-12" aria-labelledby="labor">
         <h2 id="labor">{seite.laborTitle[lang]}</h2>
         {seite.laborText[lang].map((p) => <p>{p}</p>)}
+      </section>
+      <LaborkostenThemen />
+      <section class="mt-10 max-w-[46rem] rich-text" aria-labelledby="erstattung">
         <h2 id="erstattung">{seite.erstattungTitle[lang]}</h2>
         {seite.erstattung[lang].map((p) => <p>{p}</p>)}
         <p>

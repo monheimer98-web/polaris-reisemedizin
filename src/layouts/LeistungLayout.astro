@@ -52,10 +52,11 @@ interface Props {
   abschluss?: { title: string; lead: string };
   /** Kurzer Block „So läuft es ab“ unter dem Kopf: je ein Satz zu den drei Schritten (bereits in der Seitensprache). */
   kurzAblauf?: string[];
+  kurzAblaufTitel?: string;
   noindex?: boolean;
 }
 
-const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, noindex } = Astro.props;
+const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, kurzAblaufTitel, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const de = lang === 'de';
@@ -160,6 +161,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
         {kurzAblauf && kurzAblauf.length >= 3 && (
           <KurzAblauf
             schritte={kurzAblauf}
+            titel={kurzAblaufTitel}
             knopf={{ href: bookingHref, label: knopf }}
             zweit={secondaryBooking ? { href: secondaryHref, label: secondaryBooking.label } : undefined}
             class="mb-10 lg:mb-12"

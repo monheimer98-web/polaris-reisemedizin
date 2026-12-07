@@ -13,7 +13,6 @@ import KurzAblauf from './q/KurzAblauf.astro';
 import { site } from '../config/site';
 import { bookingHref } from '../config/nav';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART } from '../data/praevention/erstgespraech';
-import { caDe, caEn, erstgespraechPraevention } from '../data/praevention/preise';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { SITE_URL } from '../config/site';
 import { PREVENTION_BOOKING_PATH, preventionOffers, preventionPath } from '../data/praevention';
@@ -27,7 +26,6 @@ import {
   hubKosten,
   laborProfilPfad,
   profilKosten,
-  profilKostenKurz,
   laborProfile,
   profilFertig,
 } from '../data/labor/profile';
@@ -51,7 +49,7 @@ const kurzAblauf = beratungAngebot?.kurzAblauf?.map((s) => s[lang]);
 const erstgespraech = erstgespraechSichtbar
   ? {
       href: bookingHref(terminPfad, ERSTGESPRAECH_ART, site.booking.embedUrl, 'praevention'),
-      label: de ? `Noch unsicher? Erstgespräch für ${caDe(erstgespraechPraevention)}` : `Not sure yet? First conversation for ${caEn(erstgespraechPraevention)}`,
+      label: de ? 'Noch unsicher? Erstgespräch buchen' : 'Not sure yet? Book the first conversation',
     }
   : undefined;
 const nuechternRatgeber = getLocalizedPath('/ratgeber/blutabnahme-nuechtern', lang);
@@ -92,7 +90,7 @@ const karte = 'flex flex-col border-t border-line py-6';
     </PageHero>
 
     <div class="u-container py-14 sm:py-16">
-      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
+      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} titel={de ? 'So läuft der Bluttest ab' : 'How the blood test works'} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
       {
         profil ? (
           <>
@@ -210,7 +208,6 @@ const karte = 'flex flex-col border-t border-line py-6';
                         </a>
                       </h3>
                       <p class="mt-3 text-ink-soft">{p.kurz[lang]}</p>
-                      <p class="mt-3 text-[0.9375rem] leading-snug text-petrol-900">{profilKostenKurz(p)[lang]}</p>
                       <p class="mt-auto pt-5">
                         <a href={getLocalizedPath(laborProfilPfad(p.slug), lang)} class="q-link">
                           {de ? 'Werte ansehen' : 'View values'}

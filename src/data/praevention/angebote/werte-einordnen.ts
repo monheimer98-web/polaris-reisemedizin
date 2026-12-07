@@ -11,7 +11,7 @@
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention, laborCaAus, laborwert } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 import { laborprofileSichtbar } from '../../labor/schalter';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART, erstgespraechKnopf } from '../erstgespraech';
@@ -25,7 +25,7 @@ export const werteEinordnen: PreventionOffer = {
     ? {
         secondaryBooking: {
           type: ERSTGESPRAECH_ART,
-          label: { de: `Noch unsicher? Erstgespräch für ${caDe(erstgespraechPraevention)}`, en: `Not sure yet? First conversation for ${caEn(erstgespraechPraevention)}` },
+          label: { de: 'Noch unsicher? Erstgespräch buchen', en: 'Not sure yet? Book the first conversation' },
         },
       }
     : {}),
@@ -97,8 +97,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}. Abrechnung nach GOÄ.`,
-          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}. Billed under the GOÄ.`,
+          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}.${erstgespraechSichtbar ? ` Erstgespräch ohne Blutabnahme ${caDe(erstgespraechPraevention)}.` : ''} Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}.${erstgespraechSichtbar ? ` First conversation without a blood sample ${caEn(erstgespraechPraevention)}.` : ''} Billed under the GOÄ.`,
         },
       },
     ],
@@ -131,6 +131,7 @@ export const werteEinordnen: PreventionOffer = {
       },
     },
   },
+  kurzAblaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
   kurzAblauf: [
     {
       de: 'Online den Ersttermin buchen, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
@@ -145,44 +146,45 @@ export const werteEinordnen: PreventionOffer = {
       en: 'Once all values are in, we explain them to you. You receive the written report.',
     },
   ],
+  // „Was buche ich?“ (07.12.2026) ersetzt die früheren Abschnitte „Welche Werte zu Ihrer Frage passen“ und
+  // „Einzelne Werte oder gleich der Gesundheitscheck?“; ihre Sätze stehen jetzt in den drei Wegen.
+  // Keine Beträge im Text (Nicki 07.12.): die stehen in „Auf einen Blick“, unter „Kosten“ und auf der Kostenseite.
   wasBuchen: {
     titel: { de: 'Was buche ich?', en: 'What should I book?' },
     wege: [
       {
-        titel: { de: 'Sie wissen, welchen Wert Sie möchten', en: 'You know which value you want' },
+        titel: { de: 'Sie wissen, welche Werte Sie möchten', en: 'You know which values you want' },
         text: {
-          de: `Zum Beispiel Vitamin D, den Eisenspeicher oder den Schilddrüsenwert: Buchen Sie den Laborwerte-Check. Im Ersttermin bestätigen wir kurz Ihre Auswahl, nennen Ihnen die Kosten und nehmen gleich Blut ab. Beispiel Vitamin D: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(laborCaAus(laborwert.vitaminD))}.`,
-          en: `For example vitamin D, iron stores or the thyroid value: book the blood test check. At the first appointment we briefly confirm your selection, tell you the costs and take the blood sample straight away. Example vitamin D: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(laborCaAus(laborwert.vitaminD))}.`,
+          de: 'Zum Beispiel Vitamin D, den Eisenspeicher oder den Schilddrüsenwert: Dann bestimmen wir genau diese. Im Ersttermin des Laborwerte-Checks bestätigen wir kurz Ihre Auswahl und nehmen gleich Blut ab. Haben Sie Befunde aus einem anderen Labor, bringen Sie sie bitte mit, ausgedruckt oder auf dem Handy; dann sehen wir gemeinsam, was neu bestimmt werden sollte.',
+          en: 'For example vitamin D, iron stores or the thyroid value: then we measure exactly those. At the first appointment of the blood test check we briefly confirm your selection and take the blood sample straight away. If you have results from another laboratory, please bring them, printed or on your phone; then we look together at what should be measured anew.',
         },
         knopf: { art: 'pv-e2', label: { de: 'Laborwerte-Check buchen', en: 'Book the blood test check' } },
       },
-      erstgespraechSichtbar
-        ? {
-            titel: { de: 'Sie wissen noch nicht, welche Werte sinnvoll sind', en: 'You do not know yet which values make sense' },
-            text: {
-              de: `Dann beginnen Sie mit dem Erstgespräch: 15 Minuten, nur Gespräch, ${caDe(erstgespraechPraevention)}. Wir hören zu, besprechen, welche Blutwerte oder welche Untersuchung zu Ihnen passen, und sagen Ihnen vorher, was es kostet. Danach entscheiden Sie in Ruhe.`,
-              en: `Then start with the first conversation: 15 minutes, conversation only, ${caEn(erstgespraechPraevention)}. We listen, discuss which blood values or which examination suit you and tell you the cost beforehand. Then you decide at your own pace.`,
-            },
-            knopf: { art: ERSTGESPRAECH_ART, label: erstgespraechKnopf },
-          }
-        : {
-            titel: { de: 'Sie wissen noch nicht, welche Werte sinnvoll sind', en: 'You do not know yet which values make sense' },
-            text: {
-              de: 'Das geht den meisten so. Buchen Sie ebenfalls den Laborwerte-Check: Im Ersttermin hören wir zu, wählen mit Ihnen die Werte aus, die Ihre Frage beantworten, und sagen Ihnen vorher, was sie kosten. Entscheiden Sie sich gegen eine Blutabnahme, zahlen Sie nur die Beratung.',
-              en: 'Most people feel the same. Book the blood test check as well: at the first appointment we listen, choose with you the values that answer your question and tell you beforehand what they cost. If you decide against a blood sample, you only pay for the advice.',
-            },
-            knopf: { art: 'pv-e2', label: { de: 'Ersttermin buchen', en: 'Book the first appointment' } },
-          },
+      {
+        titel: { de: 'Sie kommen mit einer Frage, nicht mit einer Liste', en: 'You come with a question, not a list' },
+        text: {
+          de: 'Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? So geht es den meisten. Auch dann ist der Laborwerte-Check richtig: Im Ersttermin wählen wir mit Ihnen die Werte aus, die Ihre Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
+          en: 'Why am I always tired? Is my thyroid working properly? How is my heart doing? That is how most people come to us. The blood test check is right for this too: at the first appointment we choose with you the values that answer your question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
+        },
+        ...(erstgespraechSichtbar
+          ? {
+              zusatz: {
+                de: 'Möchten Sie zuerst nur sprechen, ohne Blutabnahme? Dann beginnen Sie mit dem Erstgespräch: 15 Minuten nur für Ihre Fragen, danach entscheiden Sie in Ruhe.',
+                en: 'Would you rather just talk first, without a blood sample? Then start with the first conversation: 15 minutes just for your questions, then decide at your own pace.',
+              },
+              zweit: { art: ERSTGESPRAECH_ART, label: erstgespraechKnopf },
+            }
+          : {}),
+      },
       {
         titel: { de: 'Sie möchten wissen, wo Sie insgesamt stehen', en: 'You want to know where you stand overall' },
         text: {
-          de: 'Dann passt der Gesundheitscheck: Untersuchung von Kopf bis Fuß, Blutwerte, Einschätzung des Herz-Kreislauf-Risikos und schriftlicher Befundbericht.',
-          en: 'Then the health check-up fits: a head-to-toe examination, blood values, an assessment of your cardiovascular risk and a written report.',
+          de: 'Dann passt der Gesundheitscheck: mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und schriftlichem Befundbericht. Im Ersttermin können Sie sich noch entscheiden.',
+          en: 'Then the health check-up fits: with a head-to-toe examination, an assessment of your cardiovascular risk and a written report. You can still decide at the first appointment.',
         },
         link: { label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' },
       },
     ],
-    themenKosten: true,
   },
   steps: [
     {
@@ -319,20 +321,6 @@ export const werteEinordnen: PreventionOffer = {
         ],
       },
       {
-        id: 'beratung',
-        heading: { de: 'Welche Werte zu Ihrer Frage passen', en: 'Which values fit your question' },
-        body: {
-          de: [
-            'Die meisten Menschen kommen mit einer Frage, nicht mit einer Liste: Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? Im Ersttermin wählen wir mit Ihnen die Werte aus, die diese Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
-            'Wenn Sie schon wissen, welche Werte Sie möchten, bestimmen wir genau diese. Haben Sie Befunde aus einem anderen Labor, bringen Sie sie bitte zum Termin mit, ausgedruckt oder auf dem Handy. Dann sehen wir gemeinsam, was neu bestimmt werden sollte.',
-          ],
-          en: [
-            'Most people come with a question, not a list: why am I always tired? Is my thyroid working properly? How is my heart doing? At the first appointment we choose with you the values that answer this question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
-            'If you already know which values you want, we measure exactly those. If you have results from another laboratory, please bring them to the appointment, printed or on your phone. Then we look together at what should be measured anew.',
-          ],
-        },
-      },
-      {
         id: 'befund',
         heading: { de: 'Ihr schriftlicher Befund', en: 'Your written report' },
         body: {
@@ -360,19 +348,6 @@ export const werteEinordnen: PreventionOffer = {
           ],
         },
         links: [{ label: { de: 'Nüchtern zur Blutabnahme? Alle Antworten', en: 'Fasting before a blood test? All answers' }, path: '/ratgeber/blutabnahme-nuechtern' }],
-      },
-      {
-        id: 'oder-gesundheitscheck',
-        heading: { de: 'Einzelne Werte oder gleich der Gesundheitscheck?', en: 'Single values or the full health check-up?' },
-        body: {
-          de: [
-            'Der Laborwerte-Check ist richtig, wenn Sie einzelne Werte oder die Antwort auf eine bestimmte Frage möchten. Wenn Sie wissen wollen, wo Sie insgesamt stehen, passt der Gesundheitscheck: mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und schriftlichem Befundbericht. Im Ersttermin können Sie sich noch entscheiden.',
-          ],
-          en: [
-            'The blood test check is right if you want single values or the answer to a specific question. If you want to know where you stand overall, the health check-up fits: with a head-to-toe examination, an assessment of your cardiovascular risk and a written report. You can still decide at the first appointment.',
-          ],
-        },
-        links: [{ label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' }],
       },
     ],
     sourceIds: ['igelVitaminD', 'igelVitaminB12', 'easLpa2022', 'awmfMuedigkeit', 'goae'],

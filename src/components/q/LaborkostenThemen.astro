@@ -1,0 +1,41 @@
+---
+/**
+ * Laborkosten je Thema der Bluttest-Seiten (07.12.2026), auf der Kostenseite der Prävention. Richtwerte aus
+ * den Laborwerten je Thema (labor/profile.ts, `profilLaborCa`), auf 5 € aufgerundet; das ärztliche Honorar
+ * des Laborwerte-Checks kommt immer dazu. Nur mit PUBLIC_LABORPROFILE=an, weil sonst die Themenseiten fehlen.
+ */
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { laborprofileSichtbar } from '../../data/labor/schalter';
+import { laborProfile, laborProfilPfad, profilFertig, profilLaborCa } from '../../data/labor/profile';
+import { caDe, caEn, zweiTermineWeg, zzglLaborDe, zzglLaborEn } from '../../data/praevention/preise';
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === 'de';
+const themen = laborprofileSichtbar
+  ? laborProfile
+      .filter(profilFertig)
+      .map((p) => ({ name: p.name[lang], pfad: getLocalizedPath(laborProfilPfad(p.slug), lang), ca: profilLaborCa(p).von }))
+      .sort((a, b) => a.ca - b.ca)
+  : [];
+---
+
+{
+  themen.length > 0 && (
+    <div id="laborkosten-themen" class="mt-8 max-w-[46rem]">
+      <h3 class="q-h3">{de ? 'Laborkosten nach Thema' : 'Lab costs by topic'}</h3>
+      <p class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">
+        {de
+          ? `Richtwerte für die üblichen Werte eines Themas im Laborwerte-Check, auf 5 € aufgerundet. Dazu kommt das ärztliche Honorar, ${caDe(zweiTermineWeg.werte)} für beide Termine. Welche Werte zu jedem Thema gehören, steht auf seiner Seite.`
+          : `Guide values for the usual tests of a topic in the blood test check, rounded up to €5. The medical fee comes on top, ${caEn(zweiTermineWeg.werte)} for both appointments. Which values belong to each topic is shown on its page.`}
+      </p>
+      <ul class="mt-4 border-b border-line">
+        {themen.map((th) => (
+          <li class="flex items-baseline justify-between gap-6 border-t border-line py-3">
+            <a href={th.pfad} class="q-link text-[1rem]">{th.name}</a>
+            <span class="shrink-0 text-[0.9375rem] text-ink-soft">{de ? zzglLaborDe({ von: th.ca }) : zzglLaborEn({ von: th.ca })}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

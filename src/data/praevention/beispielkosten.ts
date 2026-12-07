@@ -7,7 +7,9 @@
  * Stufe-2-Angebote (Schlaf, Muskel) erscheinen erst, wenn sie online gehen.
  */
 import type { Localized } from '../types';
-import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn } from './preise';
+import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention } from './preise';
+import { laborprofileSichtbar } from '../labor/schalter';
+import { erstgespraechSichtbar } from './erstgespraech';
 
 
 export interface BeispielPosten {
@@ -73,13 +75,22 @@ export const beispielrechnungen: Beispielrechnung[] = [
     ],
     praxis: zweiTermineWeg.werte,
     labor: {
-      de: 'kommt zum Honorar dazu, je nach Wert, z. B. großes Blutbild, Vitamin D oder Eisenspeicher',
-      en: 'added to the medical fee depending on the value, e.g. full blood count, vitamin D or iron stores',
+      de: `kommt zum Honorar dazu, je nach Wert, z. B. großes Blutbild, Vitamin D oder Eisenspeicher${laborprofileSichtbar ? '; Richtwerte je Thema unten unter „Laborkosten“' : ''}`,
+      en: `added to the medical fee depending on the value, e.g. full blood count, vitamin D or iron stores${laborprofileSichtbar ? '; guide values by topic below under “Lab costs”' : ''}`,
     },
     typisch: {
       de: `ca. ${ganz(zweiTermineWeg.werte)} € für beide Termine, ${zzglLaborDe()}`,
       en: `approx. €${ganz(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}`,
     },
+    // Erstgespräch (Schalter PUBLIC_ERSTGESPRAECH): für alle, die noch nicht wissen, welche Werte sie möchten.
+    ...(erstgespraechSichtbar
+      ? {
+          hinweis: {
+            de: `Wenn Sie noch nicht wissen, welche Werte Sie möchten, können Sie mit dem Erstgespräch beginnen: 15 Minuten, nur Gespräch, ${caDe(erstgespraechPraevention)}.`,
+            en: `If you do not know yet which values you want, you can start with the first conversation: 15 minutes, conversation only, ${caEn(erstgespraechPraevention)}.`,
+          },
+        }
+      : {}),
   },
   {
     slug: 'gewicht-und-stoffwechsel',
@@ -269,8 +280,8 @@ export const beispielkostenSeite = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert. Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen.`,
-        en: `The medical fee for both appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value. Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
+        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen.`,
+        en: `The medical fee for both appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
       },
     },
     {

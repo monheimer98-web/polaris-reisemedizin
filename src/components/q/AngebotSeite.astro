@@ -60,6 +60,7 @@ const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
       about={about}
       abschluss={{ title: ruhig.abschluss.title[lang], lead: ruhig.abschluss.lead[lang] }}
       kurzAblauf={offer.kurzAblauf?.map((s) => s[lang])}
+      kurzAblaufTitel={offer.kurzAblaufTitel?.[lang]}
     >
       <AngebotInhalt offer={offer} />
     </LeistungLayout>

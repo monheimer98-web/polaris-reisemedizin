@@ -119,6 +119,7 @@ export const praeventionsCheck: PreventionOffer = {
       },
     },
   },
+  kurzAblaufTitel: { de: 'So läuft der Gesundheitscheck ab', en: 'How the health check-up works' },
   kurzAblauf: [
     {
       de: 'Online den ersten Termin buchen, auch abends oder samstags.',

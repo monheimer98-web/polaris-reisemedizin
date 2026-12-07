@@ -130,6 +130,7 @@ export const gewichtUndStoffwechsel: PreventionOffer = {
       },
     },
   },
+  kurzAblaufTitel: { de: 'So läuft die Sprechstunde ab', en: 'How the consultation works' },
   kurzAblauf: [
     {
       de: 'Online den Ersttermin buchen. Fragebogen und Ernährungsprotokoll füllen Sie vorher zu Hause aus.',

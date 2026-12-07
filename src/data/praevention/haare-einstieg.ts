@@ -7,7 +7,6 @@
  * Ratgeber „Haarausfall: Ursachen“; Nicki liest sie gegen (Liste in Entscheidungen/Website-2026-12).
  */
 import type { Localized } from '../types';
-import { haarPreis, caDe, caEn } from './preise';
 
 export const haarFrauen: { titel: Localized; text: Localized } = {
   titel: { de: 'Haarausfall bei Frauen', en: 'Hair loss in women' },
@@ -40,8 +39,8 @@ export const haarErstgespraech: Localized = {
 /** Kurzer Ablauf (Baustein „So läuft es ab“), gleich auf Zielseite und Haar-Seite. */
 export const haarKurzAblauf: [Localized, Localized, Localized] = [
   {
-    de: `Zum Einstieg das Erstgespräch, 15 Minuten, ${caDe(haarPreis.erstgespraech)}. Wenn Sie schon sicher sind, gleich die Haarsprechstunde.`,
-    en: `Start with the first conversation, 15 minutes, ${caEn(haarPreis.erstgespraech)}. If you are already sure, book the hair consultation straight away.`,
+    de: 'Zum Einstieg das Erstgespräch, 15 Minuten nur für Ihre Fragen. Wenn Sie schon sicher sind, gleich die Haarsprechstunde.',
+    en: 'Start with the first conversation, 15 minutes just for your questions. If you are already sure, book the hair consultation straight away.',
   },
   {
     de: 'Im Erstgespräch besprechen wir, was möglich ist. In der Haarsprechstunde untersuchen wir Kopfhaut und Haare unter dem Mikroskop und nehmen Blut ab.',
