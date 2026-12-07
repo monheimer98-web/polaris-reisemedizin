@@ -37,7 +37,7 @@ export const namibiaQuellen = {
     url: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/namibia',
     retrieved: new Date('2026-12-07'),
   },
-  nathncTollwutRobbenNamibia: {
+  nathnacTollwutRobbenNamibia: {
     publisher: 'National Travel Health Network and Centre (NaTHNaC), TravelHealthPro',
     title: {
       de: 'Tollwut in Namibia und Südafrika – Ausbruchsmeldungen (Juni 2025 und Juli 2026)',
@@ -201,14 +201,14 @@ export const namibia: ClinicalPage = {
       body: { de: [], en: [] },
       list: {
         de: [
-          'Medizinische Versorgung: Notfall- und Basisversorgung bieten die großen staatlichen Krankenhäuser und etliche Privatkliniken; außerhalb der Zentren fehlt vielerorts medizinisches Fachpersonal, und bei Unfällen in abgelegenen Gebieten kann Hilfe Stunden brauchen. Das Auswärtige Amt empfiehlt eine Versicherung, die auch eine medizinische Evakuierung abdeckt.',
+          'Medizinische Versorgung: Grund- und Krankenhausversorgung bieten die großen staatlichen Krankenhäuser und etliche Privatkliniken; außerhalb der Zentren fehlt vielerorts medizinisches Fachpersonal, und bei Unfällen in abgelegenen Gebieten kann Hilfe Stunden brauchen. Das Auswärtige Amt empfiehlt eine Versicherung, die auch eine medizinische Evakuierung abdeckt.',
           'Medikamente: Gefälschte Medikamente kommen vor. Nehmen Sie Ihre Dauermedikamente in ausreichender Menge mit, möglichst mit einer ärztlichen Bescheinigung auf Englisch.',
           'Straßenverkehr: In Namibia herrscht Linksverkehr; abseits der Hauptstraßen fährt man meist auf Schotterpisten. Das Unfallrisiko wird oft unterschätzt – etwa durch Wildtiere auf der Fahrbahn oder Übermüdung. Nicht bei Dunkelheit über Land fahren und direkt nach der Ankunft am Flughafen keine langen Strecken mit dem Mietwagen zurücklegen.',
           'Für den Norden Mückenschutzmittel, helle lange Kleidung für Abend und Nacht und ein Moskitonetz einpacken.',
           'Reiseapotheke mit Mitteln gegen Durchfall, Fieber und Insektenstiche mitnehmen.',
         ],
         en: [
-          'Medical care: emergency and basic care is provided by the large state hospitals and a number of private clinics; outside the main centres, medical specialists are lacking in many places, and after accidents in remote areas help can take hours to arrive. The German Federal Foreign Office recommends insurance that also covers medical evacuation.',
+          'Medical care: primary and hospital care is provided by the large state hospitals and a number of private clinics; outside the main centres, medical specialists are lacking in many places, and after accidents in remote areas help can take hours to arrive. The German Federal Foreign Office recommends insurance that also covers medical evacuation.',
           'Medication: counterfeit medicines occur. Bring enough of your regular medication, ideally with a doctor’s certificate in English.',
           'Road traffic: Namibia drives on the left; away from the main roads you mostly drive on gravel. The accident risk is often underestimated – for example because of wild animals on the road or fatigue. Do not drive long distances after dark, and do not drive long distances in a hire car straight after arriving at the airport.',
           'For the north, pack mosquito repellent, light-coloured long clothing for evenings and nights, and a mosquito net.',
@@ -255,10 +255,10 @@ export const namibia: ClinicalPage = {
       },
     },
   ],
-  // Neue Keys (aaNamibia, cdcNamibia, nathncTollwutRobbenNamibia)
+  // Neue Keys (aaNamibia, cdcNamibia, nathnacTollwutRobbenNamibia)
   sourceIds: [
     'stikoReise2026', 'stikoReiseLaender2026', 'dtgMalariaLaender2026', 'dtgMalaria2026',
-    'aaNamibia', 'cdcNamibia', 'nathncTollwutRobbenNamibia', 'whoYellowFeverCountries',
+    'aaNamibia', 'cdcNamibia', 'nathnacTollwutRobbenNamibia', 'whoYellowFeverCountries',
   ],
   lastReviewed: new Date('2026-12-07'),
   related: [

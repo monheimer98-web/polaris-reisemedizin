@@ -111,7 +111,7 @@ export const australien: ClinicalPage = {
     title: { de: 'Impfungen für Australien', en: 'Travel vaccinations for Australia' },
     description: {
       de: 'Australien-Reise: Gelbfieber-Nachweis nach Afrika oder Südamerika, Japanische Enzephalitis und Dengue nach STIKO/DTG 2026 – keine Malaria. Beratung in Langenfeld.',
-      en: 'Travelling to Australia: yellow fever proof after Africa or South America, Japanese encephalitis and dengue per STIKO/DTG 2026 – travel clinic in Langenfeld.',
+      en: 'Travelling to Australia: yellow fever proof after Africa or South America, Japanese encephalitis and dengue per STIKO/DTG 2026 – no malaria. Clinic in Langenfeld.',
     },
     eyebrow: { de: 'Reiseziel Ozeanien', en: 'Destination Oceania' },
     lead: {
@@ -155,7 +155,7 @@ export const australien: ClinicalPage = {
           'Japanische Enzephalitis: STIKO und DTG nennen die äußeren Torres-Strait-Inseln, die Tiwi-Inseln und weite Teile des Festlands; übertragen wird vor allem von November bis Mai. Seit 2022 gab es Erkrankungen auch in New South Wales, Queensland, Victoria und South Australia, auch in der Saison 2025/26. Empfohlen vor allem bei Aufenthalten über vier Wochen in der Übertragungszeit, wiederholten Reisen, Ausbrüchen und absehbaren Aufenthalten nahe Reisfeldern oder Schweinehaltung – auch außerhalb ländlicher Gebiete.',
           'Tollwut: Australien gilt nach STIKO und DTG als frei von Tollwut bei Hunden; eine vorbeugende Impfung wird nicht routinemäßig empfohlen. Fledermäuse und Flughunde können aber ein tollwutähnliches Virus übertragen (siehe unten). Wer absehbar mit ihnen umgeht, etwa als Freiwillige oder Freiwilliger in einer Wildtierstation, sollte die vorbeugende Impfung besprechen – das empfehlen auch die australischen Gesundheitsbehörden.',
           'Dengue und Chikungunya: Impfung nur in bestimmten Situationen – gegen Dengue etwa nach einer früheren, im Labor nachgewiesenen Dengue-Infektion bei Reisen in den tropischen Norden. Der in Europa zugelassene Dengue-Impfstoff ist nach Angaben des Auswärtigen Amts in Australien weder zugelassen noch erhältlich. Das klären wir in der Beratung.',
-          'Meningokokken: Die Impfungen gegen Meningokokken ACWY und B gehören in Australien zum normalen Impfprogramm; für Schule oder Studium kann ein Nachweis verlangt werden.',
+          'Meningokokken: Für Schule oder Studium kann ein Impfnachweis verlangt werden; das klären wir mit Ihnen anhand der Anforderungen vor Ort.',
         ],
         en: [
           'Routine vaccinations: check tetanus, diphtheria, whooping cough, polio and especially measles, and boost if needed. For the 2026 diphtheria outbreak, see below. A vaccine-derived poliovirus was detected in wastewater, most recently in April 2026; no cases of illness are known, and according to the STIKO country table no booster is needed beyond the usual recommendations.',
@@ -164,7 +164,7 @@ export const australien: ClinicalPage = {
           'Japanese encephalitis: STIKO and DTG name the outer Torres Strait Islands, the Tiwi Islands and large parts of the mainland; transmission mainly from November to May. Since 2022 there have also been cases in New South Wales, Queensland, Victoria and South Australia, including in the 2025–26 season. Recommended mainly for stays of more than four weeks during the transmission season, repeated trips, outbreaks and foreseeable stays near rice fields or pig farming – including outside rural areas.',
           'Rabies: according to STIKO and DTG, Australia is considered free of rabies in dogs; pre-exposure vaccination is not routinely recommended. Bats and flying foxes can, however, transmit a rabies-like virus (see below). Anyone who will foreseeably handle them, for example as a volunteer at a wildlife rescue centre, should discuss pre-exposure vaccination – the Australian health authorities also recommend this.',
           'Dengue and chikungunya: vaccination only in specific situations – against dengue, for example, after a previous laboratory-confirmed dengue infection when travelling to the tropical north. According to the German Federal Foreign Office, the dengue vaccine authorised in Europe is neither authorised nor available in Australia. We clarify this in the consultation.',
-          'Meningococcal disease: vaccinations against meningococcal ACWY and B are part of the normal vaccination programme in Australia; proof may be required for school or university.',
+          'Meningococcal disease: proof of vaccination may be required for school or university; we check this with you against the local requirements.',
         ],
       },
       links: [jeLink, rabiesLink, { label: { de: 'Hepatitis B', en: 'Hepatitis B' }, path: '/krankheitsbilder/hepatitis-b' }],
@@ -235,14 +235,14 @@ export const australien: ClinicalPage = {
       list: {
         de: [
           'Medikamente: bei der Einreise angeben, in der Originalverpackung im Handgepäck mitführen und ein ärztliches Rezept auf Englisch dabeihaben. Ohne Sondergenehmigung ist höchstens ein Vorrat für drei Monate erlaubt.',
-          'Medizinische Versorgung: gut, aber auch im Notfall mit Wartezeiten; private Kliniken haben meist keine Notaufnahme. Eine Auslandsreisekrankenversicherung mit Rücktransport für den gesamten Aufenthalt abschließen – gerade bei Work & Travel.',
+          'Medizinische Versorgung: gute Grund- und Krankenhausversorgung, oft mit Wartezeiten. Eine Auslandsreisekrankenversicherung mit Rücktransport für den gesamten Aufenthalt abschließen – gerade bei Work & Travel.',
           'Outback: Strecken bei Polizei, Tankstellen oder Läden angeben, viel Wasser und Sonnenschutz mitnehmen und Anstrengungen in der Mittagshitze meiden. Mobilfunk fehlt oft, ein Satellitentelefon ist sinnvoll; mehrfach sind Wandernde an Austrocknung und Hitzschlag gestorben.',
           'Straßenverkehr: Linksverkehr. Auf langen Überlandfahrten Müdigkeit und Tiere auf der Straße, etwa Kängurus, nicht unterschätzen; Hilfe kann in abgelegenen Gebieten Stunden dauern.',
           'Buschfeuer, Hochwasser und Wirbelstürme: Buschfeuer vor allem im Sommer im Süden und Osten, tropische Wirbelstürme von November bis April im Norden, Starkregen das ganze Jahr – Warnungen und Anweisungen der Behörden befolgen.',
         ],
         en: [
           'Medicines: declare them on arrival, carry them in their original packaging in your hand luggage and have a doctor\'s prescription in English with you. Without a special permit, no more than a three-month supply is allowed.',
-          'Medical care: good, but with waiting times even in emergencies; private clinics usually have no emergency department. Take out travel health insurance that covers repatriation for your entire stay – especially for a working holiday.',
+          'Medical care: good primary and hospital care, often with waiting times. Take out travel health insurance that covers repatriation for your entire stay – especially for a working holiday.',
           'Outback: register your route with the police, petrol stations or shops, carry plenty of water and sun protection and avoid exertion in the midday heat. There is often no mobile coverage, so a satellite phone is sensible; several hikers have died of dehydration and heatstroke.',
           'Road traffic: Australia drives on the left. On long country drives, do not underestimate fatigue and animals on the road such as kangaroos; help can take hours to arrive in remote areas.',
           'Bushfires, floods and cyclones: bushfires mainly in summer in the south and east, tropical cyclones in the north from November to April, heavy rain all year round – follow warnings and instructions from the authorities.',

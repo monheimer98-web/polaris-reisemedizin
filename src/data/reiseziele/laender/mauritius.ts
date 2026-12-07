@@ -37,8 +37,8 @@ export const mauritiusQuellen = {
     url: 'https://govmu.org/EN/infoservices/healthandmedicalservices/Pages/healthadvice.aspx',
     retrieved: new Date('2026-12-07'),
     note: {
-      de: 'Nachweis für Reisende ab einem Jahr aus Gelbfieber-Gebieten; eigene Länderliste; Zertifikat gültig ab zehn Tagen nach der Impfung.',
-      en: 'Certificate required for travellers over one year of age coming from yellow fever areas; own list of countries; certificate valid from ten days after vaccination.',
+      de: 'Nachweis für Reisende ab einem Jahr aus Gelbfieber-Gebieten; eigene Länderliste; Zertifikat gültig ab zehn Tagen nach der Impfung. Zur Tollwut: „No Rabies in Mauritius“.',
+      en: 'Certificate required for travellers over one year of age coming from yellow fever areas; own list of countries; certificate valid from ten days after vaccination. On rabies: “No Rabies in Mauritius”.',
     },
   },
   mauritiusHochkommissionLondon: {
@@ -112,12 +112,12 @@ export const mauritius: ClinicalPage = {
         de: [
           'Bei direkter Einreise aus Deutschland ist keine Impfung vorgeschrieben. Nach Angaben der Regierung von Mauritius brauchen Reisende ab einem Jahr, die aus einem Gelbfieber-Gebiet kommen, einen Nachweis der Gelbfieberimpfung. Die Hochkommission von Mauritius nennt außerdem Umstiege von mehr als zwölf Stunden auf einem Flughafen in einem solchen Land.',
           'Mauritius führt dafür eine eigene Länderliste. Darauf stehen unter anderem Kenia, Tansania, Sambia, Uganda, Ruanda und Äthiopien sowie Brasilien, Kolumbien und Peru. Gültig ist der Nachweis ab dem zehnten Tag nach der Impfung. In Mauritius selbst wird Gelbfieber nicht übertragen.',
-          'Alle Flugreisenden müssen vor dem Abflug das „All in One Travel Form“ ausfüllen. Wer in den 21 Tagen vor der Einreise in der Demokratischen Republik Kongo oder im Südsudan war, darf wegen der Ebola-Ausbrüche derzeit nicht einreisen; Ausnahmen gibt es nur für wenige Gruppen.',
+          'Alle Flugreisenden müssen vor dem Abflug das „All in One Travel Form“ ausfüllen. Wer in den 21 Tagen vor der Einreise in der Demokratischen Republik Kongo oder im Südsudan war, darf wegen der Ebola-Ausbrüche derzeit nicht einreisen, nach Angaben des Auswärtigen Amts auch nicht im Transit; Ausnahmen gibt es nur für wenige Gruppen (Stand: 7. Dezember 2026).',
         ],
         en: [
           'No vaccination is required when entering directly from Germany. According to the Government of Mauritius, travellers aged one year and older who arrive from a yellow fever area must show proof of yellow fever vaccination. The Mauritius High Commission also mentions layovers of more than twelve hours at an airport in such a country.',
           'Mauritius keeps its own list of countries for this. It includes Kenya, Tanzania, Zambia, Uganda, Rwanda and Ethiopia as well as Brazil, Colombia and Peru, among others. The certificate is valid from the tenth day after vaccination. Yellow fever is not transmitted in Mauritius itself.',
-          'All air travellers must complete the "All in One Travel Form" before departure. Anyone who was in the Democratic Republic of the Congo or South Sudan in the 21 days before arrival is currently not allowed to enter because of the Ebola outbreaks; there are exceptions only for a few groups.',
+          'All air travellers must complete the "All in One Travel Form" before departure. Anyone who was in the Democratic Republic of the Congo or South Sudan in the 21 days before arrival is currently not allowed to enter because of the Ebola outbreaks, according to the German Federal Foreign Office not even in transit; there are exceptions only for a few groups (as of 7 December 2026).',
         ],
       },
       callout: {

@@ -45,6 +45,19 @@ export const japanQuellen = {
       en: 'Quantity limits without import confirmation (prescription medicines up to one month\'s supply) and prior permission for narcotics and stimulant raw materials.',
     },
   },
+  mhlwVerboteneArzneimittelJapan: {
+    publisher: 'Ministry of Health, Labour and Welfare (MHLW), Narcotics Control Department, Japan',
+    title: {
+      de: 'Arzneimittel mit kontrollierten Wirkstoffen bei der Ein- und Ausreise: Genehmigungen und verbotene Wirkstoffe',
+      en: 'Application guidance: carrying medicines containing controlled substances into or out of Japan',
+    },
+    url: 'https://www.ncd.mhlw.go.jp/en/application2.html',
+    retrieved: new Date('2026-12-07'),
+    note: {
+      de: 'Methamphetamin und Amphetamin (INN: Dexamfetamin, Levamfetamin) dürfen Reisende auch als verschriebene Arzneimittel nicht ein- oder ausführen; für andere kontrollierte Wirkstoffe ist vorab eine Genehmigung nötig.',
+      en: 'Methamphetamine and amphetamine (INN: dexamfetamine, levamfetamine) may not be imported or exported by travellers even as prescribed medicines; other controlled substances need prior permission.',
+    },
+  },
 } satisfies Record<string, Source>;
 
 export const japan: ClinicalPage = {
@@ -162,7 +175,7 @@ export const japan: ClinicalPage = {
       body: { de: [], en: [] },
       list: {
         de: [
-          'Medikamente: Verschreibungspflichtige Medikamente dürfen ohne Genehmigung bis zu einem Monatsbedarf eingeführt werden. Für größere Mengen braucht es vor der Abreise eine Einfuhrbestätigung der japanischen Behörden. Starke Schmerzmittel aus der Gruppe der Betäubungsmittel und bestimmte ADHS-Medikamente sind nur mit vorheriger Genehmigung erlaubt – klären Sie das frühzeitig.',
+          'Medikamente: Verschreibungspflichtige Medikamente dürfen ohne Genehmigung bis zu einem Monatsbedarf eingeführt werden. Für größere Mengen braucht es vor der Abreise eine Einfuhrbestätigung der japanischen Behörden. Amphetaminhaltige ADHS-Mittel, etwa mit Dexamfetamin, sind in Japan ganz verboten, auch zur Behandlung und mit ärztlichem Rezept; die Einfuhr von Aufputschmitteln führt nach Angaben des Auswärtigen Amts häufig zur Festnahme. Starke Schmerzmittel aus der Gruppe der Betäubungsmittel und andere ADHS-Medikamente sind nur mit vorheriger Genehmigung erlaubt – klären Sie das frühzeitig.',
           'Medizinische Versorgung: mit Europa vergleichbar. In Großstädten gibt es englisch- und deutschsprachige Ärztinnen und Ärzte, die deutschen Auslandsvertretungen helfen bei der Suche. Viele Krankenhäuser behandeln ausländische Patienten nur gegen Vorkasse – eine Auslandsreisekrankenversicherung mit Rücktransport ist wichtig.',
           'Erdbeben und Tsunami: In Japan werden jedes Jahr rund 1.500 Erdbeben registriert; starke Beben können Tsunami-Warnungen auslösen. Warnungen und Anweisungen der Behörden immer befolgen.',
           'Taifune und Schnee: Taifune treffen vor allem im Spätsommer den Süden und Westen. Von Dezember bis März sind in West-Honshu und auf Hokkaido Schneestürme mit Lawinen- und Erdrutschgefahr möglich.',
@@ -170,7 +183,7 @@ export const japan: ClinicalPage = {
           'Bären: In Japan leben viele Schwarz- und Braunbären, die auch in Siedlungen und an Straßen auftauchen. Abstand halten, ruhig bleiben und nicht wegrennen.',
         ],
         en: [
-          'Medicines: prescription medicines up to one month\'s supply may be brought in without a permit. Larger quantities need an import confirmation from the Japanese authorities before departure. Strong painkillers classed as narcotics and certain ADHD medicines are only allowed with prior permission – clarify this in good time.',
+          'Medicines: prescription medicines up to one month\'s supply may be brought in without a permit. Larger quantities need an import confirmation from the Japanese authorities before departure. ADHD medicines containing amphetamine, such as dexamfetamine, are banned in Japan altogether, even for treatment and with a prescription; according to the German Federal Foreign Office, bringing in stimulants frequently leads to arrest. Strong painkillers classed as narcotics and other ADHD medicines are only allowed with prior permission – clarify this in good time.',
           'Medical care: comparable to Europe. In large cities there are English- and German-speaking doctors, and the German missions can help you find them. Many hospitals treat foreign patients only against advance payment – travel health insurance that covers repatriation is important.',
           'Earthquakes and tsunamis: around 1,500 earthquakes are recorded in Japan every year; strong quakes can trigger tsunami warnings. Always follow warnings and instructions from the authorities.',
           'Typhoons and snow: typhoons mainly hit the south and west in late summer. From December to March, snowstorms with a risk of avalanches and landslides are possible in western Honshu and on Hokkaido.',
@@ -213,14 +226,14 @@ export const japan: ClinicalPage = {
     {
       q: { de: 'Darf ich meine Medikamente nach Japan mitnehmen?', en: 'Can I take my medicines to Japan?' },
       a: {
-        de: 'Verschreibungspflichtige Medikamente bis zu einem Monatsbedarf ja, ohne Genehmigung. Für größere Mengen brauchen Sie vorab eine Einfuhrbestätigung der japanischen Behörden. Starke Schmerzmittel aus der Gruppe der Betäubungsmittel und bestimmte ADHS-Medikamente sind nur mit vorheriger Genehmigung erlaubt.',
-        en: 'Prescription medicines up to one month\'s supply, yes, without a permit. For larger quantities you need an import confirmation from the Japanese authorities in advance. Strong painkillers classed as narcotics and certain ADHD medicines are only allowed with prior permission.',
+        de: 'Verschreibungspflichtige Medikamente bis zu einem Monatsbedarf ja, ohne Genehmigung. Für größere Mengen brauchen Sie vorab eine Einfuhrbestätigung der japanischen Behörden. Amphetaminhaltige ADHS-Mittel, etwa mit Dexamfetamin, sind in Japan ganz verboten, auch zur Behandlung und mit ärztlichem Rezept; die Einfuhr von Aufputschmitteln führt nach Angaben des Auswärtigen Amts häufig zur Festnahme. Starke Schmerzmittel aus der Gruppe der Betäubungsmittel und andere ADHS-Medikamente sind nur mit vorheriger Genehmigung erlaubt.',
+        en: 'Prescription medicines up to one month\'s supply, yes, without a permit. For larger quantities you need an import confirmation from the Japanese authorities in advance. ADHD medicines containing amphetamine, such as dexamfetamine, are banned in Japan altogether, even for treatment and with a prescription; according to the German Federal Foreign Office, bringing in stimulants frequently leads to arrest. Strong painkillers classed as narcotics and other ADHD medicines are only allowed with prior permission.',
       },
     },
   ],
   sourceIds: [
     'stikoReise2026', 'stikoReiseLaender2026', 'dtgReiseimpfungen2026', 'dtgMalariaLaender2026', 'dtgMalaria2026',
-    'aaJapan', 'cdcJapan', 'mhlwArzneimittelJapan', 'whoYellowFeverCountries',
+    'aaJapan', 'cdcJapan', 'mhlwArzneimittelJapan', 'mhlwVerboteneArzneimittelJapan', 'whoYellowFeverCountries',
   ],
   lastReviewed: new Date('2026-12-07'),
   related: [

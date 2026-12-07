@@ -266,6 +266,26 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Impfungen für die Dominikanische Republik | Polaris',
     en: 'Dominican Republic Travel Vaccinations | Polaris',
   },
+  '/reiseziele/asien/japan': {
+    de: 'Impfungen für Japan – Reisemedizin Langenfeld | Polaris',
+    en: 'Japan Travel Vaccinations | Polaris Langenfeld',
+  },
+  '/reiseziele/naher-osten-nordafrika/aegypten': {
+    de: 'Impfungen für Ägypten: Gelbfieber, Polio & mehr | Polaris',
+    en: 'Egypt Travel Vaccinations | Polaris Langenfeld',
+  },
+  '/reiseziele/afrika/mauritius': {
+    de: 'Impfungen für Mauritius: Gelbfieber & Chikungunya | Polaris',
+    en: 'Mauritius Travel Vaccinations | Polaris Langenfeld',
+  },
+  '/reiseziele/afrika/namibia': {
+    de: 'Impfungen für Namibia: Malaria, Tollwut & mehr | Polaris',
+    en: 'Namibia Travel Vaccinations & Malaria | Polaris',
+  },
+  '/reiseziele/ozeanien/australien': {
+    de: 'Impfungen für Australien, auch Work & Travel | Polaris',
+    en: 'Australia Travel Vaccinations | Polaris Langenfeld',
+  },
   '/ratgeber/gelbfieberimpfung-kosten': {
     de: 'Gelbfieberimpfung: Kosten & Gültigkeit | Polaris Langenfeld',
     en: 'Yellow Fever Vaccination: Cost & Validity | Polaris',
