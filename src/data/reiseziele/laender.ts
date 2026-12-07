@@ -27,6 +27,11 @@ import { peru } from './laender/peru';
 import { mexiko } from './laender/mexiko';
 import { suedafrika } from './laender/suedafrika';
 import { dominikanischeRepublik } from './laender/dominikanische-republik';
+import { japan } from './laender/japan';
+import { aegypten } from './laender/aegypten';
+import { mauritius } from './laender/mauritius';
+import { namibia } from './laender/namibia';
+import { australien } from './laender/australien';
 
 // ---------------------------------------------------------------------------
 // Thailand
@@ -771,6 +776,11 @@ export const countryList: DestinationCountry[] = [
   { slug: 'mexiko', region: 'lateinamerika', name: { de: 'Mexiko', en: 'Mexico' }, page: mexiko },
   { slug: 'suedafrika', region: 'afrika', name: { de: 'Südafrika', en: 'South Africa' }, page: suedafrika },
   { slug: 'dominikanische-republik', region: 'lateinamerika', name: { de: 'Dominikanische Republik', en: 'Dominican Republic' }, page: dominikanischeRepublik },
+  { slug: 'japan', region: 'asien', name: { de: 'Japan', en: 'Japan' }, page: japan },
+  { slug: 'aegypten', region: 'naher-osten-nordafrika', name: { de: 'Ägypten', en: 'Egypt' }, page: aegypten },
+  { slug: 'mauritius', region: 'afrika', name: { de: 'Mauritius', en: 'Mauritius' }, page: mauritius },
+  { slug: 'namibia', region: 'afrika', name: { de: 'Namibia', en: 'Namibia' }, page: namibia },
+  { slug: 'australien', region: 'ozeanien', name: { de: 'Australien', en: 'Australia' }, page: australien },
 ];
 
 export function countriesOfRegion(region: string): DestinationCountry[] {

@@ -23,6 +23,11 @@ import { peruQuellen } from './reiseziele/laender/peru';
 import { mexikoQuellen } from './reiseziele/laender/mexiko';
 import { suedafrikaQuellen } from './reiseziele/laender/suedafrika';
 import { dominikanischeRepublikQuellen } from './reiseziele/laender/dominikanische-republik';
+import { japanQuellen } from './reiseziele/laender/japan';
+import { aegyptenQuellen } from './reiseziele/laender/aegypten';
+import { mauritiusQuellen } from './reiseziele/laender/mauritius';
+import { namibiaQuellen } from './reiseziele/laender/namibia';
+import { australienQuellen } from './reiseziele/laender/australien';
 import { gelbfieberKostenQuellen } from './ratgeber/gelbfieber-kosten';
 import { tollwutImpfungQuellen } from './ratgeber/tollwut-impfung';
 import { malariaRezeptQuellen } from './ratgeber/malaria-rezept';
@@ -836,6 +841,11 @@ export const sources = {
   ...mexikoQuellen,
   ...suedafrikaQuellen,
   ...dominikanischeRepublikQuellen,
+  ...japanQuellen,
+  ...aegyptenQuellen,
+  ...mauritiusQuellen,
+  ...namibiaQuellen,
+  ...australienQuellen,
   ...gelbfieberKostenQuellen,
   ...tollwutImpfungQuellen,
   ...malariaRezeptQuellen,

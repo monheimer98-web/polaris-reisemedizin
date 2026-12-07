@@ -19,9 +19,14 @@ const ziel: Record<string, Localized> = {
   'dominikanische-republik': { de: 'in die Dominikanische Republik', en: 'to the Dominican Republic' },
 };
 
-/** Sri Lanka ist malariafrei (WHO 2016): dort Mückenschutz statt Malaria-Schutz. */
+/** Malariafreie Länder (Sri Lanka WHO 2016, Ägypten WHO 2024, Japan, Australien, Mauritius): Mückenschutz statt Malaria-Schutz. */
+const mueckenschutz: Localized = { de: 'Mückenschutz', en: 'protection against mosquitoes' };
 const schutz: Record<string, Localized> = {
-  'sri-lanka': { de: 'Mückenschutz', en: 'protection against mosquitoes' },
+  'sri-lanka': mueckenschutz,
+  aegypten: mueckenschutz,
+  japan: mueckenschutz,
+  australien: mueckenschutz,
+  mauritius: mueckenschutz,
 };
 
 export interface LaenderEinladung {
