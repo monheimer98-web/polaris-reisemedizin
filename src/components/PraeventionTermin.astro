@@ -27,6 +27,7 @@ import {
   preventionPath,
 } from '../data/praevention';
 import { richtpreise } from '../data/praevention/beispielkosten';
+import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
 import { honorar, caDe, caEn } from '../data/praevention/preise';
 
 const lang = getLangFromUrl(Astro.url);
@@ -124,6 +125,13 @@ const crumbs = [
                     ? 'Sie buchen den Ersttermin und erhalten sofort eine Bestätigung per E-Mail. Den Befundtermin legen wir im Ersttermin gemeinsam fest.'
                     : 'You book the first appointment and receive a confirmation by e-mail straight away. We arrange the results appointment together during the first appointment.'}
                 </p>
+                {sprechstundeSichtbar && (
+                  <p>
+                    {de
+                      ? 'Die Privatärztliche Sprechstunde ist ein einzelner Termin von etwa 15 Minuten für Ihre Fragen zur Gesundheit, ohne Blutabnahme und ohne zweiten Termin.'
+                      : 'The private medical consultation is a single appointment of about 15 minutes for your questions about your health, without a blood sample and without a second appointment.'}
+                  </p>
+                )}
                 <p>
                   {preventionCostNote[lang]}{' '}
                   <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">{de ? 'Beispielkosten ansehen' : 'View example fees'}</a>

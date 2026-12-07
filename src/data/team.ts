@@ -9,6 +9,7 @@
  * `site.brand`, damit ein Marken-Tausch eine Einzeiländerung bleibt.
  */
 import type { Localized } from './types';
+import { sprechstundeSichtbar } from './praevention/sprechstunde';
 
 /** Icon-Variante für die Grundsatz-Karten („Unser Ansatz"). */
 export type TeamValueIcon = 'book' | 'shield' | 'calendar' | 'globe';
@@ -115,11 +116,11 @@ export const teamPage: TeamPage = {
   practiceBody: {
     de: [
       'Bei uns sollen Sie sich vom ersten Moment an gut aufgehoben fühlen. Wir beraten sorgfältig und unabhängig und richten jede Empfehlung an Ihnen aus: an Ihrer Reise, Ihren Werten und Ihren Zielen.',
-      'Die Praxis ist als Gelbfieberimpfstelle staatlich zugelassen und führt Reiseimpfungen wie die Gelbfieber- und die FSME-Impfung durch. In der Prävention bieten wir den Gesundheitscheck, den Laborwerte-Check mit Blutabnahme ohne Überweisung, die Sprechstunde zu Ernährung, Gewicht und Stoffwechsel und die Haarsprechstunde an. Termine buchen Sie online, telefonisch oder per E-Mail, auch abends und samstags; die persönliche Beratung findet in Ruhe vor Ort statt.',
+      `Die Praxis ist als Gelbfieberimpfstelle staatlich zugelassen und führt Reiseimpfungen wie die Gelbfieber- und die FSME-Impfung durch. In der Prävention bieten wir den Gesundheitscheck, den Laborwerte-Check mit Blutabnahme ohne Überweisung, die Sprechstunde zu Ernährung, Gewicht und Stoffwechsel und die Haarsprechstunde an.${sprechstundeSichtbar ? ' Für Ihre Fragen zur Gesundheit gibt es die Privatärztliche Sprechstunde.' : ''} Termine buchen Sie online, telefonisch oder per E-Mail, auch abends und samstags; die persönliche Beratung findet in Ruhe vor Ort statt.`,
     ],
     en: [
       'From the very first moment, you should feel in good hands with us. We advise carefully and independently and tailor every recommendation to you: your trip, your values and your goals.',
-      'The practice is licensed as a state-authorised yellow fever vaccination centre and provides travel vaccinations such as the yellow fever and TBE vaccination. In prevention we offer the health check-up, the lab check with a blood sample without referral, the consultation on nutrition, weight and metabolism, and the hair consultation. You can book appointments online, by phone or email, including evenings and Saturdays; the personal consultation takes place, unhurried, on site.',
+      `The practice is licensed as a state-authorised yellow fever vaccination centre and provides travel vaccinations such as the yellow fever and TBE vaccination. In prevention we offer the health check-up, the lab check with a blood sample without referral, the consultation on nutrition, weight and metabolism, and the hair consultation.${sprechstundeSichtbar ? ' For your questions about your health there is the private medical consultation.' : ''} You can book appointments online, by phone or email, including evenings and Saturdays; the personal consultation takes place, unhurried, on site.`,
     ],
   },
 };

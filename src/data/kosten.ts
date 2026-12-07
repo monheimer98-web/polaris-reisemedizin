@@ -8,6 +8,8 @@
  */
 import type { Localized } from './types';
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from './ausland/stand';
+import { sprechstundeSichtbar, sprechstundeName, geraeteSatz } from './praevention/sprechstunde';
+import { sprechstundePreis, caDe, caEn } from './praevention/preise';
 
 /** Eine Zeile in der Preisübersicht. */
 export interface PriceItem {
@@ -383,6 +385,31 @@ export const kostenPage: KostenPage = {
         },
       ],
     },
+    // Privatärztliche Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE), Formulierung B der Vorlage vom 07.12.2026.
+    ...(sprechstundeSichtbar
+      ? [
+          {
+            id: 'sprechstunde',
+            heading: sprechstundeName,
+            note: {
+              de: `Für Ihre Fragen zur Gesundheit, für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. ${geraeteSatz.de}`,
+              en: `For your questions about your health, for privately insured and self-paying patients, billed under the GOÄ at the standard rate. ${geraeteSatz.en}`,
+            },
+            items: [
+              {
+                service: { de: 'Privatärztliche Sprechstunde, Gespräch', en: 'Private medical consultation, conversation' },
+                detail: { de: 'Etwa 15 Minuten für Ihre Fragen zur Gesundheit, ohne Überweisung.', en: 'About 15 minutes for your questions about your health, no referral needed.' },
+                price: { de: caDe(sprechstundePreis.gespraech), en: caEn(sprechstundePreis.gespraech) },
+              },
+              {
+                service: { de: 'Mit körperlicher Untersuchung', en: 'With physical examination' },
+                detail: { de: 'Wenn eine körperliche Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'If a physical examination is needed and fits into the appointment; we tell you beforehand.' },
+                price: { de: caDe(sprechstundePreis.mitUntersuchung), en: caEn(sprechstundePreis.mitUntersuchung) },
+              },
+            ],
+          },
+        ]
+      : []),
   ],
 
   notes: [

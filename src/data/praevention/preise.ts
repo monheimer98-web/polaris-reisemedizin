@@ -298,6 +298,15 @@ export function laborCaAus(...betraege: number[]): { von: number } {
  */
 export const erstgespraechPraevention = 20.11;
 
+/**
+ * Privatärztliche Sprechstunde (Schalter `PUBLIC_SPRECHSTUNDE=an`, siehe sprechstunde.ts), Regelsatz,
+ * aus den vorhandenen Werten: Gespräch Nr. 3 = Erstgespräch Prävention (20,11 €); mit körperlicher
+ * Untersuchung Nr. 3 + Nr. 7 = `honorar.erstgespraech` (41,56 €). Nr. 3 nicht neben einer Blutabnahme
+ * am selben Tag (dafür der Laborwerte-Check) und nicht neben Ruhe-EKG (651) oder Dermatoskop (750):
+ * diese Beträge nennen wir vorher.
+ */
+export const sprechstundePreis = { gespraech: erstgespraechPraevention, mitUntersuchung: honorar.erstgespraech };
+
 /** „80,62 €" */
 export function euroDe(betrag: number): string {
   const ganz = Number.isInteger(betrag);

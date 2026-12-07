@@ -9,6 +9,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Haltung from './q/Haltung.astro';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART } from '../data/praevention/erstgespraech';
+import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
 import type { Localized } from '../data/types';
 import PageHero from './PageHero.astro';
 import PraeventionNav from './PraeventionNav.astro';
@@ -49,26 +50,41 @@ const preisZeile = (o: (typeof preventionOffers)[number]) =>
 // Es steht als vierter Einstieg unter „Wo fange ich an?“, in der Frage „Was buche ich zuerst?“ und im
 // Abschluss-Band, nicht als eigener Kasten. Den Betrag nennt die Buchungskachel.
 const erstgespraechHref = bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), ERSTGESPRAECH_ART, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention');
-const erstgespraechEinstieg = erstgespraechSichtbar
+// Mit der Privatärztlichen Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE) entfällt dieser Einstieg: Die
+// Sprechstunde steht dann als eigener Einstieg „Ich habe eine Frage zu meiner Gesundheit“ in der Liste.
+const erstgespraechEinstieg = erstgespraechSichtbar && !sprechstundeSichtbar
   ? {
       href: erstgespraechHref,
       label: lang === 'de' ? 'Ich weiß noch nicht, was zu mir passt: Erstgespräch' : 'I do not know yet what suits me: first conversation',
     }
   : undefined;
-const erstgespraechSatz: Localized = {
-  de: 'Wenn Sie noch nicht wissen, was zu Ihnen passt, beginnen Sie mit dem Erstgespräch: 15 Minuten nur für Ihre Fragen, danach entscheiden Sie in Ruhe.',
-  en: 'If you do not know yet what suits you, start with the first conversation: 15 minutes just for your questions, then decide at your own pace.',
-};
-const faq = hub.faq.map((item) =>
-  erstgespraechSichtbar && item.q.de === 'Was buche ich zuerst?' ? { ...item, a: { de: `${item.a.de} ${erstgespraechSatz.de}`, en: `${item.a.en} ${erstgespraechSatz.en}` } } : item,
-);
-const ctaLead: Localized = erstgespraechSichtbar
+const erstgespraechSatz: Localized = sprechstundeSichtbar
   ? {
-      de: 'Wählen Sie bei der Buchung das passende Angebot. Noch unsicher? Dann buchen Sie das Erstgespräch, oder rufen Sie uns an.',
-      en: 'Choose the right service when booking. Not sure yet? Book the first conversation, or give us a call.',
+      de: 'Wenn Sie noch nicht wissen, was zu Ihnen passt, beginnen Sie mit der Privatärztlichen Sprechstunde: 15 Minuten nur für Ihre Fragen, danach entscheiden Sie in Ruhe.',
+      en: 'If you do not know yet what suits you, start with the private medical consultation: 15 minutes just for your questions, then decide at your own pace.',
     }
-  : hub.ctaLead;
+  : {
+      de: 'Wenn Sie noch nicht wissen, was zu Ihnen passt, beginnen Sie mit dem Erstgespräch: 15 Minuten nur für Ihre Fragen, danach entscheiden Sie in Ruhe.',
+      en: 'If you do not know yet what suits you, start with the first conversation: 15 minutes just for your questions, then decide at your own pace.',
+    };
+const gespraechSichtbar = erstgespraechSichtbar || sprechstundeSichtbar;
+const faq = hub.faq.map((item) =>
+  gespraechSichtbar && item.q.de === 'Was buche ich zuerst?' ? { ...item, a: { de: `${item.a.de} ${erstgespraechSatz.de}`, en: `${item.a.en} ${erstgespraechSatz.en}` } } : item,
+);
+const ctaLead: Localized = sprechstundeSichtbar
+  ? {
+      de: 'Wählen Sie bei der Buchung das passende Angebot. Noch unsicher? Dann buchen Sie die Privatärztliche Sprechstunde, oder rufen Sie uns an.',
+      en: 'Choose the right service when booking. Not sure yet? Book the private medical consultation, or give us a call.',
+    }
+  : erstgespraechSichtbar
+    ? {
+        de: 'Wählen Sie bei der Buchung das passende Angebot. Noch unsicher? Dann buchen Sie das Erstgespräch, oder rufen Sie uns an.',
+        en: 'Choose the right service when booking. Not sure yet? Book the first conversation, or give us a call.',
+      }
+    : hub.ctaLead;
 const entryPoints = preventionEntryPoints.filter((e) => preventionOffers.some((o) => o.slug === e.slug));
+// Drei Einstiege nebeneinander, vier als zwei mal zwei (Erstgespräch oder Sprechstunde als vierter).
+const einstiegeAnzahl = entryPoints.length + (erstgespraechEinstieg ? 1 : 0);
 const crumbs = [{ label: t('nav.home'), path: getLocalizedPath('/', lang) }, { label: t('nav.preventionArea') }];
 // Liste aller Präventionsleistungen mit Adresse, damit Suchmaschinen und KI-Dienste
 // das Angebot als Ganzes erkennen (data/praevention/schema.ts).
@@ -108,7 +124,7 @@ const angebotsListe = {
 
     <section class="q-container py-12 sm:py-16" aria-labelledby="einstieg">
       <h2 id="einstieg" class="q-h2">{hub.entryTitle[lang]}</h2>
-      <ul class:list={['mt-6 grid gap-x-10 border-b border-line sm:grid-cols-2', !erstgespraechEinstieg && 'lg:grid-cols-3']}>
+      <ul class:list={['mt-6 grid gap-x-10 border-b border-line sm:grid-cols-2', einstiegeAnzahl % 3 === 0 && 'lg:grid-cols-3']}>
         {
           entryPoints.map((e) => (
             <li class="border-t border-line">

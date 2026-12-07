@@ -11,17 +11,20 @@
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
-import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention } from '../preise';
+import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention, sprechstundePreis } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
 import { laborprofileSichtbar } from '../../labor/schalter';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART, erstgespraechKnopf } from '../erstgespraech';
+import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf } from '../sprechstunde';
 
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
   bookingType: 'pv-e2',
   bookingLabel: { de: 'Termin zur Blutabnahme buchen', en: 'Book a blood test appointment' },
   // Mit Schalter: zweiter Weg für alle, die noch nicht wissen, welche Werte passen (Leitsitzung 07.12.2026).
-  ...(erstgespraechSichtbar
+  // Mit der Privatärztlichen Sprechstunde entfällt diese Zweitbuchung: Die Sprechstunde ist dann ein
+  // eigenes Angebot mit eigener Zeile und eigenem Preis.
+  ...(erstgespraechSichtbar && !sprechstundeSichtbar
     ? {
         secondaryBooking: {
           type: ERSTGESPRAECH_ART,
@@ -97,8 +100,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}.${erstgespraechSichtbar ? ` Erstgespräch ohne Blutabnahme ${caDe(erstgespraechPraevention)}.` : ''} Abrechnung nach GOÄ.`,
-          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}.${erstgespraechSichtbar ? ` First conversation without a blood sample ${caEn(erstgespraechPraevention)}.` : ''} Billed under the GOÄ.`,
+          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}.${sprechstundeSichtbar ? ` Privatärztliche Sprechstunde ohne Blutabnahme ${caDe(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` Erstgespräch ohne Blutabnahme ${caDe(erstgespraechPraevention)}.` : ''} Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}.${sprechstundeSichtbar ? ` Private medical consultation without a blood sample ${caEn(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` First conversation without a blood sample ${caEn(erstgespraechPraevention)}.` : ''} Billed under the GOÄ.`,
         },
       },
     ],
@@ -177,9 +180,20 @@ export const werteEinordnen: PreventionOffer = {
         },
         link: { label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' },
       },
-      // Nicki 07.12.2026: Die vollen Leistungen stehen vorn, das Erstgespräch ist der letzte Weg
-      // und nur ein Textlink. Erscheint erst mit dem Schalter PUBLIC_ERSTGESPRAECH.
-      ...(erstgespraechSichtbar
+      // Nicki 07.12.2026: Die vollen Leistungen stehen vorn, das Gespräch ist der letzte Weg und nur
+      // ein Textlink. Mit PUBLIC_SPRECHSTUNDE die Privatärztliche Sprechstunde, sonst das Erstgespräch.
+      ...(sprechstundeSichtbar
+        ? [
+            {
+              titel: { de: 'Sie möchten zuerst nur sprechen', en: 'You would rather just talk first' },
+              text: {
+                de: 'Dann beginnen Sie mit der Privatärztlichen Sprechstunde: ohne Blutabnahme, 15 Minuten nur für Ihre Fragen. Danach entscheiden Sie in Ruhe, ob und welche Werte Sie bestimmen lassen.',
+                en: 'Then start with the private medical consultation: without a blood sample, 15 minutes just for your questions. Afterwards you decide at your own pace whether and which values you would like measured.',
+              },
+              zweit: { art: SPRECHSTUNDE_ART, label: sprechstundeKnopf },
+            },
+          ]
+        : erstgespraechSichtbar
         ? [
             {
               titel: { de: 'Sie möchten zuerst nur sprechen', en: 'You would rather just talk first' },

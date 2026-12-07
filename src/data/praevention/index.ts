@@ -14,6 +14,8 @@ import { wechseljahre } from './angebote/wechseljahre';
 import { schlafUndJetlag } from './angebote/schlaf-und-jetlag';
 import { werteEinordnen } from './angebote/werte-einordnen';
 import { haare } from './angebote/haare';
+import { sprechstunde } from './angebote/sprechstunde';
+import { sprechstundeSichtbar } from './sprechstunde';
 
 export const PREVENTION_PATH = '/praevention';
 /** Eigene Terminseite des Bereichs; Reise-Terminarten erscheinen hier nicht. */
@@ -36,6 +38,7 @@ export const allPreventionOffers: PreventionOffer[] = [
   werteEinordnen,
   gewichtUndStoffwechsel,
   haare,
+  sprechstunde,
   wechseljahre,
   kompassMaenner,
   schlafUndJetlag,
@@ -97,6 +100,10 @@ export const preventionEntryPoints: { label: Localized; slug: string }[] = [
   { label: { de: 'Ich möchte wissen, wo ich gesundheitlich stehe', en: 'I want to know where I stand with my health' }, slug: 'gesundheitscheck' },
   { label: { de: 'Ich möchte bestimmte Blutwerte prüfen lassen', en: 'I want specific blood values checked' }, slug: 'laborwerte-check' },
   { label: { de: 'Ich möchte Ernährung und Gewicht ärztlich angehen', en: 'I want medical support with nutrition and weight' }, slug: 'gewicht-und-stoffwechsel' },
+  // Privatärztliche Sprechstunde (Schalter PUBLIC_SPRECHSTUNDE): jede Gesundheitsfrage, ohne Paket.
+  ...(sprechstundeSichtbar
+    ? [{ label: { de: 'Ich habe eine Frage zu meiner Gesundheit', en: 'I have a question about my health' }, slug: 'sprechstunde' }]
+    : []),
 ];
 
 export const preventionHub = {
