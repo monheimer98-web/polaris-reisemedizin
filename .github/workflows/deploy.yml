@@ -47,6 +47,8 @@ jobs:
       # Bluttest nach Thema (/bluttest): von Nicki am 05.12.2026 freigegeben, Schlussprüfung Leitsitzung.
       PUBLIC_LABORPROFILE: an
       PUBLIC_ERSTGESPRAECH: an
+      # Privatärztliche Sprechstunde (pv-erst): 07.12.2026, Prüfung bestanden, Leitsitzung.
+      PUBLIC_SPRECHSTUNDE: an
     steps:
       - name: Checkout
         uses: actions/checkout@v6
