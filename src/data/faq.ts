@@ -11,7 +11,7 @@
 import type { Localized } from './types';
 import { KEINE_FORMULARE } from './ausland/fach-texte';
 import { NACHWEISE_IM_ANGEBOT } from './ausland/stand';
-import { sprechstundeSichtbar, notfallSatz } from './praevention/sprechstunde';
+import { sprechstundeSichtbar } from './praevention/sprechstunde';
 
 /** Eine Frage mit (ggf. mehrabsätziger) Antwort. */
 export interface FaqItem {
@@ -331,15 +331,13 @@ export const faqPage: FaqPage = {
                 q: { de: 'Kann ich auch mit einer allgemeinen Frage zu meiner Gesundheit kommen?', en: 'Can I also come with a general question about my health?' },
                 a: {
                   de: [
-                    'Ja. In der privatärztlichen Sprechstunde nehmen wir uns etwa 15 Minuten nur für Ihre Frage, ohne Überweisung, auch abends und samstags. Ist eine Untersuchung sinnvoll, sagen wir es vorher und untersuchen Sie gleich mit.',
-                    notfallSatz.de,
+                    'Ja. In der Privatärztlichen Sprechstunde nehmen wir uns etwa 15 Minuten nur für Ihre Fragen, ohne Überweisung, auch abends und samstags. Ist eine Untersuchung sinnvoll, sagen wir es vorher und untersuchen Sie gleich mit.',
                   ],
                   en: [
-                    'Yes. In the private consultation we take about 15 minutes just for your question, no referral needed, also in the evening and on Saturday. If an examination makes sense, we tell you first and examine you straight away.',
-                    notfallSatz.en,
+                    'Yes. In the private medical consultation we take about 15 minutes just for your questions, no referral needed, also in the evening and on Saturday. If an examination makes sense, we tell you first and examine you straight away.',
                   ],
                 },
-                link: { label: { de: 'Privatärztliche Sprechstunde', en: 'Private consultation' }, path: '/praevention/sprechstunde' },
+                link: { label: { de: 'Privatärztliche Sprechstunde', en: 'Private medical consultation' }, path: '/praevention/sprechstunde' },
               },
             ]
           : []),

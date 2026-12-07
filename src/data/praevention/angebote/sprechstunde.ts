@@ -1,9 +1,11 @@
 /**
  * Privatärztliche Sprechstunde (DE/EN), Nicki 07.12.2026, 16:45 Uhr: „Ja, bau die allgemeine
  * Sprechstunde so“ (Vorlage Website-2026-12/Privataerztliche-Sprechstunde-Vorlage.pdf).
- * Ein Termin, 15 Minuten, für jede Gesundheitsfrage: Gespräch Nr. 3 (ca. 20 €); ist eine
- * Untersuchung nötig und passt sie in den Termin, kommt Nr. 7 dazu und wird vorher angesagt
- * (ca. 41 €). Größere Fragen führen in Gesundheitscheck oder Laborwerte-Check; Blutwerte über den
+ * Ein Termin, 15 Minuten, für Ihre Fragen zur Gesundheit: Gespräch Nr. 3 (ca. 20 €); ist eine
+ * körperliche Untersuchung nötig und passt sie in den Termin, kommt Nr. 7 dazu und wird vorher
+ * angesagt (ca. 41 €). Ruhe-EKG und Dermatoskop kosten extra (Nr. 3 nicht neben 651/750), Betrag
+ * vorher. Kein Notfallsatz (Präventionspraxis, Nicki 07.12.2026). Buchung: Terminart `pv-erst`.
+ * Größere Fragen führen in Gesundheitscheck oder Laborwerte-Check; Blutwerte über den
  * Laborwerte-Check, weil Nr. 3 neben einer Blutabnahme am selben Tag nicht geht.
  * Name nie „Hausarzt“ oder „Allgemeinmedizin“; nur nennen, was die Praxis hat (Gespräch,
  * Untersuchung, Blutdruck, Waage und Maßband, Blutabnahme mit Labor, Ruhe-EKG, Dermatoskop).
@@ -11,7 +13,7 @@
  */
 import type { PreventionOffer } from '../types';
 import { caDe, caEn, euroDe, euroEn, sprechstundePreis } from '../preise';
-import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf, notfallSatz } from '../sprechstunde';
+import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf, sprechstundeName, geraeteSatz } from '../sprechstunde';
 import { erstattung } from './zwei-termine';
 
 const p = sprechstundePreis;
@@ -22,7 +24,7 @@ export const sprechstunde: PreventionOffer = {
   bookingLabel: sprechstundeKnopf,
   group: 'einordnen',
   stage: sprechstundeSichtbar ? 1 : 2,
-  shortName: { de: 'Privatärztliche Sprechstunde', en: 'Private consultation' },
+  shortName: sprechstundeName,
   teaser: {
     de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Im Termin nehmen wir uns 15 Minuten nur für Sie, ohne Überweisung, auch abends und samstags.',
     en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, no referral needed, also in the evening and on Saturday.',
@@ -67,15 +69,15 @@ export const sprechstunde: PreventionOffer = {
       {
         label: { de: 'Das ist möglich', en: 'What we can do' },
         value: {
-          de: 'Gespräch, Untersuchung, Blutdruck, Gewicht und Bauchumfang, Ruhe-EKG, Hautuntersuchung mit dem Dermatoskop',
-          en: 'Conversation, examination, blood pressure, weight and waist, resting ECG, skin examination with a dermatoscope',
+          de: 'Gespräch, körperliche Untersuchung, Blutdruck, Gewicht und Bauchumfang; Ruhe-EKG und Dermatoskop nach Absprache, den Betrag nennen wir vorher',
+          en: 'Conversation, physical examination, blood pressure, weight and waist; resting ECG and dermatoscope by arrangement, we tell you the amount beforehand',
         },
       },
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `Gespräch ${caDe(p.gespraech)}, mit Untersuchung ${caDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. Abrechnung nach GOÄ.`,
-          en: `Conversation ${caEn(p.gespraech)}, with examination ${caEn(p.mitUntersuchung)}. We tell you before examining you. Billed under the GOÄ.`,
+          de: `Gespräch ${caDe(p.gespraech)}, mit körperlicher Untersuchung ${caDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. Abrechnung nach GOÄ.`,
+          en: `Conversation ${caEn(p.gespraech)}, with physical examination ${caEn(p.mitUntersuchung)}. We tell you before examining you. Billed under the GOÄ.`,
         },
       },
     ],
@@ -111,8 +113,8 @@ export const sprechstunde: PreventionOffer = {
       en: 'About 15 minutes: you tell us what is on your mind, we listen and ask questions. If an examination makes sense, we tell you first and examine you straight away.',
     },
     {
-      de: 'Sie gehen mit einer klaren Einschätzung und wissen, wie es weitergeht. Auf Wunsch bekommen Sie einen kurzen Arztbrief oder ein Privatrezept.',
-      en: 'You leave with a clear assessment and know what comes next. On request you receive a short doctor’s letter or a private prescription.',
+      de: 'Sie gehen mit einer klaren Einschätzung und wissen, wie es weitergeht. Wenn nötig, bekommen Sie ein Privatrezept.',
+      en: 'You leave with a clear assessment and know what comes next. If needed, you receive a private prescription.',
     },
   ],
   wasBuchen: {
@@ -155,26 +157,26 @@ export const sprechstunde: PreventionOffer = {
     {
       title: { de: 'Untersuchung, wenn sie weiterhilft', en: 'Examination, if it helps' },
       text: {
-        de: 'Ist eine körperliche Untersuchung sinnvoll, sagen wir Ihnen das vorher und untersuchen Sie im selben Termin. Bei Bedarf messen wir den Blutdruck, schreiben ein Ruhe-EKG oder sehen uns eine Hautstelle mit dem Dermatoskop an.',
-        en: 'If a physical examination makes sense, we tell you first and examine you in the same appointment. If needed we measure your blood pressure, record a resting ECG or look at a skin spot with the dermatoscope.',
+        de: `Ist eine körperliche Untersuchung sinnvoll, sagen wir Ihnen das vorher und untersuchen Sie im selben Termin, bei Bedarf mit Blutdruck. ${geraeteSatz.de}`,
+        en: `If a physical examination makes sense, we tell you first and examine you in the same appointment, including your blood pressure if needed. ${geraeteSatz.en}`,
       },
     },
     {
       title: { de: 'Klare Einschätzung und nächster Schritt', en: 'A clear assessment and the next step' },
       text: {
-        de: 'Sie erfahren, was wir sehen und was wir raten. Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen, und geben Ihnen einen kurzen Arztbrief mit. Rezepte stellen wir als Privatrezept aus.',
-        en: 'You learn what we see and what we advise. If a further examination is needed, we tell you where to get it and give you a short doctor’s letter. We issue prescriptions as private prescriptions.',
+        de: 'Sie erfahren, was wir sehen und was wir raten. Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
+        en: 'You learn what we see and what we advise. If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription; we write a doctor’s letter on request, billed separately under the GOÄ.',
       },
     },
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Das Gespräch kostet ${euroDe(p.gespraech)}, mit körperlicher Untersuchung ${euroDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an.`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Das Gespräch kostet ${euroDe(p.gespraech)}, mit körperlicher Untersuchung ${euroDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
       'Sind Blutwerte sinnvoll, bestimmen wir sie im Laborwerte-Check; die Kosten dafür nennen wir Ihnen vorher.',
       erstattung.de,
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The conversation costs ${euroEn(p.gespraech)}, with a physical examination ${euroEn(p.mitUntersuchung)}. We tell you before examining you.`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The conversation costs ${euroEn(p.gespraech)}, with a physical examination ${euroEn(p.mitUntersuchung)}. We tell you before examining you. ${geraeteSatz.en}`,
       'If blood values make sense, we measure them in the blood test check; we tell you the costs beforehand.',
       erstattung.en,
     ],
@@ -183,19 +185,19 @@ export const sprechstunde: PreventionOffer = {
     meta: {
       title: { de: 'Privatärztliche Sprechstunde in Langenfeld', en: 'Private medical consultation in Langenfeld' },
       description: {
-        de: 'Privatärztliche Sprechstunde in Langenfeld für Ihre Gesundheitsfragen: in Ruhe ärztlich sprechen, ohne Überweisung, auch abends und samstags. Für Privatversicherte und Selbstzahler.',
-        en: 'Private medical consultation in Langenfeld near Düsseldorf for your health questions: time to talk, no referral needed, also evenings and Saturdays. For privately insured and self-paying patients.',
+        de: 'Privatärztliche Sprechstunde in Langenfeld: in Ruhe ärztlich sprechen, ohne Überweisung, auch abends und samstags. Für Privatversicherte und Selbstzahler.',
+        en: 'Private medical consultation in Langenfeld near Düsseldorf: time to talk, no referral needed, also evenings and Saturdays. For privately insured and self-paying patients.',
       },
       eyebrow: { de: 'Privatpraxis Polaris', en: 'Polaris private practice' },
       lead: {
-        de: 'Sie haben eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten und möchten in Ruhe ärztlich darüber sprechen? Im Termin nehmen wir uns 15 Minuten nur für Sie. Ist eine Untersuchung sinnvoll, untersuchen wir Sie gleich mit. Auch abends und samstags, ohne Überweisung.',
-        en: 'You have a question about your health, a finding or your blood values and would like to talk it through calmly with a doctor? We take 15 minutes just for you. If an examination makes sense, we examine you straight away. Also in the evening and on Saturday, no referral needed.',
+        de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Wir nehmen uns 15 Minuten nur für Sie, ohne Überweisung, auch abends und samstags.',
+        en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, no referral needed, also in the evening and on Saturday.',
       },
     },
     sections: [
       {
         id: 'fragen',
-        heading: { de: 'Für jede Frage zu Ihrer Gesundheit', en: 'For any question about your health' },
+        heading: { de: 'Für Ihre Fragen zur Gesundheit', en: 'For your questions about your health' },
         body: {
           de: [
             'Nicht jedes Anliegen passt in ein Paket. In der Sprechstunde nehmen wir uns Zeit für das, was Sie gerade beschäftigt, und schauen mit Ihnen gemeinsam darauf.',
@@ -222,19 +224,14 @@ export const sprechstunde: PreventionOffer = {
         heading: { de: 'Was wir im Termin tun können', en: 'What we can do in the appointment' },
         body: {
           de: [
-            'Wir sprechen mit Ihnen, untersuchen Sie, messen den Blutdruck, Gewicht und Bauchumfang, schreiben bei Bedarf ein Ruhe-EKG und sehen uns Hautstellen mit dem Dermatoskop an. Sind Blutwerte sinnvoll, nehmen wir das Blut im Laborwerte-Check ab und erklären Ihnen die Ergebnisse.',
-            'Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen, und geben Ihnen einen kurzen Arztbrief mit. Rezepte stellen wir als Privatrezept aus.',
+            `Wir sprechen mit Ihnen, untersuchen Sie und messen Blutdruck, Gewicht und Bauchumfang. ${geraeteSatz.de} Sind Blutwerte sinnvoll, nehmen wir das Blut im Laborwerte-Check ab und erklären Ihnen die Ergebnisse.`,
+            'Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
           ],
           en: [
-            'We talk with you, examine you, measure blood pressure, weight and waist, record a resting ECG if needed and look at skin spots with the dermatoscope. If blood values make sense, we take the blood sample in the blood test check and explain the results to you.',
-            'If a further examination is needed, we tell you where to get it and give you a short doctor’s letter. We issue prescriptions as private prescriptions.',
+            `We talk with you, examine you and measure blood pressure, weight and waist. ${geraeteSatz.en} If blood values make sense, we take the blood sample in the blood test check and explain the results to you.`,
+            'If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription; we write a doctor’s letter on request, billed separately under the GOÄ.',
           ],
         },
-      },
-      {
-        id: 'notfall',
-        heading: { de: 'Bei akuten Beschwerden', en: 'With acute symptoms' },
-        body: { de: [notfallSatz.de], en: [notfallSatz.en] },
       },
     ],
     sourceIds: ['goae'],
@@ -254,20 +251,16 @@ export const sprechstunde: PreventionOffer = {
       {
         q: { de: 'Was kostet die Sprechstunde?', en: 'What does the consultation cost?' },
         a: {
-          de: `Das Gespräch kostet ${caDe(p.gespraech)}, mit körperlicher Untersuchung ${caDe(p.mitUntersuchung)}, abgerechnet nach der GOÄ zum Regelsatz. Eine Untersuchung sagen wir vorher an.`,
-          en: `The conversation costs ${caEn(p.gespraech)}, with a physical examination ${caEn(p.mitUntersuchung)}, billed under the GOÄ at the standard rate. We tell you before examining you.`,
+          de: `Das Gespräch kostet ${caDe(p.gespraech)}, mit körperlicher Untersuchung ${caDe(p.mitUntersuchung)}, abgerechnet nach der GOÄ zum Regelsatz. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
+          en: `The conversation costs ${caEn(p.gespraech)}, with a physical examination ${caEn(p.mitUntersuchung)}, billed under the GOÄ at the standard rate. We tell you before examining you. ${geraeteSatz.en}`,
         },
       },
       {
         q: { de: 'Bekomme ich ein Rezept oder einen Arztbrief?', en: 'Do I get a prescription or a doctor’s letter?' },
         a: {
-          de: 'Ja, wenn es nötig ist: Rezepte stellen wir als Privatrezept aus, einen kurzen Arztbrief geben wir Ihnen mit, zum Beispiel für eine weitere Untersuchung.',
-          en: 'Yes, if needed: we issue prescriptions as private prescriptions and give you a short doctor’s letter, for example for a further examination.',
+          de: 'Ein Privatrezept stellen wir aus, wenn es nötig ist. Einen Arztbrief, zum Beispiel für eine weitere Untersuchung, schreiben wir auf Wunsch; er wird nach der GOÄ gesondert berechnet.',
+          en: 'We issue a private prescription if it is needed. We write a doctor’s letter on request, for example for a further examination; it is billed separately under the GOÄ.',
         },
-      },
-      {
-        q: { de: 'Was tue ich bei akuten Beschwerden?', en: 'What should I do with acute symptoms?' },
-        a: notfallSatz,
       },
     ],
   },

@@ -8,7 +8,7 @@
  */
 import type { Localized } from './types';
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from './ausland/stand';
-import { sprechstundeSichtbar } from './praevention/sprechstunde';
+import { sprechstundeSichtbar, sprechstundeName, geraeteSatz } from './praevention/sprechstunde';
 import { sprechstundePreis, caDe, caEn } from './praevention/preise';
 
 /** Eine Zeile in der Preisübersicht. */
@@ -390,20 +390,20 @@ export const kostenPage: KostenPage = {
       ? [
           {
             id: 'sprechstunde',
-            heading: { de: 'Ärztliche Sprechstunde für Privatversicherte und Selbstzahler', en: 'Medical consultation for privately insured and self-paying patients' },
+            heading: sprechstundeName,
             note: {
-              de: 'Beratung zu Ihren Gesundheitsfragen nach der GOÄ zum Regelsatz. Untersuchung, Blutdruck, Blutwerte und Ruhe-EKG sind bei uns möglich. Bei Notfällen und akuten Beschwerden wählen Sie bitte 112 oder den ärztlichen Bereitschaftsdienst 116117.',
-              en: 'Advice on your health questions under the GOÄ at the standard rate. Examination, blood pressure, blood values and resting ECG are available with us. In an emergency or with acute symptoms, please call 112 or the medical on-call service on 116117.',
+              de: `Für Ihre Fragen zur Gesundheit, für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. ${geraeteSatz.de}`,
+              en: `For your questions about your health, for privately insured and self-paying patients, billed under the GOÄ at the standard rate. ${geraeteSatz.en}`,
             },
             items: [
               {
-                service: { de: 'Privatärztliche Sprechstunde, Gespräch', en: 'Private consultation, conversation' },
-                detail: { de: 'Etwa 15 Minuten für Ihre Gesundheitsfrage, ohne Überweisung.', en: 'About 15 minutes for your health question, no referral needed.' },
+                service: { de: 'Privatärztliche Sprechstunde, Gespräch', en: 'Private medical consultation, conversation' },
+                detail: { de: 'Etwa 15 Minuten für Ihre Fragen zur Gesundheit, ohne Überweisung.', en: 'About 15 minutes for your questions about your health, no referral needed.' },
                 price: { de: caDe(sprechstundePreis.gespraech), en: caEn(sprechstundePreis.gespraech) },
               },
               {
                 service: { de: 'Mit körperlicher Untersuchung', en: 'With physical examination' },
-                detail: { de: 'Wenn eine Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'If an examination is needed and fits into the appointment; we tell you beforehand.' },
+                detail: { de: 'Wenn eine körperliche Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'If a physical examination is needed and fits into the appointment; we tell you beforehand.' },
                 price: { de: caDe(sprechstundePreis.mitUntersuchung), en: caEn(sprechstundePreis.mitUntersuchung) },
               },
             ],

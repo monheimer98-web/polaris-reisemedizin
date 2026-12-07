@@ -326,7 +326,7 @@ export const ui = {
     'nav.pvHair': 'Hair',
     'nav.pvWeightLong': 'Nutrition, weight and metabolism',
     'nav.pvHairLong': 'Hair consultation',
-    'nav.pvConsult': 'Private consultation',
+    'nav.pvConsult': 'Private medical consultation',
     'nav.servicesPrevention': 'Prevention services',
     'nav.servicesTravel': 'Travel medicine services',
     'nav.pvKnowledge': 'Blood values',

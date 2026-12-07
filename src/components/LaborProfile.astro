@@ -13,6 +13,7 @@ import KurzAblauf from './q/KurzAblauf.astro';
 import { site } from '../config/site';
 import { bookingHref } from '../config/nav';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART } from '../data/praevention/erstgespraech';
+import { sprechstundeSichtbar, SPRECHSTUNDE_ART } from '../data/praevention/sprechstunde';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { SITE_URL } from '../config/site';
 import { PREVENTION_BOOKING_PATH, preventionOffers, preventionPath } from '../data/praevention';
@@ -44,14 +45,20 @@ const terminPfad = getLocalizedPath(PREVENTION_BOOKING_PATH, lang);
 const buchen = beratungHref(terminPfad);
 const knopf = beratungAngebot?.bookingLabel?.[lang] ?? (de ? 'Termin zur Blutabnahme buchen' : 'Book a blood test appointment');
 const checkPfad = getLocalizedPath(preventionPath('laborwerte-check'), lang);
-// Kurzer Ablauf wie auf der Seite des Laborwerte-Checks; mit Schalter zusätzlich das Erstgespräch.
+// Kurzer Ablauf wie auf der Seite des Laborwerte-Checks; mit Schalter zusätzlich die Privatärztliche
+// Sprechstunde (PUBLIC_SPRECHSTUNDE, löst das Erstgespräch ab) oder das Erstgespräch (PUBLIC_ERSTGESPRAECH).
 const kurzAblauf = beratungAngebot?.kurzAblauf?.map((s) => s[lang]);
-const erstgespraech = erstgespraechSichtbar
+const erstgespraech = sprechstundeSichtbar
   ? {
-      href: bookingHref(terminPfad, ERSTGESPRAECH_ART, site.booking.embedUrl, 'praevention'),
-      label: de ? 'Noch unsicher? Erstgespräch buchen' : 'Not sure yet? Book the first conversation',
+      href: bookingHref(terminPfad, SPRECHSTUNDE_ART, site.booking.embedUrl, 'praevention'),
+      label: de ? 'Noch unsicher? Sprechstunde buchen' : 'Not sure yet? Book a consultation',
     }
-  : undefined;
+  : erstgespraechSichtbar
+    ? {
+        href: bookingHref(terminPfad, ERSTGESPRAECH_ART, site.booking.embedUrl, 'praevention'),
+        label: de ? 'Noch unsicher? Erstgespräch buchen' : 'Not sure yet? Book the first conversation',
+      }
+    : undefined;
 const nuechternRatgeber = getLocalizedPath('/ratgeber/blutabnahme-nuechtern', lang);
 const angebot = profil?.angebot ? preventionOffers.find((o) => o.slug === profil.angebot) : undefined;
 const voll = (pfad: string) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href;
