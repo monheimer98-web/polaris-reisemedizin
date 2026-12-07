@@ -11,6 +11,8 @@ import { getLangFromUrl, getLocalizedPath } from '../../../../i18n/utils';
 import { getSources } from '../../../../data/sources';
 import { countryList, type DestinationCountry } from '../../../../data/reiseziele/laender';
 import { regions } from '../../../../data/reiseziele/regions';
+import { laenderEinladung } from '../../../../data/reiseziele/einladung';
+import { preisHinweis } from '../../../../data/kosten';
 
 export const getStaticPaths = (() =>
   countryList.map((country) => ({
@@ -28,6 +30,7 @@ const lang = getLangFromUrl(Astro.url);
 const related = (page.related ?? []).map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
 const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
 const region = regions[country.region];
+const einladung = laenderEinladung(country, lang);
 const parent = region ? { label: region.name[lang], path: getLocalizedPath(`/reiseziele/${region.slug}`, lang) } : undefined;
 ---
 
@@ -41,6 +44,9 @@ const parent = region ? { label: region.name[lang], path: getLocalizedPath(`/rei
   related={related}
   faq={faq}
   parent={parent}
+  einladung={{ frage: einladung.frage, text: einladung.text }}
+  preisHinweis={preisHinweis.reiseimpfungen[lang]}
+  cta={einladung.abschluss}
 >
   <ClinicalSections page={page} />
 </ContentLayout>
