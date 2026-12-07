@@ -176,12 +176,14 @@ export const weg = {
  * Laborkosten auf der Website (Nicki, 05.12.2026): bei festen Paketen „(ca. X €)“, auf volle 5 € aufgerundet,
  * weil sich Laborpreise ändern können; bei freier Auswahl „Betrag vorab auf Anfrage“. Werte wie die
  * Buchungskarten der Praxissoftware (PRAEVENTION_PREISZAHLEN).
- *   Gesundheitscheck 26,81 € (Basislabor) · mit Ruhe-EKG 63,00 € (Labor Komplett, ohne Glukose)
+ *   Gesundheitscheck 37,53 € („Kleiner Check“: Blutbild, HbA1c, Blutfette, Kreatinin, Harnsäure, GPT)
+ *   mit Ruhe-EKG 52,94 € („Großer Check“: dazu Glukose, GOT, GGT, AP, Kalium, Calcium; nüchtern)
+ *   (Nicki 07.12.2026; vorher 26,81 € und 63,00 €, auf der Website ca. 30 € und ca. 65 €)
  *   Gewicht 36,19 € ohne, 52,95 € mit Schilddrüsenwert · Haare 37,54 €
  */
 export const laborCa = {
-  check: { von: 30 },
-  checkMitEkg: { von: 65 },
+  check: { von: 40 },
+  checkMitEkg: { von: 55 },
   gewicht: { von: 40, bis: 55 },
   haare: { von: 40 },
 } as const;
@@ -197,10 +199,10 @@ export function zzglLaborEn(l?: { von: number; bis?: number }): string {
 
 /** Richtwerte Labor (Faktor 1,15), gerundet (medizin-labor.md 4). M II rechnet die Praxis über die Laborgemeinschaft ab, M III das Labor. */
 export const labor = {
-  /** Blutfette, HbA1c, Kreatinin */
-  check: 27,
+  /** „Kleiner Check“ des Gesundheitschecks (Nicki 07.12.2026): Blutbild, HbA1c, Blutfette, Kreatinin, Harnsäure, GPT = 37,53 € */
+  check: 38,
   /** dazu einmal im Leben Lp(a) */
-  checkMitLpa: 47,
+  checkMitLpa: 58,
   /** Männer 40+ mit einmaligem Lp(a) */
   maenner: 47,
   /** Männer mit allen Zusatzwerten nach Beratung (zweimal Testosteron, PSA) */
@@ -228,7 +230,7 @@ export const laborwert = {
   kleinesBlutbild: 4.02,
   /** Nr. 3550 + 3551 – großes Blutbild (kleines Blutbild und Differenzierung) */
   grossesBlutbild: 5.36,
-  /** Blutfette, HbA1c, Kreatinin wie im Gesundheitscheck */
+  /** Blutfette, HbA1c, Kreatinin (bis 07.12.2026 der Standard des Gesundheitschecks) */
   checkBasis: 26.81,
   /** ALT, AST, GGT */
   leberwerte: 8.04,

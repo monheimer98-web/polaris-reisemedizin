@@ -2,12 +2,12 @@
  * Gesundheitscheck (DE/EN). Nickis Ablauf vom 20.11.2026 (ca. 18:50):
  * Termin 1 = Gesundheitsuntersuchung (Nr. 29 + 250, Ruhe-EKG Nr. 651 auf
  * Wunsch): Anamnese, Risikoprofil, Untersuchung von Kopf bis Fuß, Messungen,
- * Blutabnahme mit Basislabor. Termin 2 = Befundbesprechung mit schriftlichem
+ * Blutabnahme („Kleiner Check“, seit 07.12.2026). Termin 2 = Befundbesprechung mit schriftlichem
  * Befundbericht (Nr. 1 + 75; seit 05.12.2026, damit beide Termine ohne Labor
  * unter 100 € bleiben). Nüchternwerte: eigener kurzer Termin.
  * Seit 05.12.2026 abends (Preiskonzept Fassung 3) zwei Stufen: der Gesundheitscheck
- * (ca. 91 €, Basislabor) und der „Gesundheitscheck mit Ruhe-EKG“ (ca. 127 €: Nr. 29 +
- * 250 + 651, Termin 2 Nr. 3 + 75, großes Labor) mit eigenem Buchungsknopf (`pv-v1-ekg`).
+ * (ca. 91 €, Kleiner Check) und der „Gesundheitscheck mit Ruhe-EKG“ (ca. 127 €: Nr. 29 +
+ * 250 + 651, Termin 2 Nr. 3 + 75, „Großer Check“, nüchtern) mit eigenem Buchungsknopf (`pv-v1-ekg`).
  * Der Befundbericht ist das sichtbare Ergebnis und steht deshalb oben.
  * Kein Festpreis, kein „inklusive", kein Heilversprechen. Kein Abschnitt „Was nicht dazugehört“
  * (Nicki 04./05.12.2026: positiv formulieren, nichts kleinreden).
@@ -43,8 +43,8 @@ export const praeventionsCheck: PreventionOffer = {
       en: `Under the GOÄ, depending on what you need. Typically for both appointments together: ${caEn(zweiTermineWeg.check)}. Health check-up with resting ECG and extended lab panel: ${caEn(zweiTermineWeg.checkMitEkg)}.`,
     },
     lab: {
-      de: `${zzglLaborDe(laborCa.check)} für das Basislabor, mit Ruhe-EKG ${zzglLaborDe(laborCa.checkMitEkg)} für das große Labor; auf Wunsch einmalig Lp(a)`,
-      en: `${zzglLaborEn(laborCa.check)} for the basic panel, with a resting ECG ${zzglLaborEn(laborCa.checkMitEkg)} for the extended panel; a one-off Lp(a) test if you wish`,
+      de: `${zzglLaborDe(laborCa.check)}, mit Ruhe-EKG und großem Labor ${zzglLaborDe(laborCa.checkMitEkg)}; auf Wunsch einmalig Lp(a). Die Werte legen wir im Termin gemeinsam fest und nennen Ihnen den Betrag vorher`,
+      en: `${zzglLaborEn(laborCa.check)}, with resting ECG and extended lab panel ${zzglLaborEn(laborCa.checkMitEkg)}; a one-off Lp(a) test if you wish. We decide together at the appointment which values to measure and tell you the amount beforehand`,
     },
   },
   ruhig: {
@@ -145,8 +145,8 @@ export const praeventionsCheck: PreventionOffer = {
     {
       title: { de: 'Noch in Termin 1: Messungen und Blutabnahme', en: 'Still in appointment 1: measurements and blood sample' },
       text: {
-        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab für das Basislabor: Blutfette, Blutzucker-Langzeitwert (HbA1c) und Nierenwert, beim ersten Check auf Wunsch einmalig Lp(a). Sie müssen dafür in der Regel nicht nüchtern sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor.',
-        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample for the basic panel: blood lipids, long-term blood sugar (HbA1c) and kidney value, and at the first check-up a one-off Lp(a) test if you wish. You usually do not need to fast. In the check-up with resting ECG we also record an ECG and run the extended lab panel.',
+        de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab: Blutbild, Blutfette, Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure und ein Leberwert, beim ersten Check auf Wunsch einmalig Lp(a). Nüchtern müssen Sie dafür nicht sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor; dafür kommen Sie bitte nüchtern.',
+        en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample: blood count, blood lipids, long-term blood sugar (HbA1c), kidney value, uric acid and a liver value, and at the first check-up a one-off Lp(a) test if you wish. You do not need to fast for this. In the check-up with resting ECG we also record an ECG and run the extended lab panel; for this, please come fasting.',
       },
     },
     {
@@ -168,7 +168,7 @@ export const praeventionsCheck: PreventionOffer = {
     de: [
       `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${euroDe(zweiTermine.checkErst)}; Termin 2, Besprechung aller Werte mit Befundbericht, ${euroDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}.`,
       `Gesundheitscheck mit Ruhe-EKG und großem Labor: Termin 1 wie oben, dazu das Ruhe-EKG ${euroDe(zweiTermine.ekg)}; Termin 2 als ausführliche Besprechung aller Werte und des EKG mit Befundbericht ${euroDe(zweiTermine.checkBefundEingehend)}. Zusammen ${caDe(zweiTermineWeg.checkMitEkg)}.`,
-      `Dazu kommen die Laborkosten: für das Basislabor ca. ${laborCa.check.von} €, für das große Labor ca. ${laborCa.checkMitEkg.von} €, auf Wunsch einmalig Lp(a). Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
+      `Dazu kommen die Laborkosten: für den Gesundheitscheck ca. ${laborCa.check.von} €, mit Ruhe-EKG und großem Labor ca. ${laborCa.checkMitEkg.von} €, auf Wunsch einmalig Lp(a). Sie hängen davon ab, welche Werte wir im Termin gemeinsam auswählen; den Betrag nennen wir Ihnen vorher. Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
       `Eine Impfung im selben Termin wird zusätzlich nach GOÄ berechnet, ${caDe(honorar.impfung)}, dazu kommt der Impfstoff.`,
       kostenVorab.de,
       'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif, häufig in den Abständen der gesetzlichen Gesundheitsuntersuchung (ab 35 Jahren alle drei Jahre). Bitte klären Sie die Erstattung vorab.',
@@ -176,7 +176,7 @@ export const praeventionsCheck: PreventionOffer = {
     en: [
       `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${euroEn(zweiTermine.checkErst)}; appointment 2, discussion of all results with written report, ${euroEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}.`,
       `Health check-up with resting ECG and extended lab panel: appointment 1 as above, plus the resting ECG ${euroEn(zweiTermine.ekg)}; appointment 2 as a detailed discussion of all results and the ECG with written report ${euroEn(zweiTermine.checkBefundEingehend)}. Together ${caEn(zweiTermineWeg.checkMitEkg)}.`,
-      `Lab costs come on top: approx. €${laborCa.check.von} for the basic panel, approx. €${laborCa.checkMitEkg.von} for the extended panel, plus a one-off Lp(a) test if you wish. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
+      `Lab costs come on top: approx. €${laborCa.check.von} for the health check-up, approx. €${laborCa.checkMitEkg.von} with resting ECG and extended lab panel, plus a one-off Lp(a) test if you wish. They depend on which values we choose together at the appointment; we tell you the amount beforehand. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
       `A vaccination in the same appointment is billed additionally under the GOÄ, ${caEn(honorar.impfung)}, plus the vaccine.`,
       kostenVorab.en,
       'Private health insurers and civil-service allowances (Beihilfe) reimburse health check-ups depending on the tariff, often at the intervals of the statutory check-up (every three years from age 35). Please check reimbursement in advance.',
@@ -275,12 +275,12 @@ export const praeventionsCheck: PreventionOffer = {
         heading: { de: 'Welche Blutwerte wir bestimmen', en: 'Which blood tests we do' },
         body: {
           de: [
-            'Zum Basislabor gehören die Blutfette, der Blutzucker-Langzeitwert (HbA1c) und der Nierenwert. Sie fließen in die Einschätzung Ihres Herz-Kreislauf-Risikos ein.',
+            'Zum Gesundheitscheck gehören das Blutbild, die Blutfette, der Blutzucker-Langzeitwert (HbA1c), der Nierenwert, die Harnsäure und ein Leberwert. Blutfette, HbA1c und Nierenwert fließen in die Einschätzung Ihres Herz-Kreislauf-Risikos ein. Nüchtern müssen Sie dafür nicht sein.',
             'Lipoprotein(a), kurz Lp(a), ist ein Blutfett, dessen Höhe vor allem vererbt ist. Ein hoher Wert erhöht das Risiko für Herz-Kreislauf-Erkrankungen, auch wenn die übrigen Blutfette unauffällig sind. Die Europäische Atherosklerose-Gesellschaft empfiehlt, Lp(a) bei Erwachsenen mindestens einmal zu bestimmen. Wurde der Wert schon einmal gemessen, ist keine Wiederholung nötig.',
             'Weitere Werte bestimmen wir nur, wenn sie für Ihre Frage etwas aussagen. Einzelne Werte auf Wunsch, etwa Eisenspeicher oder Vitamine, gibt es im Laborwerte-Check.',
           ],
           en: [
-            'The basic panel includes blood lipids, long-term blood sugar (HbA1c) and the kidney value. They feed into the assessment of your cardiovascular risk.',
+            'The health check-up includes the blood count, blood lipids, long-term blood sugar (HbA1c), the kidney value, uric acid and a liver value. Blood lipids, HbA1c and the kidney value feed into the assessment of your cardiovascular risk. You do not need to fast for these.',
             'Lipoprotein(a), Lp(a) for short, is a blood lipid whose level is largely inherited. A high level increases the risk of cardiovascular disease even when other lipids are normal. The European Atherosclerosis Society recommends measuring Lp(a) at least once in adults. If it has been measured before, there is no need to repeat it.',
             'We only measure further values if they are informative for your question. Single tests on request, such as iron stores or vitamins, are available in the blood test check.',
           ],
@@ -307,12 +307,12 @@ export const praeventionsCheck: PreventionOffer = {
         list: {
           de: [
             'ein Ruhe-EKG im ersten Termin: Es zeichnet im Liegen die elektrische Tätigkeit des Herzens auf, zum Beispiel Herzrhythmus und Herzfrequenz,',
-            'das große Labor: großes Blutbild, Blutfette, Blutzucker und Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure, Leberwerte, Schilddrüsenwert (TSH) und eine Urinuntersuchung,',
+            'das große Labor: alle Werte des Gesundheitschecks, dazu Blutzucker, weitere Leberwerte, Kalium und Calcium; dafür kommen Sie bitte nüchtern (mindestens acht Stunden nichts essen, Wasser ist erlaubt),',
             'im zweiten Termin eine ausführliche Besprechung aller Werte und des EKG, mit Ihrem schriftlichen Befundbericht.',
           ],
           en: [
             'a resting ECG in the first appointment: it records the electrical activity of the heart while you lie down, for example heart rhythm and heart rate,',
-            'the extended lab panel: full blood count, blood lipids, blood sugar and long-term blood sugar (HbA1c), kidney value, uric acid, liver values, thyroid value (TSH) and a urine test,',
+            'the extended lab panel: all values of the health check-up, plus blood sugar, further liver values, potassium and calcium; for this, please come fasting (nothing to eat for at least eight hours, water is fine),',
             'in the second appointment a detailed discussion of all results and the ECG, with your written report.',
           ],
         },
@@ -368,8 +368,8 @@ export const praeventionsCheck: PreventionOffer = {
       {
         q: { de: 'Muss ich zur Blutentnahme nüchtern sein?', en: 'Do I need to fast for the blood test?' },
         a: {
-          de: 'In der Regel nicht. Die Werte des Basislabors lassen sich ohne Nüchternheit bestimmen. Nehmen Sie Ihre Medikamente wie gewohnt ein. Braucht ein Wert doch Nüchternheit, etwa der Blutzucker im großen Labor, nehmen wir dieses Blut in einem eigenen kurzen Termin am Morgen ab.',
-          en: 'Usually not. The basic panel can be measured without fasting. Take your medication as usual. If a value does require fasting, such as blood sugar in the extended panel, we take that sample at a separate short appointment in the morning.',
+          de: 'Für den Gesundheitscheck nicht: Seine Werte lassen sich ohne Nüchternheit bestimmen. Nehmen Sie Ihre Medikamente wie gewohnt ein. Beim Gesundheitscheck mit Ruhe-EKG bestimmen wir auch den Blutzucker; dafür kommen Sie bitte nüchtern zum ersten Termin: mindestens acht Stunden nichts essen, Wasser ist erlaubt.',
+          en: 'Not for the health check-up: its values can be measured without fasting. Take your medication as usual. In the check-up with resting ECG we also measure blood sugar; for this, please come to the first appointment fasting: nothing to eat for at least eight hours, water is fine.',
         },
       },
       {
