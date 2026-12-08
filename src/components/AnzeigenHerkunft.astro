@@ -9,6 +9,8 @@
  * Das eingebettete Buchungsfenster (iframe) bekommt den Hinweis in BookingEmbed.astro.
  * Bewusst so schlicht: kein Cookie, kein sessionStorage oder localStorage, die Klick-Kennung wird nie
  * gelesen, gespeichert oder weitergegeben. Ohne JavaScript bleibt alles wie bisher. Wer erst auf eine andere Seite weiterklickt, zählt als „nein“.
+ * Reine Sprungmarken (`href="#main"` usw.) und leere Links bleiben unberührt: Sie zeigen auf die gerade geöffnete
+ * Seite, und umgeschrieben trügen sie deren volle Adresse samt Klick-Kennung (Fehler vom 08.12., Terminseiten).
  */
 import { site } from '../config/site';
 
@@ -27,14 +29,19 @@ try {
     if (!ausAnzeige) return;
     var terminseite = /^\/(en\/)?(praevention\/)?termin\/?$/;
     function markiere(a) {
+      var roh = a.getAttribute('href') || '';
+      if (!roh || roh.charAt(0) === '#') return;
       var u;
       try {
-        u = new URL(a.getAttribute('href') || '', window.location.href);
+        u = new URL(roh, window.location.href);
       } catch (e) {
         return;
       }
       var zurBuchung = (buchungOrigin && u.origin === buchungOrigin && u.pathname.indexOf('/buchung') === 0) || (u.origin === window.location.origin && terminseite.test(u.pathname));
       if (!zurBuchung || u.searchParams.get('von') === 'anzeige') return;
+      ['gclid', 'gbraid', 'wbraid'].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
       u.searchParams.set('von', 'anzeige');
       a.setAttribute('href', u.href);
     }
