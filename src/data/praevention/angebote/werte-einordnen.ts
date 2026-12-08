@@ -135,6 +135,8 @@ export const werteEinordnen: PreventionOffer = {
     },
   },
   // Anzeigen-Zielseite: eine ruhige Preiszeile unter dem ersten Knopf, mit Verweis auf „Kosten“.
+  // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
+  werteBesprechen: true,
   preisImKopf: true,
   kurzAblaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
   kurzAblauf: [

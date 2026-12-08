@@ -1,0 +1,64 @@
+---
+/**
+ * Block „Wir schauen uns Ihre Werte gemeinsam an“ (08.12.2026) als erster Abschnitt im Lesetext von
+ * Laborwerte-Check und Gesundheitscheck: links zwei Sätze und zwei Haken, rechts der Beispielbericht
+ * (Seite 1 vorn, eine Ratgeber-Seite versetzt dahinter). Auf dem Handy steht das Bild unter dem Text.
+ * Kein Betrag, kein Knopf; die Seite hat ihren Buchungsknopf schon.
+ */
+import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
+import { werteBesprechen as wb, WERTE_BESPRECHEN_ID } from '../../data/praevention/werte-besprechen';
+
+const lang = getLangFromUrl(Astro.url);
+const { vorn, hinten } = wb.bilder;
+---
+
+<section id={WERTE_BESPRECHEN_ID} class="q-abschnitt border-t-0 !pt-0">
+  <div class="grid items-center gap-x-10 gap-y-8 sm:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div>
+      <p class="text-[0.8125rem] font-semibold text-petrol-700">{wb.kicker[lang]}</p>
+      <h2 class="q-h2 mt-2">{wb.titel[lang]}</h2>
+      <p class="mt-4 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{wb.text[lang]}</p>
+      <ul class="mt-5 space-y-2.5">
+        {
+          wb.punkte.map((punkt) => (
+            <li class="flex gap-3 text-[1.0625rem] leading-[1.6] text-petrol-900">
+              <svg class="mt-[0.3rem] h-4 w-4 flex-none text-petrol-700" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{punkt[lang]}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-[1rem] leading-[1.7] text-ink-soft">
+        {wb.link.vorsatz[lang]}{' '}
+        <a href={getLocalizedPath(wb.link.path, lang)} class="q-link">{wb.link.label[lang]}</a>
+      </p>
+    </div>
+
+    <figure class="mx-auto w-full max-w-[20rem] sm:mx-0 sm:max-w-none">
+      {/* Seite 1 vorn links, die Ratgeber-Seite versetzt dahinter: deren rechte Spalte „Was Sie tun können“ bleibt sichtbar. */}
+      <div class="relative">
+        <img
+          src={withBase(hinten.src)}
+          width={hinten.width}
+          height={hinten.height}
+          alt={hinten.alt[lang]}
+          class="absolute right-0 top-0 w-[64%] rotate-[2deg] rounded-[2px] border border-line bg-white shadow-sm"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={withBase(vorn.src)}
+          width={vorn.width}
+          height={vorn.height}
+          alt={vorn.alt[lang]}
+          class="relative mt-6 w-[64%] -rotate-[1deg] rounded-[2px] border border-line bg-white shadow-md"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="mt-3 text-[0.8125rem] leading-snug text-ink-soft">{wb.unterschrift[lang]}</figcaption>
+    </figure>
+  </div>
+</section>

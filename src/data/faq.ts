@@ -12,6 +12,7 @@ import type { Localized } from './types';
 import { KEINE_FORMULARE } from './ausland/fach-texte';
 import { NACHWEISE_IM_ANGEBOT } from './ausland/stand';
 import { sprechstundeSichtbar } from './praevention/sprechstunde';
+import { werteBesprechenSaetze, WERTE_BESPRECHEN_ID, WERTE_BESPRECHEN_PFAD } from './praevention/werte-besprechen';
 
 /** Eine Frage mit (ggf. mehrabsätziger) Antwort. */
 export interface FaqItem {
@@ -369,6 +370,22 @@ export const faqPage: FaqPage = {
               'Blood tests take a few days at the laboratory. Once all results are in, usually after a few days to a week, we explain your results at the results appointment and give them to you in writing.',
             ],
           },
+        },
+        // 08.12.2026 (Nicki und Alex): Werte gemeinsam besprechen, Verweis auf den Beispielbericht.
+        {
+          q: {
+            de: 'Erklären Sie mir meine Blutwerte?',
+            en: 'Will you explain my blood results to me?',
+          },
+          a: {
+            de: [
+              'Ja. Wir schauen Ihre Werte in unserer Praxis in Langenfeld gemeinsam an und erklären, was sie bedeuten und worauf Sie selbst Einfluss nehmen können. Dazu erhalten Sie einen schriftlichen Befundbericht.',
+            ],
+            en: [
+              'Yes. We go through your results together at our practice in Langenfeld and explain what they mean and what you can influence yourself. You also receive a written report.',
+            ],
+          },
+          link: { label: werteBesprechenSaetze.verweis, path: `${WERTE_BESPRECHEN_PFAD}#${WERTE_BESPRECHEN_ID}` },
         },
         {
           q: {

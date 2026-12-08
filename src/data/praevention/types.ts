@@ -57,6 +57,8 @@ export interface PreventionOffer {
   preisImKopf?: boolean;
   kurzAblaufTitel?: Localized;
   kurzAblauf?: [Localized, Localized, Localized];
+  /** Block „Wir schauen uns Ihre Werte gemeinsam an“ mit Beispielbericht ganz oben im Lesetext (08.12.2026). */
+  werteBesprechen?: boolean;
   /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */
   wasBuchen?: {
     titel: Localized;

@@ -22,7 +22,7 @@ const embed = preventionOnlineBooking ? site.booking.embedUrl : '';
 const href = (art: string) => bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), art, embed, 'praevention');
 ---
 
-<section id="was-buchen" class="q-abschnitt border-t-0 !pt-0">
+<section id="was-buchen" class:list={['q-abschnitt', !offer.werteBesprechen && 'border-t-0 !pt-0']}>
   <h2 class="q-h2">{wb.titel[lang]}</h2>
   {wb.lead && <p class="mt-4 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{wb.lead[lang]}</p>}
   <div class="mt-7 max-w-[42rem] space-y-8">

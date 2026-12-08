@@ -10,6 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Haltung from './q/Haltung.astro';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART } from '../data/praevention/erstgespraech';
 import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
+import { werteBesprechenSaetze, WERTE_BESPRECHEN_ID, WERTE_BESPRECHEN_PFAD } from '../data/praevention/werte-besprechen';
 import type { Localized } from '../data/types';
 import PageHero from './PageHero.astro';
 import PraeventionNav from './PraeventionNav.astro';
@@ -146,6 +147,10 @@ const angebotsListe = {
           )
         }
       </ul>
+      <p class="mt-6 max-w-[42rem] text-[1rem] leading-[1.7] text-ink-soft">
+        {werteBesprechenSaetze.praevention[lang]}{' '}
+        <a href={getLocalizedPath(`${WERTE_BESPRECHEN_PFAD}#${WERTE_BESPRECHEN_ID}`, lang)} class="q-link">{werteBesprechenSaetze.verweis[lang]}</a>
+      </p>
     </section>
 
     <section id="angebote" class="scroll-mt-36 border-y border-line bg-petrol-50 py-12 sm:py-16">

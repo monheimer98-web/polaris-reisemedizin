@@ -119,6 +119,8 @@ export const praeventionsCheck: PreventionOffer = {
       },
     },
   },
+  // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
+  werteBesprechen: true,
   kurzAblaufTitel: { de: 'So läuft der Gesundheitscheck ab', en: 'How the health check-up works' },
   kurzAblauf: [
     {
@@ -204,7 +206,7 @@ export const praeventionsCheck: PreventionOffer = {
     sections: [
       {
         id: 'befundbericht',
-        heading: { de: 'Das Ergebnis: Ihr Befundbericht', en: 'The result: your written report' },
+        heading: { de: 'Was in Ihrem Befundbericht steht', en: 'What your written report contains' },
         body: {
           de: [
             'Am Ende des Checks steht Ihr schriftlicher Befundbericht. Wir gehen ihn im zweiten Termin Punkt für Punkt mit Ihnen durch, und Sie nehmen ihn mit nach Hause. Darin steht:',

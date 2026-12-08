@@ -104,8 +104,8 @@ export const teamPage: TeamPage = {
       icon: 'globe',
       title: { de: 'Verständlich und zweisprachig', en: 'Clear and bilingual' },
       text: {
-        de: 'Wir beraten auf Deutsch und Englisch und erklären medizinische Sachverhalte sachlich und nachvollziehbar. Befunde erhalten Sie schriftlich und so erklärt, dass Sie damit etwas anfangen können.',
-        en: 'We advise in German and English and explain medical matters factually and understandably. You receive results in writing, explained so that you can act on them.',
+        de: 'Wir beraten auf Deutsch und Englisch und erklären medizinische Sachverhalte sachlich und nachvollziehbar. Ihre Blutwerte schauen wir gemeinsam mit Ihnen an, und Ihren Befund erhalten Sie schriftlich, so erklärt, dass Sie damit etwas anfangen können.',
+        en: 'We advise in German and English and explain medical matters factually and understandably. We go through your blood results together with you, and you receive your report in writing, explained so that you can act on it.',
       },
     },
   ],
