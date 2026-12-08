@@ -87,8 +87,13 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
 
     // Terminart aus der Seiten-URL (?art=<id>, z. B. von einer Leistungsseite)
     // an die Buchung weitergeben, damit sie dort vorausgewählt ist.
-    const art = (new URLSearchParams(window.location.search).get('art') || '').replace(/[^a-z0-9-]/g, '');
-    const query = [bereichParam, art ? 'art=' + art : ''].filter(Boolean).join('&');
+    const seite = new URLSearchParams(window.location.search);
+    const art = (seite.get('art') || '').replace(/[^a-z0-9-]/g, '');
+    // Herkunft „über Anzeige“ für den anonymen Buchungszähler (08.12.2026): nur ja/nein weitergeben,
+    // wenn diese Seite direkt aus einer Anzeige (gclid) oder mit von=anzeige geöffnet wurde.
+    // Nichts wird gespeichert, der gclid-Wert wird nie weitergegeben.
+    const vonAnzeige = seite.get('von') === 'anzeige' || seite.has('gclid');
+    const query = [bereichParam, art ? 'art=' + art : '', vonAnzeige ? 'von=anzeige' : ''].filter(Boolean).join('&');
 
     function basisAus(u: string): string {
       try { return new URL(u).origin; } catch { return u.replace(/\/(buchung|mobil).*$/, ''); }

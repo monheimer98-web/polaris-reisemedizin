@@ -11,6 +11,7 @@ import '../styles/global.css';
 import { getLangFromUrl, withBase, HREFLANG } from '../i18n/utils';
 import SEO from '../components/SEO.astro';
 import Analytics from '../components/Analytics.astro';
+import AnzeigenHerkunft from '../components/AnzeigenHerkunft.astro';
 import Header from '../components/Header.astro';
 import { weltAusPfad, type Welt } from '../lib/welt';
 import Footer from '../components/Footer.astro';
@@ -48,6 +49,7 @@ const lang = getLangFromUrl(Astro.url);
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} image={image} noindex={noindex} lang={lang} schema={schema} welt={welt} ohnePraxisSchema={ohnePraxisSchema} />
     <Analytics />
+    <AnzeigenHerkunft />
   </head>
   <body class:list={['flex min-h-screen flex-col', welt === 'praevention' && 'theme-praevention']} data-welt={welt}>
     <Header welt={welt} ohneLinks={ohneLinks} />

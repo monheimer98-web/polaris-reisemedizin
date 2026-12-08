@@ -1,0 +1,43 @@
+---
+/**
+ * Herkunft „über Anzeige“ für den anonymen Buchungszähler (08.12.2026, Auftrag Buchungszähler, Nachtrag).
+ *
+ * Trägt die aufgerufene Adresse den Parameter `gclid` (Klick auf eine Google-Anzeige), hängt dieses Skript an
+ * alle Buchungslinks der Seite `von=anzeige` an: Links in die Buchung (buchung.…/buchung) und auf die eigenen
+ * Terminseiten (/termin, /praevention/termin), deren Einbettung den Hinweis an die Buchung weiterreicht.
+ * Bewusst so schlicht: kein Cookie, kein sessionStorage oder localStorage, der Wert von `gclid` wird nie
+ * gelesen, gespeichert oder weitergegeben. Wer erst auf eine andere Seite weiterklickt, zählt als „nein“.
+ */
+import { site } from '../config/site';
+
+let buchungOrigin = '';
+try {
+  buchungOrigin = site.booking.embedUrl ? new URL(site.booking.embedUrl).origin : '';
+} catch {
+  buchungOrigin = '';
+}
+---
+
+<script is:inline define:vars={{ buchungOrigin }}>
+  (function () {
+    if (!new URLSearchParams(window.location.search).has('gclid')) return;
+    var terminseite = /^\/(en\/)?(praevention\/)?termin\/?$/;
+    function markiere(a) {
+      var u;
+      try {
+        u = new URL(a.getAttribute('href') || '', window.location.href);
+      } catch (e) {
+        return;
+      }
+      var zurBuchung = (buchungOrigin && u.origin === buchungOrigin && u.pathname.indexOf('/buchung') === 0) || (u.origin === window.location.origin && terminseite.test(u.pathname));
+      if (!zurBuchung || u.searchParams.get('von') === 'anzeige') return;
+      u.searchParams.set('von', 'anzeige');
+      a.setAttribute('href', u.href);
+    }
+    function alle() {
+      document.querySelectorAll('a[href]').forEach(markiere);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alle);
+    else alle();
+  })();
+</script>
