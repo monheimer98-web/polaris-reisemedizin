@@ -90,9 +90,9 @@ const jsonUrl = `${import.meta.env.BASE_URL}app-url.json`;
     const seite = new URLSearchParams(window.location.search);
     const art = (seite.get('art') || '').replace(/[^a-z0-9-]/g, '');
     // Herkunft „über Anzeige“ für den anonymen Buchungszähler (08.12.2026): nur ja/nein weitergeben,
-    // wenn diese Seite direkt aus einer Anzeige (gclid) oder mit von=anzeige geöffnet wurde.
-    // Nichts wird gespeichert, der gclid-Wert wird nie weitergegeben.
-    const vonAnzeige = seite.get('von') === 'anzeige' || seite.has('gclid');
+    // wenn diese Seite direkt aus einer Anzeige (gclid, gbraid, wbraid) oder mit von=anzeige geöffnet wurde.
+    // Nichts wird gespeichert, die Klick-Kennung wird nie weitergegeben.
+    const vonAnzeige = seite.get('von') === 'anzeige' || ['gclid', 'gbraid', 'wbraid'].some((k) => seite.has(k));
     const query = [bereichParam, art ? 'art=' + art : '', vonAnzeige ? 'von=anzeige' : ''].filter(Boolean).join('&');
 
     function basisAus(u: string): string {
