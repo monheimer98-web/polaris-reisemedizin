@@ -25,10 +25,10 @@ export const PILGER_BUCHEN: Localized = {
   en: 'Book a travel consultation for your pilgrimage',
 };
 
-/** Zweiter Knopf im Kopf der Umra- und Hadsch-Seite; eigener 10-Minuten-Termin, benannt nach der Impfung. */
-export const MENINGOKOKKEN_BUCHEN: Localized = {
-  de: 'Nur die Meningokokken-Impfung buchen',
-  en: 'Book the meningococcal vaccination only',
+/** Knopf der Umra- und Hadsch-Seite (Nicki 10.12.2026): Reiseberatung mit Impfung, kein eigener Impftermin mehr. */
+export const UMRA_BUCHEN: Localized = {
+  de: 'Beratung und Impfung buchen',
+  en: 'Book advice and vaccination',
 };
 
 /** Hinweis ohne Beträge; Richtwerte stehen nur auf /kosten. */

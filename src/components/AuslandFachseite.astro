@@ -21,9 +21,11 @@ interface Props {
   bookingLabel?: Localized;
   /** Zweiter Buchungsknopf im Kopf, z. B. der Impftermin auf der Umra- und Hadsch-Seite. */
   secondaryBooking?: { type: string; label: Localized };
+  /** Eine ruhige Preiszeile unter dem Text (ContentLayout), z. B. auf der Umra- und Hadsch-Seite. */
+  preisHinweis?: Localized;
 }
 
-const { page, bookingType, parent, noBooking, bookingLabel, secondaryBooking } = Astro.props;
+const { page, bookingType, parent, noBooking, bookingLabel, secondaryBooking, preisHinweis } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const related = (page.related ?? []).map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
 const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
@@ -44,6 +46,7 @@ const parentLokal = parent && { label: parent.label, path: getLocalizedPath(pare
   noBooking={noBooking}
   bookingLabel={bookingLabel?.[lang]}
   secondaryBooking={secondaryBooking && { type: secondaryBooking.type, label: secondaryBooking.label[lang] }}
+  preisHinweis={preisHinweis?.[lang]}
   neutralCta
 >
   <ClinicalSections page={page} />

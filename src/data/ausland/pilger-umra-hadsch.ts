@@ -2,10 +2,11 @@
  * Umra und Hadsch (DE/EN), Pfad /ausland/pilgerreisen/umra-hadsch. Informationsseite:
  * was man braucht, was wichtig ist, worauf man achten sollte. Vorgaben nach den
  * zuletzt veröffentlichten saudischen Texten, ohne eigene Sicherheitseinschätzung.
- * Termin-Links führen zur allgemeinen Reiseberatung, ohne Anlass in der URL.
+ * Termin-Links führen zur allgemeinen Reiseberatung, ohne Anlass in der URL. Seit 10.12.2026 (Nicki)
+ * kein eigener Meningokokken-Termin mehr: Beratung und Impfung in einem Termin der Reiseberatung.
  */
 import type { ClinicalPage } from '../types';
-import { KEINE_FORMULARE, PILGER_BUCHEN } from './fach-texte';
+import { KEINE_FORMULARE, UMRA_BUCHEN } from './fach-texte';
 import { AUSLAND_GEPRUEFT, NACHWEISE_IM_ANGEBOT } from './stand';
 import { linkAaReisehinweise } from './reisehinweise';
 
@@ -21,8 +22,8 @@ export const pilgerUmraHadsch: ClinicalPage = {
     },
     eyebrow: { de: 'Ausland · Pilgerreisen', en: 'Abroad · Pilgrimages' },
     lead: {
-      de: 'Für Umra und Hadsch verlangt Saudi-Arabien eine Impfung gegen Meningokokken ACWY. Hier lesen Sie, was Sie brauchen, was im Impfausweis stehen muss und worauf Sie bei Hitze, langen Wegen und Medikamenten achten sollten. In der Reiseberatung prüfen wir Ihren Impfausweis und planen die Impfung rechtzeitig.',
-      en: 'For Umrah and Hajj, Saudi Arabia requires a meningococcal ACWY vaccination. Here you can read what you need, what your vaccination record must show and what to watch for with heat, long walks and medicines. In a travel consultation we check your vaccination record and plan the vaccination in good time.',
+      de: 'Für Umra und Hadsch verlangt Saudi-Arabien eine Impfung gegen Meningokokken ACWY. Bei uns bekommen Sie Beratung und Impfung in einem Termin, mit vollständigem Eintrag im Impfausweis. Hier lesen Sie, was dort stehen muss und worauf Sie bei Hitze, langen Wegen und Medikamenten achten sollten.',
+      en: 'For Umrah and Hajj, Saudi Arabia requires a meningococcal ACWY vaccination. With us you get advice and vaccination in one appointment, with a complete entry in your vaccination record. Here you can read what it must show and what to watch for with heat, long walks and medicines.',
     },
   },
   sections: [
@@ -278,9 +279,7 @@ export const pilgerUmraHadsch: ClinicalPage = {
     },
   ],
   termine: [
-    { label: PILGER_BUCHEN, art: 'vollberatung' },
-    // Eigener Termin der Praxissoftware seit 02.12.2026, benannt nach der Impfung.
-    { label: { de: 'Nur die Impfung: Meningokokken-Impfung mit Nachweis', en: 'Vaccination only: meningococcal vaccination with certificate' }, art: 'meningokokken' },
+    { label: UMRA_BUCHEN, art: 'vollberatung' },
   ],
   faq: [
     {
@@ -332,15 +331,15 @@ export const pilgerUmraHadsch: ClinicalPage = {
     {
       q: { de: 'Was kostet die Beratung oder die Impfung?', en: 'How much do the consultation and the vaccination cost?' },
       a: {
-        de: 'Die Meningokokken-Impfung mit Nachweis kostet ca. 38 € ärztliches Honorar nach der Gebührenordnung für Ärzte. Dazu kommt der Impfstoff zum Einkaufspreis, derzeit ca. 64 €. Zusammen sind das rund 100 € je Person. Eine Reiseberatung kostet ca. 38 €. Alle Richtwerte finden Sie auf unserer Kostenseite.',
-        en: 'The meningococcal vaccination with certificate costs approx. €38 in medical fees under the German medical fee schedule. The vaccine is added at cost price, currently approx. €64. That comes to around €100 per person. A travel consultation costs approx. €38. You will find all guide prices on our fees page.',
+        de: 'Die Meningokokken-Impfung bekommen Sie im selben Termin wie die Reiseberatung. Den Impfstoff berechnen wir zum Einkaufspreis. Den Richtwert finden Sie unten auf dieser Seite, alle Beträge auf unserer Kostenseite.',
+        en: 'You receive the meningococcal vaccination in the same appointment as the travel consultation. We charge the vaccine at cost price. You will find the guide price at the bottom of this page and all amounts on our fees page.',
       },
     },
     {
       q: { de: 'Muss ich bei der Buchung sagen, dass es um Umra oder Hadsch geht?', en: 'Do I have to say when booking that the trip is for Umrah or Hajj?' },
       a: {
-        de: 'Nein. Buchen Sie eine Reiseberatung oder, wenn nur die Impfung fehlt, die Meningokokken-Impfung mit Nachweis. Den Anlass müssen Sie bei der Buchung nicht angeben. Im Gespräch klären wir Reiseziel, Reisedatum und das, was medizinisch wichtig ist.',
-        en: 'No. Book a travel consultation or, if only the vaccination is missing, the meningococcal vaccination with certificate. You do not need to state the reason when booking. In the appointment we clarify destination, travel dates and what is medically important.',
+        de: 'Nein. Buchen Sie eine Reiseberatung, die Meningokokken-Impfung bekommen Sie im selben Termin. Den Anlass müssen Sie bei der Buchung nicht angeben. Im Gespräch klären wir Reiseziel, Reisedatum und das, was medizinisch wichtig ist.',
+        en: 'No. Book a travel consultation; you receive the meningococcal vaccination in the same appointment. You do not need to state the reason when booking. In the appointment we clarify destination, travel dates and what is medically important.',
       },
     },
   ],

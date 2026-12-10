@@ -1,7 +1,8 @@
 ---
 import AuslandFachseite from '../../../components/AuslandFachseite.astro';
-import { MENINGOKOKKEN_BUCHEN, PILGER_BUCHEN } from '../../../data/ausland/fach-texte';
+import { UMRA_BUCHEN } from '../../../data/ausland/fach-texte';
+import { preisHinweis } from '../../../data/kosten';
 import { pilgerUmraHadsch as page } from '../../../data/ausland/pilger-umra-hadsch';
 ---
 
-<AuslandFachseite page={page} bookingType="vollberatung" parent={{ label: 'Pilgerreisen', path: '/ausland/pilgerreisen' }} bookingLabel={PILGER_BUCHEN} secondaryBooking={{ type: 'meningokokken', label: MENINGOKOKKEN_BUCHEN }} />
+<AuslandFachseite page={page} bookingType="vollberatung" parent={{ label: 'Pilgerreisen', path: '/ausland/pilgerreisen' }} bookingLabel={UMRA_BUCHEN} preisHinweis={preisHinweis.umraHadsch} />

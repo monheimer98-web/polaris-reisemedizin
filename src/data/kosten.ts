@@ -67,6 +67,11 @@ export const preisHinweis = {
     de: `Reiseberatung ${betrag.reiseberatung.de}, mit Impfung im selben Termin ${betrag.beratungMitImpfung.de}. Die gängigen Impfstoffe haben wir in der Regel vorrätig.`,
     en: `Travel consultation ${betrag.reiseberatung.en}, with vaccination in the same appointment ${betrag.beratungMitImpfung.en}. We usually have the common vaccines in stock.`,
   },
+  // Nicki 10.12.2026: Umra und Hadsch laufen über die Reiseberatung, kein eigener Termin mehr.
+  umraHadsch: {
+    de: `Reiseberatung mit Meningokokken-Impfung im selben Termin ${betrag.beratungMitImpfung.de}.`,
+    en: `Travel consultation with meningococcal vaccination in the same appointment ${betrag.beratungMitImpfung.en}.`,
+  },
   gelbfieberimpfung: {
     de: `Gelbfieberimpfung ${betrag.gelbfieber.de}. Impfstoff vorrätig, Impfung im selben Termin.`,
     en: `Yellow-fever vaccination ${betrag.gelbfieber.en}. Vaccine in stock, vaccination in the same appointment.`,
@@ -368,18 +373,10 @@ export const kostenPage: KostenPage = {
           price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
         },
         {
-          service: { de: 'Meningokokken-Impfung ACWY mit Nachweis', en: 'Meningococcal ACWY vaccination with proof' },
-          detail: {
-            de: 'Zum Beispiel für Umra und Hadsch: Aufklärung, kurze Impf-Untersuchung, Impfung und Eintrag in den internationalen Impfausweis mit Angabe des Impfstoffs. Den Impfstoff berechnen wir zum Einkaufspreis, derzeit ca. 64 €. Insgesamt also rund 100 €.',
-            en: 'For Umrah and Hajj, for example: information, a brief pre-vaccination check, the vaccination and an entry in the international vaccination record stating the vaccine. We charge the vaccine at cost price, currently approx. €64. That comes to around €100 in total.',
-          },
-          price: { de: 'ca. 38 € + Impfstoff', en: 'approx. €38 + vaccine' },
-        },
-        {
           service: { de: 'Pilgerreise', en: 'Pilgrimage' },
           detail: {
-            de: 'Wie die Reiseberatung: ca. 28 € für ein Land in Europa, ca. 38 € für andere Ziele oder mehrere Länder. Fehlt nur die Meningokokken-Impfung, gilt die Zeile darüber.',
-            en: 'As for a travel consultation: approx. €28 for one country in Europe, approx. €38 for other destinations or several countries. If only the meningococcal vaccination is missing, the row above applies.',
+            de: `Wie die Reiseberatung: ca. 28 € für ein Land in Europa, ca. 38 € für andere Ziele oder mehrere Länder. Für Umra und Hadsch bekommen Sie die Meningokokken-Impfung im selben Termin, mit Impfung ${betrag.beratungMitImpfung.de}.`,
+            en: `As for a travel consultation: approx. €28 for one country in Europe, approx. €38 for other destinations or several countries. For Umrah and Hajj you receive the meningococcal vaccination in the same appointment, with vaccination ${betrag.beratungMitImpfung.en}.`,
           },
           price: { de: 'ca. 28 oder 38 €', en: 'approx. €28 or €38' },
         },
