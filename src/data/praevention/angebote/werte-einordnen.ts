@@ -59,7 +59,7 @@ export const werteEinordnen: PreventionOffer = {
     },
   },
   ruhig: {
-    kicker: { de: 'Laborwerte-Check, ohne Überweisung', en: 'Blood test check, no referral needed' },
+    kicker: { de: 'Blutabnahme ohne Überweisung, ganz unkompliziert', en: 'Blood tests without a referral, no fuss' },
     kurz: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' },
     bild: {
       src: '/images/praevention/blutabnahme-1600.webp',
@@ -134,10 +134,8 @@ export const werteEinordnen: PreventionOffer = {
       },
     },
   },
-  // Anzeigen-Zielseite: eine ruhige Preiszeile unter dem ersten Knopf, mit Verweis auf „Kosten“.
   // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
   werteBesprechen: true,
-  preisImKopf: true,
   kurzAblaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
   kurzAblauf: [
     {
@@ -232,21 +230,10 @@ export const werteEinordnen: PreventionOffer = {
       },
     },
   ],
+  // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze.
   costs: {
-    de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Der Ersttermin mit Beratung und Blutabnahme kostet ${euroDe(zweiTermine.werteErst)}, die eingehende Befundbesprechung mit schriftlichem Befundbericht ${euroDe(zweiTermine.befund)}, zusammen ${caDe(zweiTermineWeg.werte)}.`,
-      'Dazu kommen die Laborkosten, je nachdem, welche Werte Sie bestimmen lassen, zum Beispiel großes Blutbild, Eisenspeicher (Ferritin), Vitamin D, Vitamin B12, Leberwerte oder Blutfette, Langzeitzucker und Nierenwert.',
-      'Sie zahlen nur, was stattfindet: Entscheiden Sie sich im Ersttermin gegen eine Blutabnahme, berechnen wir nur die Beratung.',
-      kostenVorab.de,
-      erstattung.de,
-    ],
-    en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The first appointment with advice and blood sample costs ${euroEn(zweiTermine.werteErst)}, the detailed results discussion with written report ${euroEn(zweiTermine.befund)}, together ${caEn(zweiTermineWeg.werte)}.`,
-      'Lab costs come on top, depending on which values you have measured, for example full blood count, iron stores (ferritin), vitamin D, vitamin B12, liver values or blood lipids, long-term blood sugar and kidney value.',
-      'You only pay for what takes place: if you decide against a blood sample at the first appointment, we only charge for the advice.',
-      kostenVorab.en,
-      erstattung.en,
-    ],
+    de: [`Ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}.`, kostenVorab.de, erstattung.de],
+    en: [`Medical fee for both appointments ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}.`, kostenVorab.en, erstattung.en],
   },
   page: {
     meta: {
@@ -261,8 +248,8 @@ export const werteEinordnen: PreventionOffer = {
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       // Kopf der Anzeigen-Zielseite (07.12.2026): sofort „ohne Überweisung“ und was passiert.
       lead: {
-        de: 'Blut abnehmen lassen ohne Überweisung: Im ersten Termin wählen wir mit Ihnen die passenden Werte aus und nehmen gleich Blut ab. Im zweiten erklären wir Ihnen jedes Ergebnis, im Gespräch und schriftlich.',
-        en: 'Have blood taken without a referral: at the first appointment we choose the right values with you and take the blood sample straight away. At the second we explain every result to you, in conversation and in writing.',
+        de: 'Ganz unkompliziert und ohne Überweisung: Wir beraten Sie gern, wählen mit Ihnen die passenden Werte aus und nehmen gleich im ersten Termin Blut ab. Danach erklären wir Ihnen jedes Ergebnis, im Gespräch und schriftlich. Einfach online buchen, auch abends und samstags.',
+        en: 'Simple and without a referral: we are happy to advise you, choose the right values with you and take the blood sample at the first appointment. Afterwards we explain every result to you, in conversation and in writing. Simply book online, including evenings and Saturdays.',
       },
     },
     sections: [
@@ -402,8 +389,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Was kostet die Blutabnahme mit Blutwerten?', en: 'What does a blood test cost?' },
         a: {
-          de: `Das ärztliche Honorar für den Ersttermin mit Blutabnahme und die Befundbesprechung mit schriftlichem Befundbericht beträgt zusammen ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
-          en: `The medical fee for the first appointment with blood sample and the results discussion with written report is ${caEn(zweiTermineWeg.werte)} together, ${zzglLaborEn()}. You receive the expected costs in writing before any blood is taken.`,
+          de: 'Das hängt davon ab, welche Werte Sie bestimmen lassen. Die voraussichtlichen Kosten nennen wir Ihnen vor der Blutabnahme schriftlich; die Beträge finden Sie im Abschnitt „Kosten“.',
+          en: 'That depends on which values you have measured. We tell you the expected costs in writing before any blood is taken; the amounts are in the “Costs” section.',
         },
       },
       {

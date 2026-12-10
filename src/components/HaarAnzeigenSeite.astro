@@ -13,7 +13,8 @@
  * (Filter in astro.config.mjs). Alle Aussagen stehen so auf der Seite Haarsprechstunde und im
  * Ratgeber „Haarausfall: Ursachen“. Beträge nur aus preise.ts, die Laborangabe nur aus `laborCa`.
  *
- * Preise hier bewusst gleich sichtbar (Nicki 05.12.2026 abends): Für die Haarsprechstunde mit
+ * Seit 10.12.2026 überholt (Nicki: Preise nicht im Kopf, nicht in Überschriften und Listen): Beträge
+ * stehen nur noch als eine Zeile unter „Gut zu wissen“. Früher: Preise hier bewusst gleich sichtbar (05.12.2026 abends): Für die Haarsprechstunde mit
  * Betrag und dem, was dazugehört, werben; wer unsicher ist, sieht sofort das Erstgespräch für
  * ca. 20 €. Kein „inklusive“, weil die Laborkosten dazukommen. Auf den übrigen Seiten gilt:
  * Inhalt zuerst, Preis als ruhige Zeile. 07.12.2026 (Nicki: Preise ruhig halten): Beträge nur noch in der
@@ -45,11 +46,16 @@ const ca = de ? caDe : caEn;
 // Direkt in die Buchung, im selben Tab; die gewählte Leistung ist dort schon ausgewählt.
 const buchung = (art: string) => bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), art, site.booking.embedUrl, 'praevention');
 
-// Wörter der Anzeige (W14): „Beratung bei Haarausfall“ in Titel, Kopfzeile und Text; die H1 bleibt „Haarsprechstunde ab 20 €“.
+// Wörter der Anzeige (W14): „Beratung bei Haarausfall“ in Titel, Kopfzeile und Text. Seit 10.12.2026 (Nicki: Preise
+// nicht im Kopf) steht kein Betrag mehr in der H1 und in der Liste oben; die Beträge stehen als eine ruhige Zeile
+// unter „Gut zu wissen“ (dieselben wie im Preis-Asset der Anzeige).
 const titel = de ? 'Beratung bei Haarausfall in Langenfeld' : 'Hair loss consultation in Langenfeld';
 // Kleinster Betrag der beiden Wege, abgerundet wie caDe (Erstgespräch 20,11 € → „ab 20 €“).
 const abBetrag = Math.floor(Math.min(haarPreis.erstgespraech, zweiTermineWeg.haare));
-const ueberschrift = de ? `Haarsprechstunde ab ${abBetrag} €` : `Hair consultation from €${abBetrag}`;
+const ueberschrift = titel;
+const einstieg = de
+  ? 'Ganz unkompliziert und ohne Überweisung: Wir beraten Sie gern, untersuchen Kopfhaut und Haare und bestimmen die wichtigen Blutwerte. Einfach online buchen, auch abends und samstags.'
+  : 'Simple and without a referral: we are happy to advise you, examine your scalp and hair and measure the relevant blood values. Simply book online, including evenings and Saturdays.';
 const beschreibung = de
   ? 'Beratung bei Haarausfall in Langenfeld bei Düsseldorf: Erstgespräch oder Haarsprechstunde mit Untersuchung der Kopfhaut, Blutwerten und schriftlichem Behandlungsplan.'
   : 'Hair loss consultation in Langenfeld near Düsseldorf: first conversation or hair consultation with scalp examination, blood values and a written treatment plan.';
@@ -87,12 +93,12 @@ const sprechstunde = {
 const gut = de
   ? [
       'Sie brauchen keine Überweisung.',
-      'Privatpraxis: Wir rechnen nach der Gebührenordnung für Ärzte ab, auch bei gesetzlich Versicherten. Was ein Termin kostet, wissen Sie vorher.',
+      `Kosten: Haarsprechstunde ${caDe(zweiTermineWeg.haare)} für beide Termine, ${zzglLaborDe(laborCa.haare)}; Erstgespräch ab ${abBetrag} €. Wir rechnen privat nach der Gebührenordnung für Ärzte ab, gesetzlich Versicherte sind genauso willkommen.`,
       `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Gut erreichbar aus Düsseldorf, Monheim, Hilden, Leichlingen und Leverkusen.`,
     ]
   : [
       'You do not need a referral.',
-      'Private practice: we bill under the German fee schedule for doctors, also for people with statutory insurance. You know beforehand what an appointment costs.',
+      `Costs: hair consultation ${caEn(zweiTermineWeg.haare)} for both appointments, ${zzglLaborEn(laborCa.haare)}; first conversation from €${abBetrag}. We bill privately under the German fee schedule for doctors, and people with statutory insurance are just as welcome.`,
       `${site.contact.street}, ${site.contact.zip} ${site.contact.city}. Easy to reach from Düsseldorf, Monheim, Hilden, Leichlingen and Leverkusen.`,
     ];
 ---
@@ -103,16 +109,17 @@ const gut = de
     <header class="border-b border-line bg-cream">
       <div class="q-container pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14">
         <div class="max-w-[44rem]">
-          <p class="q-kicker">{de ? 'Beratung bei Haarausfall · Privatpraxis in Langenfeld' : 'Hair loss consultation · private practice in Langenfeld'}</p>
+          <p class="q-kicker">{de ? 'Haarausfall ärztlich abklären' : 'Hair loss assessed by a doctor'}</p>
           <h1 class="q-h1 mt-3">{ueberschrift}</h1>
+          <p class="q-lead mt-5">{einstieg}</p>
           {/* Beide Stufen direkt unter der Überschrift, die Haarsprechstunde zuerst; darunter ihr Knopf und das Erstgespräch als Textlink. */}
           <ul class="mt-6 max-w-[40rem] border-t border-line">
             <li class="border-b border-line py-3.5">
-              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{sprechstunde.name}: {sprechstunde.preis}</p>
-              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{sprechstunde.kurz}, {sprechstunde.labor}</p>
+              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{sprechstunde.name}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{sprechstunde.kurz}</p>
             </li>
             <li class="border-b border-line py-3.5">
-              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.name}: {erstgespraech.preis}</p>
+              <p class="text-[1.0625rem] font-semibold leading-snug text-petrol-900">{erstgespraech.name}</p>
               <p class="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{erstgespraech.kurz}</p>
             </li>
           </ul>
@@ -160,11 +167,10 @@ const gut = de
           <div class="flex flex-col border-t border-line pt-6">
             <p class="text-[0.9375rem] font-medium text-ink-soft">{de ? 'Die Abklärung' : 'The assessment'}</p>
             <h3 class="q-h3 mt-1">{sprechstunde.name}</h3>
-            <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{sprechstunde.preis}, {sprechstunde.labor}</p>
             <div class="q-text mt-4">
               <ul>{sprechstunde.dazu.map((z) => <li>{z}</li>)}</ul>
             </div>
-            <p class="mt-3 text-[0.9375rem] text-ink-soft">{`${sprechstunde.hinweis} ${de ? 'Abrechnung nach GOÄ.' : 'Billed under the GOÄ.'}`}</p>
+            <p class="mt-3 text-[0.9375rem] text-ink-soft">{sprechstunde.hinweis}</p>
             <p class="mt-auto pt-6">
               <a href={buchung(sprechstunde.art)} class="q-btn">{sprechstunde.knopf}</a>
             </p>
@@ -172,7 +178,6 @@ const gut = de
           <div class="flex flex-col border-t border-line pt-6">
             <p class="text-[0.9375rem] font-medium text-ink-soft">{de ? 'Wenn Sie erst reden möchten' : 'If you would like to talk first'}</p>
             <h3 class="q-h3 mt-1">{erstgespraech.name}</h3>
-            <p class="mt-1 text-[1rem] font-semibold leading-snug text-petrol-900">{erstgespraech.preis}</p>
             <p class="mt-4 text-[1.0625rem] leading-[1.7] text-ink-soft">{erstgespraech.text}</p>
             <p class="mt-auto pt-6">
               <a href={buchung(erstgespraech.art)} class="q-link">{de ? 'Erstgespräch buchen' : 'Book the first conversation'}</a>

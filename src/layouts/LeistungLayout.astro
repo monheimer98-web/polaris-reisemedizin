@@ -6,9 +6,8 @@
  * echten Foto; darunter links der Lesetext, rechts (ab lg, mitlaufend) „Auf
  * einen Blick“ mit dem Buchungsknopf und den Sprungmarken. Am Handy steht
  * „Auf einen Blick“ direkt unter dem Kopf. Keine Verläufe, keine Kästen mit
- * Schatten, keine Symbole; Preise stehen sachlich in der Merkliste und im
- * Abschnitt „Kosten“, nicht im Kopf. Ausnahme Anzeigen-Zielseiten (`preisZeile`): eine graue
- * 13-px-Zeile unter dem ersten Knopf wie `preisHinweis` auf den Reiseimpfungen.
+ * Schatten, keine Symbole; Preise stehen nur im Abschnitt „Kosten“ weiter
+ * unten, nicht im Kopf und nicht in der Merkliste (Nicki 10.12.2026).
  *
  * Strukturierte Daten wie ContentLayout: MedicalWebPage mit Prüfdatum und
  * Hauptthema, dazu FAQPage; Brotkrumen über die gemeinsame Komponente.
@@ -68,6 +67,9 @@ const areaClass = area === 'praevention' ? 'theme-praevention' : undefined;
 const bookingPath = area === 'praevention' ? PREVENTION_BOOKING_PATH : BOOKING_PATH;
 const embedUrl = area === 'praevention' && !preventionOnlineBooking ? '' : site.booking.embedUrl;
 const bookingHref = bookingLink(getLocalizedPath(bookingPath, lang), bookingType, embedUrl, area);
+// Nicki 10.12.2026: Preise nicht im Kopf und nicht in Listen. Beträge stehen nur im Abschnitt „Kosten“
+// weiter unten (und unter /kosten); `preisZeile` wird deshalb nicht mehr gezeigt.
+const faktenOhnePreis = fakten.filter((f) => !/^(Kosten|Costs|Ärztliches Honorar|Medical fee|Laborkosten|Lab costs|Honorar|Fee)$/i.test(f.label.trim()));
 const secondaryHref = secondaryBooking ? bookingLink(getLocalizedPath(bookingPath, lang), secondaryBooking.type, embedUrl, area) : '';
 const knopf = bookingLabel ?? (de ? 'Termin online buchen' : 'Book an appointment online');
 
@@ -134,11 +136,6 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
             <a href={bookingHref} class="q-btn">{knopf}</a>
             {secondaryBooking && <a href={secondaryHref} class="q-link text-[0.9375rem]">{secondaryBooking.label}</a>}
           </div>
-          {preisZeile && (
-            <p class="no-print mt-3 max-w-[34rem] text-[0.8125rem] leading-snug text-[#5a6b6a]">
-              {preisZeile}{' · '}<a href="#kosten" class="underline decoration-petrol-300 underline-offset-4">{de ? 'Kosten im Einzelnen' : 'Costs in detail'}</a>
-            </p>
-          )}
           <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft">
             {de ? 'Termine auch abends und samstags.' : 'Appointments also in the evening and on Saturdays.'}
             {' '}
@@ -180,7 +177,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
         <section class="mb-10 lg:hidden" aria-label={de ? 'Auf einen Blick' : 'At a glance'}>
           <h2 class="q-h3">{de ? 'Auf einen Blick' : 'At a glance'}</h2>
           <dl class="q-merkliste mt-4">
-            {fakten.map((f) => (
+            {faktenOhnePreis.map((f) => (
               <div>
                 <dt>{f.label}</dt>
                 <dd>{f.value}</dd>
@@ -238,7 +235,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
         <div class="sticky top-36">
           <p class="text-[0.8125rem] font-semibold text-petrol-700">{de ? 'Auf einen Blick' : 'At a glance'}</p>
           <dl class="q-merkliste mt-4">
-            {fakten.map((f) => (
+            {faktenOhnePreis.map((f) => (
               <div>
                 <dt>{f.label}</dt>
                 <dd>{f.value}</dd>

@@ -48,7 +48,7 @@ export const praeventionsCheck: PreventionOffer = {
     },
   },
   ruhig: {
-    kicker: { de: 'Vorsorge für Erwachsene, in zwei Terminen', en: 'Preventive care for adults, in two appointments' },
+    kicker: { de: 'Vorsorge für Erwachsene, ohne Überweisung', en: 'Preventive care for adults, no referral needed' },
     kurz: { de: 'Gesundheitscheck', en: 'Health check-up' },
     bild: {
       src: '/images/praevention/vorsorge-stethoskop-1600.webp',
@@ -166,22 +166,17 @@ export const praeventionsCheck: PreventionOffer = {
       },
     },
   ],
+  // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze.
   costs: {
     de: [
-      `Ärztliches Honorar nach GOÄ (Regelsatz), je Termin: Termin 1, Gesundheitsuntersuchung mit Blutabnahme, ${euroDe(zweiTermine.checkErst)}; Termin 2, Besprechung aller Werte mit Befundbericht, ${euroDe(zweiTermine.checkBefund)}. Zusammen ${caDe(zweiTermineWeg.check)}.`,
-      `Gesundheitscheck mit Ruhe-EKG und großem Labor: Termin 1 wie oben, dazu das Ruhe-EKG ${euroDe(zweiTermine.ekg)}; Termin 2 als ausführliche Besprechung aller Werte und des EKG mit Befundbericht ${euroDe(zweiTermine.checkBefundEingehend)}. Zusammen ${caDe(zweiTermineWeg.checkMitEkg)}.`,
-      `Dazu kommen die Laborkosten: für den Gesundheitscheck ca. ${laborCa.check.von} €, mit Ruhe-EKG und großem Labor ca. ${laborCa.checkMitEkg.von} €, auf Wunsch einmalig Lp(a). Sie hängen davon ab, welche Werte wir im Termin gemeinsam auswählen; den Betrag nennen wir Ihnen vorher. Einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Weitere Werte bestimmen wir nur, wenn wir sie gemeinsam für sinnvoll halten.`,
-      `Eine Impfung im selben Termin wird zusätzlich nach GOÄ berechnet, ${caDe(honorar.impfung)}, dazu kommt der Impfstoff.`,
+      `Ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.check)}, ${zzglLaborDe(laborCa.check)}; mit Ruhe-EKG und großem Labor ${caDe(zweiTermineWeg.checkMitEkg)}, ${zzglLaborDe(laborCa.checkMitEkg)}.`,
       kostenVorab.de,
-      'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif, häufig in den Abständen der gesetzlichen Gesundheitsuntersuchung (ab 35 Jahren alle drei Jahre). Bitte klären Sie die Erstattung vorab.',
+      'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif; Sie bekommen von uns eine Rechnung zum Einreichen.',
     ],
     en: [
-      `Medical fee under the GOÄ (standard rate), per appointment: appointment 1, health examination with blood sample, ${euroEn(zweiTermine.checkErst)}; appointment 2, discussion of all results with written report, ${euroEn(zweiTermine.checkBefund)}. Together ${caEn(zweiTermineWeg.check)}.`,
-      `Health check-up with resting ECG and extended lab panel: appointment 1 as above, plus the resting ECG ${euroEn(zweiTermine.ekg)}; appointment 2 as a detailed discussion of all results and the ECG with written report ${euroEn(zweiTermine.checkBefundEingehend)}. Together ${caEn(zweiTermineWeg.checkMitEkg)}.`,
-      `Lab costs come on top: approx. €${laborCa.check.von} for the health check-up, approx. €${laborCa.checkMitEkg.von} with resting ECG and extended lab panel, plus a one-off Lp(a) test if you wish. They depend on which values we choose together at the appointment; we tell you the amount beforehand. Simple values appear on our invoice via our laboratory association, the others are invoiced by the laboratory itself. We only measure further values if we agree that they make sense.`,
-      `A vaccination in the same appointment is billed additionally under the GOÄ, ${caEn(honorar.impfung)}, plus the vaccine.`,
+      `Medical fee for both appointments ${caEn(zweiTermineWeg.check)}, ${zzglLaborEn(laborCa.check)}; with resting ECG and extended lab panel ${caEn(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}.`,
       kostenVorab.en,
-      'Private health insurers and civil-service allowances (Beihilfe) reimburse health check-ups depending on the tariff, often at the intervals of the statutory check-up (every three years from age 35). Please check reimbursement in advance.',
+      'Private health insurers and Beihilfe reimburse health check-ups depending on the tariff; you receive an invoice from us to submit.',
     ],
   },
   page: {
@@ -199,8 +194,8 @@ export const praeventionsCheck: PreventionOffer = {
         en: 'Prevention',
       },
       lead: {
-        de: 'Viele Menschen fühlen sich gesund und möchten wissen, wo sie stehen. Im Gesundheitscheck sehen wir uns in zwei Terminen an, was für Herz, Gefäße und Stoffwechsel nach heutigem Wissen besonders zählt. Am Ende erhalten Sie Ihren schriftlichen Befundbericht: alle Werte mit Grafik und Einordnung, zum Mitnehmen.',
-        en: 'Many people feel healthy and want to know where they stand. In the health check-up we use two appointments to look at what, according to current knowledge, matters most for the heart, blood vessels and metabolism. At the end you receive your written report: all values with a chart and an assessment, to take home.',
+        de: 'Sie fühlen sich gesund und möchten wissen, wo Sie stehen? Im Gesundheitscheck sehen wir uns in Ruhe an, was für Herz, Gefäße und Stoffwechsel besonders zählt, und erklären Ihnen jeden Wert. Dazu bekommen Sie Ihren schriftlichen Befundbericht zum Mitnehmen. Einfach online buchen, auch abends und samstags.',
+        en: 'You feel healthy and would like to know where you stand? In the health check-up we take our time to look at what matters most for the heart, blood vessels and metabolism, and explain every value to you. You also receive your written report to take home. Simply book online, including evenings and Saturdays.',
       },
     },
     sections: [
@@ -384,8 +379,8 @@ export const praeventionsCheck: PreventionOffer = {
       {
         q: { de: 'Ich bin gesetzlich versichert. Kann ich trotzdem kommen?', en: 'I have statutory health insurance. Can I still come?' },
         a: {
-          de: 'Ja. Polaris ist eine Privatpraxis; Sie zahlen das Honorar nach GOÄ selbst. Die gesetzliche Gesundheitsuntersuchung ab 35 Jahren erhalten Sie ohne Zuzahlung in Ihrer Hausarztpraxis.',
-          en: 'Yes. Polaris is a private practice; you pay the fee under the GOÄ yourself. The statutory check-up from age 35 is available at no extra cost from your GP.',
+          de: 'Ja, sehr gern. Sie bekommen von uns eine Rechnung nach der Gebührenordnung für Ärzte und zahlen das Honorar selbst.',
+          en: 'Yes, very welcome. You receive an invoice from us under the German fee schedule for doctors (GOÄ) and pay the fee yourself.',
         },
       },
     ],

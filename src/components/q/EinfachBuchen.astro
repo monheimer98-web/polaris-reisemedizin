@@ -1,0 +1,33 @@
+---
+/**
+ * Werbeblock „Ganz unkompliziert“ (Nicki 10.12.2026) mit den Kernbotschaften aus data/werbung.ts,
+ * einem Buchungsknopf und, bei Reisethemen, dem Satz zur Erstattung. Steht direkt nach dem ersten
+ * Abschnitt (zweiter Knopf zur Buchung). Keine Beträge, keine Symbole, keine Kästen mit Schatten.
+ */
+import { getLangFromUrl } from '../../i18n/utils';
+import { werbung } from '../../data/werbung';
+import type { Localized } from '../../data/types';
+
+interface Props {
+  href: string;
+  titel?: Localized;
+  punkte?: Localized[];
+  erstattung?: boolean;
+  class?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const { href, titel = werbung.reiseTitel, punkte = werbung.reisePunkte, erstattung = true, class: klasse } = Astro.props;
+const spalten = punkte.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3';
+---
+
+<section class:list={['no-print', klasse]} aria-label={titel[lang]}>
+  <h2 class="q-h2">{titel[lang]}</h2>
+  <ul class:list={['mt-6 grid gap-x-8 gap-y-4', spalten]}>
+    {punkte.map((p) => <li class="border-t border-line pt-3 text-[1.0625rem] font-medium leading-snug text-petrol-900">{p[lang]}</li>)}
+  </ul>
+  <p class="mt-7">
+    <a href={href} class="q-btn">{werbung.knopf[lang]}</a>
+  </p>
+  {erstattung && <p class="mt-5 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-soft">{werbung.erstattung[lang]} {werbung.abrechnung[lang]}</p>}
+</section>

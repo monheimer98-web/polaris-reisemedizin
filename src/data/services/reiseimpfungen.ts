@@ -15,10 +15,11 @@ export const reiseimpfungenService: ClinicalPage = {
       de: 'Reiseimpfungen in Langenfeld, gut erreichbar aus Monheim, Hilden und Solingen: Überblick über Standard- und Pflichtimpfungen und den internationalen Impfnachweis.',
       en: 'Travel vaccinations in Langenfeld, easy to reach from Monheim, Hilden and Solingen: overview of standard and mandatory vaccinations and the international certificate.',
     },
-    eyebrow: { de: 'Leistung', en: 'Service' },
+    eyebrow: { de: 'Reiseimpfung in Langenfeld', en: 'Travel vaccinations in Langenfeld' },
+    // Nicki 10.12.2026: oben im Werbeton; welche Impfungen passen, steht weiter unten.
     lead: {
-      de: 'Welche Impfungen sinnvoll sind, hängt von Reiseziel, Route und Ihrer Vorgeschichte ab. Dieser Überblick ordnet das Spektrum ein – die persönliche Auswahl treffen wir gemeinsam in der reisemedizinischen Beratung.',
-      en: 'Which vaccinations make sense depends on your destination, route and medical history. This overview sets out the spectrum – the personal selection is made together in the travel-medicine consultation.',
+      de: 'Ganz unkompliziert, in einem Termin: Wir beraten Sie gern zu Ihrem Reiseziel und impfen direkt. Die häufigsten Reiseimpfstoffe haben wir in der Regel vorrätig. Einfach online buchen, auch abends und samstags.',
+      en: 'Simple, and in one appointment: we are happy to advise you on your destination and vaccinate straight away. We usually have the most common travel vaccines in stock. Simply book online, including evenings and Saturdays.',
     },
   },
   sections: [

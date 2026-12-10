@@ -188,7 +188,7 @@ export const sprechstunde: PreventionOffer = {
         de: 'Privatärztliche Sprechstunde in Langenfeld: in Ruhe ärztlich sprechen, ohne Überweisung, auch abends und samstags. Für Privatversicherte und Selbstzahler.',
         en: 'Private medical consultation in Langenfeld near Düsseldorf: time to talk, no referral needed, also evenings and Saturdays. For privately insured and self-paying patients.',
       },
-      eyebrow: { de: 'Privatpraxis Polaris', en: 'Polaris private practice' },
+      eyebrow: { de: 'Sprechstunde in Langenfeld', en: 'Consultation in Langenfeld' },
       lead: {
         de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Wir nehmen uns 15 Minuten nur für Sie, ohne Überweisung, auch abends und samstags.',
         en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, no referral needed, also in the evening and on Saturday.',

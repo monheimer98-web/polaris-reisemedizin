@@ -187,6 +187,11 @@ const preise = area === 'praevention' && !noBooking
 const facts = hubSegment === 'krankheitsbilder' ? diseaseFacts[slug] : undefined;
 const de = lang === 'de';
 const preisZeile = preise.length === 0 ? '' : preise.length === 1 ? preise[0].lang[lang] : preise.map((p) => `${p.name[lang]} ${p.lang[lang]}`).join(' · ');
+// Nicki 10.12.2026 („die Preise viel zu präsent überall“): nicht im Kopf, nicht in der Seitenleiste,
+// höchstens eine ruhige Zeile unter dem Text, mit Link zur Kostenseite.
+const kostenZeile = noBooking ? '' : preisHinweis ?? (preisZeile ? `${de ? 'Kosten' : 'Costs'}: ${preisZeile}.` : '');
+const kostenLink = getLocalizedPath(area === 'praevention' ? PREVENTION_COSTS_PATH : '/kosten', lang);
+const kostenLinkText = area === 'praevention' ? (de ? 'Beispielkosten' : 'Example fees') : de ? 'Kosten und Erstattung' : 'Fees and reimbursement';
 // „Gesundheits…"-Komposita passen bei 375 px nicht in eine H1-Zeile: bedingte Trennstelle.
 const heading = title.replace(/Gesundheits(?=\p{L})/gu, 'Gesundheits\u00ad');
 const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
@@ -226,7 +231,6 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
               </div>
             )
           }
-          {!noBooking && preisHinweis && <p class="no-print mt-3 max-w-[34rem] text-[0.8125rem] leading-snug text-[#5a6b6a]">{preisHinweis}</p>}
           {einladung && <p class="mt-8 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{lead}</p>}
           <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft lg:hidden">
             <span class="font-medium text-ink">{t('content.lastReviewedLabel')}</span>
@@ -273,14 +277,6 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
         {/* Handy und Tablet: Steckbrief, Kosten und Sprungmarken direkt unter dem Kopf */}
         {facts && <div class="mb-10 lg:hidden"><DiseaseFactsBox facts={facts} /></div>}
         {
-          preisZeile && (
-            <p class="no-print mb-8 text-[0.9375rem] leading-relaxed text-ink-soft lg:hidden">
-              <span class="font-semibold text-petrol-900">{de ? 'Kosten:' : 'Costs:'}</span>{' '}{preisZeile}.{' '}
-              <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">{de ? 'Beispielkosten' : 'Example fees'}</a>
-            </p>
-          )
-        }
-        {
           showToc && (
             <details class="no-print mb-10 border-y border-line lg:hidden">
               <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[0.9375rem] font-medium text-petrol-900">
@@ -299,6 +295,15 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
         }
 
         <Fragment set:html={bodyHtml} />
+
+        {
+          kostenZeile && (
+            <p class="no-print mt-10 border-t border-line pt-6 text-[0.9375rem] leading-relaxed text-ink-soft">
+              {kostenZeile}{' '}
+              <a href={kostenLink} class="q-link">{kostenLinkText}</a>
+            </p>
+          )
+        }
 
         {
           related.length > 0 && (
@@ -331,12 +336,6 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
                 <a href={bookingHref} class:list={['q-btn w-full', facts && 'mt-6']} aria-label={bookingLabel ? undefined : t('cta.bookAria')}>
                   {bookingLabel ?? t('cta.book')}
                 </a>
-              )}
-              {preisZeile && (
-                <p class="mt-4 text-[0.875rem] leading-relaxed text-ink-soft">
-                  <span class="font-semibold text-petrol-900">{de ? 'Kosten:' : 'Costs:'}</span>{' '}{preisZeile}.{' '}
-                  <a href={getLocalizedPath(PREVENTION_COSTS_PATH, lang)} class="q-link">{de ? 'Beispielkosten' : 'Example fees'}</a>
-                </p>
               )}
               <p class="mt-3 text-[0.8125rem] leading-relaxed text-ink-soft">
                 {t('content.lastReviewedLabel')}{' '}{formatReviewDate(lastReviewed, lang)}

@@ -10,6 +10,8 @@ import { BOOKING_PATH, bookingHref } from '../../config/nav';
 import { site } from '../../config/site';
 import { start } from '../../data/start';
 import { guides } from '../../data/ratgeber';
+import EinfachBuchen from './EinfachBuchen.astro';
+import { werbung } from '../../data/werbung';
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
@@ -96,6 +98,14 @@ const ratgeber = start.ratgeberSlugs
     </dl>
   </div>
 </section>
+
+{/* Nicki 10.12.2026: Kernbotschaften und zweiter Buchungsknopf gleich nach dem Kopf. */}
+<EinfachBuchen
+  href={bookingHref(pfad(BOOKING_PATH), undefined, site.booking.embedUrl)}
+  titel={werbung.startTitel}
+  punkte={werbung.startPunkte}
+  class="q-container border-b border-line py-12 sm:py-16"
+/>
 
 <section class="q-container py-14 sm:py-20 lg:py-24" aria-labelledby="schwerpunkte">
   <h2 id="schwerpunkte" class="q-h2">{start.schwerpunkteTitel[lang]}</h2>

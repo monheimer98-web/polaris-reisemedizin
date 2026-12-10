@@ -17,7 +17,7 @@ export interface StartBild {
 }
 
 export const start = {
-  kicker: { de: 'Privatpraxis in Langenfeld (Rheinland)', en: 'Private practice in Langenfeld (Rhineland)' },
+  kicker: { de: 'Langenfeld (Rheinland), zwischen Düsseldorf und Köln', en: 'Langenfeld (Rhineland), between Düsseldorf and Cologne' },
   titel: {
     de: 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     en: 'Travel medicine, vaccinations and preventive care in Langenfeld',
@@ -25,12 +25,12 @@ export const start = {
   /** Einleitung in zwei Absätzen (05.12.2026): erst Reise und Impfungen, dann Blut, Werte und Haare. */
   lead: [
     {
-      de: 'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin.',
-      en: 'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment.',
+      de: 'Beratung und Impfung in einem Termin, ganz unkompliziert: Wir beraten Sie gern vor Ihrer Reise und impfen gleich mit. Die häufigsten Reiseimpfstoffe haben wir in der Regel vorrätig, und auch gegen Gelbfieber impfen wir.',
+      en: 'Advice and vaccination in one appointment, without any fuss: we are happy to advise you before your trip and vaccinate straight away. We usually have the most common travel vaccines in stock, and we also vaccinate against yellow fever.',
     },
     {
-      de: 'Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
-      en: 'We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
+      de: 'Blutabnahme ohne Überweisung, Ihre Werte verständlich erklärt, Haarausfall ärztlich abgeklärt. Einfach online buchen, auch abends und samstags, und direkt vorbeikommen.',
+      en: 'Blood tests without a referral, your results explained clearly, hair loss assessed by a doctor. Simply book online, including evenings and Saturdays, and come straight in.',
     },
   ],
   /**
@@ -131,8 +131,8 @@ export const start = {
   ],
   betreuungTitel: { de: 'Was Sie bei uns erwarten können', en: 'What you can expect from us' },
   betreuungLead: {
-    de: 'Polaris ist eine Privatpraxis. Das heißt vor allem: Wir haben Zeit für Sie, und Sie wissen, woran Sie sind.',
-    en: 'Polaris is a private practice. Above all that means: we have time for you, and you know where you stand.',
+    de: 'Bei uns geht es unkompliziert und persönlich zu: Wir haben Zeit für Sie, und Sie wissen, woran Sie sind.',
+    en: 'With us things are simple and personal: we have time for you, and you know where you stand.',
   },
   betreuung: [
     {
@@ -157,12 +157,12 @@ export const start = {
       },
     },
     {
-      titel: { de: 'Kosten, die Sie vorher kennen', en: 'Costs you know in advance' },
+      titel: { de: 'Rechnung zum Einreichen', en: 'An invoice you can submit' },
       text: {
-        de: 'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Was ein Termin voraussichtlich kostet, erfahren Sie, bevor er stattfindet.',
-        en: 'We bill under the German fee schedule for doctors (GOÄ). You learn what an appointment is expected to cost before it takes place.',
+        de: 'Viele gesetzliche Krankenkassen erstatten Reiseimpfungen ganz oder teilweise. Sie bekommen von uns eine Rechnung zum Einreichen. Wir rechnen privat nach der Gebührenordnung für Ärzte ab.',
+        en: 'Many statutory health insurers reimburse travel vaccinations in full or in part. You receive an invoice from us to submit. We bill privately under the German fee schedule for doctors (GOÄ).',
       },
-      link: { label: { de: 'Kosten und Abrechnung', en: 'Fees and billing' }, path: '/kosten' },
+      link: { label: { de: 'Kosten und Erstattung', en: 'Fees and reimbursement' }, path: '/kosten' },
     },
   ],
   arztTitel: { de: 'Wer Sie behandelt', en: 'Who treats you' },
@@ -188,8 +188,8 @@ export const start = {
   abschluss: {
     title: { de: 'Ihr Termin bei uns', en: 'Your appointment with us' },
     lead: {
-      de: 'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an.',
-      en: 'Book the day and time that suit you online. If you are unsure which appointment is right, give us a call.',
+      de: 'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen, und kommen Sie direkt vorbei. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an: Wir beraten Sie gern.',
+      en: 'Book the day and time that suit you online and come straight in. If you are unsure which appointment is right, give us a call: we are happy to advise you.',
     },
   },
 } as const;
