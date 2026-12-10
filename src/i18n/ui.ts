@@ -127,13 +127,13 @@ export const ui = {
     'footer.rights': 'Alle Rechte vorbehalten.',
 
     // Startseite — Hero
-    'home.eyebrow': 'Privatpraxis für Prävention, Reisemedizin & Impfungen',
+    'home.eyebrow': 'Prävention, Reisemedizin & Impfungen in Langenfeld',
     'home.heroTitle': 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     'home.heroLead':
       'Wir beraten Sie vor Reisen und impfen, auch gegen Gelbfieber. Häufige Reiseimpfstoffe haben wir vorrätig und impfen direkt im Termin. Wir nehmen Blut ab, erklären Ihre Werte und klären Haarausfall ärztlich ab. Termine buchen Sie direkt online, auch abends und samstags.',
     // Kurztext für Suchmaschinen (04.12.2026): nennt beide Bereiche; der sichtbare Text im Kopf bleibt.
     'home.metaDescription':
-      'Privatpraxis in Langenfeld: Reisemedizin und Reiseimpfungen, dazu Gesundheitscheck, Blutuntersuchung ohne Überweisung und Haarsprechstunde. Termine online.',
+      'Reiseimpfungen in Langenfeld: Beratung und Impfung in einem Termin. Dazu Gesundheitscheck, Blutwerte ohne Überweisung und Haarsprechstunde. Online buchen.',
     'home.badgeYellowFever': 'Staatlich zugelassene Gelbfieberimpfstelle',
 
     // Startseite — Vertrauensleiste
@@ -257,8 +257,8 @@ export const ui = {
       ? 'Aus einer Hand: persönliche reisemedizinische Beratung, Impfungen sowie Bescheinigungen und Zeugnisse fürs Ausland. Dazu die Prävention: Gesundheitscheck, Blutabnahme und Blutwerte, Ernährung und Gewicht, Haarsprechstunde. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.'
       : 'Aus einer Hand: persönliche reisemedizinische Beratung und Impfungen. Dazu die Prävention: Gesundheitscheck, Blutabnahme und Blutwerte, Ernährung und Gewicht, Haarsprechstunde. Wählen Sie eine Leistung für alle Details zu Ablauf, Eignung und Kosten.',
     'overview.servicesMeta': NACHWEISE_IM_ANGEBOT
-      ? 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. Privatpraxis in Langenfeld.'
-      : 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. Privatpraxis in Langenfeld.',
+      ? 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. In Langenfeld.'
+      : 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieber, FSME, HPV, Gürtelrose. Dazu Gesundheitscheck, Blutwerte und Haarsprechstunde. In Langenfeld.',
     // Übersicht Leistungen: Abschnitt Bescheinigungen und Verweis auf die Anlässe im Bereich Ausland
     'overview.certLead':
       'Wir stellen Atteste, ärztliche Formulare und englische Impfbescheinigungen aus, soweit wir die Angaben prüfen können.',
@@ -434,12 +434,12 @@ export const ui = {
     'footer.rights': 'All rights reserved.',
 
     // Home — hero
-    'home.eyebrow': 'Private practice for prevention, travel medicine & vaccinations',
+    'home.eyebrow': 'Prevention, travel medicine & vaccinations in Langenfeld',
     'home.heroTitle': 'Travel medicine, vaccinations and preventive care in Langenfeld',
     'home.heroLead':
       'We advise you before you travel and vaccinate, including against yellow fever. We keep common travel vaccines in stock and vaccinate in the same appointment. We take blood samples, explain your values and assess hair loss medically. Book your appointment directly online, including evenings and Saturdays.',
     'home.metaDescription':
-      'Private practice in Langenfeld near Düsseldorf: travel medicine and vaccinations, plus health check-ups, blood tests without a referral and a hair loss clinic.',
+      'Travel vaccinations in Langenfeld: advice and vaccination in one appointment, plus health check-ups, blood tests without a referral and a hair clinic.',
     'home.badgeYellowFever': 'State-authorised yellow fever vaccination centre',
 
     // Home — trust bar
@@ -563,8 +563,8 @@ export const ui = {
       ? 'From a single source: personal travel medicine advice, vaccinations, and certificates and forms for time abroad. Plus preventive care: health check-up, blood tests, nutrition and weight, and the hair consultation. Choose a service for all the details on procedure, suitability and costs.'
       : 'From a single source: personal travel medicine advice and vaccinations. Plus preventive care: health check-up, blood tests, nutrition and weight, and the hair consultation. Choose a service for all the details on procedure, suitability and costs.',
     'overview.servicesMeta': NACHWEISE_IM_ANGEBOT
-      ? 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. Private practice in Langenfeld.'
-      : 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. Private practice in Langenfeld.',
+      ? 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. In Langenfeld.'
+      : 'Travel medicine advice, travel vaccinations, yellow fever, TBE, HPV, shingles. Plus health check-up, blood tests and hair consultation. In Langenfeld.',
     // Services overview: certificates section and pointer to the occasions in the Abroad section
     'overview.certLead':
       'We issue medical certificates, forms and English vaccination certificates as far as we can verify the details.',

@@ -11,7 +11,7 @@ export const gutscheinPage: ClinicalPage = {
     title: { de: 'Wertgutschein zum Verschenken', en: 'Gift voucher' },
     description: {
       de: 'Wertgutschein zum Verschenken: ein Euro-Betrag, der auf Rechnungen der Praxis angerechnet wird. Welche Leistung passt, klärt das Gespräch. In Langenfeld.',
-      en: 'Gift voucher: choose an amount in euros, credited against practice invoices. Which service fits is decided in the consultation. Private practice in Langenfeld.',
+      en: 'Gift voucher: choose an amount in euros, credited against practice invoices. Which service fits is decided in the consultation. In Langenfeld.',
     },
     eyebrow: { de: 'Wertgutschein', en: 'Gift voucher' },
     lead: {

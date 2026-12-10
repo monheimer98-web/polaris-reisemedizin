@@ -10,8 +10,8 @@ export const pilgerJakobsweg: ClinicalPage = {
   meta: {
     title: { de: 'Jakobsweg: Impfungen und Gesundheit unterwegs', en: 'Camino de Santiago: vaccinations and health on the way' },
     description: {
-      de: 'Jakobsweg geplant? Wir prüfen den Impfschutz, besprechen Füße, Hitze, Zecken und Reiseapotheke und planen die Vorbereitung. Privatpraxis in Langenfeld.',
-      en: 'Walking the Camino? We review your vaccinations and talk through feet, heat, ticks and your travel kit. Private practice in Langenfeld.',
+      de: 'Jakobsweg geplant? Wir prüfen den Impfschutz, besprechen Füße, Hitze, Zecken und Reiseapotheke und planen die Vorbereitung. In Langenfeld.',
+      en: 'Walking the Camino? We review your vaccinations and talk through feet, heat, ticks and your travel kit. In Langenfeld.',
     },
     eyebrow: { de: 'Ausland · Pilgerreisen', en: 'Abroad · Pilgrimages' },
     lead: {

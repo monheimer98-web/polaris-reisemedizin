@@ -83,8 +83,8 @@ export const wechseljahre: PreventionOffer = {
         en: 'Menopause consultation: guidance, time and a plan',
       },
       description: {
-        de: 'Hitzewallungen, Schlaf, Stimmung, Gewicht: ärztliche Sprechstunde mit Zeit, Möglichkeiten nach Leitlinie und schriftlichem Plan. Privatpraxis Langenfeld.',
-        en: 'Hot flushes, sleep, mood, weight: a medical consultation with time, guideline-based options and a written plan. Private practice in Langenfeld.',
+        de: 'Hitzewallungen, Schlaf, Stimmung, Gewicht: ärztliche Sprechstunde mit Zeit, Möglichkeiten nach Leitlinie und schriftlichem Plan. In Langenfeld.',
+        en: 'Hot flushes, sleep, mood, weight: a medical consultation with time, guideline-based options and a written plan. In Langenfeld.',
       },
       eyebrow: { de: 'Prävention & Lebensstil', en: 'Prevention & lifestyle' },
       lead: {

@@ -22,7 +22,7 @@ export const auslandssemesterPage: ClinicalPage = {
         ? 'Auslandssemester, PJ oder Praktikum: Wir prüfen den Impfpass und füllen das Formular der Gasthochschule aus, soweit wir es prüfen können. In Langenfeld.'
         : 'Auslandssemester, PJ oder Praktikum: Wir prüfen den Impfpass und planen fehlende Impfungen nach den Vorgaben der Gasthochschule. In Langenfeld.',
       en: NACHWEISE_IM_ANGEBOT
-        ? 'Immunization form for a university abroad? We review your record and complete the form as far as we can verify it. Private practice in Langenfeld.'
+        ? 'Immunization form for a university abroad? We review your record and complete the form as far as we can verify it. In Langenfeld.'
         : 'Study abroad, clinical elective or internship: we review your record and plan missing vaccinations around your host’s requirements. In Langenfeld.',
     },
     eyebrow: { de: 'Ausland', en: 'Abroad' },

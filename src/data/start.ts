@@ -17,20 +17,20 @@ export interface StartBild {
 }
 
 export const start = {
-  kicker: { de: 'Langenfeld (Rheinland), zwischen Düsseldorf und Köln', en: 'Langenfeld (Rhineland), between Düsseldorf and Cologne' },
+  kicker: { de: 'Langenfeld-Richrath, zwischen Düsseldorf und Köln', en: 'Langenfeld-Richrath, between Düsseldorf and Cologne' },
   titel: {
     de: 'Reisemedizin, Impfungen und Prävention in Langenfeld',
     en: 'Travel medicine, vaccinations and preventive care in Langenfeld',
   },
-  /** Einleitung in zwei Absätzen (05.12.2026): erst Reise und Impfungen, dann Blut, Werte und Haare. */
+  /** Einleitung in zwei Absätzen (05.12.2026, Lektorat 10.12.2026): erst Reise und Impfungen, dann Blut, Werte und Haare. */
   lead: [
     {
-      de: 'Beratung und Impfung in einem Termin, ganz unkompliziert: Wir beraten Sie gern vor Ihrer Reise und impfen gleich mit. Die häufigsten Reiseimpfstoffe haben wir in der Regel vorrätig, und auch gegen Gelbfieber impfen wir.',
-      en: 'Advice and vaccination in one appointment, without any fuss: we are happy to advise you before your trip and vaccinate straight away. We usually have the most common travel vaccines in stock, and we also vaccinate against yellow fever.',
+      de: 'Vor Ihrer Reise beraten wir Sie und impfen im selben Termin. Die gängigen Reiseimpfstoffe haben wir in der Regel vorrätig. Und gegen Gelbfieber impfen wir als staatlich zugelassene Impfstelle.',
+      en: 'Before your trip we advise you and vaccinate you in the same appointment. We usually have the common travel vaccines in stock. And as a state-approved centre, we vaccinate against yellow fever too.',
     },
     {
-      de: 'Blutabnahme ohne Überweisung, Ihre Werte verständlich erklärt, Haarausfall ärztlich abgeklärt. Einfach online buchen, auch abends und samstags, und direkt vorbeikommen.',
-      en: 'Blood tests without a referral, your results explained clearly, hair loss assessed by a doctor. Simply book online, including evenings and Saturdays, and come straight in.',
+      de: 'Blutwerte bestimmen wir ohne Überweisung und erklären Ihnen jedes Ergebnis. Für Haarausfall haben wir eine eigene Sprechstunde. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
+      en: 'We test your blood without a referral and explain every result to you. For hair loss we have a dedicated consultation. You book online, including evening and Saturday appointments.',
     },
   ],
   /**
@@ -70,8 +70,8 @@ export const start = {
     {
       titel: { de: 'Reisemedizin und Impfungen', en: 'Travel medicine and vaccinations' },
       text: {
-        de: 'Vor der Reise beraten wir Sie persönlich zu Impfungen, Malaria und Ihrem Reiseziel. Sie erhalten einen schriftlichen Impf- und Reiseplan, auf Wunsch auch die Reiseapotheke mit Rezept und persönlichem Plan. Als staatlich zugelassene Gelbfieberimpfstelle impfen wir auch gegen Gelbfieber.',
-        en: 'Before your trip we advise you personally on vaccinations, malaria and your destination. You receive a written vaccination and travel plan and, if you wish, a travel pharmacy with prescription and personal plan. As a state-approved yellow fever vaccination centre we also vaccinate against yellow fever.',
+        de: 'Wir gehen Ihre Reiseroute mit Ihnen durch und klären, welche Impfungen Sie brauchen und ob ein Malariaschutz nötig ist. Sie bekommen einen schriftlichen Impf- und Reiseplan. Auf Wunsch stellen wir mit Ihnen die Reiseapotheke zusammen und schreiben die Rezepte gleich mit. Die Gelbfieberimpfung bekommen Sie ebenfalls bei uns, denn wir sind staatlich zugelassene Gelbfieberimpfstelle.',
+        en: 'We go through your route with you and work out which vaccinations you need and whether you need malaria protection. You receive a written vaccination and travel plan. If you wish, we put together your travel pharmacy with you and write the prescriptions at the same time. You can also have your yellow fever vaccination here, as we are a state-approved yellow fever vaccination centre.',
       },
       bild: {
         src: '/images/start/wanderweg-1600.webp',
@@ -92,8 +92,8 @@ export const start = {
     {
       titel: { de: 'Blutabnahme und Prävention', en: 'Blood tests and preventive care' },
       text: {
-        de: 'Blut abnehmen und Werte bestimmen lassen, ohne Überweisung. Im Gesundheitscheck untersuchen wir Sie von Kopf bis Fuß. Jedes Ergebnis erklären wir Ihnen im Gespräch, und Sie erhalten es als schriftlichen Befundbericht.',
-        en: 'Have blood taken and values measured, no referral needed. In the health check-up we examine you from head to toe. We explain every result to you in person, and you receive it as a written report.',
+        de: 'Sie entscheiden mit uns, welche Blutwerte wir bestimmen. Im Gesundheitscheck kommt eine Untersuchung von Kopf bis Fuß dazu. Jedes Ergebnis gehen wir mit Ihnen durch, und Sie bekommen einen schriftlichen Befundbericht.',
+        en: 'You decide with us which blood values we measure. The health check-up adds a head-to-toe examination. We go through every result with you, and you receive a written results report.',
       },
       bild: {
         src: '/images/praevention/blutabnahme-1600.webp',
@@ -112,8 +112,8 @@ export const start = {
     {
       titel: { de: 'Haarsprechstunde', en: 'Hair consultation' },
       text: {
-        de: 'Wenn das Haar dünner wird oder vermehrt ausfällt: Wir untersuchen Kopfhaut und Haare, bestimmen die wichtigen Blutwerte und geben Ihnen einen schriftlichen Behandlungsplan mit.',
-        en: 'When hair gets thinner or falls out more: we examine scalp and hair, measure the relevant blood values and give you a written treatment plan.',
+        de: 'Wird Ihr Haar dünner oder fallen mehr Haare aus als sonst, suchen wir die Ursache. Wir untersuchen Kopfhaut und Haare unter dem Mikroskop und bestimmen die Blutwerte, auf die es dabei ankommt. Sie gehen mit einem schriftlichen Behandlungsplan nach Hause.',
+        en: 'If your hair is getting thinner or you are losing more than usual, we look for the cause. We examine your scalp and hair under the microscope and test the blood values that matter here. You go home with a written treatment plan.',
       },
       bild: {
         src: '/images/praevention/haarbuerste-farn-1600.webp',
@@ -129,38 +129,38 @@ export const start = {
       ],
     },
   ],
-  betreuungTitel: { de: 'Was Sie bei uns erwarten können', en: 'What you can expect from us' },
+  betreuungTitel: { de: 'Worauf Sie sich bei uns verlassen können', en: 'What you can rely on with us' },
   betreuungLead: {
-    de: 'Bei uns geht es unkompliziert und persönlich zu: Wir haben Zeit für Sie, und Sie wissen, woran Sie sind.',
-    en: 'With us things are simple and personal: we have time for you, and you know where you stand.',
+    de: 'Bei uns geht es unkompliziert zu. Wir nehmen uns Zeit für Ihre Fragen, und Sie wissen von Anfang an, woran Sie sind.',
+    en: 'Things are straightforward with us. We take time for your questions, and you know where you stand from the start.',
   },
   betreuung: [
     {
-      titel: { de: 'Zeit für das Gespräch', en: 'Time to talk' },
+      titel: { de: 'Zeit, die Ihnen gehört', en: 'Time that is yours' },
       text: {
-        de: 'Jeder Termin hat eine feste Dauer, und die gehört Ihnen. Wir erklären, was wir empfehlen und warum, und beantworten Ihre Fragen in Ruhe.',
-        en: 'Every appointment has a fixed length, and that time is yours. We explain what we recommend and why, and answer your questions without hurry.',
+        de: 'Jeder Termin hat eine feste Dauer. Wir erklären Ihnen, was wir empfehlen und warum, und beantworten Ihre Fragen ohne Eile.',
+        en: 'Every appointment has a fixed length. We explain what we recommend and why, and answer your questions without rushing.',
       },
     },
     {
       titel: { de: 'Alles Wichtige schriftlich', en: 'Everything important in writing' },
       text: {
-        de: 'Impf- und Reiseplan, Befundbericht oder Behandlungsplan: Was wir besprechen, nehmen Sie schwarz auf weiß mit nach Hause.',
-        en: 'Vaccination and travel plan, results report or treatment plan: what we discuss, you take home in black and white.',
+        de: 'Was wir besprechen, bekommen Sie schriftlich mit. Vor der Reise ist das Ihr Impf- und Reiseplan, nach der Blutabnahme Ihr Befundbericht.',
+        en: 'What we discuss, you take home in writing. Before a trip that is your vaccination and travel plan, after a blood test your results report.',
       },
     },
     {
-      titel: { de: 'Termine, die in den Alltag passen', en: 'Appointments that fit your day' },
+      titel: { de: 'Termine nach Feierabend und am Samstag', en: 'Appointments after work and on Saturdays' },
       text: {
-        de: 'Sie buchen online, wann es Ihnen passt, auch für den Abend oder den Samstag.',
-        en: 'You book online whenever it suits you, including evenings and Saturdays.',
+        de: 'Sie buchen online und sehen gleich, welche Zeiten frei sind. Den Termin wählen Sie so, wie er in Ihren Tag passt.',
+        en: 'You book online and see straight away which times are free. You choose the slot that fits your day.',
       },
     },
     {
-      titel: { de: 'Rechnung zum Einreichen', en: 'An invoice you can submit' },
+      titel: { de: 'Eine Rechnung zum Einreichen', en: 'An invoice you can submit' },
       text: {
-        de: 'Viele gesetzliche Krankenkassen erstatten Reiseimpfungen ganz oder teilweise. Sie bekommen von uns eine Rechnung zum Einreichen. Wir rechnen privat nach der Gebührenordnung für Ärzte ab.',
-        en: 'Many statutory health insurers reimburse travel vaccinations in full or in part. You receive an invoice from us to submit. We bill privately under the German fee schedule for doctors (GOÄ).',
+        de: 'Sie bekommen von uns eine Rechnung nach der Gebührenordnung für Ärzte. Private Versicherungen und Beihilfe erstatten je nach Tarif. Reiseimpfungen erstatten auch viele gesetzliche Krankenkassen ganz oder teilweise.',
+        en: 'You receive an invoice from us under the German fee schedule for doctors (GOÄ). Private insurers and Beihilfe reimburse according to your policy. Many statutory health insurers also reimburse travel vaccinations in full or in part.',
       },
       link: { label: { de: 'Kosten und Erstattung', en: 'Fees and reimbursement' }, path: '/kosten' },
     },
@@ -186,10 +186,10 @@ export const start = {
   },
   anfahrtLink: { de: 'Anfahrt, Parken und Kontakt', en: 'Directions, parking and contact' },
   abschluss: {
-    title: { de: 'Ihr Termin bei uns', en: 'Your appointment with us' },
+    title: { de: 'Ihr Termin, wann es Ihnen passt', en: 'Your appointment, when it suits you' },
     lead: {
-      de: 'Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen, und kommen Sie direkt vorbei. Wenn Sie unsicher sind, welcher Termin der richtige ist, rufen Sie uns an: Wir beraten Sie gern.',
-      en: 'Book the day and time that suit you online and come straight in. If you are unsure which appointment is right, give us a call: we are happy to advise you.',
+      de: 'Wählen Sie online Tag und Uhrzeit, auch abends oder samstags. Wenn Sie nicht sicher sind, welcher Termin der richtige ist, rufen Sie uns an. Wir beraten Sie gern.',
+      en: 'Choose your day and time online, including evenings and Saturdays. If you are not sure which appointment is right, give us a call. We are happy to advise you.',
     },
   },
 } as const;

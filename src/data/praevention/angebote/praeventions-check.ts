@@ -14,7 +14,7 @@
  */
 import type { PreventionOffer } from '../types';
 import { honorar, labor, laborCa, zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn } from '../preise';
-import { kostenVorab } from './zwei-termine';
+import { erstattung, kostenVorab } from './zwei-termine';
 import { gewichtUndStoffwechsel } from './gewicht-und-stoffwechsel';
 
 export const praeventionsCheck: PreventionOffer = {
@@ -114,45 +114,45 @@ export const praeventionsCheck: PreventionOffer = {
     abschluss: {
       title: { de: 'Wissen, wo Sie stehen', en: 'Know where you stand' },
       lead: {
-        de: 'Buchen Sie online den ersten Termin des Gesundheitschecks. Wenn Sie unsicher sind, ob der Check oder einzelne Blutwerte besser passen, rufen Sie uns an.',
-        en: 'Book the first appointment of the health check-up online. If you are unsure whether the check-up or individual blood tests suit you better, give us a call.',
+        de: 'Buchen Sie den ersten Termin online, auch für den Abend oder den Samstag. Sie sind unsicher, ob der Check oder einzelne Blutwerte besser zu Ihnen passen? Rufen Sie uns an, wir beraten Sie gern.',
+        en: 'Book the first appointment online, including evenings and Saturdays. Not sure whether the check-up or individual blood tests suit you better? Give us a call and we will be happy to advise you.',
       },
     },
   },
   // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
   werteBesprechen: true,
-  kurzAblaufTitel: { de: 'So läuft der Gesundheitscheck ab', en: 'How the health check-up works' },
+  kurzAblaufTitel: { de: 'Der Gesundheitscheck in zwei Terminen', en: 'The health check-up in two appointments' },
   kurzAblauf: [
     {
-      de: 'Online den ersten Termin buchen, auch abends oder samstags.',
-      en: 'Book the first appointment online, also in the evening or on Saturday.',
+      de: 'Buchen Sie den ersten Termin online, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
+      en: 'Book the first appointment online, including evenings and Saturdays. You do not need a referral.',
     },
     {
-      de: 'Etwa 40 Minuten: Gespräch, Untersuchung von Kopf bis Fuß, Messungen und Blutabnahme.',
-      en: 'About 40 minutes: conversation, head-to-toe examination, measurements and blood sample.',
+      de: 'Wir nehmen uns etwa 40 Minuten für Gespräch und Untersuchung von Kopf bis Fuß. Im selben Termin messen wir Blutdruck und Taille und nehmen Blut ab.',
+      en: 'We take about 40 minutes for a conversation and a head-to-toe examination. In the same appointment we measure your blood pressure and waist and take a blood sample.',
     },
     {
-      de: 'Etwa eine Woche später besprechen wir alle Werte. Ihren Befundbericht bekommen Sie schriftlich.',
-      en: 'About a week later we go through all results. You receive your written report.',
+      de: 'Etwa eine Woche später gehen wir alle Ergebnisse mit Ihnen durch. Ihren Befundbericht nehmen Sie schriftlich mit.',
+      en: 'About a week later we go through all results with you. You take your written report home.',
     },
   ],
   steps: [
     {
-      title: { de: 'Termin 1: Gesundheitsuntersuchung', en: 'Appointment 1: health examination' },
+      title: { de: 'Gespräch und Untersuchung im ersten Termin', en: 'Conversation and examination at the first appointment' },
       text: {
         de: 'Etwa 40 Minuten in der Praxis. Wir sprechen über Ihre Vorgeschichte, Ihre Familie, Ihren Alltag und Ihre Ziele, untersuchen Sie von Kopf bis Fuß und sehen in Ihren Impfpass. Wir besprechen, welche Blutwerte bei Ihnen etwas aussagen und was das kostet.',
         en: 'About 40 minutes at the practice. We talk about your medical history, your family, your everyday life and your goals, examine you from head to toe and look at your vaccination record. We discuss which blood tests are informative in your case and what this costs.',
       },
     },
     {
-      title: { de: 'Noch in Termin 1: Messungen und Blutabnahme', en: 'Still in appointment 1: measurements and blood sample' },
+      title: { de: 'Messungen und Blutabnahme im selben Termin', en: 'Measurements and blood sample in the same appointment' },
       text: {
         de: 'Unser Praxisteam misst Blutdruck, Größe, Gewicht und Taillenumfang und nimmt Blut ab: Blutbild, Blutfette, Blutzucker-Langzeitwert (HbA1c), Nierenwert, Harnsäure und ein Leberwert, beim ersten Check auf Wunsch einmalig Lp(a). Nüchtern müssen Sie dafür nicht sein. Im Gesundheitscheck mit Ruhe-EKG schreiben wir außerdem ein EKG und bestimmen das große Labor.',
         en: 'Our practice team measures blood pressure, height, weight and waist circumference and takes a blood sample: blood count, blood lipids, long-term blood sugar (HbA1c), kidney value, uric acid and a liver value, and at the first check-up a one-off Lp(a) test if you wish. You do not need to fast for this. In the check-up with resting ECG we also record an ECG and run the extended lab panel.',
       },
     },
     {
-      title: { de: 'Termin 2: Besprechung Ihrer Werte', en: 'Appointment 2: discussing your results' },
+      title: { de: 'Besprechung Ihrer Werte im zweiten Termin', en: 'Discussing your results at the second appointment' },
       text: {
         de: 'Etwa eine Woche später, wenn alle Werte vorliegen. In etwa 20 Minuten gehen wir alle Ergebnisse mit Ihnen durch: Untersuchung, Messungen, Blutwerte und, wenn gemacht, das Ruhe-EKG. Wir besprechen, was daraus folgt.',
         en: 'About a week later, once all results are in. In about 20 minutes we go through all results with you: examination, measurements, blood tests and, if recorded, the resting ECG. We discuss what follows from them.',
@@ -166,17 +166,17 @@ export const praeventionsCheck: PreventionOffer = {
       },
     },
   ],
-  // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze.
+  // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze (Lektorat: auch hier `erstattung`).
   costs: {
     de: [
-      `Ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.check)}, ${zzglLaborDe(laborCa.check)}; mit Ruhe-EKG und großem Labor ${caDe(zweiTermineWeg.checkMitEkg)}, ${zzglLaborDe(laborCa.checkMitEkg)}.`,
+      `Das ärztliche Honorar für beide Termine liegt bei ${caDe(zweiTermineWeg.check)}, ${zzglLaborDe(laborCa.check)}. Mit Ruhe-EKG und großem Labor sind es ${caDe(zweiTermineWeg.checkMitEkg)}, ${zzglLaborDe(laborCa.checkMitEkg)}.`,
       kostenVorab.de,
-      'Private Krankenversicherungen und Beihilfe erstatten Gesundheitsuntersuchungen je nach Tarif; Sie bekommen von uns eine Rechnung zum Einreichen.',
+      erstattung.de,
     ],
     en: [
-      `Medical fee for both appointments ${caEn(zweiTermineWeg.check)}, ${zzglLaborEn(laborCa.check)}; with resting ECG and extended lab panel ${caEn(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}.`,
+      `The medical fee for both appointments is ${caEn(zweiTermineWeg.check)}, ${zzglLaborEn(laborCa.check)}. With a resting ECG and the extended lab panel it is ${caEn(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}.`,
       kostenVorab.en,
-      'Private health insurers and Beihilfe reimburse health check-ups depending on the tariff; you receive an invoice from us to submit.',
+      erstattung.en,
     ],
   },
   page: {
@@ -194,8 +194,8 @@ export const praeventionsCheck: PreventionOffer = {
         en: 'Prevention',
       },
       lead: {
-        de: 'Sie fühlen sich gesund und möchten wissen, wo Sie stehen? Im Gesundheitscheck sehen wir uns in Ruhe an, was für Herz, Gefäße und Stoffwechsel besonders zählt, und erklären Ihnen jeden Wert. Dazu bekommen Sie Ihren schriftlichen Befundbericht zum Mitnehmen. Einfach online buchen, auch abends und samstags.',
-        en: 'You feel healthy and would like to know where you stand? In the health check-up we take our time to look at what matters most for the heart, blood vessels and metabolism, and explain every value to you. You also receive your written report to take home. Simply book online, including evenings and Saturdays.',
+        de: 'Sie fühlen sich gesund und möchten wissen, wo Sie stehen? Im ersten Termin untersuchen wir Sie von Kopf bis Fuß und nehmen Blut ab. Im zweiten erklären wir Ihnen jeden Wert, und Sie nehmen Ihren schriftlichen Befundbericht mit. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
+        en: 'You feel healthy and would like to know where you stand? At the first appointment we examine you from head to toe and take a blood sample. At the second we explain every value to you, and you take your written report home. You book online, including evening and Saturday appointments.',
       },
     },
     sections: [
@@ -204,25 +204,25 @@ export const praeventionsCheck: PreventionOffer = {
         heading: { de: 'Was in Ihrem Befundbericht steht', en: 'What your written report contains' },
         body: {
           de: [
-            'Am Ende des Checks steht Ihr schriftlicher Befundbericht. Wir gehen ihn im zweiten Termin Punkt für Punkt mit Ihnen durch, und Sie nehmen ihn mit nach Hause. Darin steht:',
+            'Am Ende des Checks halten Sie Ihren schriftlichen Befundbericht in der Hand. Im zweiten Termin gehen wir ihn Punkt für Punkt mit Ihnen durch. Darin finden Sie:',
           ],
           en: [
-            'The check-up ends with your written report. We go through it with you point by point in the second appointment, and you take it home. It contains:',
+            'At the end of the check-up you hold your written report in your hands. At the second appointment we go through it with you point by point. In it you will find:',
           ],
         },
         list: {
           de: [
             'alle Werte auf einen Blick, mit einer Grafik, die zeigt, wo jeder Wert liegt,',
             'zu jedem Wert eine ärztliche Einordnung in verständlichen Worten,',
-            'Blutdruck, Gewicht, Taille und, wenn gemacht, das Ergebnis des Ruhe-EKG,',
+            'Blutdruck, Gewicht und Taillenumfang, beim Check mit Ruhe-EKG auch dessen Ergebnis,',
             'ab 40 Jahren Ihr geschätztes Risiko für Herz-Kreislauf-Erkrankungen in den nächsten zehn Jahren, berechnet nach der europäischen Leitlinie,',
             'Ihren Impfschutz und welche Impfung gerade ansteht,',
-            'was daraus folgt: nichts tun, später kontrollieren oder abklären lassen.',
+            'was daraus folgt: nichts tun, später kontrollieren oder weiter abklären lassen.',
           ],
           en: [
             'all values at a glance, with a chart that shows where each value lies,',
             'a medical assessment of each value in plain language,',
-            'blood pressure, weight, waist and, if recorded, the result of the resting ECG,',
+            'blood pressure, weight and waist circumference, plus the ECG result if you chose the check-up with resting ECG,',
             'from age 40, your estimated ten-year risk of cardiovascular disease, calculated according to the European guideline,',
             'your vaccination status and which vaccination is due,',
             'what follows: do nothing, recheck later or investigate further.',
@@ -239,7 +239,7 @@ export const praeventionsCheck: PreventionOffer = {
       },
       {
         id: 'was-wir-ansehen',
-        heading: { de: 'Was wir uns ansehen', en: 'What we look at' },
+        heading: { de: 'Was wir im Check untersuchen und messen', en: 'What we examine and measure' },
         body: {
           de: [
             'Der Check konzentriert sich auf das, woraus sich etwas ableiten lässt. Im ersten Termin untersuchen wir Sie, unser Praxisteam misst und nimmt Blut ab. Im zweiten Termin besprechen wir alles zusammen.',
@@ -269,7 +269,7 @@ export const praeventionsCheck: PreventionOffer = {
       },
       {
         id: 'blutwerte',
-        heading: { de: 'Welche Blutwerte wir bestimmen', en: 'Which blood tests we do' },
+        heading: { de: 'Welche Blutwerte zum Check gehören', en: 'Which blood tests are part of the check-up' },
         body: {
           de: [
             'Zum Gesundheitscheck gehören das Blutbild, die Blutfette, der Blutzucker-Langzeitwert (HbA1c), der Nierenwert, die Harnsäure und ein Leberwert. Blutfette, HbA1c und Nierenwert fließen in die Einschätzung Ihres Herz-Kreislauf-Risikos ein. Nüchtern müssen Sie dafür nicht sein.',
@@ -316,7 +316,7 @@ export const praeventionsCheck: PreventionOffer = {
       },
       {
         id: 'impfschutz',
-        heading: { de: 'Impfschutz gleich mit prüfen', en: 'Checking your vaccinations at the same time' },
+        heading: { de: 'Ihren Impfschutz prüfen wir gleich mit', en: 'We check your vaccinations at the same time' },
         body: {
           de: [
             'Bringen Sie zum ersten Termin Ihren Impfpass mit. Wir prüfen die Standardimpfungen nach den Empfehlungen der Ständigen Impfkommission (STIKO). Fehlt eine Impfung, können Sie sie bei uns in der Praxis nachholen.',

@@ -59,7 +59,7 @@ export const werteEinordnen: PreventionOffer = {
     },
   },
   ruhig: {
-    kicker: { de: 'Blutabnahme ohne Überweisung, ganz unkompliziert', en: 'Blood tests without a referral, no fuss' },
+    kicker: { de: 'Unkompliziert und ohne Überweisung', en: 'Straightforward, no referral needed' },
     kurz: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' },
     bild: {
       src: '/images/praevention/blutabnahme-1600.webp',
@@ -127,28 +127,28 @@ export const werteEinordnen: PreventionOffer = {
       },
     ],
     abschluss: {
-      title: { de: 'Blutwerte, die Ihnen jemand erklärt', en: 'Blood values that someone explains to you' },
+      title: { de: 'Ihre Blutwerte, ärztlich erklärt', en: 'Your blood values, explained by a doctor' },
       lead: {
-        de: 'Buchen Sie online den Ersttermin mit Blutabnahme, auch für den Abend oder den Samstag. Wenn Sie vorher eine Frage haben, rufen Sie uns an.',
-        en: 'Book the first appointment with blood sample online, also for the evening or Saturday. If you have a question beforehand, give us a call.',
+        de: 'Buchen Sie den Ersttermin mit Blutabnahme online, auch für den Abend oder den Samstag. Haben Sie vorher eine Frage, rufen Sie uns an.',
+        en: 'Book your first appointment with blood sample online, including evenings and Saturdays. If you have a question beforehand, give us a call.',
       },
     },
   },
   // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
   werteBesprechen: true,
-  kurzAblaufTitel: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
+  kurzAblaufTitel: { de: 'In drei Schritten zu Ihren Blutwerten', en: 'Your blood test in three steps' },
   kurzAblauf: [
     {
-      de: 'Online den Ersttermin buchen, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
-      en: 'Book the first appointment online, also in the evening or on Saturday. You do not need a referral.',
+      de: 'Buchen Sie den Ersttermin online, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
+      en: 'Book your first appointment online, including evenings and Saturdays. You do not need a referral.',
     },
     {
-      de: 'Etwa 15 Minuten: Wir wählen mit Ihnen die Werte aus, nennen die Kosten und nehmen gleich Blut ab.',
-      en: 'About 15 minutes: we choose the values with you, tell you the costs and take the blood sample straight away.',
+      de: 'In etwa 15 Minuten wählen wir mit Ihnen die Werte aus und nennen Ihnen die Kosten. Danach nehmen wir gleich Blut ab.',
+      en: 'In about 15 minutes we choose the values with you and tell you the costs. Then we take the blood sample straight away.',
     },
     {
-      de: 'Sobald alle Werte da sind, erklären wir sie Ihnen. Den Befundbericht bekommen Sie schriftlich.',
-      en: 'Once all values are in, we explain them to you. You receive the written report.',
+      de: 'Sind alle Werte da, gehen wir sie mit Ihnen durch. Dazu bekommen Sie Ihren schriftlichen Befundbericht.',
+      en: 'Once all values are in, we go through them with you. You also receive your written results report.',
     },
   ],
   // „Was buche ich?“ (07.12.2026) ersetzt die früheren Abschnitte „Welche Werte zu Ihrer Frage passen“ und
@@ -223,7 +223,7 @@ export const werteEinordnen: PreventionOffer = {
       },
     },
     {
-      title: { de: 'Befundbesprechung mit schriftlichem Befundbericht', en: 'Results discussion with written report' },
+      title: { de: 'Besprechung der Werte und Ihr Befundbericht', en: 'Discussing your values, with your written report' },
       text: {
         de: 'Sobald alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
         en: 'Once all values are available, we discuss them in about 15 minutes. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
@@ -232,8 +232,8 @@ export const werteEinordnen: PreventionOffer = {
   ],
   // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze.
   costs: {
-    de: [`Ärztliches Honorar für beide Termine ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}.`, kostenVorab.de, erstattung.de],
-    en: [`Medical fee for both appointments ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}.`, kostenVorab.en, erstattung.en],
+    de: [`Das ärztliche Honorar für beide Termine liegt bei ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}.`, kostenVorab.de, erstattung.de],
+    en: [`The medical fee for both appointments is ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}.`, kostenVorab.en, erstattung.en],
   },
   page: {
     meta: {
@@ -246,10 +246,10 @@ export const werteEinordnen: PreventionOffer = {
         en: 'Have blood taken in Langenfeld near Düsseldorf, no referral, also evenings and Saturdays: blood count, iron, vitamin D, thyroid, with a doctor explaining the results.',
       },
       eyebrow: { de: 'Prävention', en: 'Prevention' },
-      // Kopf der Anzeigen-Zielseite (07.12.2026): sofort „ohne Überweisung“ und was passiert.
+      // Kopf der Anzeigen-Zielseite (07.12.2026, Lektorat 10.12.2026): „ohne Überweisung“ steht in der Zeile darüber, hier, was passiert.
       lead: {
-        de: 'Ganz unkompliziert und ohne Überweisung: Wir beraten Sie gern, wählen mit Ihnen die passenden Werte aus und nehmen gleich im ersten Termin Blut ab. Danach erklären wir Ihnen jedes Ergebnis, im Gespräch und schriftlich. Einfach online buchen, auch abends und samstags.',
-        en: 'Simple and without a referral: we are happy to advise you, choose the right values with you and take the blood sample at the first appointment. Afterwards we explain every result to you, in conversation and in writing. Simply book online, including evenings and Saturdays.',
+        de: 'Wir beraten Sie gern dazu, welche Werte Ihre Frage beantworten, und nehmen im selben Termin Blut ab. Sobald die Ergebnisse da sind, erklären wir Ihnen jeden Wert im Gespräch und schriftlich. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
+        en: 'We are happy to advise you on which values will answer your question, and we take the blood sample in the same appointment. Once the results are in, we explain every value to you in person and in writing. You book online, including evening and Saturday appointments.',
       },
     },
     sections: [
@@ -258,12 +258,12 @@ export const werteEinordnen: PreventionOffer = {
         heading: { de: 'Blutentnahme ohne Überweisung', en: 'Having blood taken, no referral needed' },
         body: {
           de: [
-            'Für eine Blutentnahme mit Blutuntersuchung brauchen Sie bei uns keine Überweisung und keinen besonderen Anlass. Sie buchen den Termin online oder am Telefon, auch für den Abend oder den Samstag, und kommen als Selbstzahlerin, Selbstzahler oder privat versichert. Gesetzlich Versicherte sind genauso willkommen.',
-            'Vor der Blutabnahme sprechen wir ärztlich mit Ihnen: Was möchten Sie wissen, welche Werte beantworten das, und was kostet es? Und nach der Untersuchung bleiben Sie mit den Zahlen nicht allein. Wir erklären jeden Wert und sagen Ihnen, ob etwas zu tun ist.',
+            'Für eine Blutentnahme brauchen Sie bei uns weder eine Überweisung noch einen besonderen Anlass. Den Termin buchen Sie online oder telefonisch, auch für den Abend oder den Samstag. Sie kommen privat versichert oder als Selbstzahlerin oder Selbstzahler, und gesetzlich Versicherte sind genauso willkommen.',
+            'Vor der Blutabnahme sagen Sie uns im ärztlichen Gespräch, was Sie wissen möchten. Wir schlagen die Werte vor, die das beantworten, und nennen Ihnen vorher die Kosten. Mit den Ergebnissen bleiben Sie nicht allein. Wir erklären jeden Wert und sagen Ihnen, ob etwas zu tun ist.',
           ],
           en: [
-            'For blood tests with us you need neither a referral nor a particular reason. You book the appointment online or by phone, also for the evening or Saturday, and come as a self-paying or privately insured patient. People with statutory insurance are just as welcome.',
-            'Before the blood sample a doctor talks with you: what would you like to know, which values answer that, and what does it cost? And after the test you are not left alone with the numbers. We explain every value and tell you whether anything needs to be done.',
+            'You need neither a referral nor a particular reason to have blood taken with us. You book online or by phone, including evenings and Saturdays. You come as a privately insured or self-paying patient, and people with statutory insurance are just as welcome.',
+            'Before the blood sample you tell the doctor what you would like to know. We suggest the values that answer it and tell you the costs beforehand. You are not left alone with the results. We explain every value and tell you whether anything needs to be done.',
           ],
         },
         links: [{ label: { de: 'Blut abnehmen lassen: Wo, Kosten, nüchtern?', en: 'Having blood taken: where, costs, fasting?' }, path: '/ratgeber/blut-abnehmen-lassen' }],
@@ -333,7 +333,7 @@ export const werteEinordnen: PreventionOffer = {
       },
       {
         id: 'befund',
-        heading: { de: 'Ihr schriftlicher Befund', en: 'Your written report' },
+        heading: { de: 'Ihr Befundbericht mit Empfehlung zu jedem Wert', en: 'Your report, with a recommendation for every value' },
         body: {
           de: [
             'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
@@ -347,7 +347,7 @@ export const werteEinordnen: PreventionOffer = {
       },
       {
         id: 'nuechtern',
-        heading: { de: 'Nüchtern oder nicht? So bereiten Sie sich vor', en: 'Fasting or not? How to prepare' },
+        heading: { de: 'Nüchtern? Für die meisten Werte nicht', en: 'Fasting? Not for most values' },
         body: {
           de: [
             'Für die meisten Werte müssen Sie nicht nüchtern sein, zum Beispiel für Blutbild, Eisenspeicher, Vitamin D, Schilddrüsenwert und Langzeitzucker. Deshalb können Sie auch am Abend oder am Samstag zur Blutabnahme kommen. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt; dafür vereinbaren wir einen eigenen kurzen Termin.',

@@ -14,7 +14,7 @@ export const workAndTravelPage: ClinicalPage = {
     },
     description: {
       de: 'Australien, Neuseeland, Kanada oder Südostasien nach dem Abi: Wir planen Impfungen, Malaria-Vorsorge und Reiseapotheke für lange Reisen. In Langenfeld.',
-      en: 'Australia, New Zealand, Canada or South-East Asia: we plan vaccinations, malaria prevention and a travel kit for long trips. Private practice in Langenfeld.',
+      en: 'Australia, New Zealand, Canada or South-East Asia: we plan vaccinations, malaria prevention and a travel kit for long trips. In Langenfeld.',
     },
     eyebrow: { de: 'Ausland', en: 'Abroad' },
     lead: {

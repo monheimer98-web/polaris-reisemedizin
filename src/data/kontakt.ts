@@ -88,8 +88,8 @@ export const kontaktPage: KontaktPage = {
       en: 'Contact & directions',
     },
     description: {
-      de: 'So erreichen Sie unsere Privatpraxis für Prävention, Reisemedizin und Impfungen in Langenfeld: Adresse, Telefon, E-Mail, Sprechzeiten und Anfahrt.',
-      en: 'How to reach our private practice for prevention, travel medicine and vaccinations in Langenfeld: address, phone, email, opening hours and directions.',
+      de: 'So erreichen Sie unsere Praxis für Prävention, Reisemedizin und Impfungen in Langenfeld: Adresse, Telefon, E-Mail, Sprechzeiten und Anfahrt.',
+      en: 'How to reach our practice for prevention, travel medicine and vaccinations in Langenfeld: address, phone, email, opening hours and directions.',
     },
     eyebrow: {
       de: 'Kontakt',

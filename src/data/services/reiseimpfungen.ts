@@ -16,44 +16,44 @@ export const reiseimpfungenService: ClinicalPage = {
       en: 'Travel vaccinations in Langenfeld, easy to reach from Monheim, Hilden and Solingen: overview of standard and mandatory vaccinations and the international certificate.',
     },
     eyebrow: { de: 'Reiseimpfung in Langenfeld', en: 'Travel vaccinations in Langenfeld' },
-    // Nicki 10.12.2026: oben im Werbeton; welche Impfungen passen, steht weiter unten.
+    // Nicki 10.12.2026: oben im Werbeton; welche Impfungen passen, steht weiter unten (Lektorat 10.12.2026).
     lead: {
-      de: 'Ganz unkompliziert, in einem Termin: Wir beraten Sie gern zu Ihrem Reiseziel und impfen direkt. Die häufigsten Reiseimpfstoffe haben wir in der Regel vorrätig. Einfach online buchen, auch abends und samstags.',
-      en: 'Simple, and in one appointment: we are happy to advise you on your destination and vaccinate straight away. We usually have the most common travel vaccines in stock. Simply book online, including evenings and Saturdays.',
+      de: 'Wir beraten Sie gern zu Ihrem Reiseziel und impfen im selben Termin. Die gängigen Reiseimpfstoffe haben wir in der Regel vorrätig. Sie buchen online, auch Termine am Abend und am Samstag.',
+      en: 'We are happy to advise you on your destination and vaccinate you in the same appointment. We usually have the common travel vaccines in stock. You book online, including evening and Saturday appointments.',
     },
   },
   sections: [
     {
       id: 'standard',
-      heading: { de: 'Zuerst: Standardimpfungen prüfen', en: 'First: check your standard vaccinations' },
+      heading: { de: 'Zuerst prüfen wir Ihre Standardimpfungen', en: 'First, we check your standard vaccinations' },
       body: {
         de: [
-          'Vor jeder Reise lohnt der Blick in den Impfpass. Häufig sind es nicht die exotischen, sondern die alltäglichen Impfungen, deren Schutz aufgefrischt werden sollte. Die Ständige Impfkommission (STIKO) empfiehlt, den Impfstatus anlässlich einer Reise zu vervollständigen.',
-          'Dazu zählen insbesondere:',
+          'Bringen Sie Ihren Impfpass mit. Oft fehlt nicht die exotische Impfung, sondern die Auffrischung einer alltäglichen. Die Ständige Impfkommission (STIKO) empfiehlt, eine Reise zum Anlass zu nehmen und fehlende Impfungen nachzuholen.',
+          'Dazu gehören vor allem:',
         ],
         en: [
-          'Before any trip it is worth checking your vaccination record. Often it is not the exotic vaccinations but the everyday ones whose protection should be refreshed. The German Standing Committee on Vaccination (STIKO) recommends completing your vaccination status on the occasion of a trip.',
-          'These include in particular:',
+          'Please bring your vaccination record. Often what is missing is not an exotic vaccination but a booster of an everyday one. The German Standing Committee on Vaccination (STIKO) recommends using a trip as the occasion to catch up on missing vaccinations.',
+          'These mainly include:',
         ],
       },
       list: {
         de: [
-          'Tetanus (Wundstarrkrampf) und Diphtherie – oft gemeinsam aufgefrischt',
+          'Tetanus (Wundstarrkrampf) und Diphtherie, oft gemeinsam aufgefrischt',
           'Keuchhusten (Pertussis) und Kinderlähmung (Poliomyelitis)',
-          'Masern, Mumps, Röteln (MMR) – besonders wichtig bei unklarem Status',
-          'je nach Konstellation: Influenza, Pneumokokken, COVID-19',
+          'Masern, Mumps und Röteln (MMR), besonders wenn unklar ist, ob Sie geschützt sind',
+          'je nach persönlicher Situation auch Influenza, Pneumokokken und COVID-19',
         ],
         en: [
-          'tetanus and diphtheria – often boosted together',
+          'tetanus and diphtheria, often boosted together',
           'whooping cough (pertussis) and polio (poliomyelitis)',
-          'measles, mumps, rubella (MMR) – especially important if status is unclear',
-          'depending on the situation: influenza, pneumococcus, COVID-19',
+          'measles, mumps and rubella (MMR), especially if it is unclear whether you are protected',
+          'depending on your personal situation, also influenza, pneumococcus and COVID-19',
         ],
       },
     },
     {
       id: 'reiseimpfungen',
-      heading: { de: 'Typische Reiseimpfungen', en: 'Typical travel vaccinations' },
+      heading: { de: 'Welche Reiseimpfungen je nach Ziel dazukommen', en: 'Which travel vaccinations your destination may call for' },
       body: {
         de: [
           'Je nach Ziel, Reisezeit und -stil kommen gezielte Reiseimpfungen hinzu. Welche davon für Sie infrage kommen, hängt von Ihrer individuellen Situation ab. Häufig beraten wir unter anderem zu:',
@@ -67,27 +67,27 @@ export const reiseimpfungenService: ClinicalPage = {
           'Hepatitis A und Hepatitis B (Leberentzündungen)',
           'Typhus (über Wasser und Lebensmittel übertragen)',
           'Tollwut (Bissverletzungen, abgelegene Regionen, Langzeitaufenthalte)',
-          'Meningokokken-Meningitis (u. a. „Meningitis-Gürtel", Pilgerreisen)',
+          'Meningokokken-Meningitis (u. a. „Meningitis-Gürtel“, Pilgerreisen)',
           'Japanische Enzephalitis (ländliches Asien, Reisanbaugebiete)',
           'Cholera (bestimmte Risikogebiete, Helfer in Ausbruchsgebieten)',
-          'Dengue und Chikungunya – gezielte Reiseimpfungen nur für bestimmte Reisende bzw. Reisesituationen',
-          'Gelbfieber und FSME – als eigene Leistungen ausführlich beschrieben',
+          'Dengue und Chikungunya (gezielte Reiseimpfungen nur für bestimmte Reisende oder Reisesituationen)',
+          'Gelbfieber und FSME, jeweils ausführlich auf einer eigenen Seite beschrieben',
         ],
         en: [
           'hepatitis A and hepatitis B (inflammation of the liver)',
           'typhoid (transmitted via water and food)',
           'rabies (bite injuries, remote regions, long-term stays)',
-          'meningococcal meningitis (e.g. the "meningitis belt", pilgrimages)',
+          'meningococcal meningitis (e.g. the “meningitis belt”, pilgrimages)',
           'Japanese encephalitis (rural Asia, rice-growing areas)',
           'cholera (certain risk areas, aid workers in outbreak areas)',
-          'dengue and chikungunya – targeted travel vaccinations only for certain travellers or travel situations',
-          'yellow fever and TBE (FSME) – described in detail as separate services',
+          'dengue and chikungunya (targeted travel vaccinations only for certain travellers or travel situations)',
+          'yellow fever and TBE (FSME), each described in detail on its own page',
         ],
       },
     },
     {
       id: 'pflicht',
-      heading: { de: 'Pflichtimpfungen & internationaler Nachweis', en: 'Mandatory vaccinations & the international certificate' },
+      heading: { de: 'Wann ein Impfnachweis Pflicht ist', en: 'When proof of vaccination is required' },
       body: {
         de: [
           'Einzelne Länder verlangen bei der Einreise einen Impfnachweis. Am bekanntesten ist die Gelbfieberimpfung, die im Internationalen Impfausweis (ICVP) bescheinigt wird und nur in einer staatlich zugelassenen Gelbfieberimpfstelle erfolgen darf. Für bestimmte Reisen – etwa die Pilgerfahrt nach Saudi-Arabien – kann eine Meningokokken-Impfung vorgeschrieben sein.',
@@ -111,7 +111,7 @@ export const reiseimpfungenService: ClinicalPage = {
     },
     {
       id: 'lebend-tot',
-      heading: { de: 'Lebend- und Totimpfstoffe', en: 'Live and inactivated vaccines' },
+      heading: { de: 'Warum es auf Lebend- und Totimpfstoffe ankommt', en: 'Why live and inactivated vaccines matter' },
       body: {
         de: [
           'Man unterscheidet Totimpfstoffe (mit abgetöteten Erregern oder Erregerbestandteilen) und Lebendimpfstoffe (mit abgeschwächten, vermehrungsfähigen Erregern). Diese Unterscheidung ist wichtig: Lebendimpfstoffe – etwa gegen Gelbfieber oder Masern – sind bei stark geschwächtem Immunsystem oder in der Schwangerschaft in der Regel nicht geeignet. Mehrere Lebendimpfstoffe werden entweder am selben Tag oder im Abstand von mindestens vier Wochen gegeben.',
@@ -125,15 +125,15 @@ export const reiseimpfungenService: ClinicalPage = {
     },
     {
       id: 'ablauf',
-      heading: { de: 'So gehen wir vor', en: 'How we proceed' },
+      heading: { de: 'Von der Beratung zur Impfung', en: 'From consultation to vaccination' },
       body: {
         de: [
-          'Am Anfang steht die reisemedizinische Beratung mit einem schriftlichen Impfplan. Häufig benötigte Reiseimpfstoffe halten wir vorrätig – dann impfen wir auf Wunsch direkt im Beratungstermin. Seltener benötigte Impfstoffe besorgen wir bzw. Sie erhalten ein Privatrezept, und die Impfung erfolgt in einem Folgetermin. FSME und Gelbfieber sind direkt in einem Termin buchbar.',
+          'Am Anfang steht die reisemedizinische Beratung mit einem schriftlichen Impfplan. Die gängigen Reiseimpfstoffe haben wir in der Regel vorrätig, dann impfen wir auf Wunsch gleich im Beratungstermin. Seltener benötigte Impfstoffe besorgen wir, oder Sie erhalten ein Privatrezept, und wir impfen in einem Folgetermin. FSME und Gelbfieber sind direkt in einem Termin buchbar.',
           'Mehrere fällige Impfungen lassen sich häufig im selben Termin kombinieren – was sinnvoll und verträglich ist, besprechen wir mit Ihnen.',
           'Termine vergeben wir nach Vereinbarung, auch samstags. Sie buchen online oder telefonisch.',
         ],
         en: [
-          'It all starts with the travel-medicine consultation and a written vaccination plan. We keep commonly needed travel vaccines in stock – so we can vaccinate you directly in the consultation appointment if you wish. Less commonly needed vaccines we obtain, or you receive a private prescription, and the vaccination takes place at a follow-up appointment. TBE and yellow fever can be booked directly in a single appointment.',
+          'It all starts with the travel-medicine consultation and a written vaccination plan. We usually have the common travel vaccines in stock, so we can vaccinate you in the consultation appointment if you wish. Less commonly needed vaccines we obtain, or you receive a private prescription, and the vaccination takes place at a follow-up appointment. TBE and yellow fever can be booked directly in a single appointment.',
           'Several due vaccinations can often be combined in the same appointment – we discuss with you what is sensible and well tolerated.',
           'Appointments are by arrangement, including Saturdays. You can book online or by phone.',
         ],
@@ -141,7 +141,7 @@ export const reiseimpfungenService: ClinicalPage = {
     },
     {
       id: 'anfahrt',
-      heading: { de: 'Aus Monheim, Hilden und der Umgebung', en: 'From Monheim, Hilden and the surrounding area' },
+      heading: { de: 'Gut erreichbar aus Monheim, Hilden und Umgebung', en: 'Easy to reach from Monheim, Hilden and the surrounding area' },
       body: {
         de: [
           'Unsere Praxis liegt am Leipziger Weg 5 (1. Etage) in Langenfeld-Richrath, nahe den Anschlussstellen Langenfeld-Richrath (A59) und Solingen (A3). Für Reiseimpfungen sind wir damit auch aus Monheim am Rhein, Hilden, Leichlingen, Solingen und Leverkusen gut erreichbar.',

@@ -15,7 +15,7 @@ export const flugKreuzfahrtAttestPage: ClinicalPage = {
     },
     description: {
       de: 'Fluggesellschaft oder Reederei verlangt ein ärztliches Formular? Wir untersuchen Sie und füllen es aus, soweit wir das bestätigen können. In Langenfeld.',
-      en: 'Airline or cruise line asking for a medical form? We examine you and complete it as far as we can medically confirm. Private practice in Langenfeld.',
+      en: 'Airline or cruise line asking for a medical form? We examine you and complete it as far as we can medically confirm. In Langenfeld.',
     },
     eyebrow: { de: 'Ausland', en: 'Abroad' },
     lead: {

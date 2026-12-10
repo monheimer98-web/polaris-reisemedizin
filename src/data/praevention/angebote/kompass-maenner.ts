@@ -65,7 +65,7 @@ export const kompassMaenner: PreventionOffer = {
         en: 'Check-up for men over 40: heart, metabolism and sleep',
       },
       description: {
-        de: 'Blutdruck, Blutfette, Blutzucker, Schlaf und Schnarchen, Muskeln: Check-up für Männer ab 40 mit Plan und drei Prioritäten. Privatpraxis Langenfeld.',
+        de: 'Blutdruck, Blutfette, Blutzucker, Schlaf und Schnarchen, Muskeln: Check-up für Männer ab 40 mit Plan und drei Prioritäten. In Langenfeld.',
         en: 'Blood pressure, lipids, blood sugar, sleep and snoring, muscles: a check-up for men over 40 with a written plan and three priorities. Langenfeld.',
       },
       eyebrow: { de: 'Prävention & Lebensstil', en: 'Prevention & lifestyle' },

@@ -75,7 +75,7 @@ export const kompass60Plus: PreventionOffer = {
         en: 'Check-up 60+: ageing well – with a plan',
       },
       description: {
-        de: 'Kraft, Gleichgewicht, Gehtempo, Blutdruck und Blutwerte, Impfungen ab 60, Reisen im Alter: Check-up mit schriftlichem Plan. Privatpraxis in Langenfeld.',
+        de: 'Kraft, Gleichgewicht, Gehtempo, Blutdruck und Blutwerte, Impfungen ab 60, Reisen im Alter: Check-up mit schriftlichem Plan. In Langenfeld.',
         en: 'Strength, balance, walking speed, blood pressure and blood values, vaccinations from 60 and travel later in life: a check-up with a written plan.',
       },
       eyebrow: { de: 'Prävention & Lebensstil', en: 'Prevention & lifestyle' },

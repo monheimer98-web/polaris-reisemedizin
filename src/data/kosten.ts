@@ -64,8 +64,8 @@ const betrag = {
 /** Ruhige Preiszeile unter dem ersten Buchungsknopf (13 px, grau): nur Reiseimpfungen und Gelbfieberimpfung. */
 export const preisHinweis = {
   reiseimpfungen: {
-    de: `Reiseberatung ${betrag.reiseberatung.de}, mit Impfung im selben Termin ${betrag.beratungMitImpfung.de}. Häufige Impfstoffe haben wir vorrätig.`,
-    en: `Travel consultation ${betrag.reiseberatung.en}, with vaccination in the same appointment ${betrag.beratungMitImpfung.en}. We keep common vaccines in stock.`,
+    de: `Reiseberatung ${betrag.reiseberatung.de}, mit Impfung im selben Termin ${betrag.beratungMitImpfung.de}. Die gängigen Impfstoffe haben wir in der Regel vorrätig.`,
+    en: `Travel consultation ${betrag.reiseberatung.en}, with vaccination in the same appointment ${betrag.beratungMitImpfung.en}. We usually have the common vaccines in stock.`,
   },
   gelbfieberimpfung: {
     de: `Gelbfieberimpfung ${betrag.gelbfieber.de}. Impfstoff vorrätig, Impfung im selben Termin.`,

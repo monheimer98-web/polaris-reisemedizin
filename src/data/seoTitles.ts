@@ -174,13 +174,13 @@ export const seoTitles: Record<string, Localized> = {
     en: 'Fit-to-Fly Certificate & Cruise Forms, Langenfeld | Polaris',
   },
   '/gutschein': {
-    de: 'Wertgutschein der Privatpraxis in Langenfeld | Polaris',
-    en: 'Gift Voucher: Private Practice in Langenfeld | Polaris',
+    de: 'Wertgutschein für die Praxis in Langenfeld | Polaris',
+    en: 'Gift Voucher for the Practice in Langenfeld | Polaris',
   },
   // 05.12.2026 (Gesamtabgleich): allgemeine Seiten nennen das ganze Angebot. Reise-Titel unverändert.
   '/team': {
-    de: 'Privatpraxis für Reisemedizin, Impfungen & Prävention | Polaris',
-    en: 'Private Practice for Travel Medicine & Prevention | Polaris',
+    de: 'Arztpraxis für Reisemedizin, Impfungen & Prävention | Polaris',
+    en: 'Medical Practice for Travel Medicine & Prevention | Polaris',
   },
   '/leistungen': {
     de: 'Leistungen: Reisemedizin, Impfungen & Prävention | Polaris',

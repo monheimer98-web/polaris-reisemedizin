@@ -16,8 +16,8 @@ export const kostenVorab: Localized = {
 
 /** Erstattung für Privatversicherte und Beihilfe, ohne Zusage; freundlich formuliert (Nicki 10.12.2026). */
 export const erstattung: Localized = {
-  de: 'Sie bekommen von uns eine Rechnung, die Sie bei Ihrer privaten Krankenversicherung oder der Beihilfe einreichen können; wie viel erstattet wird, hängt von Ihrem Tarif ab. Gesetzlich Versicherte sind genauso willkommen und zahlen die Rechnung selbst.',
-  en: 'You receive an invoice from us that you can submit to your private health insurer or Beihilfe; how much is reimbursed depends on your tariff. People with statutory insurance are just as welcome and pay the invoice themselves.',
+  de: 'Sie bekommen von uns eine Rechnung, die Sie bei Ihrer privaten Krankenversicherung oder der Beihilfe einreichen können. Wie viel erstattet wird, hängt von Ihrem Tarif ab. Gesetzlich Versicherte sind genauso willkommen und zahlen die Rechnung selbst.',
+  en: 'You receive an invoice from us that you can submit to your private health insurer or Beihilfe. How much is reimbursed depends on your policy. People with statutory insurance are just as welcome and pay the invoice themselves.',
 };
 
 /** Hinweis vor der Blutabnahme: Nahrungsergänzung mit Biotin kann Messungen stören. */
