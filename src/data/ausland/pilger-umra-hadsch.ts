@@ -322,13 +322,6 @@ export const pilgerUmraHadsch: ClinicalPage = {
       },
     },
     {
-      q: { de: 'Geht das auch in meiner Hausarztpraxis?', en: 'Can my GP practice do this too?' },
-      a: {
-        de: 'Ja. Die Impfung ist nicht an eine bestimmte Praxis gebunden, auch Hausarztpraxen können sie durchführen. Wichtig ist der vollständige Eintrag mit Impfstofftyp und Datum.',
-        en: 'Yes. The vaccination is not tied to a particular practice; GP practices can give it too. What matters is a complete entry with vaccine type and date.',
-      },
-    },
-    {
       q: { de: 'Was kostet die Beratung oder die Impfung?', en: 'How much do the consultation and the vaccination cost?' },
       a: {
         de: 'Die Meningokokken-Impfung bekommen Sie im selben Termin wie die Reiseberatung. Den Impfstoff berechnen wir zum Einkaufspreis. Den Richtwert finden Sie unten auf dieser Seite, alle Beträge auf unserer Kostenseite.',
