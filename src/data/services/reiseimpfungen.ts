@@ -18,8 +18,8 @@ export const reiseimpfungenService: ClinicalPage = {
     eyebrow: { de: 'Reiseimpfung in Langenfeld', en: 'Travel vaccinations in Langenfeld' },
     // Nicki 10.12.2026: oben im Werbeton; welche Impfungen passen, steht weiter unten (Lektorat 10.12.2026).
     lead: {
-      de: 'Wir beraten Sie gern zu Ihrem Reiseziel und impfen im selben Termin. Die gängigen Reiseimpfstoffe haben wir in der Regel vorrätig. Sie buchen online, auch Termine am Abend und am Samstag.',
-      en: 'We are happy to advise you on your destination and vaccinate you in the same appointment. We usually have the common travel vaccines in stock. You book online, including evening and Saturday appointments.',
+      de: 'Sagen Sie uns, wohin die Reise geht, und wir stellen den passenden Impfschutz zusammen. Die gängigen Reiseimpfstoffe haben wir in der Regel vorrätig, dann impfen wir gleich im selben Termin. Termine gibt es auch abends und samstags.',
+      en: 'Tell us where you are travelling and we put together the protection you need. We usually have the common travel vaccines in stock, so we can vaccinate you in the same appointment. Appointments are also available in the evening and on Saturdays.',
     },
   },
   sections: [

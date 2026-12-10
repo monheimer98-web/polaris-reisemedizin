@@ -131,8 +131,8 @@ export const start = {
   ],
   betreuungTitel: { de: 'Worauf Sie sich bei uns verlassen können', en: 'What you can rely on with us' },
   betreuungLead: {
-    de: 'Bei uns geht es unkompliziert zu. Wir nehmen uns Zeit für Ihre Fragen, und Sie wissen von Anfang an, woran Sie sind.',
-    en: 'Things are straightforward with us. We take time for your questions, and you know where you stand from the start.',
+    de: 'Wir nehmen uns Zeit für Ihre Fragen, und Sie wissen von Anfang an, woran Sie sind.',
+    en: 'We take time for your questions, and you know where you stand from the start.',
   },
   betreuung: [
     {

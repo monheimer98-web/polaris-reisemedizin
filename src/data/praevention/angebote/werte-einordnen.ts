@@ -248,8 +248,8 @@ export const werteEinordnen: PreventionOffer = {
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       // Kopf der Anzeigen-Zielseite (07.12.2026, Lektorat 10.12.2026): „ohne Überweisung“ steht in der Zeile darüber, hier, was passiert.
       lead: {
-        de: 'Wir beraten Sie gern dazu, welche Werte Ihre Frage beantworten, und nehmen im selben Termin Blut ab. Sobald die Ergebnisse da sind, erklären wir Ihnen jeden Wert im Gespräch und schriftlich. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
-        en: 'We are happy to advise you on which values will answer your question, and we take the blood sample in the same appointment. Once the results are in, we explain every value to you in person and in writing. You book online, including evening and Saturday appointments.',
+        de: 'Eisen, Vitamin D, Schilddrüse oder Blutfette? Wir suchen mit Ihnen die Werte aus, die Ihre Frage beantworten, und nehmen im selben Termin Blut ab. Sobald die Ergebnisse da sind, erklären wir Ihnen jeden Wert im Gespräch und schriftlich. Den Termin buchen Sie online, gern auch für einen Abend.',
+        en: 'Iron, vitamin D, thyroid or blood lipids? We choose with you the values that answer your question and take the blood sample in the same appointment. Once the results are in, we explain every value to you in person and in writing. Book online, an evening slot too if you prefer.',
       },
     },
     sections: [

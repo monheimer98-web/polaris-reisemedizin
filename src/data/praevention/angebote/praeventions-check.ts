@@ -194,8 +194,8 @@ export const praeventionsCheck: PreventionOffer = {
         en: 'Prevention',
       },
       lead: {
-        de: 'Sie fühlen sich gesund und möchten wissen, wo Sie stehen? Im ersten Termin untersuchen wir Sie von Kopf bis Fuß und nehmen Blut ab. Im zweiten erklären wir Ihnen jeden Wert, und Sie nehmen Ihren schriftlichen Befundbericht mit. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
-        en: 'You feel healthy and would like to know where you stand? At the first appointment we examine you from head to toe and take a blood sample. At the second we explain every value to you, and you take your written report home. You book online, including evening and Saturday appointments.',
+        de: 'Sie fühlen sich gesund und möchten wissen, wo Sie stehen? Im ersten Termin untersuchen wir Sie von Kopf bis Fuß und nehmen Blut ab. Im zweiten erklären wir Ihnen jeden Wert, und Sie nehmen Ihren schriftlichen Befundbericht mit. Den ersten Termin buchen Sie online, auch an einem Samstag.',
+        en: 'You feel healthy and would like to know where you stand? At the first appointment we examine you from head to toe and take a blood sample. At the second we explain every value to you, and you take your written report home. You can book the first appointment online, Saturdays included.',
       },
     },
     sections: [
