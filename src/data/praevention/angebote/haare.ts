@@ -334,10 +334,10 @@ export const haare: PreventionOffer = {
         heading: { de: 'Wenn wir etwas anderes finden', en: 'If we find something else' },
         body: {
           de: [
-            'Manche Formen von Haarausfall gehören in eine Hautarztpraxis: runde, kahle Stellen, eine gerötete, entzündete oder stark schuppende Kopfhaut, Narben an kahlen Stellen, abbrechende Haare oder der Verlust von Augenbrauen und Wimpern. Fällt uns so etwas bei der Untersuchung auf, bekommen Sie von uns einen kurzen Bericht für die Weiterbehandlung, damit dort niemand von vorn anfangen muss.',
+            'Auch runde, kahle Stellen, eine gerötete, entzündete oder stark schuppende Kopfhaut, abbrechende Haare oder der Verlust von Augenbrauen und Wimpern sehen wir uns mit dem Auflichtmikroskop an. Wir klären die Ursache, bestimmen die passenden Blutwerte und besprechen mit Ihnen die Behandlung. Zeigen die Werte etwas anderes, zum Beispiel an der Schilddrüse oder beim Eisen, kümmern wir uns auch darum. Ist eine Gewebeprobe nötig, etwa bei Narben an kahlen Stellen, sagen wir Ihnen, wo sie entnommen wird, und geben Ihnen einen kurzen Bericht mit.',
           ],
           en: [
-            'Some forms of hair loss belong in a dermatology practice: round bald patches, a red, inflamed or very scaly scalp, scars in bald areas, hairs that break off, or loss of eyebrows and eyelashes. If we notice anything like this during the examination, you receive a short report from us for further treatment, so that nobody there has to start from scratch.',
+            'We also examine round bald patches, a red, inflamed or very scaly scalp, hairs that break off, or loss of eyebrows and eyelashes with the dermatoscope. We look for the cause, measure the relevant blood values and discuss treatment with you. If the values show something else, for example with the thyroid or iron, we take care of that too. If a tissue sample is needed, for instance with scars in bald areas, we tell you where it is taken and give you a short report to take along.',
           ],
         },
       },
@@ -671,8 +671,8 @@ export const haarePrp: ClinicalPage = {
     {
       q: { de: 'Was passiert, wenn PRP bei mir nicht passt?', en: 'What happens if PRP is not right for me?' },
       a: {
-        de: 'Dann behandeln wir nicht, und Sie zahlen keine PRP-Sitzung. Wir sagen Ihnen, was bei Ihrer Form von Haarausfall besser helfen kann; die Ursache klären wir gern in der Haarsprechstunde. Wenn nötig, schicken wir Sie mit einem kurzen Bericht zur Hautärztin oder zum Hautarzt.',
-        en: 'Then we do not treat, and you do not pay for a PRP session. We tell you what may help better with your type of hair loss; we are happy to clarify the cause in the hair consultation. If necessary, we refer you to a dermatologist with a short report.',
+        de: 'Dann behandeln wir nicht, und Sie zahlen keine PRP-Sitzung. Wir sagen Ihnen, was bei Ihrer Form von Haarausfall besser helfen kann; die Ursache klären wir gern in der Haarsprechstunde. Auch die Behandlung besprechen wir dort mit Ihnen.',
+        en: 'Then we do not treat, and you do not pay for a PRP session. We tell you what may help better with your type of hair loss; we are happy to clarify the cause in the hair consultation. We discuss treatment with you there as well.',
       },
     },
     {

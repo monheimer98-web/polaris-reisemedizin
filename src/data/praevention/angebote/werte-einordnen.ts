@@ -337,11 +337,11 @@ export const werteEinordnen: PreventionOffer = {
         body: {
           de: [
             'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
-            'Braucht ein Befund eine Behandlung, besprechen wir die nächsten Schritte. Mit Ihrem Einverständnis schreiben wir auch Ihrer Hausarztpraxis.',
+            'Braucht ein Befund eine Behandlung, besprechen wir sie mit Ihnen und begleiten Sie gern weiter, zum Beispiel in unserer privatärztlichen Sprechstunde.',
           ],
           en: [
             'Once all values are in, we discuss them with you in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
-            'If a finding needs treatment, we discuss the next steps. With your consent we also write to your GP.',
+            'If a finding needs treatment, we discuss it with you and are happy to keep supporting you, for example in our private consultation.',
           ],
         },
       },

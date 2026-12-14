@@ -333,11 +333,11 @@ export const praeventionsCheck: PreventionOffer = {
         heading: { de: 'Wie es nach dem Check weitergeht', en: 'What happens after the check-up' },
         body: {
           de: [
-            'Der Gesundheitscheck konzentriert sich auf das, woraus sich für Sie etwas ableiten lässt: Herz, Gefäße, Stoffwechsel und Impfschutz. Zeigt sich dabei etwas, das eine weitere Untersuchung oder eine Behandlung braucht, nennen wir Ihnen den nächsten Schritt und schreiben, mit Ihrem Einverständnis, Ihrer Hausarztpraxis.',
+            'Der Gesundheitscheck konzentriert sich auf das, woraus sich für Sie etwas ableiten lässt: Herz, Gefäße, Stoffwechsel und Impfschutz. Zeigt sich dabei etwas, das eine weitere Untersuchung oder eine Behandlung braucht, besprechen wir das mit Ihnen und begleiten Sie gern weiter, zum Beispiel in unserer privatärztlichen Sprechstunde.',
             'Die gesetzlichen Früherkennungsuntersuchungen nehmen Sie weiter wie gewohnt wahr; der Check ergänzt sie.',
           ],
           en: [
-            'The health check-up focuses on what you can actually act on: heart, blood vessels, metabolism and vaccination status. If it reveals something that needs further investigation or treatment, we tell you the next step and, with your consent, write to your GP.',
+            'The health check-up focuses on what you can actually act on: heart, blood vessels, metabolism and vaccination status. If it reveals something that needs further investigation or treatment, we discuss it with you and are happy to keep supporting you, for example in our private consultation.',
             'You continue to attend the statutory screening examinations as usual; the check-up complements them.',
           ],
         },
