@@ -190,11 +190,11 @@ export const tollwutImpfungGuide: ClinicalPage = {
       body: {
         de: [
           'Den Tollwut-Impfstoff erhalten Sie in der Regel per Privatrezept in der Apotheke. Eine Dosis kostet dort derzeit ca. 80 bis 90 € (Apothekenpreis, Stand Oktober 2026). Für das Zwei-Dosen-Schema fallen für den Impfstoff also rund 160 bis 180 € an, für drei Dosen rund 240 bis 270 €. Bitte bringen Sie den Impfstoff in einer Kühltasche direkt zum Impftermin mit.',
-          'Hinzu kommen die ärztlichen Leistungen nach GOÄ: die reisemedizinische Beratung mit Ihrem Impfplan und je Termin die Impfung (ca. 32 €). Folgedosen derselben Impfserie innerhalb eines Monats berechnen wir günstiger. Die aktuellen Richtwerte finden Sie auf unserer Kostenseite; die voraussichtlichen Gesamtkosten nennen wir Ihnen vorab schriftlich.',
+          'Hinzu kommen die ärztlichen Leistungen nach GOÄ: die reisemedizinische Beratung mit Ihrem Impfplan und je Termin die Impfung (ca. 32 €). Die aktuellen Richtwerte finden Sie auf unserer Kostenseite; die voraussichtlichen Gesamtkosten nennen wir Ihnen vorab schriftlich.',
         ],
         en: [
           'You usually obtain the rabies vaccine from a pharmacy with a private prescription. One dose currently costs approx. €80 to €90 there (pharmacy price, as of October 2026). For the two-dose schedule the vaccine therefore comes to around €160 to €180, for three doses around €240 to €270. Please bring the vaccine to your vaccination appointment in a cool bag.',
-          'In addition, there are the medical services under the GOÄ: the travel medicine consultation with your vaccination plan and the vaccination at each appointment (approx. €32). Follow-up doses of the same series within one month are charged at a lower rate. Current guide prices are on our fees page; we give you the expected total cost in writing beforehand.',
+          'In addition, there are the medical services under the GOÄ: the travel medicine consultation with your vaccination plan and the vaccination at each appointment (approx. €32). Current guide prices are on our fees page; we give you the expected total cost in writing beforehand.',
         ],
       },
       callout: {
@@ -263,8 +263,8 @@ export const tollwutImpfungGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet die Tollwutimpfung?', en: 'How much does rabies vaccination cost?' },
       a: {
-        de: 'Der Impfstoff kostet in der Apotheke derzeit ca. 80 bis 90 € pro Dosis – je nach Schema also rund 160 bis 270 €. Hinzu kommen bei uns die Beratung und je Impftermin ca. 32 € ärztliches Honorar; Folgedosen derselben Serie innerhalb eines Monats sind günstiger. Die aktuellen Richtwerte stehen auf unserer Kostenseite.',
-        en: 'The vaccine currently costs approx. €80 to €90 per dose at the pharmacy – around €160 to €270 depending on the schedule. In addition, with us there is the consultation and a medical fee of approx. €32 per vaccination appointment; follow-up doses of the same series within one month cost less. Current guide prices are on our fees page.',
+        de: 'Der Impfstoff kostet in der Apotheke derzeit ca. 80 bis 90 € pro Dosis – je nach Schema also rund 160 bis 270 €. Hinzu kommen bei uns die Beratung und je Impftermin ca. 32 € ärztliches Honorar. Die aktuellen Richtwerte stehen auf unserer Kostenseite.',
+        en: 'The vaccine currently costs approx. €80 to €90 per dose at the pharmacy – around €160 to €270 depending on the schedule. In addition, with us there is the consultation and a medical fee of approx. €32 per vaccination appointment. Current guide prices are on our fees page.',
       },
     },
     {

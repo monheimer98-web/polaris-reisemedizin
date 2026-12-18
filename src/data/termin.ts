@@ -238,8 +238,8 @@ export const bookingPage: BookingPage = {
         },
         duration: { de: 'ca. 15–20 Minuten', en: 'approx. 15–20 minutes' },
         description: {
-          de: 'Ausführliche Beratung für Fernreisen, mehrere Länder oder eine besondere Vorgeschichte – mit persönlichem, schriftlichem Impf- und Reiseplan. Ist der Impfstoff vorrätig, impfen wir auf Wunsch direkt im Termin (dann ca. 50 € + Impfstoff).',
-          en: 'An in-depth consultation for long-haul trips, multiple countries or a particular medical history – with a personal written vaccination and travel plan. If the vaccine is in stock, we can vaccinate you directly in the appointment (then approx. €50 + vaccine).',
+          de: 'Ausführliche Beratung für Fernreisen, mehrere Länder oder eine besondere Vorgeschichte – mit persönlichem, schriftlichem Impf- und Reiseplan. Ist der Impfstoff vorrätig, impfen wir auf Wunsch direkt im Termin (dann ab ca. 50 € + Impfstoff).',
+          en: 'An in-depth consultation for long-haul trips, multiple countries or a particular medical history – with a personal written vaccination and travel plan. If the vaccine is in stock, we can vaccinate you directly in the appointment (then from approx. €50 + vaccine).',
         },
         price: { de: 'ca. 38 €', en: 'approx. €38' },
         recommended: true,
@@ -284,8 +284,8 @@ export const bookingPage: BookingPage = {
         },
         duration: { de: 'ca. 10 Minuten', en: 'approx. 10 minutes' },
         description: {
-          de: 'Die Impfung nach Ihrem Impfplan. Häufig benötigte Impfstoffe sowie FSME und Gelbfieber halten wir vorrätig; seltener benötigte besorgen wir bzw. Sie bringen sie per Privatrezept aus der Apotheke mit. Folgedosen derselben Impfserie innerhalb eines Monats sind günstiger.',
-          en: 'The vaccination following your plan. We keep commonly needed vaccines as well as TBE and yellow fever in stock; less common ones we obtain, or you bring them from the pharmacy via private prescription. Follow-up doses of the same series within one month cost less.',
+          de: 'Die Impfung nach Ihrem Impfplan. Häufig benötigte Impfstoffe sowie FSME und Gelbfieber halten wir vorrätig; seltener benötigte besorgen wir bzw. Sie bringen sie per Privatrezept aus der Apotheke mit.',
+          en: 'The vaccination following your plan. We keep commonly needed vaccines as well as TBE and yellow fever in stock; less common ones we obtain, or you bring them from the pharmacy via private prescription.',
         },
         price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
         enabled: true,

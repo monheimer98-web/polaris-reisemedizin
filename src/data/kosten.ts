@@ -57,7 +57,7 @@ export interface KostenPage {
  */
 const betrag = {
   reiseberatung: { de: 'ca. 38 €', en: 'approx. €38' },
-  beratungMitImpfung: { de: 'ca. 50 € + Impfstoff', en: 'approx. €50 + vaccine' },
+  beratungMitImpfung: { de: 'ab ca. 50 € + Impfstoff', en: 'from approx. €50 + vaccine' },
   gelbfieber: { de: 'ca. 38 € + Impfstoff (derzeit ca. 73 €)', en: 'approx. €38 + vaccine (currently approx. €73)' },
 } satisfies Record<string, Localized>;
 
@@ -167,16 +167,16 @@ export const kostenPage: KostenPage = {
         {
           service: { de: 'Beratung und Impfung im selben Termin', en: 'Consultation and vaccination in one appointment' },
           detail: {
-            de: 'Ist der Impfstoff bei uns vorrätig, impfen wir auf Wunsch direkt im Anschluss an die Beratung – mit Reiseplan, kurzer Impf-Untersuchung und Impfung. Gilt für bis zu zwei Impfungen.',
-            en: 'If the vaccine is in stock, we can vaccinate you directly after the consultation – including the travel plan, a brief pre-vaccination check and the vaccination. Applies to up to two vaccinations.',
+            de: 'Ist der Impfstoff bei uns vorrätig, impfen wir auf Wunsch direkt im Anschluss an die Beratung – mit Reiseplan, kurzer Impf-Untersuchung und Impfung. Mit einer Impfung ca. 50 €, jede weitere Impfung im selben Termin ca. 11 € mehr, jeweils zuzüglich Impfstoff.',
+            en: 'If the vaccine is in stock, we can vaccinate you directly after the consultation – including the travel plan, a brief pre-vaccination check and the vaccination. With one vaccination approx. €50, each further vaccination in the same appointment approx. €11 more, plus the vaccine in each case.',
           },
           price: betrag.beratungMitImpfung,
         },
         {
           service: { de: 'Impftermin (nach Ihrer Beratung)', en: 'Vaccination appointment (after your consultation)' },
           detail: {
-            de: 'Die Impfung nach Ihrem Impfplan: Aufklärung, kurze Impf-Untersuchung, Impfung und Eintrag in den Impfausweis. Folgedosen derselben Impfserie innerhalb eines Monats berechnen wir günstiger.',
-            en: 'The vaccination following your plan: briefing, a brief pre-vaccination check, injection and entry in your vaccination certificate. Follow-up doses of the same series within one month are charged at a lower rate.',
+            de: 'Die Impfung nach Ihrem Impfplan: Aufklärung, kurze Impf-Untersuchung, Impfung und Eintrag in den Impfausweis.',
+            en: 'The vaccination following your plan: briefing, a brief pre-vaccination check, injection and entry in your vaccination certificate.',
           },
           price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
         },
@@ -210,10 +210,10 @@ export const kostenPage: KostenPage = {
         {
           service: { de: 'Mehrere Impfungen im selben Termin', en: 'Several vaccinations in the same appointment' },
           detail: {
-            de: 'Eine zweite Impfung im selben Termin kostet kein zusätzliches Honorar. Die dritte Impfung kostet ca. 3 € mehr, jede weitere ca. 7 €.',
-            en: 'A second vaccination in the same appointment carries no additional fee. The third costs approx. €3 more, each further one approx. €7.',
+            de: 'Zu jeder weiteren Impfung im selben Termin beraten wir Sie eigens. Je weiterer Impfung kommen ca. 11 € Honorar dazu, zuzüglich Impfstoff.',
+            en: 'We advise you separately on each further vaccination in the same appointment. Each further vaccination adds a fee of approx. €11, plus the vaccine.',
           },
-          price: { de: 'ab der 3.: zzgl. ca. 3 bzw. 7 €', en: 'from the 3rd: plus approx. €3 or €7' },
+          price: { de: 'je weitere Impfung ca. 11 €', en: 'approx. €11 per further vaccination' },
         },
         {
           service: { de: 'Termin am Samstag, Sonn- oder Feiertag', en: 'Appointment on a Saturday, Sunday or public holiday' },
@@ -302,7 +302,7 @@ export const kostenPage: KostenPage = {
             de: 'Beratung mit schriftlichem Plan und Impfung im selben Termin, wenn der Impfstoff bei uns vorrätig ist.',
             en: 'Consultation with a written plan and vaccination in the same appointment, if the vaccine is in stock.',
           },
-          price: { de: 'ca. 50 € + Impfstoff', en: 'approx. €50 + vaccine' },
+          price: betrag.beratungMitImpfung,
         },
         ...(NACHWEISE_IM_ANGEBOT
           ? [
