@@ -287,7 +287,7 @@ export const bookingPage: BookingPage = {
           de: 'Die Impfung nach Ihrem Impfplan. Häufig benötigte Impfstoffe sowie FSME und Gelbfieber halten wir vorrätig; seltener benötigte besorgen wir bzw. Sie bringen sie per Privatrezept aus der Apotheke mit.',
           en: 'The vaccination following your plan. We keep commonly needed vaccines as well as TBE and yellow fever in stock; less common ones we obtain, or you bring them from the pharmacy via private prescription.',
         },
-        price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
+        price: { de: 'ab ca. 32 € + Impfstoff', en: 'from approx. €32 + vaccine' },
         enabled: true,
       },
       {

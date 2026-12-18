@@ -178,7 +178,7 @@ export const kostenPage: KostenPage = {
             de: 'Die Impfung nach Ihrem Impfplan: Aufklärung, kurze Impf-Untersuchung, Impfung und Eintrag in den Impfausweis.',
             en: 'The vaccination following your plan: briefing, a brief pre-vaccination check, injection and entry in your vaccination certificate.',
           },
-          price: { de: 'ca. 32 € + Impfstoff', en: 'approx. €32 + vaccine' },
+          price: { de: 'ab ca. 32 € + Impfstoff', en: 'from approx. €32 + vaccine' },
         },
         {
           service: { de: 'FSME-Impfung direkt (vor Ort, ein Termin)', en: 'TBE vaccination directly (on site, one appointment)' },
