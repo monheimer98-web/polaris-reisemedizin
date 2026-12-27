@@ -12,7 +12,7 @@
  * Sichtbar nur mit `PUBLIC_SPRECHSTUNDE=an` (stage 1), sonst Stufe 2 ohne Seite.
  */
 import type { PreventionOffer } from '../types';
-import { caDe, caEn, euroDe, euroEn, sprechstundePreis } from '../preise';
+import { caDe, caEn, euroDe, euroEn, sprechstundePreis, zuschlagWochenende } from '../preise';
 import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf, sprechstundeName, geraeteSatz } from '../sprechstunde';
 import { erstattung } from './zwei-termine';
 
@@ -26,18 +26,18 @@ export const sprechstunde: PreventionOffer = {
   stage: sprechstundeSichtbar ? 1 : 2,
   shortName: sprechstundeName,
   teaser: {
-    de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Im Termin nehmen wir uns 15 Minuten nur für Sie, ohne Überweisung, auch abends und samstags.',
-    en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, no referral needed, also in the evening and on Saturday.',
+    de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Im Termin nehmen wir uns 15 Minuten nur für Sie, in der Praxis oder am Telefon, ohne Überweisung, auch abends und samstags.',
+    en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, at the practice or by phone, no referral needed, also in the evening and on Saturday.',
   },
   facts: {
     forWhom: {
       de: 'Alle mit einer Frage zu ihrer Gesundheit, privat versichert oder als Selbstzahler, ohne Überweisung.',
       en: 'Anyone with a question about their health, privately insured or self-paying, no referral needed.',
     },
-    appointments: { de: 'Ein Termin, etwa 15 Minuten, auch abends und samstags.', en: 'One appointment, about 15 minutes, also in the evening and on Saturday.' },
+    appointments: { de: 'Ein Termin, etwa 15 Minuten, in der Praxis oder am Telefon, auch abends und samstags.', en: 'One appointment, about 15 minutes, at the practice or by phone, also in the evening and on Saturday.' },
     fee: {
-      de: `Nach GOÄ: Gespräch ${caDe(p.gespraech)}, mit Untersuchung ${caDe(p.mitUntersuchung)}.`,
-      en: `Under the GOÄ: conversation ${caEn(p.gespraech)}, with examination ${caEn(p.mitUntersuchung)}.`,
+      de: `Nach GOÄ: Gespräch in der Praxis oder am Telefon ${caDe(p.gespraech)}, mit Untersuchung in der Praxis ${caDe(p.mitUntersuchung)}.`,
+      en: `Under the GOÄ: conversation at the practice or by phone ${caEn(p.gespraech)}, with examination at the practice ${caEn(p.mitUntersuchung)}.`,
     },
     lab: {
       de: 'Keine; sind Blutwerte sinnvoll, bestimmen wir sie im Laborwerte-Check',
@@ -64,20 +64,20 @@ export const sprechstunde: PreventionOffer = {
       },
       {
         label: { de: 'Ihr Termin', en: 'Your appointment' },
-        value: { de: 'Etwa 15 Minuten nur für Ihre Fragen, auch abends und samstags', en: 'About 15 minutes just for your questions, also in the evening and on Saturday' },
+        value: { de: 'Etwa 15 Minuten nur für Ihre Fragen, in der Praxis oder am Telefon, auch abends und samstags', en: 'About 15 minutes just for your questions, at the practice or by phone, also in the evening and on Saturday' },
       },
       {
         label: { de: 'Das ist möglich', en: 'What we can do' },
         value: {
-          de: 'Gespräch, körperliche Untersuchung, Blutdruck, Gewicht und Bauchumfang; Ruhe-EKG und Dermatoskop nach Absprache, den Betrag nennen wir vorher',
-          en: 'Conversation, physical examination, blood pressure, weight and waist; resting ECG and dermatoscope by arrangement, we tell you the amount beforehand',
+          de: 'Gespräch, körperliche Untersuchung, Blutdruck, Gewicht und Bauchumfang; Ruhe-EKG und Dermatoskop nach Absprache, den Betrag nennen wir vorher. Am Telefon: Gespräch und Beratung',
+          en: 'Conversation, physical examination, blood pressure, weight and waist; resting ECG and dermatoscope by arrangement, we tell you the amount beforehand. By phone: conversation and advice',
         },
       },
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `Gespräch ${caDe(p.gespraech)}, mit körperlicher Untersuchung ${caDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. Abrechnung nach GOÄ.`,
-          en: `Conversation ${caEn(p.gespraech)}, with physical examination ${caEn(p.mitUntersuchung)}. We tell you before examining you. Billed under the GOÄ.`,
+          de: `Gespräch in der Praxis oder am Telefon ${caDe(p.gespraech)}, mit körperlicher Untersuchung in der Praxis ${caDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. Abrechnung nach GOÄ.`,
+          en: `Conversation at the practice or by phone ${caEn(p.gespraech)}, with physical examination at the practice ${caEn(p.mitUntersuchung)}. We tell you before examining you. Billed under the GOÄ.`,
         },
       },
     ],
@@ -86,6 +86,7 @@ export const sprechstunde: PreventionOffer = {
       {
         titel: { de: 'Wenn Sie mehr wissen möchten', en: 'If you would like to know more' },
         links: [
+          { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
           { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
           { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
           { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
@@ -105,16 +106,16 @@ export const sprechstunde: PreventionOffer = {
   kurzAblaufTitel: { de: 'So läuft die Sprechstunde ab', en: 'How the consultation works' },
   kurzAblauf: [
     {
-      de: 'Online buchen, auch abends oder samstags. Eine Überweisung brauchen Sie nicht. Befunde oder Blutwerte von woanders bringen Sie gern mit.',
-      en: 'Book online, also in the evening or on Saturday. You do not need a referral. Feel free to bring findings or blood values from elsewhere.',
+      de: 'Online buchen, auch abends oder samstags, und wählen: in der Praxis oder am Telefon. Telefontermine buchen Sie auch kurzfristig am selben Tag, bis 3 Stunden vor Beginn. Eine Überweisung brauchen Sie nicht. Befunde oder Blutwerte von woanders bringen Sie gern mit.',
+      en: 'Book online, also in the evening or on Saturday, and choose: at the practice or by phone. You can book phone appointments at short notice on the same day, up to 3 hours before they start. You do not need a referral. Feel free to bring findings or blood values from elsewhere.',
     },
     {
-      de: 'Etwa 15 Minuten: Sie erzählen, was Sie beschäftigt, wir hören zu und fragen nach. Ist eine Untersuchung sinnvoll, sagen wir es vorher und untersuchen Sie gleich mit.',
-      en: 'About 15 minutes: you tell us what is on your mind, we listen and ask questions. If an examination makes sense, we tell you first and examine you straight away.',
+      de: 'Etwa 15 Minuten: Sie erzählen, was Sie beschäftigt, wir hören zu und fragen nach. Ist eine Untersuchung sinnvoll, sagen wir es vorher und untersuchen Sie gleich mit. Am Telefon rufen wir Sie zur gebuchten Zeit an; ist eine Untersuchung sinnvoll, sagen wir es Ihnen und Sie kommen in die Praxis.',
+      en: 'About 15 minutes: you tell us what is on your mind, we listen and ask questions. If an examination makes sense, we tell you first and examine you straight away. By phone we call you at the booked time; if an examination makes sense, we tell you and you come to the practice.',
     },
     {
-      de: 'Sie gehen mit einer klaren Einschätzung und wissen, wie es weitergeht. Wenn nötig, bekommen Sie ein Privatrezept.',
-      en: 'You leave with a clear assessment and know what comes next. If needed, you receive a private prescription.',
+      de: 'Sie gehen mit einer klaren Einschätzung und wissen, wie es weitergeht. Wenn nötig, bekommen Sie beim Termin in der Praxis ein Privatrezept.',
+      en: 'You leave with a clear assessment and know what comes next. If needed, you receive a private prescription at your appointment at the practice.',
     },
   ],
   wasBuchen: {
@@ -131,8 +132,8 @@ export const sprechstunde: PreventionOffer = {
       {
         titel: { de: 'Sie möchten Blutwerte bestimmen lassen', en: 'You want blood values measured' },
         text: {
-          de: 'Dann buchen Sie gleich den Laborwerte-Check: Im Ersttermin wählen wir mit Ihnen die Werte aus und nehmen Blut ab, im zweiten Termin erklären wir Ihnen jedes Ergebnis.',
-          en: 'Then book the blood test check straight away: at the first appointment we choose the values with you and take a blood sample; at the second we explain every result.',
+          de: 'Dann buchen Sie gleich den Laborwerte-Check: Wir rufen Sie an und wählen mit Ihnen die Werte aus. Danach buchen Sie über Ihren persönlichen Link die Blutabnahme und die Befundbesprechung, in der wir Ihnen jedes Ergebnis erklären. Oder Sie nehmen den Blut-Check-up, ein festes Paket Ihrer wichtigen Blutwerte, und kommen direkt zur Blutabnahme.',
+          en: 'Then book the blood test check straight away: we call you and choose the values with you. You then book the blood sample and the results discussion, in which we explain every result, via your personal link. Or you take the blood check-up, a fixed panel of your important blood values, and come straight to the blood sample.',
         },
         link: { label: { de: 'Zum Laborwerte-Check', en: 'About the blood test check' }, path: '/praevention/laborwerte-check' },
       },
@@ -150,8 +151,8 @@ export const sprechstunde: PreventionOffer = {
     {
       title: { de: 'Gespräch: Was beschäftigt Sie?', en: 'Conversation: what is on your mind?' },
       text: {
-        de: 'Sie schildern Ihr Anliegen, wir fragen nach und sehen uns mitgebrachte Befunde an. Etwa 15 Minuten nur für Sie.',
-        en: 'You describe your concern, we ask questions and look at any findings you bring. About 15 minutes just for you.',
+        de: 'Sie schildern Ihr Anliegen, wir fragen nach und sehen uns mitgebrachte Befunde an. Etwa 15 Minuten nur für Sie, in der Praxis oder am Telefon. Am Telefon rufen wir Sie zur gebuchten Zeit unter Ihrer Telefonnummer an.',
+        en: 'You describe your concern, we ask questions and look at any findings you bring. About 15 minutes just for you, at the practice or by phone. By phone we call you at the booked time on your phone number.',
       },
     },
     {
@@ -164,19 +165,21 @@ export const sprechstunde: PreventionOffer = {
     {
       title: { de: 'Klare Einschätzung und nächster Schritt', en: 'A clear assessment and the next step' },
       text: {
-        de: 'Sie erfahren, was wir sehen und was wir raten. Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
-        en: 'You learn what we see and what we advise. If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription; we write a doctor’s letter on request, billed separately under the GOÄ.',
+        de: 'Sie erfahren, was wir sehen und was wir raten. Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir beim Termin in der Praxis ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
+        en: 'You learn what we see and what we advise. If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription at your appointment at the practice; we write a doctor’s letter on request, billed separately under the GOÄ.',
       },
     },
   ],
   costs: {
     de: [
-      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Das Gespräch kostet ${euroDe(p.gespraech)}, mit körperlicher Untersuchung ${euroDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
+      `Wir sind eine Privatpraxis und rechnen nach der Gebührenordnung für Ärzte (GOÄ) zum Regelsatz ab. Das Gespräch kostet ${euroDe(p.gespraech)}, in der Praxis wie am Telefon, mit körperlicher Untersuchung in der Praxis ${euroDe(p.mitUntersuchung)}. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
+      zuschlagWochenende.de,
       'Sind Blutwerte sinnvoll, bestimmen wir sie im Laborwerte-Check; die Kosten dafür nennen wir Ihnen vorher.',
       erstattung.de,
     ],
     en: [
-      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The conversation costs ${euroEn(p.gespraech)}, with a physical examination ${euroEn(p.mitUntersuchung)}. We tell you before examining you. ${geraeteSatz.en}`,
+      `We are a private practice and bill under the German fee schedule for doctors (GOÄ) at the standard rate. The conversation costs ${euroEn(p.gespraech)}, at the practice as well as by phone, with a physical examination at the practice ${euroEn(p.mitUntersuchung)}. We tell you before examining you. ${geraeteSatz.en}`,
+      zuschlagWochenende.en,
       'If blood values make sense, we measure them in the blood test check; we tell you the costs beforehand.',
       erstattung.en,
     ],
@@ -185,13 +188,13 @@ export const sprechstunde: PreventionOffer = {
     meta: {
       title: { de: 'Privatärztliche Sprechstunde in Langenfeld', en: 'Private medical consultation in Langenfeld' },
       description: {
-        de: 'Privatärztliche Sprechstunde in Langenfeld: in Ruhe ärztlich sprechen, ohne Überweisung, auch abends und samstags. Für Privatversicherte und Selbstzahler.',
-        en: 'Private medical consultation in Langenfeld near Düsseldorf: time to talk, no referral needed, also evenings and Saturdays. For privately insured and self-paying patients.',
+        de: 'Privatärztliche Sprechstunde in Langenfeld: in Ruhe ärztlich sprechen, in der Praxis oder am Telefon, ohne Überweisung, auch abends und samstags.',
+        en: 'Private medical consultation in Langenfeld near Düsseldorf: time to talk, at the practice or by phone, no referral needed, also evenings and Saturdays.',
       },
       eyebrow: { de: 'Sprechstunde in Langenfeld', en: 'Consultation in Langenfeld' },
       lead: {
-        de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Wir nehmen uns 15 Minuten nur für Sie, ohne Überweisung, auch abends und samstags.',
-        en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, no referral needed, also in the evening and on Saturday.',
+        de: 'Eine Frage zu Ihrer Gesundheit, zu einem Befund oder zu Ihren Blutwerten? Wir nehmen uns 15 Minuten nur für Sie, in der Praxis oder am Telefon, ohne Überweisung, auch abends und samstags.',
+        en: 'A question about your health, a finding or your blood values? We take 15 minutes just for you, at the practice or by phone, no referral needed, also in the evening and on Saturday.',
       },
     },
     sections: [
@@ -225,11 +228,13 @@ export const sprechstunde: PreventionOffer = {
         body: {
           de: [
             `Wir sprechen mit Ihnen, untersuchen Sie und messen Blutdruck, Gewicht und Bauchumfang. ${geraeteSatz.de} Sind Blutwerte sinnvoll, nehmen wir das Blut im Laborwerte-Check ab und erklären Ihnen die Ergebnisse.`,
-            'Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
+            'Ist eine weitere Untersuchung nötig, sagen wir Ihnen, wo Sie sie bekommen. Wenn nötig, stellen wir beim Termin in der Praxis ein Privatrezept aus; einen Arztbrief schreiben wir auf Wunsch, er wird nach der GOÄ gesondert berechnet.',
+            'Am Telefon sprechen wir mit Ihnen und beraten Sie. Ist eine Untersuchung sinnvoll, sagen wir es Ihnen und Sie kommen in die Praxis.',
           ],
           en: [
             `We talk with you, examine you and measure blood pressure, weight and waist. ${geraeteSatz.en} If blood values make sense, we take the blood sample in the blood test check and explain the results to you.`,
-            'If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription; we write a doctor’s letter on request, billed separately under the GOÄ.',
+            'If a further examination is needed, we tell you where to get it. If needed, we issue a private prescription at your appointment at the practice; we write a doctor’s letter on request, billed separately under the GOÄ.',
+            'By phone we talk with you and advise you. If an examination makes sense, we tell you and you come to the practice.',
           ],
         },
       },
@@ -237,6 +242,7 @@ export const sprechstunde: PreventionOffer = {
     sourceIds: ['goae'],
     lastReviewed: new Date('2026-12-07'),
     related: [
+      { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
       { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     ],
@@ -244,22 +250,22 @@ export const sprechstunde: PreventionOffer = {
       {
         q: { de: 'Brauche ich eine Überweisung?', en: 'Do I need a referral?' },
         a: {
-          de: 'Nein. Sie buchen den Termin online oder am Telefon und kommen als Selbstzahlerin, Selbstzahler oder privat versichert.',
-          en: 'No. You book online or by phone and come as a self-paying or privately insured patient.',
+          de: 'Nein. Sie buchen den Termin online oder am Telefon und kommen als Selbstzahlerin, Selbstzahler oder privat versichert. Bei der Buchung wählen Sie, ob das Gespräch in der Praxis oder am Telefon stattfindet.',
+          en: 'No. You book online or by phone and come as a self-paying or privately insured patient. When booking you choose whether the conversation takes place at the practice or by phone.',
         },
       },
       {
         q: { de: 'Was kostet die Sprechstunde?', en: 'What does the consultation cost?' },
         a: {
-          de: `Das Gespräch kostet ${caDe(p.gespraech)}, mit körperlicher Untersuchung ${caDe(p.mitUntersuchung)}, abgerechnet nach der GOÄ zum Regelsatz. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
-          en: `The conversation costs ${caEn(p.gespraech)}, with a physical examination ${caEn(p.mitUntersuchung)}, billed under the GOÄ at the standard rate. We tell you before examining you. ${geraeteSatz.en}`,
+          de: `Das Gespräch kostet ${caDe(p.gespraech)}, in der Praxis wie am Telefon, mit körperlicher Untersuchung in der Praxis ${caDe(p.mitUntersuchung)}, abgerechnet nach der GOÄ zum Regelsatz. Eine Untersuchung sagen wir vorher an. ${geraeteSatz.de}`,
+          en: `The conversation costs ${caEn(p.gespraech)}, at the practice as well as by phone, with a physical examination at the practice ${caEn(p.mitUntersuchung)}, billed under the GOÄ at the standard rate. We tell you before examining you. ${geraeteSatz.en}`,
         },
       },
       {
         q: { de: 'Bekomme ich ein Rezept oder einen Arztbrief?', en: 'Do I get a prescription or a doctor’s letter?' },
         a: {
-          de: 'Ein Privatrezept stellen wir aus, wenn es nötig ist. Einen Arztbrief, zum Beispiel für eine weitere Untersuchung, schreiben wir auf Wunsch; er wird nach der GOÄ gesondert berechnet.',
-          en: 'We issue a private prescription if it is needed. We write a doctor’s letter on request, for example for a further examination; it is billed separately under the GOÄ.',
+          de: 'Ein Privatrezept stellen wir beim Termin in der Praxis aus, wenn es nötig ist. Einen Arztbrief, zum Beispiel für eine weitere Untersuchung, schreiben wir auf Wunsch; er wird nach der GOÄ gesondert berechnet.',
+          en: 'We issue a private prescription at your appointment at the practice if it is needed. We write a doctor’s letter on request, for example for a further examination; it is billed separately under the GOÄ.',
         },
       },
     ],

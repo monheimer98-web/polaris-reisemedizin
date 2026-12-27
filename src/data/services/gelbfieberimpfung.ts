@@ -133,11 +133,11 @@ export const gelbfieberimpfungService: ClinicalPage = {
       body: {
         de: [
           'Als Privatpraxis rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab; Sie zahlen zunächst selbst. Manche Krankenkassen erstatten Reiseimpfungen freiwillig – Umfang und Bedingungen sind je Kasse sehr unterschiedlich, teils nur bei Impfung in einer Kassenpraxis. Bitte klären Sie die Erstattung vorab mit Ihrer Kasse.',
-          'Als Richtwert: Das ärztliche Honorar für Aufklärung, kurze Impf-Untersuchung, Impfung und internationalen Impfnachweis beträgt ca. 38 € nach GOÄ. Den Impfstoff berechnen wir zum Einkaufspreis ohne Aufschlag, derzeit ca. 73 €. Insgesamt also rund 110 €. An Samstagen kommt der GOÄ-Zuschlag von ca. 6 € dazu. Den genauen Betrag nennen wir Ihnen vor der Impfung.',
+          'Als Richtwert: Das ärztliche Honorar für Aufklärung, kurze Impf-Untersuchung, Impfung und internationalen Impfnachweis beträgt ca. 38 € nach GOÄ. Den Impfstoff berechnen wir zum Einkaufspreis ohne Aufschlag, derzeit ca. 73 €. Insgesamt also rund 110 €. An Samstagen kommt der GOÄ-Zuschlag von ca. 6 € dazu, an Sonn- und Feiertagen von ca. 13 €. Den genauen Betrag nennen wir Ihnen vor der Impfung.',
         ],
         en: [
           'As a private practice we bill under the German medical fee schedule (GOÄ); you pay first yourself. Some health insurers reimburse travel vaccinations voluntarily – scope and conditions vary widely, sometimes only for vaccinations given in a statutory-insurance practice. Please check reimbursement with your insurer in advance.',
-          'As a guide: the medical fee for information, a brief pre-vaccination check, the vaccination and the international certificate is approx. €38 under the GOÄ. We charge the vaccine at cost price without a mark-up, currently approx. €73. In total about €110. On Saturdays the GOÄ surcharge of approx. €6 is added. We will tell you the exact amount before the vaccination.',
+          'As a guide: the medical fee for information, a brief pre-vaccination check, the vaccination and the international certificate is approx. €38 under the GOÄ. We charge the vaccine at cost price without a mark-up, currently approx. €73. In total about €110. On Saturdays the GOÄ surcharge of approx. €6 is added, on Sundays and public holidays approx. €13. We will tell you the exact amount before the vaccination.',
         ],
       },
     },

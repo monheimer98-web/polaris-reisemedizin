@@ -1,8 +1,14 @@
 /**
  * Laborwerte-Check (DE/EN): die Seite für „Blutabnahme“ und „Blutwerte bestimmen
- * lassen“. Zwei Termine – Ersttermin (Nr. 1 + 250: welche Werte, Blutabnahme),
- * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, im
- * Befundtermin in der Praxis). Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
+ * lassen“. Ablauf seit 26.12.2026 wie in der Buchung: zuerst ein kurzes Telefonat
+ * (Nr. 1, die Praxis ruft an; mit Beratung zur Auswahl Nr. 3, Terminart pv-e2-beratung),
+ * danach bucht man über den persönlichen Link die Blutabnahme (Nr. 250) und die
+ * eingehende Befundbesprechung mit schriftlichem Befundbericht (Nr. 3 + 75, in der
+ * Praxis). Der Betrag gilt für alle Termine zusammen. Wer einfach wissen möchte, wie
+ * die Werte stehen, findet oben den Weg zum Blut-Check-up (festes Paket, direkt zur
+ * Blutabnahme). Die zwei Schritt-Titel unter „Die Blutabnahme im Einzelnen“ sind noch
+ * die alten: Überschriften ändert nur Nicki (Frage vom 26.12.2026 offen).
+ * Seit 05.12.2026 nennt die Überschrift, wonach Menschen suchen
  * („Blutabnahme“, „Blutentnahme“, „Blutwerte“); die Seite läuft über die ruhige
  * Seitenvorlage (LeistungLayout, Feld `ruhig`),
  * der Name „Laborwerte-Check“ bleibt als Name des Termins im Text. Texte sagen,
@@ -11,8 +17,10 @@
  * unverändert passt.
  */
 import type { PreventionOffer } from '../types';
+import { CHECKUP_ART } from '../../../config/nav';
 import { zweiTermine, zweiTermineWeg, caDe, caEn, zzglLaborDe, zzglLaborEn, euroDe, euroEn, erstgespraechPraevention, sprechstundePreis } from '../preise';
 import { biotinHinweis, erstattung, kostenVorab } from './zwei-termine';
+import { zuschlagWochenende } from '../preise';
 import { laborprofileSichtbar } from '../../labor/schalter';
 import { erstgespraechSichtbar, ERSTGESPRAECH_ART, erstgespraechKnopf } from '../erstgespraech';
 import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf } from '../sprechstunde';
@@ -20,10 +28,12 @@ import { sprechstundeSichtbar, SPRECHSTUNDE_ART, sprechstundeKnopf } from '../sp
 export const werteEinordnen: PreventionOffer = {
   slug: 'laborwerte-check',
   bookingType: 'pv-e2',
-  bookingLabel: { de: 'Termin zur Blutabnahme buchen', en: 'Book a blood test appointment' },
+  // Seit 26.12.2026 beginnt der Laborwerte-Check mit einem Telefonat; der Knopf nennt deshalb den Termin, nicht die Blutabnahme.
+  bookingLabel: { de: 'Laborwerte-Check buchen', en: 'Book the blood test check' },
   // Mit Schalter: zweiter Weg für alle, die noch nicht wissen, welche Werte passen (Leitsitzung 07.12.2026).
   // Mit der Privatärztlichen Sprechstunde entfällt diese Zweitbuchung: Die Sprechstunde ist dann ein
-  // eigenes Angebot mit eigener Zeile und eigenem Preis.
+  // eigenes Angebot mit eigener Zeile und eigenem Preis. Der Laborwerte-Check mit Beratung (Terminart
+  // pv-e2-beratung, seit 26.12.2026) steht unter „Was buche ich?“ und in der Preiszeile, nicht im Kopf.
   ...(erstgespraechSichtbar && !sprechstundeSichtbar
     ? {
         secondaryBooking: {
@@ -37,8 +47,8 @@ export const werteEinordnen: PreventionOffer = {
   // Anzeigename seit 12/2026 wie in Menü und Überschrift; der Termin in der Buchung heißt weiter „Laborwerte-Check“.
   shortName: { de: 'Blutabnahme & Blutwerte', en: 'Blood tests' },
   teaser: {
-    de: 'Blut abnehmen und Blutwerte bestimmen lassen, ohne Überweisung: Wir besprechen vorher, welche Werte Ihre Frage beantworten, und erklären Ihnen jedes Ergebnis schriftlich und im Gespräch.',
-    en: 'Have blood taken and blood values measured, no referral needed: we first discuss which values answer your question and then explain every result in writing and in person.',
+    de: 'Blut abnehmen und Blutwerte bestimmen lassen, ohne Überweisung: Wir besprechen vorher am Telefon, welche Werte Ihre Frage beantworten, und erklären Ihnen jedes Ergebnis schriftlich und im Gespräch.',
+    en: 'Have blood taken and blood values measured, no referral needed: we first discuss by phone which values answer your question and then explain every result in writing and in person.',
   },
   facts: {
     forWhom: {
@@ -46,12 +56,12 @@ export const werteEinordnen: PreventionOffer = {
       en: 'Anyone who would like specific blood values measured on request, for example iron stores, vitamin D or blood lipids – privately insured or self-paying.',
     },
     appointments: {
-      de: 'Ersttermin ca. 15 Min. in der Praxis mit Blutabnahme; Befundbesprechung ca. 15 Min., wenn alle Werte vorliegen.',
-      en: 'First appointment approx. 15 min at the practice with blood sample; results discussion approx. 15 min once all values are available.',
+      de: 'Zuerst ein kurzes Telefonat, wir rufen Sie an. Danach Blutabnahme und Befundbesprechung in der Praxis, beide über Ihren persönlichen Link gebucht.',
+      en: 'First a short phone call, we call you. Then the blood sample and the results discussion at the practice, both booked via your personal link.',
     },
     fee: {
-      de: `Nach GOÄ. Typisch für beide Termine zusammen: ${caDe(zweiTermineWeg.werte)}.`,
-      en: `Under the GOÄ. Typically for both appointments together: ${caEn(zweiTermineWeg.werte)}.`,
+      de: `Nach GOÄ. Typisch für alle Termine zusammen: ${caDe(zweiTermineWeg.werte)}, mit Beratung zur Auswahl ${caDe(zweiTermineWeg.werteMitBeratung)}.`,
+      en: `Under the GOÄ. Typically for all appointments together: ${caEn(zweiTermineWeg.werte)}, with advice on the selection ${caEn(zweiTermineWeg.werteMitBeratung)}.`,
     },
     lab: {
       de: `${zzglLaborDe()}; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich, die Rechnung dafür kommt von uns oder vom Labor`,
@@ -79,8 +89,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         label: { de: 'Ihre Termine', en: 'Your appointments' },
         value: {
-          de: 'Ersttermin mit Blutabnahme, etwa 15 Minuten. Befundbesprechung, etwa 15 Minuten, wenn alle Werte vorliegen.',
-          en: 'First appointment with blood sample, about 15 minutes. Results discussion, about 15 minutes, once all values are in.',
+          de: 'Zuerst ein kurzes Telefonat, wir rufen Sie an. Danach Blutabnahme und Befundbesprechung in der Praxis, beide über Ihren persönlichen Link gebucht.',
+          en: 'First a short phone call, we call you. Then the blood sample and the results discussion at the practice, both booked via your personal link.',
         },
       },
       {
@@ -100,8 +110,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         label: { de: 'Kosten', en: 'Costs' },
         value: {
-          de: `${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe()}.${sprechstundeSichtbar ? ` Privatärztliche Sprechstunde ohne Blutabnahme ${caDe(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` Erstgespräch ohne Blutabnahme ${caDe(erstgespraechPraevention)}.` : ''} Abrechnung nach GOÄ.`,
-          en: `${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}.${sprechstundeSichtbar ? ` Private medical consultation without a blood sample ${caEn(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` First conversation without a blood sample ${caEn(erstgespraechPraevention)}.` : ''} Billed under the GOÄ.`,
+          de: `${caDe(zweiTermineWeg.werte)} für alle Termine, mit Beratung zur Auswahl ${caDe(zweiTermineWeg.werteMitBeratung)}, jeweils ${zzglLaborDe()}.${sprechstundeSichtbar ? ` Privatärztliche Sprechstunde ohne Blutabnahme, in der Praxis oder am Telefon, ${caDe(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` Erstgespräch ohne Blutabnahme ${caDe(erstgespraechPraevention)}.` : ''} Abrechnung nach GOÄ.`,
+          en: `${caEn(zweiTermineWeg.werte)} for all appointments, with advice on the selection ${caEn(zweiTermineWeg.werteMitBeratung)}, in each case ${zzglLaborEn()}.${sprechstundeSichtbar ? ` Private medical consultation without a blood sample, at the practice or by phone, ${caEn(sprechstundePreis.gespraech)}.` : erstgespraechSichtbar ? ` First conversation without a blood sample ${caEn(erstgespraechPraevention)}.` : ''} Billed under the GOÄ.`,
         },
       },
     ],
@@ -113,6 +123,7 @@ export const werteEinordnen: PreventionOffer = {
           { label: { de: 'Blut abnehmen lassen: Wo, Kosten, nüchtern?', en: 'Having blood taken: where, costs, fasting?' }, path: '/ratgeber/blut-abnehmen-lassen' },
           { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
           { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
+          { label: { de: 'Blut-Check-up: festes Paket', en: 'Blood check-up: fixed panel' }, path: '/praevention/blut-check-up' },
           { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
         ],
       },
@@ -129,22 +140,28 @@ export const werteEinordnen: PreventionOffer = {
     abschluss: {
       title: { de: 'Ihre Blutwerte, ärztlich erklärt', en: 'Your blood values, explained by a doctor' },
       lead: {
-        de: 'Buchen Sie den Ersttermin mit Blutabnahme online, auch für den Abend oder den Samstag. Haben Sie vorher eine Frage, rufen Sie uns an.',
-        en: 'Book your first appointment with blood sample online, including evenings and Saturdays. If you have a question beforehand, give us a call.',
+        de: 'Buchen Sie Ihren Laborwerte-Check online: Wir rufen Sie zur gebuchten Zeit an, auch kurzfristig am selben Tag. Haben Sie vorher eine Frage, rufen Sie uns an.',
+        en: 'Book your blood test check online: we call you at the booked time, even at short notice on the same day. If you have a question beforehand, give us a call.',
       },
     },
   },
   // Nicki 08.12.2026: oben zeigen, dass wir die Werte gemeinsam besprechen, mit Beispielbericht.
   werteBesprechen: true,
   kurzAblaufTitel: { de: 'In drei Schritten zu Ihren Blutwerten', en: 'Your blood test in three steps' },
+  // Eigene Namen seit dem Ablauf mit Telefonat (26.12.2026): Schritt 2 ist erst der Anruf, dann die Blutabnahme.
+  kurzAblaufNamen: [
+    { de: 'Termin wählen', en: 'Choose an appointment' },
+    { de: 'Telefonat, dann Blutabnahme', en: 'Phone call, then blood sample' },
+    { de: 'Ergebnis besprechen', en: 'Discuss your results' },
+  ],
   kurzAblauf: [
     {
-      de: 'Buchen Sie den Ersttermin online, auch abends oder samstags. Eine Überweisung brauchen Sie nicht.',
-      en: 'Book your first appointment online, including evenings and Saturdays. You do not need a referral.',
+      de: 'Buchen Sie online Ihren Telefontermin, auch kurzfristig am selben Tag. Eine Überweisung brauchen Sie nicht.',
+      en: 'Book your phone appointment online, even at short notice on the same day. You do not need a referral.',
     },
     {
-      de: 'In etwa 15 Minuten wählen wir mit Ihnen die Werte aus und nennen Ihnen die Kosten. Danach nehmen wir gleich Blut ab.',
-      en: 'In about 15 minutes we choose the values with you and tell you the costs. Then we take the blood sample straight away.',
+      de: 'Wir rufen Sie an, legen mit Ihnen die Werte fest und nennen Ihnen die Kosten. Danach buchen Sie über Ihren persönlichen Link die Blutabnahme in der Praxis.',
+      en: 'We call you, decide on the values with you and tell you the costs. Then you book the blood sample at the practice via your personal link.',
     },
     {
       de: 'Sind alle Werte da, gehen wir sie mit Ihnen durch. Dazu bekommen Sie Ihren schriftlichen Befundbericht.',
@@ -157,26 +174,38 @@ export const werteEinordnen: PreventionOffer = {
   wasBuchen: {
     titel: { de: 'Was buche ich?', en: 'What should I book?' },
     wege: [
+      // Blut-Check-up vorn (27.12.2026): das feste Paket für alle, die keine eigene Auswahl treffen möchten.
+      {
+        titel: { de: 'Sie möchten einfach wissen, wie Ihre Werte stehen', en: 'You simply want to know how your values are doing' },
+        text: {
+          de: 'Dann nehmen Sie den Blut-Check-up: ein festes Paket mit großem Blutbild, Blutzucker, Blutfetten, Leber- und Nierenwerten. Sie buchen online und kommen morgens direkt zur Blutabnahme, etwa eine Woche später bekommen Sie Ihren schriftlichen Befundbericht.',
+          en: 'Then take the blood check-up: a fixed panel with a full blood count, blood sugar, blood lipids, liver and kidney values. You book online and come straight to the blood sample in the morning; about a week later you receive your written report.',
+        },
+        // Ruhige Links statt eines zweiten Hauptknopfs: der Hauptknopf dieses Abschnitts bleibt der Laborwerte-Check.
+        zweit: { art: CHECKUP_ART, label: { de: 'Blut-Check-up buchen', en: 'Book the blood check-up' } },
+        link: { label: { de: 'Was der Blut-Check-up umfasst', en: 'What the blood check-up covers' }, path: '/praevention/blut-check-up' },
+      },
       {
         titel: { de: 'Sie wissen, welche Werte Sie möchten', en: 'You know which values you want' },
         text: {
-          de: 'Zum Beispiel Vitamin D, den Eisenspeicher oder den Schilddrüsenwert: Dann bestimmen wir genau diese. Im Ersttermin des Laborwerte-Checks bestätigen wir kurz Ihre Auswahl und nehmen gleich Blut ab. Haben Sie Befunde aus einem anderen Labor, bringen Sie sie bitte mit, ausgedruckt oder auf dem Handy; dann sehen wir gemeinsam, was neu bestimmt werden sollte.',
-          en: 'For example vitamin D, iron stores or the thyroid value: then we measure exactly those. At the first appointment of the blood test check we briefly confirm your selection and take the blood sample straight away. If you have results from another laboratory, please bring them, printed or on your phone; then we look together at what should be measured anew.',
+          de: 'Zum Beispiel Vitamin D, den Eisenspeicher oder den Schilddrüsenwert: Dann bestimmen wir genau diese. Im kurzen Telefonat des Laborwerte-Checks bestätigen wir Ihre Auswahl und nennen Ihnen die Kosten. Danach buchen Sie über Ihren persönlichen Link die Blutabnahme und die Befundbesprechung in der Praxis. Haben Sie Befunde aus einem anderen Labor, halten Sie sie beim Telefonat bitte bereit; dann sehen wir gemeinsam, was neu bestimmt werden sollte.',
+          en: 'For example vitamin D, iron stores or the thyroid value: then we measure exactly those. In the short phone call of the blood test check we confirm your selection and tell you the costs. Then you book the blood sample and the results discussion at the practice via your personal link. If you have results from another laboratory, please have them to hand during the call; then we look together at what should be measured anew.',
         },
         knopf: { art: 'pv-e2', label: { de: 'Laborwerte-Check buchen', en: 'Book the blood test check' } },
       },
       {
         titel: { de: 'Sie kommen mit einer Frage, nicht mit einer Liste', en: 'You come with a question, not a list' },
         text: {
-          de: 'Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? So geht es den meisten. Auch dann ist der Laborwerte-Check richtig: Im Ersttermin wählen wir mit Ihnen die Werte aus, die Ihre Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
-          en: 'Why am I always tired? Is my thyroid working properly? How is my heart doing? That is how most people come to us. The blood test check is right for this too: at the first appointment we choose with you the values that answer your question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
+          de: 'Warum bin ich ständig müde? Arbeitet meine Schilddrüse richtig? Wie steht es um mein Herz? So geht es den meisten. Dann ist der Laborwerte-Check mit Beratung richtig: In einem ausführlichen Telefonat suchen wir mit Ihnen die Werte aus, die Ihre Frage beantworten. So bezahlen Sie nur, was Ihnen etwas sagt, und Sie erfahren vorher schriftlich, was es kostet.',
+          en: 'Why am I always tired? Is my thyroid working properly? How is my heart doing? That is how most people come to us. Then the blood test check with advice is right: in a detailed phone call we choose with you the values that answer your question. That way you only pay for what tells you something, and you learn in writing beforehand what it costs.',
         },
+        zweit: { art: 'pv-e2-beratung', label: { de: 'Laborwerte-Check mit Beratung buchen', en: 'Book the blood test check with advice' } },
       },
       {
         titel: { de: 'Sie möchten wissen, wo Sie insgesamt stehen', en: 'You want to know where you stand overall' },
         text: {
-          de: 'Dann passt der Gesundheitscheck: mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und schriftlichem Befundbericht. Im Ersttermin können Sie sich noch entscheiden.',
-          en: 'Then the health check-up fits: with a head-to-toe examination, an assessment of your cardiovascular risk and a written report. You can still decide at the first appointment.',
+          de: 'Dann passt der Gesundheitscheck: mit Untersuchung von Kopf bis Fuß, Einschätzung des Herz-Kreislauf-Risikos und schriftlichem Befundbericht. Im Telefonat können Sie sich noch entscheiden.',
+          en: 'Then the health check-up fits: with a head-to-toe examination, an assessment of your cardiovascular risk and a written report. You can still decide during the phone call.',
         },
         link: { label: { de: 'Zum Gesundheitscheck', en: 'About the health check-up' }, path: '/praevention/gesundheitscheck' },
       },
@@ -211,29 +240,39 @@ export const werteEinordnen: PreventionOffer = {
     {
       title: { de: 'Ersttermin: Ihre Frage, Ihre Werte', en: 'First appointment: your question, your values' },
       text: {
-        de: 'Etwa 15 Minuten in der Praxis. Sie sagen uns, was Sie wissen möchten. Wir besprechen, welche Werte dazu etwas aussagen und was sie kosten.',
-        en: 'About 15 minutes at the practice. You tell us what you would like to know. We discuss which values are informative and what they cost.',
+        de: 'Ihr erster Termin ist ein Telefonat: Wir rufen Sie zur gebuchten Zeit unter Ihrer Telefonnummer an. Sie sagen uns, was Sie wissen möchten. Wir legen mit Ihnen fest, welche Werte dazu etwas aussagen, und nennen Ihnen die Kosten.',
+        en: 'Your first appointment is a phone call: we call you at the booked time on your phone number. You tell us what you would like to know. We decide with you which values are informative and tell you the costs.',
       },
     },
     {
       title: { de: 'Blutabnahme im selben Termin', en: 'Blood sample in the same appointment' },
       text: {
-        de: 'Direkt im Anschluss nehmen wir Blut ab, auch bei Terminen am Abend oder am Samstag. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
-        en: 'We take the blood sample straight afterwards, also for appointments in the evening or on Saturday. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
+        de: 'Nach dem Telefonat erhalten Sie per E-Mail Ihren persönlichen Link. Darüber wählen Sie Ihren Termin für die Blutabnahme in der Praxis und gleich dazu den Termin für die Befundbesprechung. Wir bereiten Ihre Probe auf und lagern sie gekühlt, bis das Labor sie abholt.',
+        en: 'After the phone call you receive your personal link by e-mail. With it you choose your appointment for the blood sample at the practice and, in the same step, the appointment for the results discussion. We prepare your sample and keep it refrigerated until the laboratory collects it.',
       },
     },
     {
       title: { de: 'Besprechung der Werte und Ihr Befundbericht', en: 'Discussing your values, with your written report' },
       text: {
-        de: 'Sobald alle Werte vorliegen, besprechen wir sie in etwa 15 Minuten. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
-        en: 'Once all values are available, we discuss them in about 15 minutes. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
+        de: 'Sobald alle Werte vorliegen, besprechen wir sie in der Praxis, in etwa 15 Minuten. Zu jedem Wert halten wir fest, was er bedeutet und ob etwas zu tun ist. Den Befundbericht erhalten Sie schriftlich.',
+        en: 'Once all values are available, we discuss them at the practice in about 15 minutes. For each value we note what it means and whether anything needs to be done. You receive the report in writing.',
       },
     },
   ],
   // Nicki 10.12.2026: eine ruhige Zeile mit den Beträgen, dann die gemeinsamen Sätze.
   costs: {
-    de: [`Das ärztliche Honorar für beide Termine liegt bei ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}.`, kostenVorab.de, erstattung.de],
-    en: [`The medical fee for both appointments is ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}.`, kostenVorab.en, erstattung.en],
+    de: [
+      `Das ärztliche Honorar für alle Termine zusammen (Telefonat, Blutabnahme und Befundbesprechung) liegt bei ${caDe(zweiTermineWeg.werte)}, ${zzglLaborDe()}. Als Laborwerte-Check mit Beratung, mit einem ausführlichen Telefonat zur Auswahl der Werte, sind es ${caDe(zweiTermineWeg.werteMitBeratung)}.`,
+      kostenVorab.de,
+      zuschlagWochenende.de,
+      erstattung.de,
+    ],
+    en: [
+      `The medical fee for all appointments together (phone call, blood sample and results discussion) is ${caEn(zweiTermineWeg.werte)}, ${zzglLaborEn()}. As a blood test check with advice, with a detailed phone call to choose the values, it is ${caEn(zweiTermineWeg.werteMitBeratung)}.`,
+      kostenVorab.en,
+      zuschlagWochenende.en,
+      erstattung.en,
+    ],
   },
   page: {
     meta: {
@@ -248,8 +287,8 @@ export const werteEinordnen: PreventionOffer = {
       eyebrow: { de: 'Prävention', en: 'Prevention' },
       // Kopf der Anzeigen-Zielseite (07.12.2026, Lektorat 10.12.2026): „ohne Überweisung“ steht in der Zeile darüber, hier, was passiert.
       lead: {
-        de: 'Eisen, Vitamin D, Schilddrüse oder Blutfette? Wir suchen mit Ihnen die Werte aus, die Ihre Frage beantworten, und nehmen im selben Termin Blut ab. Sobald die Ergebnisse da sind, erklären wir Ihnen jeden Wert im Gespräch und schriftlich. Den Termin buchen Sie online, gern auch für einen Abend.',
-        en: 'Iron, vitamin D, thyroid or blood lipids? We choose with you the values that answer your question and take the blood sample in the same appointment. Once the results are in, we explain every value to you in person and in writing. Book online, an evening slot too if you prefer.',
+        de: 'Eisen, Vitamin D, Schilddrüse oder Blutfette? In einem kurzen Telefonat suchen wir mit Ihnen die Werte aus, die Ihre Frage beantworten. Die Blutabnahme buchen Sie danach über Ihren persönlichen Link. Sobald die Ergebnisse da sind, erklären wir Ihnen jeden Wert im Gespräch und schriftlich. Den Telefontermin buchen Sie online, auch kurzfristig am selben Tag.',
+        en: 'Iron, vitamin D, thyroid or blood lipids? In a short phone call we choose with you the values that answer your question. You then book the blood sample via your personal link. Once the results are in, we explain every value to you in person and in writing. You book the phone appointment online, even at short notice on the same day.',
       },
     },
     sections: [
@@ -258,15 +297,20 @@ export const werteEinordnen: PreventionOffer = {
         heading: { de: 'Blutentnahme ohne Überweisung', en: 'Having blood taken, no referral needed' },
         body: {
           de: [
-            'Für eine Blutentnahme brauchen Sie bei uns weder eine Überweisung noch einen besonderen Anlass. Den Termin buchen Sie online oder telefonisch, auch für den Abend oder den Samstag. Sie kommen privat versichert oder als Selbstzahlerin oder Selbstzahler, und gesetzlich Versicherte sind genauso willkommen.',
-            'Vor der Blutabnahme sagen Sie uns im ärztlichen Gespräch, was Sie wissen möchten. Wir schlagen die Werte vor, die das beantworten, und nennen Ihnen vorher die Kosten. Mit den Ergebnissen bleiben Sie nicht allein. Wir erklären jeden Wert und sagen Ihnen, ob etwas zu tun ist.',
+            'Für eine Blutentnahme brauchen Sie bei uns weder eine Überweisung noch einen besonderen Anlass. Den Termin buchen Sie online oder telefonisch. Sie kommen privat versichert oder als Selbstzahlerin oder Selbstzahler, und gesetzlich Versicherte sind genauso willkommen.',
+            'Vor der Blutabnahme sagen Sie uns im ärztlichen Gespräch am Telefon, was Sie wissen möchten. Wir schlagen die Werte vor, die das beantworten, und nennen Ihnen vorher die Kosten. Mit den Ergebnissen bleiben Sie nicht allein. Wir erklären jeden Wert und sagen Ihnen, ob etwas zu tun ist.',
+            'Sie möchten ohne Gespräch vorab direkt zur Blutabnahme? Dafür gibt es den Blut-Check-up: ein festes Paket wichtiger Blutwerte, online gebucht.',
           ],
           en: [
-            'You need neither a referral nor a particular reason to have blood taken with us. You book online or by phone, including evenings and Saturdays. You come as a privately insured or self-paying patient, and people with statutory insurance are just as welcome.',
-            'Before the blood sample you tell the doctor what you would like to know. We suggest the values that answer it and tell you the costs beforehand. You are not left alone with the results. We explain every value and tell you whether anything needs to be done.',
+            'You need neither a referral nor a particular reason to have blood taken with us. You book online or by phone. You come as a privately insured or self-paying patient, and people with statutory insurance are just as welcome.',
+            'Before the blood sample you tell the doctor by phone what you would like to know. We suggest the values that answer it and tell you the costs beforehand. You are not left alone with the results. We explain every value and tell you whether anything needs to be done.',
+            'Would you rather go straight to the blood sample without a conversation beforehand? That is what the blood check-up is for: a fixed panel of important blood values, booked online.',
           ],
         },
-        links: [{ label: { de: 'Blut abnehmen lassen: Wo, Kosten, nüchtern?', en: 'Having blood taken: where, costs, fasting?' }, path: '/ratgeber/blut-abnehmen-lassen' }],
+        links: [
+          { label: { de: 'Zum Blut-Check-up', en: 'About the blood check-up' }, path: '/praevention/blut-check-up' },
+          { label: { de: 'Blut abnehmen lassen: Wo, Kosten, nüchtern?', en: 'Having blood taken: where, costs, fasting?' }, path: '/ratgeber/blut-abnehmen-lassen' },
+        ],
       },
       {
         id: 'welche-werte',
@@ -336,11 +380,11 @@ export const werteEinordnen: PreventionOffer = {
         heading: { de: 'Ihr Befundbericht mit Empfehlung zu jedem Wert', en: 'Your report, with a recommendation for every value' },
         body: {
           de: [
-            'Sobald alle Werte da sind, besprechen wir sie mit Ihnen, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
+            'Sobald alle Werte da sind, besprechen wir sie mit Ihnen in der Praxis, in etwa 15 Minuten. Zu jedem Wert erhalten Sie eine kurze Einordnung in verständlichen Worten und eine klare Empfehlung: alles in Ordnung, in einiger Zeit kontrollieren oder weiter abklären.',
             'Braucht ein Befund eine Behandlung, besprechen wir sie mit Ihnen und begleiten Sie gern weiter, zum Beispiel in unserer privatärztlichen Sprechstunde.',
           ],
           en: [
-            'Once all values are in, we discuss them with you in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
+            'Once all values are in, we discuss them with you at the practice in about 15 minutes. For each value you receive a short assessment in plain language and a clear recommendation: all fine, recheck after some time, or investigate further.',
             'If a finding needs treatment, we discuss it with you and are happy to keep supporting you, for example in our private consultation.',
           ],
         },
@@ -350,11 +394,11 @@ export const werteEinordnen: PreventionOffer = {
         heading: { de: 'Nüchtern? Für die meisten Werte nicht', en: 'Fasting? Not for most values' },
         body: {
           de: [
-            'Für die meisten Werte müssen Sie nicht nüchtern sein, zum Beispiel für Blutbild, Eisenspeicher, Vitamin D, Schilddrüsenwert und Langzeitzucker. Deshalb können Sie auch am Abend oder am Samstag zur Blutabnahme kommen. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt; dafür vereinbaren wir einen eigenen kurzen Termin.',
+            'Für die meisten Werte müssen Sie nicht nüchtern sein, zum Beispiel für Blutbild, Eisenspeicher, Vitamin D, Schilddrüsenwert und Langzeitzucker. Deshalb können Sie die Blutabnahme über Ihren Link auch auf den Abend oder den Samstag legen. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt; dafür wählen Sie einen Termin am Morgen. Ob einer Ihrer Werte das braucht, sagen wir Ihnen im Telefonat.',
             biotinHinweis.de,
           ],
           en: [
-            'For most values you do not need to fast, for example for blood count, iron stores, vitamin D, thyroid value and long-term blood sugar. That is why you can also come for the blood sample in the evening or on Saturday. Fasting blood sugar needs at least eight hours without food, water is allowed; for that we arrange a separate short appointment.',
+            'For most values you do not need to fast, for example for blood count, iron stores, vitamin D, thyroid value and long-term blood sugar. That is why you can also book the blood sample via your link for an evening or a Saturday. Fasting blood sugar needs at least eight hours without food, water is allowed; for that you choose a morning appointment. We tell you during the phone call whether one of your values needs it.',
             biotinHinweis.en,
           ],
         },
@@ -364,6 +408,7 @@ export const werteEinordnen: PreventionOffer = {
     sourceIds: ['igelVitaminD', 'igelVitaminB12', 'easLpa2022', 'awmfMuedigkeit', 'goae'],
     lastReviewed: new Date('2026-11-20'),
     related: [
+      { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
       { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },
@@ -375,8 +420,8 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Brauche ich eine Überweisung für die Blutentnahme?', en: 'Do I need a referral to have blood taken?' },
         a: {
-          de: 'Nein. Sie buchen den Ersttermin direkt, online oder am Telefon.',
-          en: 'No. You book the first appointment directly, online or by phone.',
+          de: 'Nein. Sie buchen direkt, online oder am Telefon: den Laborwerte-Check, bei dem wir Sie zuerst anrufen, oder den Blut-Check-up, bei dem Sie gleich zur Blutabnahme kommen.',
+          en: 'No. You book directly, online or by phone: the blood test check, where we call you first, or the blood check-up, where you come straight to the blood sample.',
         },
       },
       {
@@ -403,15 +448,15 @@ export const werteEinordnen: PreventionOffer = {
       {
         q: { de: 'Muss ich nüchtern kommen?', en: 'Do I need to fast?' },
         a: {
-          de: 'Für die meisten Werte nicht. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt. Dafür vereinbaren wir einen eigenen kurzen Termin zur Blutabnahme.',
-          en: 'Not for most values. Fasting blood sugar needs at least eight hours without food, water is allowed. For that we arrange a separate short appointment for the blood sample.',
+          de: 'Für die meisten Werte nicht. Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt. Ob einer Ihrer Werte das braucht, sagen wir Ihnen im Telefonat; dann wählen Sie für die Blutabnahme einen Termin am Morgen.',
+          en: 'Not for most values. Fasting blood sugar needs at least eight hours without food, water is allowed. We tell you during the phone call whether one of your values needs it; you then choose a morning appointment for the blood sample.',
         },
       },
       {
         q: { de: 'Kann ich abends oder am Samstag Blut abnehmen lassen?', en: 'Can I have blood taken in the evening or on Saturday?' },
         a: {
-          de: 'Ja. Wir nehmen auch bei Terminen am Abend und am Samstag Blut ab und lagern die Probe gekühlt, bis das Labor sie abholt.',
-          en: 'Yes. We also take blood at appointments in the evening and on Saturday and keep the sample refrigerated until the laboratory collects it.',
+          de: 'Ja. Den Termin für die Blutabnahme wählen Sie über Ihren persönlichen Link selbst, je nach Woche auch am Abend oder am Samstag. Die Probe lagern wir gekühlt, bis das Labor sie abholt.',
+          en: 'Yes. You choose the appointment for the blood sample yourself via your personal link, depending on the week also in the evening or on Saturday. We keep the sample refrigerated until the laboratory collects it.',
         },
       },
       {

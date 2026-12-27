@@ -25,8 +25,8 @@ const themen = laborprofileSichtbar
       <h3 class="q-h3">{de ? 'Laborkosten nach Thema' : 'Lab costs by topic'}</h3>
       <p class="mt-2 text-[1rem] leading-[1.7] text-ink-soft">
         {de
-          ? `Richtwerte für die üblichen Werte eines Themas im Laborwerte-Check, auf 5 € aufgerundet. Dazu kommt das ärztliche Honorar, ${caDe(zweiTermineWeg.werte)} für beide Termine. Welche Werte zu jedem Thema gehören, steht auf seiner Seite.`
-          : `Guide values for the usual tests of a topic in the blood test check, rounded up to €5. The medical fee comes on top, ${caEn(zweiTermineWeg.werte)} for both appointments. Which values belong to each topic is shown on its page.`}
+          ? `Richtwerte für die üblichen Werte eines Themas im Laborwerte-Check, auf 5 € aufgerundet. Dazu kommt das ärztliche Honorar, ${caDe(zweiTermineWeg.werte)} für alle Termine. Welche Werte zu jedem Thema gehören, steht auf seiner Seite.`
+          : `Guide values for the usual tests of a topic in the blood test check, rounded up to €5. The medical fee comes on top, ${caEn(zweiTermineWeg.werte)} for all appointments. Which values belong to each topic is shown on its page.`}
       </p>
       <ul class="mt-4 border-b border-line">
         {themen.map((th) => (

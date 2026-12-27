@@ -46,7 +46,7 @@ export { laborprofileSichtbar } from './schalter';
 /** Das Angebot, über das man zu den Blutwerten kommt: der Laborwerte-Check. */
 export const beratungAngebot = preventionOffers.find((o) => o.slug === 'laborwerte-check');
 
-/** Terminart des Knopfs: der Ersttermin des Laborwerte-Checks. */
+/** Terminart des Knopfs: der Laborwerte-Check (seit 26.12.2026 beginnt er mit einem Telefonat). */
 export const beratungTerminart = beratungAngebot?.bookingType;
 
 /**
@@ -738,8 +738,8 @@ export function profilLaborCa(p: LaborProfil): { von: number } {
 export function profilKosten(p: LaborProfil): Localized {
   const labor = profilLaborCa(p);
   return {
-    de: `Laborwerte-Check zu diesem Thema: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(labor)} für die Werte oben. Kommen je nach Frage Werte dazu, nennen wir Ihnen den Betrag vorher schriftlich.`,
-    en: `Blood test check for this topic: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(labor)} for the values above. If further values are added for your question, we tell you the amount in writing beforehand.`,
+    de: `Laborwerte-Check zu diesem Thema: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für alle Termine, ${zzglLaborDe(labor)} für die Werte oben. Kommen je nach Frage Werte dazu, nennen wir Ihnen den Betrag vorher schriftlich.`,
+    en: `Blood test check for this topic: medical fee ${caEn(zweiTermineWeg.werte)} for all appointments, ${zzglLaborEn(labor)} for the values above. If further values are added for your question, we tell you the amount in writing beforehand.`,
   };
 }
 
@@ -763,8 +763,8 @@ export function laborCaSpanne(): { von: number; bis: number } {
 export function hubKosten(): Localized {
   const spanne = laborCaSpanne();
   return {
-    de: `Laborwerte-Check: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine, ${zzglLaborDe(spanne)} je nach Thema. Den Betrag für jedes Thema sehen Sie auf seiner Seite; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
-    en: `Blood test check: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn(spanne)} depending on the topic. You can see the amount for each topic on its page; you receive the expected costs in writing before any blood is taken.`,
+    de: `Laborwerte-Check: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für alle Termine, ${zzglLaborDe(spanne)} je nach Thema. Den Betrag für jedes Thema sehen Sie auf seiner Seite; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.`,
+    en: `Blood test check: medical fee ${caEn(zweiTermineWeg.werte)} for all appointments, ${zzglLaborEn(spanne)} depending on the topic. You can see the amount for each topic on its page; you receive the expected costs in writing before any blood is taken.`,
   };
 }
 
@@ -787,19 +787,19 @@ export const laborHub = {
   },
   themenTitle: { de: 'Welche Werte passen zu Ihrer Frage?', en: 'Which values fit your question?' },
   themenLead: {
-    de: 'Zu jedem Thema finden Sie die Werte, die sinnvoll sein können, und wofür sie stehen. Im Termin stellen wir die Auswahl für Sie zusammen und ergänzen sie, wo es passt.',
-    en: 'For each topic you will find the values that can make sense and what they stand for. At the appointment we put the selection together for you and add to it where it fits.',
+    de: 'Zu jedem Thema finden Sie die Werte, die sinnvoll sein können, und wofür sie stehen. Im Telefonat stellen wir die Auswahl für Sie zusammen und ergänzen sie, wo es passt.',
+    en: 'For each topic you will find the values that can make sense and what they stand for. During the phone call we put the selection together for you and add to it where it fits.',
   },
   ablaufTitle: { de: 'So kommen Sie zu Ihren Blutwerten', en: 'How to get your blood values' },
   ablauf: {
     de: [
-      'Laborwerte-Check online buchen. Im ersten Termin besprechen wir Ihre Frage und wählen gemeinsam die passenden Werte aus.',
-      'Blutabnahme, meist gleich im selben Termin. Sind Werte dabei, für die Sie nüchtern sein sollten, vereinbaren wir dafür einen Termin am Morgen.',
+      'Laborwerte-Check online buchen. Wir rufen Sie zur gebuchten Zeit an, besprechen Ihre Frage und wählen gemeinsam die passenden Werte aus.',
+      'Blutabnahme in der Praxis: Den Termin buchen Sie nach dem Telefonat über Ihren persönlichen Link. Sind Werte dabei, für die Sie nüchtern sein sollten, vereinbaren wir dafür einen Termin am Morgen.',
       'Befundbesprechung: Sie erhalten jedes Ergebnis schriftlich mit ärztlicher Einordnung und besprechen es mit uns.',
     ],
     en: [
-      'Book the blood test check online. At the first appointment we discuss your question and choose the right values together.',
-      'Blood draw, usually at the same appointment. If some values require fasting, we arrange a morning appointment for them.',
+      'Book the blood test check online. We call you at the booked time, discuss your question and choose the right values together.',
+      'Blood draw at the practice: you book the appointment after the phone call via your personal link. If some values require fasting, we arrange a morning appointment for them.',
       'Results discussion: you receive every result in writing with a medical explanation and discuss it with us.',
     ],
   },
@@ -826,8 +826,8 @@ export const laborHub = {
     {
       q: { de: 'Was kostet der Bluttest?', en: 'What does the blood test cost?' },
       a: {
-        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}. Dazu kommen die Laborkosten, je nach Thema ca. ${laborCaSpanne().von} bis ${laborCaSpanne().bis} €; den Betrag für jedes Thema sehen Sie auf seiner Seite. Die voraussichtlichen Kosten Ihrer Auswahl erhalten Sie vor der Blutabnahme schriftlich.`,
-        en: `The medical fee for both appointments of the blood test check is ${caEn(zweiTermineWeg.werte)}. Lab costs come on top, depending on the topic approx. €${laborCaSpanne().von}–${laborCaSpanne().bis}; you can see the amount for each topic on its page. You receive the expected costs of your selection in writing before any blood is taken.`,
+        de: `Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}. Dazu kommen die Laborkosten, je nach Thema ca. ${laborCaSpanne().von} bis ${laborCaSpanne().bis} €; den Betrag für jedes Thema sehen Sie auf seiner Seite. Die voraussichtlichen Kosten Ihrer Auswahl erhalten Sie vor der Blutabnahme schriftlich.`,
+        en: `The medical fee for all appointments of the blood test check is ${caEn(zweiTermineWeg.werte)}. Lab costs come on top, depending on the topic approx. €${laborCaSpanne().von}–${laborCaSpanne().bis}; you can see the amount for each topic on its page. You receive the expected costs of your selection in writing before any blood is taken.`,
       },
     },
     {

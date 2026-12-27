@@ -48,6 +48,7 @@ const checkPfad = getLocalizedPath(preventionPath('laborwerte-check'), lang);
 // Kurzer Ablauf wie auf der Seite des Laborwerte-Checks; mit Schalter zusätzlich die Privatärztliche
 // Sprechstunde (PUBLIC_SPRECHSTUNDE, löst das Erstgespräch ab) oder das Erstgespräch (PUBLIC_ERSTGESPRAECH).
 const kurzAblauf = beratungAngebot?.kurzAblauf?.map((s) => s[lang]);
+const kurzAblaufNamen = beratungAngebot?.kurzAblaufNamen?.map((s) => s[lang]);
 const erstgespraech = sprechstundeSichtbar
   ? {
       href: bookingHref(terminPfad, SPRECHSTUNDE_ART, site.booking.embedUrl, 'praevention'),
@@ -97,7 +98,7 @@ const karte = 'flex flex-col border-t border-line py-6';
     </PageHero>
 
     <div class="u-container py-14 sm:py-16">
-      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} titel={de ? 'So läuft der Bluttest ab' : 'How the blood test works'} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
+      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} namen={kurzAblaufNamen} titel={de ? 'So läuft der Bluttest ab' : 'How the blood test works'} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
       {
         profil ? (
           <>
@@ -165,8 +166,8 @@ const karte = 'flex flex-col border-t border-line py-6';
                   <h2 id="kosten">{de ? 'Termin und Kosten' : 'Appointment and costs'}</h2>
                   <p>
                     {de
-                      ? 'Welche Werte wir bestimmen, entscheiden wir im Laborwerte-Check gemeinsam mit Ihnen. Blut nehmen wir meist gleich im selben Termin ab.'
-                      : 'We decide together with you in the blood test check which values to measure. We usually take blood at the same appointment.'}{' '}
+                      ? 'Welche Werte wir bestimmen, entscheiden wir im Laborwerte-Check gemeinsam mit Ihnen, in einem kurzen Telefonat. Die Blutabnahme buchen Sie danach über Ihren persönlichen Link.'
+                      : 'We decide together with you in the blood test check which values to measure, in a short phone call. You then book the blood draw via your personal link.'}{' '}
                     <a href={checkPfad}>{de ? 'Mehr zum Laborwerte-Check' : 'More about the blood test check'}</a>
                   </p>
                   <p>{profilKosten(profil)[lang]}</p>
