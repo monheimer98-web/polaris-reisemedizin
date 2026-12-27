@@ -76,8 +76,8 @@ export const preventionGroups: { id: PreventionGroup; title: Localized; lead: Lo
     id: 'checks',
     title: { de: 'Checks mit Plan', en: 'Check-ups with a plan' },
     lead: {
-      de: 'Einmal gründlich hinsehen und mit drei Prioritäten nach Hause gehen.',
-      en: 'One thorough look, and you go home with three priorities.',
+      de: 'Einmal gründlich hinsehen: Ihre Werte kennen und wissen, was als Nächstes wichtig ist.',
+      en: 'One thorough look: know your values and what matters next.',
     },
   },
   {

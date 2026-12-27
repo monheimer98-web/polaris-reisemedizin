@@ -210,8 +210,8 @@ export const kostenPage: KostenPage = {
         {
           service: { de: 'Mehrere Impfungen im selben Termin', en: 'Several vaccinations in the same appointment' },
           detail: {
-            de: 'Zu jeder weiteren Impfung im selben Termin beraten wir Sie eigens. Je weiterer Impfung kommen ca. 11 € Honorar dazu, zuzüglich Impfstoff.',
-            en: 'We advise you separately on each further vaccination in the same appointment. Each further vaccination adds a fee of approx. €11, plus the vaccine.',
+            de: 'Zu jeder weiteren Impfung im selben Termin beraten wir Sie eigens. Je weiterer Impfung kommen ca. 11 € Honorar dazu, zuzüglich Impfstoff. Möchten Sie mehrere Impfungen, buchen Sie bitte die Reisemedizinische Beratung.',
+            en: 'We advise you separately on each further vaccination in the same appointment. Each further vaccination adds a fee of approx. €11, plus the vaccine. If you would like several vaccinations, please book the travel medicine consultation.',
           },
           price: { de: 'je weitere Impfung ca. 11 €', en: 'approx. €11 per further vaccination' },
         },
