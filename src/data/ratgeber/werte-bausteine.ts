@@ -34,8 +34,8 @@ export function kostenSatz(weg: 'werte' | 'check'): Localized {
         en: `In the health check-up with examination, blood sample and results discussion, the medical fee for both appointments together is ${caEn(honorar)}, plus lab costs.`,
       }
     : {
-        de: `Im Laborwerte-Check beträgt das ärztliche Honorar für Beratung, Blutabnahme und Befundbesprechung zusammen ${caDe(honorar)}, zzgl. Laborkosten.`,
-        en: `In the lab value check, the medical fee for advice, blood sample and results discussion is ${caEn(honorar)} in total, plus lab costs.`,
+        de: `Im Laborwerte-Check beträgt das ärztliche Honorar für Telefonat, Blutabnahme und Befundbesprechung zusammen ${caDe(honorar)}, zzgl. Laborkosten.`,
+        en: `In the lab value check, the medical fee for the phone call, blood sample and results discussion is ${caEn(honorar)} in total, plus lab costs.`,
       };
 }
 

@@ -73,11 +73,13 @@ export const nuechternGuide: ClinicalPage = {
       body: {
         de: [
           'Nüchternheit braucht vor allem der Nüchternzucker. Dafür essen Sie mindestens acht Stunden nichts. Wasser dürfen Sie trinken; Getränke mit Zucker oder Milch zählen wie Essen.',
-          'Wenn wir einen Wert nüchtern bestimmen, vereinbaren wir dafür einen eigenen kurzen Termin zur Blutabnahme. Das sagen wir Ihnen im Ersttermin, bevor Blut abgenommen wird.',
+          'Wenn wir einen Wert nüchtern bestimmen, vereinbaren wir dafür einen eigenen kurzen Termin zur Blutabnahme. Das sagen wir Ihnen im Telefonat des Laborwerte-Checks, bevor Sie die Blutabnahme buchen.',
+          'Der Blut-Check-up findet am Morgen statt, weil Blutzucker und Blutfette dazugehören. Was Sie dafür beachten, steht in Ihrer Buchung und in der Bestätigung.',
         ],
         en: [
           'Fasting is mainly required for fasting blood sugar. For this you eat nothing for at least eight hours. You may drink water; drinks with sugar or milk count as food.',
-          'If we measure a value with fasting, we arrange a separate short appointment for the blood sample. We tell you this at the first appointment, before any blood is taken.',
+          'If we measure a value with fasting, we arrange a separate short appointment for the blood sample. We tell you this during the phone call of the blood test check, before you book the blood sample.',
+          'The blood check-up takes place in the morning because blood sugar and blood lipids are part of it. What to bear in mind is in your booking and in the confirmation.',
         ],
       },
     },
@@ -113,13 +115,14 @@ export const nuechternGuide: ClinicalPage = {
       heading: { de: 'So läuft die Blutabnahme bei uns ab', en: 'How a blood test works with us' },
       body: {
         de: [
-          'Sie buchen den Ersttermin online oder am Telefon, ohne Überweisung. Im Termin besprechen wir, welche Werte Ihre Frage beantworten und was sie kosten, und nehmen direkt im Anschluss Blut ab. Sobald alle Werte vorliegen, erklären wir Ihnen jedes Ergebnis, und Sie erhalten einen schriftlichen Befundbericht.',
+          'Sie buchen online oder am Telefon, ohne Überweisung. Mit dem Blut-Check-up, einem festen Paket Ihrer wichtigen Blutwerte, kommen Sie morgens direkt zur Blutabnahme. Beim Laborwerte-Check rufen wir Sie zuerst an und besprechen, welche Werte Ihre Frage beantworten und was sie kosten; die Blutabnahme buchen Sie danach über Ihren persönlichen Link. Sobald alle Werte vorliegen, erklären wir Ihnen jedes Ergebnis, und Sie erhalten einen schriftlichen Befundbericht.',
         ],
         en: [
-          'You book the first appointment online or by phone, without a referral. At the appointment we discuss which values answer your question and what they cost, and take the blood sample straight afterwards. Once all values are available, we explain every result to you, and you receive a written report.',
+          'You book online or by phone, without a referral. With the blood check-up, a fixed panel of your important blood values, you come straight to the blood sample in the morning. For the blood test check we call you first and discuss which values answer your question and what they cost; you then book the blood sample via your personal link. Once all values are available, we explain every result to you, and you receive a written report.',
         ],
       },
       links: [
+        { label: { de: 'Blut-Check-up in Langenfeld', en: 'Blood check-up in Langenfeld' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Blutabnahme und Blutwerte in Langenfeld', en: 'Blood tests in Langenfeld' }, path: '/praevention/laborwerte-check' },
         { label: { de: 'Blut abnehmen lassen: Wo, Kosten?', en: 'Having blood taken: where, costs?' }, path: '/ratgeber/blut-abnehmen-lassen' },
       ],
@@ -165,8 +168,8 @@ export const nuechternGuide: ClinicalPage = {
     {
       q: { de: 'Kann ich abends oder am Samstag Blut abnehmen lassen?', en: 'Can I have blood taken in the evening or on Saturday?' },
       a: {
-        de: 'Ja. Wir nehmen auch bei Terminen am Abend und am Samstag Blut ab und lagern die Probe gekühlt, bis das Labor sie abholt.',
-        en: 'Yes. We also take blood at appointments in the evening and on Saturday and keep the sample refrigerated until the laboratory collects it.',
+        de: 'Ja. Beim Laborwerte-Check wählen Sie den Termin für die Blutabnahme über Ihren persönlichen Link, je nach Woche auch am Abend oder am Samstag. Die Blutabnahme des Blut-Check-ups liegt am Morgen. Die Probe lagern wir gekühlt, bis das Labor sie abholt.',
+        en: 'Yes. For the blood test check you choose the appointment for the blood sample via your personal link, depending on the week also in the evening or on Saturday. The blood sample for the blood check-up is in the morning. We keep the sample refrigerated until the laboratory collects it.',
       },
     },
   ],

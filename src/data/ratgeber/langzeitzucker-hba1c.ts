@@ -93,15 +93,16 @@ export const hba1cGuide: ClinicalPage = {
       heading: { de: 'Ihr nächster Schritt', en: 'Your next step' },
       body: {
         de: [
-          'Buchen Sie den Ersttermin des Laborwerte-Checks, auch am Abend oder am Samstag: Für den HbA1c müssen Sie nicht nüchtern sein. Wenn Sie Ihr Risiko für Herz und Gefäße insgesamt kennen möchten, ist der Gesundheitscheck der passende Weg; der Langzeitzucker gehört dort dazu.',
+          'Der Langzeitzucker ist im Blut-Check-up enthalten, zusammen mit Blutzucker, Blutfetten, Leber- und Nierenwerten. Möchten Sie nur diesen Wert, buchen Sie den Laborwerte-Check: Wir rufen Sie an, die Blutabnahme buchen Sie danach über Ihren persönlichen Link, je nach Woche auch am Abend oder am Samstag. Für den HbA1c müssen Sie nicht nüchtern sein. Wenn Sie Ihr Risiko für Herz und Gefäße insgesamt kennen möchten, ist der Gesundheitscheck der passende Weg; der Langzeitzucker gehört dort dazu.',
           individuell.de,
         ],
         en: [
-          'Book the first appointment of the lab value check, also in the evening or on Saturday: you do not need to fast for HbA1c. If you want to know your overall cardiovascular risk, the health check-up is the right route; long-term blood sugar is part of it.',
+          'Long-term blood sugar is included in the blood check-up, together with blood sugar, blood lipids, liver and kidney values. If you only want this value, book the lab value check: we call you, and you then book the blood sample via your personal link, depending on the week also in the evening or on Saturday. You do not need to fast for HbA1c. If you want to know your overall cardiovascular risk, the health check-up is the right route; long-term blood sugar is part of it.',
           individuell.en,
         ],
       },
       links: [
+        { label: { de: 'Blut-Check-up: HbA1c ist dabei', en: 'Blood check-up: HbA1c is included' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Laborwerte-Check: Blutuntersuchung auf Wunsch', en: 'Lab value check: blood tests on request' }, path: '/praevention/laborwerte-check' },
         { label: { de: 'Gesundheitscheck mit Risikoeinschätzung', en: 'Health check-up with risk assessment' }, path: '/praevention/gesundheitscheck' },
       ],

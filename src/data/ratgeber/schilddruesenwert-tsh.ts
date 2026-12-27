@@ -113,16 +113,17 @@ export const tshGuide: ClinicalPage = {
       heading: { de: 'Ihr nächster Schritt', en: 'Your next step' },
       body: {
         de: [
-          'Buchen Sie den Ersttermin des Laborwerte-Checks: Wir besprechen kurz Ihre Beschwerden und nehmen direkt Blut ab, auch am Abend oder am Samstag. Bei Müdigkeit oder Haarausfall bestimmen wir auf Wunsch gleich den Eisenspeicher mit.',
+          'Buchen Sie den Laborwerte-Check: Wir rufen Sie an und besprechen kurz Ihre Frage. Die Blutabnahme buchen Sie danach über Ihren persönlichen Link, je nach Woche auch am Abend oder am Samstag. Bei Müdigkeit oder Haarausfall bestimmen wir auf Wunsch gleich den Eisenspeicher mit. Den Schilddrüsenwert können Sie auch als Zusatz im Blut-Check-up wählen.',
           individuell.de,
         ],
         en: [
-          'Book the first appointment of the lab value check: we briefly discuss your symptoms and take blood straight away, also in the evening or on Saturday. With tiredness or hair loss we can measure your iron stores at the same time if you wish.',
+          'Book the lab value check: we call you and briefly discuss your question. You then book the blood sample via your personal link, depending on the week also in the evening or on Saturday. With tiredness or hair loss we can measure your iron stores at the same time if you wish. You can also choose the thyroid value as an add-on in the blood check-up.',
           individuell.en,
         ],
       },
       links: [
         { label: { de: 'Laborwerte-Check: Blutuntersuchung auf Wunsch', en: 'Lab value check: blood tests on request' }, path: '/praevention/laborwerte-check' },
+        { label: { de: 'Blut-Check-up: TSH als Zusatz', en: 'Blood check-up: TSH as an add-on' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
       ],
     },

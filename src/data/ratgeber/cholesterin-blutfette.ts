@@ -109,15 +109,18 @@ export const blutfetteGuide: ClinicalPage = {
       body: {
         de: [
           'Am meisten sagen die Blutfette im Gesundheitscheck: Dort messen wir Blutdruck, Blutzucker und Blutfette, untersuchen Sie und rechnen Ihr Risiko aus. Sie bekommen einen schriftlichen Befundbericht mit klaren Prioritäten.',
+          'Möchten Sie zuerst nur Ihre Werte kennen, nehmen Sie den Blut-Check-up: Cholesterin, HDL, LDL und Triglyzeride gehören zum festen Paket, das Sie direkt online buchen.',
           individuell.de,
         ],
         en: [
           'Blood lipids tell you most in the health check-up: there we measure blood pressure, blood sugar and blood lipids, examine you and calculate your risk. You receive a written report with clear priorities.',
+          'If you would first just like to know your values, take the blood check-up: cholesterol, HDL, LDL and triglycerides are part of the fixed panel that you book directly online.',
           individuell.en,
         ],
       },
       links: [
         { label: { de: 'Gesundheitscheck mit Risikoeinschätzung', en: 'Health check-up with risk assessment' }, path: '/praevention/gesundheitscheck' },
+        { label: { de: 'Blut-Check-up: Blutfette sind dabei', en: 'Blood check-up: blood lipids are included' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Laborwerte-Check: einzelne Werte auf Wunsch', en: 'Lab value check: single values on request' }, path: '/praevention/laborwerte-check' },
       ],
     },
@@ -135,8 +138,8 @@ export const blutfetteGuide: ClinicalPage = {
     {
       q: { de: 'Wo kann man Cholesterin testen lassen?', en: 'Where can you have your cholesterol tested?' },
       a: {
-        de: 'Bei uns in Langenfeld ohne Überweisung, auch am Abend und am Samstag. Wir bestimmen LDL, HDL, Triglyzeride und Gesamtcholesterin aus einer Blutabnahme und ordnen die Werte schriftlich ein.',
-        en: 'With us in Langenfeld without a referral, also in the evening and on Saturdays. We measure LDL, HDL, triglycerides and total cholesterol from one blood sample and explain the values in writing.',
+        de: 'Bei uns in Langenfeld ohne Überweisung, auch am Abend und am Samstag. Wir bestimmen LDL, HDL, Triglyzeride und Gesamtcholesterin aus einer Blutabnahme und ordnen die Werte schriftlich ein. Im Blut-Check-up, den Sie direkt online buchen, sind die Blutfette enthalten.',
+        en: 'With us in Langenfeld without a referral, also in the evening and on Saturdays. We measure LDL, HDL, triglycerides and total cholesterol from one blood sample and explain the values in writing. Blood lipids are included in the blood check-up, which you book directly online.',
       },
     },
     {

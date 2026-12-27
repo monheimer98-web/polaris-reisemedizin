@@ -8,6 +8,7 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { blutCheckupBetrag } from '../praevention/angebote/blut-check-up';
 import { bluttestVerweis } from '../labor/schalter';
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
@@ -356,6 +357,7 @@ export const blutwerteGuide: ClinicalPage = {
         ],
       },
       links: [
+        { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
         { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       ],
@@ -363,8 +365,8 @@ export const blutwerteGuide: ClinicalPage = {
         variant: 'info',
         title: { de: 'So bestimmen Sie Werte bei uns', en: 'How to have values measured with us' },
         text: {
-          de: `Im Laborwerte-Check besprechen wir zuerst, welche Werte für Ihre Frage etwas aussagen, nehmen Blut ab und ordnen die Ergebnisse in einem schriftlichen Werte-Bogen ein. Das ärztliche Honorar für beide Termine beträgt nach GOÄ ${caDe(zweiTermineWeg.werte)}, dazu kommen die Laborkosten je Wert. Wer wissen möchte, wo er insgesamt steht, ist im Gesundheitscheck mit Untersuchung und Befundbericht besser aufgehoben.`,
-          en: `In the blood test check we first discuss which values are informative for your question, take a blood sample and explain the results in a written results sheet. The medical fee for both appointments under the GOÄ is ${caEn(zweiTermineWeg.werte)}, plus lab costs per test. If you want to know where you stand overall, the health check-up with examination and written report is the better fit.`,
+          de: `Mit dem Blut-Check-up buchen Sie ein festes Paket Ihrer wichtigen Blutwerte direkt online: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte und schriftlichem Befundbericht. Im Laborwerte-Check besprechen wir zuerst am Telefon, welche Werte für Ihre Frage etwas aussagen; danach buchen Sie die Blutabnahme, und wir ordnen die Ergebnisse in einem schriftlichen Werte-Bogen ein. Das ärztliche Honorar für alle Termine beträgt nach GOÄ ${caDe(zweiTermineWeg.werte)}, dazu kommen die Laborkosten je Wert. Wer zusätzlich untersucht werden und sein Risiko für Herz und Kreislauf kennen möchte, nimmt den Gesundheitscheck mit Untersuchung und Befundbericht.`,
+          en: `With the blood check-up you book a fixed panel of your important blood values directly online: ${blutCheckupBetrag.bericht.en} including lab values and a written report. In the blood test check we first discuss by phone which values are informative for your question; you then book the blood sample, and we explain the results in a written results sheet. The medical fee for all appointments under the GOÄ is ${caEn(zweiTermineWeg.werte)}, plus lab costs per test. If you would also like to be examined and to know your cardiovascular risk, take the health check-up with examination and written report.`,
         },
       },
     },

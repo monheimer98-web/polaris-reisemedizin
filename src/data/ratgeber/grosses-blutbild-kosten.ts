@@ -10,6 +10,7 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { blutCheckupBetrag } from '../praevention/angebote/blut-check-up';
 
 
 /** Kurzbeschreibung für die Ratgeber-Übersicht. */
@@ -30,8 +31,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     },
     eyebrow: { de: 'Ratgeber Prävention', en: 'Prevention guide' },
     lead: {
-      de: 'Viele meinen mit „großem Blutbild“ mehr als das Blutbild selbst: Blutfette, Zucker, Leber und Niere. Hier lesen Sie, was wirklich dazugehört, was die Krankenkasse übernimmt und was es bei uns kostet.',
-      en: 'Many people mean more by “full blood count” than the blood count itself: blood lipids, sugar, liver and kidney values. Here you can read what it really includes, what statutory insurance covers and what it costs with us.',
+      de: 'Viele meinen mit „großem Blutbild“ mehr als das Blutbild selbst: Blutfette, Zucker, Leber und Niere. Hier lesen Sie, was wirklich dazugehört, was die Krankenkasse übernimmt und was es bei uns kostet. Alles zusammen bekommen Sie bei uns als Blut-Check-up, ein festes Paket, das Sie direkt online buchen.',
+      en: 'Many people mean more by “full blood count” than the blood count itself: blood lipids, sugar, liver and kidney values. Here you can read what it really includes, what statutory insurance covers and what it costs with us. With us you get all of it together as the blood check-up, a fixed panel that you book directly online.',
     },
   },
   sections: [
@@ -84,25 +85,26 @@ export const grossesBlutbildGuide: ClinicalPage = {
       heading: { de: 'Was es bei uns kostet', en: 'What it costs with us' },
       body: {
         de: [
-          'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin und nur für das, was stattfindet. Das Blutbild und andere einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Das ärztliche Honorar nennen wir mit Betrag, die Laborkosten kommen je nach Wert dazu. Drei Beispiele zum Regelsatz:',
+          'Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab, je Termin und nur für das, was stattfindet. Das Blutbild und andere einfache Werte rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab, die übrigen berechnet das Labor selbst. Das ärztliche Honorar nennen wir mit Betrag, die Laborkosten kommen je nach Wert dazu; beim Blut-Check-up sind die Laborwerte des Pakets im Betrag enthalten. Beispiele zum Regelsatz:',
         ],
         en: [
-          'We bill under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The blood count and other simple values appear on our invoice via our laboratory association; the laboratory bills the others itself. We state the medical fee as an amount; lab costs are added depending on the values. Three examples at the standard rate:',
+          'We bill under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The blood count and other simple values appear on our invoice via our laboratory association; the laboratory bills the others itself. We state the medical fee as an amount; lab costs are added depending on the values; with the blood check-up the lab values of the panel are included in the amount. Examples at the standard rate:',
         ],
       },
       list: {
         de: [
-          `Nur das große Blutbild: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für beide Termine des Laborwerte-Checks, zzgl. Laborkosten.`,
-          `Großes Blutbild mit Blutfetten, Langzeitzucker, Nieren- und Leberwerten: ärztliches Honorar ebenfalls ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten.`,
+          `Blut-Check-up: großes Blutbild mit Blutzucker, Langzeitzucker, Blutfetten, Nieren- und Leberwerten als festes Paket, ${blutCheckupBetrag.bericht.de} inklusive Laborwerte und schriftlichem Befundbericht, mit Befundbesprechung ${blutCheckupBetrag.mitBesprechung.de}.`,
+          `Nur das große Blutbild oder eine eigene Auswahl im Laborwerte-Check: ärztliches Honorar ${caDe(zweiTermineWeg.werte)} für alle Termine, zzgl. Laborkosten je nach Wert.`,
           `Gesundheitscheck mit Untersuchung, Risikoeinschätzung und Befundbericht: ärztliches Honorar ${caDe(zweiTermineWeg.check)} für zwei Termine, mit Ruhe-EKG ${caDe(zweiTermineWeg.checkMitEkg)}, zzgl. Laborkosten.`,
         ],
         en: [
-          `Full blood count only: medical fee ${caEn(zweiTermineWeg.werte)} for both appointments of the lab value check, plus lab costs.`,
-          `Full blood count with blood lipids, long-term blood sugar, kidney and liver values: medical fee also ${caEn(zweiTermineWeg.werte)}, plus lab costs.`,
+          `Blood check-up: full blood count with blood sugar, long-term blood sugar, blood lipids, kidney and liver values as a fixed panel, ${blutCheckupBetrag.bericht.en} including lab values and a written report, with a results discussion ${blutCheckupBetrag.mitBesprechung.en}.`,
+          `Full blood count only or your own selection in the lab value check: medical fee ${caEn(zweiTermineWeg.werte)} for all appointments, plus lab costs depending on the values.`,
           `Health check-up with examination, risk assessment and written report: medical fee ${caEn(zweiTermineWeg.check)} for two appointments, with a resting ECG ${caEn(zweiTermineWeg.checkMitEkg)}, plus lab costs.`,
         ],
       },
       links: [
+        { label: { de: 'Blut-Check-up: was dabei ist', en: 'Blood check-up: what is included' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Beispielkosten Prävention', en: 'Example fees for preventive care' }, path: '/praevention/kosten' },
         { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
       ],
@@ -120,12 +122,12 @@ export const grossesBlutbildGuide: ClinicalPage = {
       heading: { de: 'Welche Werte für Sie sinnvoll sind', en: 'Which tests make sense for you' },
       body: {
         de: [
-          'Eine Liste zum Ankreuzen gibt es bei uns nicht. Welche Werte etwas aussagen, hängt von Alter, Vorgeschichte, Medikamenten und Beschwerden ab. Das klären wir im Gespräch, bevor wir Blut abnehmen.',
+          'Der Blut-Check-up enthält die Werte, die über Blutbildung, Zucker- und Fettstoffwechsel, Leber und Niere Auskunft geben. Welche weiteren Werte etwas aussagen, hängt von Alter, Vorgeschichte, Medikamenten und Beschwerden ab. Das klären wir im Gespräch, bevor wir Blut abnehmen.',
           'Mit jedem zusätzlichen Wert steigt die Wahrscheinlichkeit, dass einer zufällig außerhalb des Normbereichs liegt, auch bei Gesunden. Deshalb wählen wir mit Ihnen die Werte aus, aus denen sich für Sie etwas ableiten lässt. Wer einen breiten Überblick möchte, bekommt ihn im Gesundheitscheck mit Ruhe-EKG und großem Labor.',
           'Wenn Sie ein Blutbild oder einen einzelnen Wert trotzdem wissen möchten, ist das möglich. Wir erklären vorher, was der Wert kann und was nicht.',
         ],
         en: [
-          'We do not have a tick-box list. Which tests are informative depends on your age, history, medication and symptoms. We clarify that in a conversation before taking blood.',
+          'The blood check-up contains the values that tell us about blood formation, sugar and fat metabolism, liver and kidneys. Which further tests are informative depends on your age, history, medication and symptoms. We clarify that in a conversation before taking blood.',
           'With each additional test, the chance rises that one result falls outside the normal range by coincidence, even in healthy people. That is why we choose with you the values that lead to a decision for you. If you would like a broad overview, the health check-up with resting ECG includes an extended lab panel.',
           'If you would still like a blood count or a single value, that is possible. We explain beforehand what the test can and cannot tell you.',
         ],
@@ -136,11 +138,11 @@ export const grossesBlutbildGuide: ClinicalPage = {
       heading: { de: 'So läuft es ab', en: 'How it works' },
       body: {
         de: [
-          'Sie buchen den Ersttermin des Laborwerte-Checks und kommen dafür in die Praxis: Wir besprechen, was sinnvoll ist, nennen die Kosten und nehmen direkt im Anschluss Blut ab. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
+          'Mit dem Blut-Check-up buchen Sie online und kommen morgens direkt zur Blutabnahme; etwa eine Woche später bekommen Sie Ihren schriftlichen Befundbericht. Möchten Sie eine eigene Auswahl, buchen Sie den Laborwerte-Check: Wir rufen Sie an, besprechen, was sinnvoll ist, und nennen die Kosten. Die Blutabnahme in der Praxis buchen Sie danach über Ihren persönlichen Link. Wir bereiten Ihre Probe in der Praxis auf und lagern sie gekühlt, bis das Labor sie abholt.',
           'Die Ergebnisse besprechen wir einige Tage später. Wenn sich im Gespräch zeigt, dass der Gesundheitscheck besser zu Ihrer Frage passt, erklären wir den Unterschied, und Sie entscheiden.',
         ],
         en: [
-          'You book the first appointment of the lab value check and come to the practice: we discuss what makes sense, tell you the costs and take the blood sample straight afterwards. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
+          'With the blood check-up you book online and come straight to the blood sample in the morning; about a week later you receive your written report. If you would like your own selection, book the lab value check: we call you, discuss what makes sense and tell you the costs. You then book the blood sample at the practice via your personal link. We prepare your sample at the practice and keep it refrigerated until the laboratory collects it.',
           'We discuss the results a few days later. If the conversation shows that the health check-up fits your question better, we explain the difference and you decide.',
         ],
       },
@@ -149,6 +151,7 @@ export const grossesBlutbildGuide: ClinicalPage = {
   sourceIds: ['gbaGesundheitsuntersuchung', 'goae', 'awmfMuedigkeit'],
   lastReviewed: new Date('2026-11-12'),
   related: [
+    { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
     { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
     { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
@@ -160,8 +163,8 @@ export const grossesBlutbildGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet ein großes Blutbild?', en: 'What does a full blood count cost?' },
       a: {
-        de: `Das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten. Weitere Werte wie Blutfette oder Leberwerte kommen nur dazu, wenn Sie sie bestimmen lassen. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The medical fee under the GOÄ for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs. Further values such as blood lipids or liver values are only added if you have them measured. You receive the expected costs in writing beforehand.`,
+        de: `Im Blut-Check-up ist das große Blutbild enthalten, zusammen mit Blutzucker, Blutfetten, Leber- und Nierenwerten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte. Als eigene Auswahl im Laborwerte-Check beträgt das ärztliche Honorar nach GOÄ für alle Termine bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten. Weitere Werte wie Blutfette oder Leberwerte kommen nur dazu, wenn Sie sie bestimmen lassen. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The full blood count is included in the blood check-up, together with blood sugar, blood lipids, liver and kidney values: ${blutCheckupBetrag.bericht.en} including lab values. As your own selection in the lab value check, the medical fee under the GOÄ for all appointments is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs. Further values such as blood lipids or liver values are only added if you have them measured. You receive the expected costs in writing beforehand.`,
       },
     },
     {

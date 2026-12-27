@@ -125,16 +125,17 @@ export const ferritinGuide: ClinicalPage = {
       heading: { de: 'Ihr nächster Schritt', en: 'Your next step' },
       body: {
         de: [
-          'Buchen Sie den Ersttermin des Laborwerte-Checks: Wir besprechen kurz Ihre Frage und nehmen direkt Blut ab, auch am Abend oder am Samstag. Geht es Ihnen vor allem um Ihr Haar, ist die Haarsprechstunde der passende Weg; Ferritin gehört dort dazu.',
+          'Buchen Sie den Laborwerte-Check: Wir rufen Sie an und besprechen kurz Ihre Frage. Die Blutabnahme buchen Sie danach über Ihren persönlichen Link, je nach Woche auch am Abend oder am Samstag. Oder Sie wählen den Eisenspeicher als Zusatz im Blut-Check-up, zusammen mit dem großen Blutbild. Geht es Ihnen vor allem um Ihr Haar, ist die Haarsprechstunde der passende Weg; Ferritin gehört dort dazu.',
           individuell.de,
         ],
         en: [
-          'Book the first appointment of the lab value check: we briefly discuss your question and take blood straight away, also in the evening or on Saturday. If your main concern is your hair, the hair consultation is the right route; ferritin is part of it.',
+          'Book the lab value check: we call you and briefly discuss your question. You then book the blood sample via your personal link, depending on the week also in the evening or on Saturday. Or you choose iron stores as an add-on in the blood check-up, together with the full blood count. If your main concern is your hair, the hair consultation is the right route; ferritin is part of it.',
           individuell.en,
         ],
       },
       links: [
         { label: { de: 'Laborwerte-Check: Blutuntersuchung auf Wunsch', en: 'Lab value check: blood tests on request' }, path: '/praevention/laborwerte-check' },
+        { label: { de: 'Blut-Check-up: Ferritin als Zusatz', en: 'Blood check-up: ferritin as an add-on' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Haarsprechstunde', en: 'Hair consultation' }, path: '/praevention/haare' },
       ],
     },

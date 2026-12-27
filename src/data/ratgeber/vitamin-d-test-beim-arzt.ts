@@ -11,7 +11,8 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 import type { Source } from '../sources';
-import { zweiTermineWeg, caDe, caEn } from '../praevention/preise';
+import { zweiTermineWeg, caDe, caEn, blutCheckup } from '../praevention/preise';
+import { blutCheckupBetrag } from '../praevention/angebote/blut-check-up';
 
 
 /** Neue Quellen dieses Ratgebers – in `sources.ts` eingemischt. */
@@ -160,15 +161,18 @@ export const vitaminTestGuide: ClinicalPage = {
       heading: { de: 'Was es bei uns kostet', en: 'What it costs with us' },
       body: {
         de: [
-          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}: Ersttermin mit Blutabnahme und Befundtermin mit schriftlichem Werte-Bogen. Dazu kommen die Laborkosten, je nach Wert auf unserer Rechnung oder vom Labor.`,
+          `Wir rechnen nach der Gebührenordnung für Ärzte (GOÄ) ab. Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ${caDe(zweiTermineWeg.werte)}: Telefonat, Blutabnahme und Befundtermin mit schriftlichem Werte-Bogen. Dazu kommen die Laborkosten, je nach Wert auf unserer Rechnung oder vom Labor.`,
           'Vitamin D, Vitamin B12 und den Eisenspeicher (Ferritin) bestimmen wir einzeln oder alle drei aus einer Blutabnahme. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.',
+          `Im Blut-Check-up wählen Sie diese Werte als Zusatz zum festen Paket: ${blutCheckupBetrag.zusaetze.de}. Die Zusätze berechnet das Labor mit eigener Rechnung.`,
         ],
         en: [
-          `We bill under the German fee schedule for doctors (GOÄ). The medical fee for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)}: first appointment with blood sample and results appointment with a written summary. Lab costs come on top, on our invoice or from the laboratory depending on the test.`,
+          `We bill under the German fee schedule for doctors (GOÄ). The medical fee for all appointments of the lab value check is ${caEn(zweiTermineWeg.werte)}: phone call, blood sample and results appointment with a written summary. Lab costs come on top, on our invoice or from the laboratory depending on the test.`,
           'We measure vitamin D, vitamin B12 and iron stores (ferritin) individually or all three from one blood sample. You receive the expected costs in writing beforehand.',
+          `In the blood check-up you can choose these values as add-ons to the fixed panel: ${blutCheckupBetrag.zusaetze.en}. The laboratory bills the add-ons with its own invoice.`,
         ],
       },
       links: [
+        { label: { de: 'Blut-Check-up: Vitamin D als Zusatz', en: 'Blood check-up: vitamin D as an add-on' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Beispielkosten Prävention', en: 'Example fees for preventive care' }, path: '/praevention/kosten' },
         { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
     { label: { de: 'Ferritin und Eisenmangel', en: 'Ferritin and iron deficiency' }, path: '/ratgeber/ferritin-eisenmangel' },
@@ -187,12 +191,12 @@ export const vitaminTestGuide: ClinicalPage = {
       heading: { de: 'So läuft es ab', en: 'How it works' },
       body: {
         de: [
-          'Sie buchen den Ersttermin des Laborwerte-Checks und kommen in die Praxis, je nach Woche auch am Abend oder am Samstag. Wir besprechen, welche Werte bei Ihnen etwas aussagen, nennen die Kosten und nehmen direkt im Anschluss Blut ab. Sie müssen dafür nicht nüchtern sein.',
+          'Sie buchen den Laborwerte-Check: Wir rufen Sie an, besprechen, welche Werte bei Ihnen etwas aussagen, und nennen die Kosten. Die Blutabnahme in der Praxis buchen Sie danach über Ihren persönlichen Link, je nach Woche auch am Abend oder am Samstag. Sie müssen dafür nicht nüchtern sein. Oder Sie wählen Vitamin D als Zusatz im Blut-Check-up.',
           'Bitte nennen Sie uns Ihre Nahrungsergänzung. Präparate mit Biotin können einige Messungen stören und sollten vorher pausiert werden. Die Ergebnisse besprechen wir einige Tage später.',
           'Wir verkaufen keine Präparate und bieten keine Vitamin-Kuren oder Infusionen an.',
         ],
         en: [
-          'You book the first appointment of the lab value check and come to the practice, depending on the week also in the evening or on Saturday. We discuss which tests are informative for you, tell you the costs and take the blood sample straight afterwards. You do not need to fast.',
+          'You book the lab value check: we call you, discuss which tests are informative for you and tell you the costs. You then book the blood sample at the practice via your personal link, depending on the week also in the evening or on Saturday. You do not need to fast. Or you choose vitamin D as an add-on in the blood check-up.',
           'Please tell us about your supplements. Products containing biotin can interfere with some tests and should be paused beforehand. We discuss the results a few days later.',
           'We do not sell supplements and do not offer vitamin courses or infusions.',
         ],
@@ -202,6 +206,7 @@ export const vitaminTestGuide: ClinicalPage = {
   sourceIds: ['igelVitaminD', 'igelVitaminB12', 'dvoOsteoporose', 'awmfMuedigkeit', 'goae'],
   lastReviewed: new Date('2026-11-12'),
   related: [
+    { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
     { label: { de: 'Großes Blutbild: Kosten', en: 'Full blood count: costs' }, path: '/ratgeber/grosses-blutbild-kosten' },
     { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
     { label: { de: 'Blut abnehmen lassen: Ablauf und Kosten', en: 'Having blood taken: how it works and costs' }, path: '/ratgeber/blut-abnehmen-lassen' },
@@ -213,8 +218,8 @@ export const vitaminTestGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Das ärztliche Honorar nach GOÄ für beide Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten für den Vitamin-D-Wert. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
-        en: `The medical fee under the GOÄ for both appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs for the vitamin D value. You receive the expected costs in writing beforehand.`,
+        de: `Das ärztliche Honorar nach GOÄ für alle Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten für den Vitamin-D-Wert. Als Zusatz im Blut-Check-up kostet der Vitamin-D-Wert ca. ${blutCheckup.zusatz.vitaminD} €. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        en: `The medical fee under the GOÄ for all appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs for the vitamin D value. As an add-on in the blood check-up, the vitamin D value costs approx. €${blutCheckup.zusatz.vitaminD}. You receive the expected costs in writing beforehand.`,
       },
     },
     {
@@ -234,8 +239,8 @@ export const vitaminTestGuide: ClinicalPage = {
     {
       q: { de: 'Ich habe schon einen Selbsttest gemacht. Was nun?', en: 'I have already done a home test. What now?' },
       a: {
-        de: 'Bringen Sie das Ergebnis mit. Im Laborwerte-Check ordnen wir es ein und sagen Ihnen, ob daraus etwas folgt.',
-        en: 'Bring the result with you. In the lab value check we put it into context and tell you whether anything follows from it.',
+        de: 'Halten Sie das Ergebnis beim Telefonat des Laborwerte-Checks bereit. Wir ordnen es ein und sagen Ihnen, ob daraus etwas folgt.',
+        en: 'Have the result to hand during the phone call of the lab value check. We put it into context and tell you whether anything follows from it.',
       },
     },
     {
