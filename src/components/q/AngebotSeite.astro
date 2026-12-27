@@ -12,7 +12,7 @@ import AngebotInhalt from './AngebotInhalt.astro';
 import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
 import { getSources } from '../../data/sources';
 import { SITE_URL } from '../../config/site';
-import { praeventionThema } from '../../data/praevention/schema';
+import { praeventionThema, praeventionZusatzSchema } from '../../data/praevention/schema';
 import { allPreventionOffers, preventionDoctor, preventionHub, preventionPath } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
 import { richtpreise } from '../../data/praevention/beispielkosten';
@@ -31,6 +31,7 @@ const related = (page.related ?? [])
   .map((item) => ({ label: item.label[lang], path: getLocalizedPath(item.path, lang) }));
 const faq = (page.faq ?? []).map((f) => ({ q: f.q[lang], a: f.a[lang] }));
 const about = praeventionThema(offer.slug, lang, (pfad) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href);
+const zusatzSchema = praeventionZusatzSchema(offer.slug, lang, (pfad) => new URL(getLocalizedPath(pfad, lang), SITE_URL).href);
 const secondaryBooking = offer.secondaryBooking ? { type: offer.secondaryBooking.type, label: offer.secondaryBooking.label[lang] } : undefined;
 const ruhig = offer.ruhig;
 const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
@@ -62,7 +63,10 @@ const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
       abschluss={{ title: ruhig.abschluss.title[lang], lead: ruhig.abschluss.lead[lang] }}
       kurzAblauf={offer.kurzAblauf?.map((s) => s[lang])}
       kurzAblaufTitel={offer.kurzAblaufTitel?.[lang]}
+      kurzAblaufNamen={offer.kurzAblaufNamen?.map((s) => s[lang])}
       preisZeile={offer.preisImKopf ? richtpreise[offer.bookingType]?.lang[lang] : undefined}
+      terminHinweis={ruhig.terminHinweis?.[lang]}
+      zusatzSchema={zusatzSchema}
     >
       <AngebotInhalt offer={offer} />
     </LeistungLayout>

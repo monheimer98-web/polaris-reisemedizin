@@ -57,6 +57,8 @@ export interface PreventionOffer {
   preisImKopf?: boolean;
   kurzAblaufTitel?: Localized;
   kurzAblauf?: [Localized, Localized, Localized];
+  /** Eigene Namen der drei Schritte, wenn „Termin wählen, Zu uns kommen, Ergebnis besprechen“ nicht passt. */
+  kurzAblaufNamen?: [Localized, Localized, Localized];
   /** Block „Wir schauen uns Ihre Werte gemeinsam an“ mit Beispielbericht ganz oben im Lesetext (08.12.2026). */
   werteBesprechen?: boolean;
   /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */
@@ -73,6 +75,19 @@ export interface PreventionOffer {
       zweit?: { art: string; label: Localized };
     }[];
   };
+  /**
+   * Buchungskachel mit Betrag im Lesetext (Blut-Check-up, 27.12.2026): die Möglichkeiten mit ihrem
+   * Betrag, ein Satz dazu, was enthalten ist, und der Knopf direkt in die Buchung. Steht nach dem
+   * Abschnitt `nachAbschnitt`, damit erst der Inhalt kommt und dann der Preis.
+   */
+  buchungsKachel?: {
+    nachAbschnitt: string;
+    titel: Localized;
+    lead?: Localized;
+    wege: { name: Localized; preis: Localized; text: Localized }[];
+    hinweis: Localized;
+    knopf: Localized;
+  };
   /** Kosten-Absätze (Richtwerte nach GOÄ, Regelsatz). */
   costs: Localized<string[]>;
   page: ClinicalPage;
@@ -88,6 +103,8 @@ export interface PreventionOffer {
     kurz: Localized;
     /** Foto im Kopf (…-1600.webp, daneben …-800.webp; Nachweis in public/images/CREDITS.md). */
     bild: { src: string; width: number; height: number; alt: Localized; position?: string };
+    /** Zeile unter dem Knopf im Kopf; ohne Angabe „Termine auch abends und samstags.“ */
+    terminHinweis?: Localized;
     /** „Auf einen Blick“: Begriff und Angabe. */
     fakten: { label: Localized; value: Localized }[];
     /** Überschrift und Einstieg des Abschnitts „So läuft es ab“. */

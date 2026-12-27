@@ -23,6 +23,11 @@ export const seoTitles: Record<string, Localized> = {
     de: 'Blutentnahme & Blutwerte in Langenfeld bei Düsseldorf | Polaris',
     en: 'Blood Tests in Langenfeld near Düsseldorf, No Referral | Polaris',
   },
+  // 27.12.2026: Blut-Check-up (festes Paket, online gebucht); gesucht wird „blutwerte checken lassen“.
+  '/praevention/blut-check-up': {
+    de: 'Blut-Check-up in Langenfeld: Blutwerte checken lassen | Polaris',
+    en: 'Blood Check-up in Langenfeld near Düsseldorf | Polaris',
+  },
   // 04.12.2026: Gesucht wird „haarausfall arzt“, kaum „haarsprechstunde“; beides steht jetzt vorn.
   '/praevention/haare': {
     de: 'Haarausfall: Arzt & Haarsprechstunde in Langenfeld | Polaris',

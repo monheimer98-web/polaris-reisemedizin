@@ -62,8 +62,16 @@ export const zweiTermine = {
   befund: 37.54,
   /** Nr. 3 + 75 + 76 – eingehende Besprechung mit Befundbericht und persönlichem Ernährungsplan (Gewicht; Nicki 05.12.2026) */
   gewichtBefund: 46.92,
-  /** Nr. 1 + 250 – Laborwerte-Check, Ersttermin: welche Werte, warum, Blutabnahme */
+  /**
+   * Nr. 1 + 250 – Laborwerte-Check: kurzes Telefonat (Nr. 1, 10,72 €) und Blutabnahme (Nr. 250, 4,20 €).
+   * Seit 26.12.2026 an zwei Tagen: Die Praxis ruft an, die Blutabnahme bucht man danach über den
+   * persönlichen Link. Die Summe bleibt 14,92 €.
+   */
   werteErst: 14.92,
+  /** Nr. 1 – Laborwerte-Check: kurzes Telefonat, die Praxis ruft an (seit 26.12.2026) */
+  werteTelefonat: 10.72,
+  /** Nr. 3 – Laborwerte-Check mit Beratung: ausführliches Telefonat zur Auswahl der Werte (Terminart pv-e2-beratung) */
+  werteTelefonatBeratung: 20.11,
   /** Nr. 1 + 8 + 250 – Gewicht und Stoffwechsel, Ersttermin mit Ganzkörperstatus und Blutabnahme */
   gewichtErst: 49.78,
 } as const;
@@ -106,6 +114,8 @@ export const zweiTermineWeg = {
   /** Zweite Stufe (Nicki 05.12.2026): Termin 1 mit Ruhe-EKG, Termin 2 als eingehende Besprechung = 127,27 € */
   checkMitEkg: summe(zweiTermine.checkErst, zweiTermine.ekg, zweiTermine.checkBefundEingehend),
   werte: summe(zweiTermine.werteErst, zweiTermine.befund),
+  /** Laborwerte-Check mit Beratung (Nicki 26.12.2026): Telefonat als Nr. 3, dazu Blutabnahme und Befund = 61,85 € */
+  werteMitBeratung: summe(zweiTermine.werteTelefonatBeratung, termin.blutabnahme, zweiTermine.befund),
   gewicht: summe(zweiTermine.gewichtErst, zweiTermine.gewichtBefund),
   haare: summe(haarPreis.sprechstunde, haarPreis.befund),
 } as const;
@@ -292,6 +302,37 @@ export function laborCaAus(...betraege: number[]): { von: number } {
 }
 
 /**
+ * Blut-Check-up (Nicki 26.12.2026; in der Buchung unter /buchung/check-up, Praxissoftware `src/lib/checkup.ts`):
+ * festes Paket, online gebucht, ohne Gespräch vorab. Nr. 250 Blutabnahme (4,20 €) + Laborwerte des Pakets
+ * („Großer Check“, 52,94 €, auf unserer Rechnung) + Nr. 75 schriftlicher Befundbericht (17,43 €) = 74,57 €;
+ * mit Befundbesprechung (Nr. 3, 20,11 €, in der Praxis oder am Telefon) = 94,68 €. Die Buchung zeigt
+ * „ca. 75 € inklusive Laborwerte · mit Befundbesprechung ca. 95 €“ (kaufmännisch gerundet). Damit Website
+ * und Buchung dieselbe Zahl nennen, gilt hier `rundDe`/`rundEn` und nicht `caDe` (das rundet ab).
+ * Zusätze bestimmt und berechnet das Labor selbst, mit eigener Rechnung; Beträge wie in der Buchung
+ * (Hausregel: auf 5 € aufgerundet).
+ */
+export const blutCheckup = {
+  /** Nr. 250 + Laborwerte des Pakets + Nr. 75 */
+  bericht: summe(termin.blutabnahme, 52.94, 17.43),
+  /** dazu Nr. 3 – Befundbesprechung, etwa 15 Minuten */
+  mitBesprechung: summe(termin.blutabnahme, 52.94, 17.43, honorar.gespraech),
+  /** Nr. 3 – Befundbesprechung allein, wenn sie später dazugebucht wird */
+  besprechung: honorar.gespraech,
+  /** Zusätze, vom Labor berechnet (ca., wie in der Buchung) */
+  zusatz: { ferritin: 20, b12Folsaeure: 20, vitaminD: 35, tsh: 20 },
+} as const;
+
+/**
+ * Zuschlag D der GOÄ neben Beratung oder Untersuchung (seit 26.12.2026 bei jedem Termin, auch am Telefon):
+ * samstags einfach (6,41 €), an Sonn- und Feiertagen doppelt (12,82 €). Öffentlich wie in der Buchung:
+ * „samstags ca. 6 €, an Sonn- und Feiertagen ca. 13 €“. Eine Blutabnahme allein trägt keinen Zuschlag.
+ */
+export const zuschlagWochenende: { de: string; en: string } = {
+  de: 'Nach GOÄ kommt samstags ein Zuschlag von ca. 6 € hinzu, an Sonn- und Feiertagen von ca. 13 €.',
+  en: 'Under the GOÄ, a surcharge of approx. €6 is added on Saturdays and approx. €13 on Sundays and public holidays.',
+};
+
+/**
  * Erstgespräch Prävention (Terminart `pv-erst`, 15 Minuten, nur Gespräch, Nr. 3): für Menschen, die noch
  * nicht wissen, welche Blutwerte oder welche Untersuchung zu ihnen passt (Leitsitzung 07.12.2026).
  * Sichtbar erst mit dem Schalter `PUBLIC_ERSTGESPRAECH=an` (siehe erstgespraech.ts).
@@ -330,4 +371,14 @@ export function caDe(betrag: number): string {
 /** „approx. €91", abgerundet wie `caDe` */
 export function caEn(betrag: number): string {
   return `approx. €${Math.floor(betrag)}`;
+}
+
+/** „ca. 75 €“, kaufmännisch gerundet wie die Buchungskarte des Blut-Check-ups. */
+export function rundDe(betrag: number): string {
+  return `ca. ${Math.round(betrag)} €`;
+}
+
+/** „approx. €75“, gerundet wie `rundDe` */
+export function rundEn(betrag: number): string {
+  return `approx. €${Math.round(betrag)}`;
 }

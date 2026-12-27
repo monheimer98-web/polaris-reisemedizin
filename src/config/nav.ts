@@ -68,6 +68,7 @@ const preventionServiceGroup: NavGroup = {
   tone: 'praevention',
   path: '/praevention',
   items: [
+    { labelKey: 'nav.pvBloodCheckup', path: '/praevention/blut-check-up' },
     { labelKey: 'nav.pvCheck', path: '/praevention/gesundheitscheck' },
     { labelKey: 'nav.pvLab', path: '/praevention/laborwerte-check' },
     { labelKey: 'nav.pvWeightLong', path: '/praevention/gewicht-und-stoffwechsel' },
@@ -220,6 +221,7 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
       path: '/praevention',
       exact: true,
       children: [
+        { labelKey: 'nav.pvBloodCheckup', path: '/praevention/blut-check-up' },
         { labelKey: 'nav.pvCheck', path: '/praevention/gesundheitscheck' },
         { labelKey: 'nav.pvLab', path: '/praevention/laborwerte-check' },
         { labelKey: 'nav.pvWeightLong', path: '/praevention/gewicht-und-stoffwechsel' },
@@ -257,6 +259,16 @@ export function preventionNav(hatHaare: boolean): NavItem[] {
 export const BOOKING_PATH = '/termin';
 
 /**
+ * Blut-Check-up (seit 26.12.2026): Die Praxissoftware führt ihn nicht als Terminart mit `art=`,
+ * sondern auf einer eigenen Buchungsseite (/buchung/check-up: Paket, Zusätze, Morgentermin).
+ * Auf der Website steht dafür diese Kennung an der Stelle der Terminart; `bookingHref` macht
+ * daraus die Adresse der Buchungsseite.
+ */
+export const CHECKUP_ART = 'check-up';
+/** Pfad der Buchungsseite des Blut-Check-ups in der Praxissoftware. */
+export const CHECKUP_BUCHUNGSPFAD = '/buchung/check-up';
+
+/**
  * Adresse eines Buchungsknopfs. Mit fester Buchungs-URL geht jeder Knopf direkt in die
  * Online-Buchung, im selben Tab (Agentur-Prüfung 05.12.2026, W1: höchstens zwei Tipper bis
  * zum Kalender): `bereich=praevention` öffnet dort die Prävention, `art=` wählt die Terminart
@@ -264,6 +276,14 @@ export const BOOKING_PATH = '/termin';
  * Terminseite; /termin und /praevention/termin bleiben für die Suche und für Anrufe.
  */
 export function bookingHref(terminPfad: string, bookingType?: string, embedUrl = '', bereich?: 'praevention'): string {
+  if (bookingType === CHECKUP_ART) {
+    // Eigene Buchungsseite; ohne feste Buchungs-URL (Vorschau-Builds) die Terminseite ohne Vorwahl.
+    try {
+      return embedUrl ? `${new URL(embedUrl).origin}${CHECKUP_BUCHUNGSPFAD}` : terminPfad;
+    } catch {
+      return terminPfad;
+    }
+  }
   if (embedUrl) {
     try {
       const query = [bereich ? `bereich=${bereich}` : '', bookingType ? `art=${encodeURIComponent(bookingType)}` : ''].filter(Boolean).join('&');

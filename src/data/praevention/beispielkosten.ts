@@ -7,7 +7,9 @@
  * Stufe-2-Angebote (Schlaf, Muskel) erscheinen erst, wenn sie online gehen.
  */
 import type { Localized } from '../types';
-import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention, sprechstundePreis } from './preise';
+import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention, sprechstundePreis, blutCheckup } from './preise';
+import { CHECKUP_ART } from '../../config/nav';
+import { blutCheckupBetrag, blutCheckupName, blutCheckupWerte } from './angebote/blut-check-up';
 import { SPRECHSTUNDE_ART, sprechstundeSichtbar, sprechstundeName, geraeteSatz } from './sprechstunde';
 import { laborprofileSichtbar } from '../labor/schalter';
 import { erstgespraechSichtbar } from './erstgespraech';
@@ -16,6 +18,8 @@ import { erstgespraechSichtbar } from './erstgespraech';
 export interface BeispielPosten {
   label: Localized;
   betrag: number;
+  /** Anzeige statt des genauen Betrags, zum Beispiel „ca. 75 €“ beim festen Paket Blut-Check-up. */
+  text?: Localized;
 }
 
 export interface Beispielrechnung {
@@ -25,6 +29,8 @@ export interface Beispielrechnung {
   posten: BeispielPosten[];
   /** Ärztliches Honorar aller Posten zusammen. */
   praxis: number;
+  /** Eigene Summenzeile (Beschriftung und Anzeige), wenn die Summe mehr als das ärztliche Honorar enthält. */
+  summe?: { label: Localized; text: Localized };
   labor: Localized;
   typisch: Localized;
   hinweis?: Localized;
@@ -43,6 +49,37 @@ const dreischritt: BeispielPosten[] = [
 ];
 
 export const beispielrechnungen: Beispielrechnung[] = [
+  // Blut-Check-up (27.12.2026): festes Paket, Beträge gerundet wie die Buchungskarte; die Laborwerte des Pakets sind enthalten.
+  {
+    slug: 'blut-check-up',
+    title: blutCheckupName,
+    posten: [
+      {
+        label: { de: 'Blutabnahme am Morgen, alle Laborwerte des Pakets und schriftlicher Befundbericht', en: 'Blood sample in the morning, all lab values of the panel and written report' },
+        betrag: blutCheckup.bericht,
+        text: blutCheckupBetrag.bericht,
+      },
+      {
+        label: { de: 'Auf Wunsch: Befundbesprechung, etwa 15 Minuten, in der Praxis oder am Telefon', en: 'If you wish: results discussion, about 15 minutes, at the practice or by phone' },
+        betrag: blutCheckup.besprechung,
+        text: { de: caDe(blutCheckup.besprechung), en: caEn(blutCheckup.besprechung) },
+      },
+    ],
+    praxis: blutCheckup.mitBesprechung,
+    summe: { label: { de: 'Mit Befundbesprechung zusammen', en: 'Together with results discussion' }, text: blutCheckupBetrag.mitBesprechung },
+    labor: {
+      de: `im Betrag enthalten: ${blutCheckupWerte.de}. Zusätze, die Sie dazuwählen, berechnet das Labor mit eigener Rechnung: ${blutCheckupBetrag.zusaetze.de}.`,
+      en: `included in the amount: ${blutCheckupWerte.en}. Add-ons you choose are billed by the laboratory with its own invoice: ${blutCheckupBetrag.zusaetze.en}.`,
+    },
+    typisch: {
+      de: `${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung ${blutCheckupBetrag.mitBesprechung.de}`,
+      en: `${blutCheckupBetrag.bericht.en} including lab values, with a results discussion ${blutCheckupBetrag.mitBesprechung.en}`,
+    },
+    hinweis: {
+      de: 'Ein festes Paket ohne Gespräch vorab: Sie buchen online und kommen direkt zur Blutabnahme.',
+      en: 'A fixed panel without a conversation beforehand: you book online and come straight to the blood sample.',
+    },
+  },
   {
     slug: 'gesundheitscheck',
     title: { de: 'Gesundheitscheck', en: 'Health check-up' },
@@ -71,7 +108,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
     slug: 'laborwerte-check',
     title: { de: 'Blutabnahme & Blutwerte (Laborwerte-Check)', en: 'Blood tests (lab value check)' },
     posten: [
-      { label: { de: 'Ersttermin: welche Werte, Blutabnahme', en: 'First appointment: which values, blood sample' }, betrag: zweiTermine.werteErst },
+      { label: { de: 'Kurzes Telefonat: welche Werte (wir rufen Sie an)', en: 'Short phone call: which values (we call you)' }, betrag: zweiTermine.werteTelefonat },
+      { label: { de: 'Blutabnahme, über Ihren persönlichen Link gebucht', en: 'Blood sample, booked via your personal link' }, betrag: termin.blutabnahme },
       { label: { de: 'Befundtermin: eingehende Besprechung mit schriftlichem Befundbericht', en: 'Results appointment: detailed discussion with written report' }, betrag: zweiTermine.befund },
     ],
     praxis: zweiTermineWeg.werte,
@@ -80,16 +118,16 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: `added to the medical fee depending on the value, e.g. full blood count, vitamin D or iron stores${laborprofileSichtbar ? '; guide values by topic below under “Lab costs”' : ''}`,
     },
     typisch: {
-      de: `ca. ${ganz(zweiTermineWeg.werte)} € für beide Termine, ${zzglLaborDe()}`,
-      en: `approx. €${ganz(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}`,
+      de: `ca. ${ganz(zweiTermineWeg.werte)} € für alle Termine, ${zzglLaborDe()}`,
+      en: `approx. €${ganz(zweiTermineWeg.werte)} for all appointments, ${zzglLaborEn()}`,
     },
     // Für alle, die noch nicht wissen, welche Werte sie möchten: mit Schalter PUBLIC_SPRECHSTUNDE die
     // Privatärztliche Sprechstunde (löst das Erstgespräch ab), sonst das Erstgespräch (PUBLIC_ERSTGESPRAECH).
     ...(sprechstundeSichtbar
       ? {
           hinweis: {
-            de: `Wenn Sie noch nicht wissen, welche Werte Sie möchten, können Sie mit der Privatärztlichen Sprechstunde beginnen: 15 Minuten, nur Gespräch, ${caDe(sprechstundePreis.gespraech)}.`,
-            en: `If you do not know yet which values you want, you can start with the private medical consultation: 15 minutes, conversation only, ${caEn(sprechstundePreis.gespraech)}.`,
+            de: `Laborwerte-Check mit Beratung: Wenn Sie noch nicht wissen, welche Werte Sie möchten, suchen wir sie in einem ausführlichen Telefonat mit Ihnen aus (${euroDe(zweiTermine.werteTelefonatBeratung)} statt ${euroDe(zweiTermine.werteTelefonat)}); zusammen ${caDe(zweiTermineWeg.werteMitBeratung)} für alle Termine, ${zzglLaborDe()}. Oder Sie beginnen mit der Privatärztlichen Sprechstunde: 15 Minuten, nur Gespräch, ${caDe(sprechstundePreis.gespraech)}.`,
+            en: `Lab value check with advice: if you do not know yet which values you want, we choose them with you in a detailed phone call (${euroEn(zweiTermine.werteTelefonatBeratung)} instead of ${euroEn(zweiTermine.werteTelefonat)}); together ${caEn(zweiTermineWeg.werteMitBeratung)} for all appointments, ${zzglLaborEn()}. Or you start with the private medical consultation: 15 minutes, conversation only, ${caEn(sprechstundePreis.gespraech)}.`,
           },
         }
       : erstgespraechSichtbar
@@ -149,7 +187,7 @@ export const beispielrechnungen: Beispielrechnung[] = [
     slug: 'sprechstunde',
     title: sprechstundeName,
     posten: [
-      { label: { de: 'Gespräch zu Ihrer Gesundheitsfrage, etwa 15 Minuten', en: 'Conversation about your health question, about 15 minutes' }, betrag: sprechstundePreis.gespraech },
+      { label: { de: 'Gespräch zu Ihrer Gesundheitsfrage, etwa 15 Minuten, in der Praxis oder am Telefon', en: 'Conversation about your health question, about 15 minutes, at the practice or by phone' }, betrag: sprechstundePreis.gespraech },
       { label: { de: 'Körperliche Untersuchung, wenn nötig (vorher angesagt)', en: 'Physical examination, if needed (announced beforehand)' }, betrag: sprechstundePreis.mitUntersuchung - sprechstundePreis.gespraech },
     ],
     praxis: sprechstundePreis.mitUntersuchung,
@@ -158,8 +196,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
       en: 'none; if blood values make sense, we measure them in the blood test check',
     },
     typisch: {
-      de: `Gespräch ${caDe(sprechstundePreis.gespraech)}, mit körperlicher Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`,
-      en: `Conversation ${caEn(sprechstundePreis.gespraech)}, with physical examination ${caEn(sprechstundePreis.mitUntersuchung)}`,
+      de: `Gespräch in der Praxis oder am Telefon ${caDe(sprechstundePreis.gespraech)}, mit körperlicher Untersuchung in der Praxis ${caDe(sprechstundePreis.mitUntersuchung)}`,
+      en: `Conversation at the practice or by phone ${caEn(sprechstundePreis.gespraech)}, with physical examination at the practice ${caEn(sprechstundePreis.mitUntersuchung)}`,
     },
     hinweis: {
       de: `Für Ihre Fragen zur Gesundheit, für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. ${geraeteSatz.de}`,
@@ -245,25 +283,27 @@ export const beispielkostenSeite = {
   meta: {
     title: { de: 'Was kostet Prävention bei Polaris? Beispielkosten nach GOÄ', en: 'What does preventive care cost at Polaris? Example fees under the GOÄ' },
     description: {
-      de: 'Kosten je nachdem, was Sie brauchen: Beispielrechnungen nach GOÄ für Gesundheitscheck, Laborwerte-Check, Gewicht und Haarsprechstunde, ärztliches Honorar zzgl. Laborkosten.',
-      en: 'Costs depend on what you need: example bills under the GOÄ for the health check-up, lab value check, weight and hair consultation, medical fees plus lab costs.',
+      de: 'Kosten je nachdem, was Sie brauchen: Beispielrechnungen nach GOÄ für Blut-Check-up, Gesundheitscheck, Laborwerte-Check, Gewicht und Haarsprechstunde.',
+      en: 'Costs depend on what you need: example bills under the GOÄ for the blood check-up, health check-up, lab value check, weight and hair consultation.',
     },
     eyebrow: { de: 'Prävention', en: 'Prevention' },
     lead: {
-      de: 'Bei uns gibt es keine Pakete und keinen Festpreis. Was es kostet, hängt davon ab, was Sie brauchen. Damit Sie trotzdem planen können, zeigen wir hier typische Beispiele.',
-      en: 'We have no packages and no fixed price. What it costs depends on what you need. So that you can still plan, we show typical examples here.',
+      de: 'Was es kostet, hängt davon ab, was Sie brauchen. Damit Sie planen können, zeigen wir hier typische Beispiele. Der Blut-Check-up ist ein festes Paket: Seinen Betrag sehen Sie schon bei der Buchung.',
+      en: 'What it costs depends on what you need. So that you can plan, we show typical examples here. The blood check-up is a fixed panel: you see its amount when you book.',
     },
   },
   warumTitle: { de: 'Warum es keinen Festpreis gibt', en: 'Why there is no fixed price' },
   warum: {
     de: [
       'Ärztliche Leistungen rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab, und zwar je Termin und nur für das, was stattfindet. Pauschalpreise erlaubt die GOÄ nicht.',
-      'Jedes Angebot hat zwei Termine. Im Ersttermin legen wir gemeinsam fest, welche Werte bei Ihnen etwas aussagen, und nehmen Blut ab. Im zweiten Termin besprechen wir die Ergebnisse. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.',
+      'Die meisten Angebote haben zwei Termine. Im Ersttermin legen wir gemeinsam fest, welche Werte bei Ihnen etwas aussagen, und nehmen Blut ab. Im zweiten Termin besprechen wir die Ergebnisse. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.',
+      'Der Laborwerte-Check beginnt mit einem kurzen Telefonat; die Blutabnahme und die Befundbesprechung buchen Sie danach über Ihren persönlichen Link. Der Blut-Check-up ist ein festes Paket mit immer denselben Werten. Deshalb können wir seinen Betrag schon bei der Buchung nennen; abgerechnet wird auch er nach der GOÄ.',
       'Sie erhalten für jeden Termin eine eigene Rechnung, die Sie bei Ihrer Versicherung einreichen können.',
     ],
     en: [
       'We bill medical services under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The GOÄ does not allow flat-rate prices.',
-      'Every service has two appointments. In the first we decide together which tests tell us something in your case and take a blood sample. In the second we discuss the results. You receive the expected costs in writing beforehand.',
+      'Most services have two appointments. In the first we decide together which tests tell us something in your case and take a blood sample. In the second we discuss the results. You receive the expected costs in writing beforehand.',
+      'The lab value check starts with a short phone call; you then book the blood sample and the results discussion via your personal link. The blood check-up is a fixed panel with the same values every time. That is why we can state its amount when you book; it, too, is billed under the GOÄ.',
       'You receive a separate invoice for each appointment, which you can submit to your insurer.',
     ],
   },
@@ -271,11 +311,11 @@ export const beispielkostenSeite = {
   laborTitle: { de: 'Laborkosten', en: 'Lab costs' },
   laborText: {
     de: [
-      'Die Blutwerte bestimmt ein ärztliches Labor. Die Laborkosten kommen zum ärztlichen Honorar dazu. Sie richten sich nach der Gebührenordnung für Ärzte (GOÄ) und danach, welche Werte wir gemeinsam auswählen; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.',
+      'Die Blutwerte bestimmt ein ärztliches Labor. Die Laborkosten kommen zum ärztlichen Honorar dazu; beim Blut-Check-up sind die Laborwerte des Pakets im Betrag enthalten. Sie richten sich nach der Gebührenordnung für Ärzte (GOÄ) und danach, welche Werte wir gemeinsam auswählen; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.',
       'Einfache Werte wie Blutfette, Blutzucker-Langzeitwert, Nierenwert oder kleines Blutbild rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab. Für die übrigen Werte stellt Ihnen das Labor seine Rechnung selbst. Wir bestimmen gezielt die Werte, die für Ihre Frage etwas aussagen.',
     ],
     en: [
-      'Blood tests are carried out by a medical laboratory. Lab costs are added to the medical fee. They follow the German fee schedule for doctors (GOÄ) and depend on which tests we choose together; you receive the expected costs in writing before the blood sample.',
+      'Blood tests are carried out by a medical laboratory. Lab costs are added to the medical fee; with the blood check-up the lab values of the panel are included in the amount. They follow the German fee schedule for doctors (GOÄ) and depend on which tests we choose together; you receive the expected costs in writing before the blood sample.',
       'Simple values such as blood lipids, long-term blood sugar, kidney value or basic blood count appear on our invoice via our laboratory association. For the other values the laboratory sends you its own invoice. We measure precisely the values that tell us something about your question.',
     ],
   },
@@ -291,15 +331,15 @@ export const beispielkostenSeite = {
     ],
   },
   fussnote: {
-    de: 'Beispiele zum Regelsatz der GOÄ, Stand Dezember 2026, ausgenommen PRP (schriftliche Honorarvereinbarung). Berechnet wird nur, was stattfindet; weniger Termine oder Werte kosten weniger. Für Termine am Samstag sieht die GOÄ einen Zuschlag von ca. 6 € vor. Laborkosten kommen jeweils dazu; einfache Werte stehen auf unserer Rechnung, die übrigen berechnet das Labor selbst. Keine Umsatzsteuer.',
-    en: 'Examples at the standard GOÄ rate, as of December 2026, except PRP (written fee agreement). You only pay for what takes place; fewer appointments or tests cost less. For appointments on a Saturday, the GOÄ provides for a surcharge of approx. €6. Lab costs are added in each case; simple values appear on our invoice, the laboratory invoices the others itself. No VAT.',
+    de: 'Beispiele zum Regelsatz der GOÄ, Stand Dezember 2026, ausgenommen PRP (schriftliche Honorarvereinbarung). Berechnet wird nur, was stattfindet; weniger Termine oder Werte kosten weniger. Für Termine am Samstag sieht die GOÄ einen Zuschlag von ca. 6 € vor, an Sonn- und Feiertagen von ca. 13 €. Laborkosten kommen jeweils dazu, außer beim Blut-Check-up; einfache Werte stehen auf unserer Rechnung, die übrigen berechnet das Labor selbst. Keine Umsatzsteuer.',
+    en: 'Examples at the standard GOÄ rate, as of December 2026, except PRP (written fee agreement). You only pay for what takes place; fewer appointments or tests cost less. For appointments on a Saturday, the GOÄ provides for a surcharge of approx. €6, on Sundays and public holidays of approx. €13. Lab costs are added in each case, except for the blood check-up; simple values appear on our invoice, the laboratory invoices the others itself. No VAT.',
   },
   faq: [
     {
       q: { de: 'Was kostet ein Check-up als Selbstzahler?', en: 'What does a self-pay check-up cost?' },
       a: {
-        de: `Bei uns gibt es keinen Paketpreis. Für den Gesundheitscheck in zwei Terminen sind es typisch ca. ${ganz(zweiTermineWeg.check)} € ärztliches Honorar nach GOÄ, ${zzglLaborDe(laborCa.check)}; mit Ruhe-EKG und großem Labor ca. ${ganz(zweiTermineWeg.checkMitEkg)} €, ${zzglLaborDe(laborCa.checkMitEkg)}. Wie viel es bei Ihnen wird, hängt davon ab, welche Werte wir gemeinsam für sinnvoll halten.`,
-        en: `We have no package price. For the health check-up in two appointments it is typically approx. €${ganz(zweiTermineWeg.check)} in medical fees under the GOÄ, ${zzglLaborEn(laborCa.check)}; with a resting ECG and extended lab panel approx. €${ganz(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}. How much it is for you depends on which tests we agree make sense.`,
+        de: `Der Blut-Check-up, ein festes Paket wichtiger Blutwerte, kostet ${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung ${blutCheckupBetrag.mitBesprechung.de}. Für den Gesundheitscheck in zwei Terminen sind es typisch ca. ${ganz(zweiTermineWeg.check)} € ärztliches Honorar nach GOÄ, ${zzglLaborDe(laborCa.check)}; mit Ruhe-EKG und großem Labor ca. ${ganz(zweiTermineWeg.checkMitEkg)} €, ${zzglLaborDe(laborCa.checkMitEkg)}. Wie viel es dort bei Ihnen wird, hängt davon ab, welche Werte wir gemeinsam für sinnvoll halten.`,
+        en: `The blood check-up, a fixed panel of important blood values, costs ${blutCheckupBetrag.bericht.en} including lab values, with a results discussion ${blutCheckupBetrag.mitBesprechung.en}. For the health check-up in two appointments it is typically approx. €${ganz(zweiTermineWeg.check)} in medical fees under the GOÄ, ${zzglLaborEn(laborCa.check)}; with a resting ECG and extended lab panel approx. €${ganz(zweiTermineWeg.checkMitEkg)}, ${zzglLaborEn(laborCa.checkMitEkg)}. How much it is for you there depends on which tests we agree make sense.`,
       },
     },
     {
@@ -312,22 +352,22 @@ export const beispielkostenSeite = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen.`,
-        en: `The medical fee for both appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
+        de: `Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Im Blut-Check-up wählen Sie Vitamin D als Zusatz dazu (ca. ${blutCheckup.zusatz.vitaminD} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen.`,
+        en: `The medical fee for all appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). In the blood check-up you can add vitamin D as an option (approx. €${blutCheckup.zusatz.vitaminD}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
       },
     },
     {
       q: { de: 'Was kostet ein großes Blutbild?', en: 'What does a full blood count cost?' },
       a: {
-        de: `Das ärztliche Honorar für beide Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten. Blutfette, Zucker, Leber- und Nierenwerte gehören nicht zum Blutbild und kommen nur dazu, wenn Sie sie bestimmen lassen.`,
-        en: `The medical fee for both appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs. Blood lipids, sugar, liver and kidney values are not part of the blood count and are only added if you have them measured.`,
+        de: `Im Blut-Check-up ist das große Blutbild enthalten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte. Als einzelner Wert im Laborwerte-Check beträgt das ärztliche Honorar für alle Termine ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten. Blutfette, Zucker, Leber- und Nierenwerte gehören nicht zum Blutbild und kommen nur dazu, wenn Sie sie bestimmen lassen.`,
+        en: `The full blood count is included in the blood check-up: ${blutCheckupBetrag.bericht.en} including lab values. As a single value in the lab value check, the medical fee for all appointments is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs. Blood lipids, sugar, liver and kidney values are not part of the blood count and are only added if you have them measured.`,
       },
     },
     {
       q: { de: 'Warum nennen Sie keinen Festpreis?', en: 'Why do you not quote a fixed price?' },
       a: {
-        de: 'Weil die GOÄ je Leistung abrechnet und Pauschalen nicht erlaubt. Und weil nicht jeder dieselben Werte braucht. So zahlen Sie nur, was bei Ihnen stattfindet, und kennen die voraussichtlichen Kosten vor der Blutabnahme.',
-        en: 'Because the GOÄ bills per service and does not allow flat rates. And because not everyone needs the same tests. That way you only pay for what takes place, and you know the expected costs before any blood is taken.',
+        de: 'Weil die GOÄ je Leistung abrechnet und Pauschalen nicht erlaubt. Und weil nicht jeder dieselben Werte braucht. So zahlen Sie nur, was bei Ihnen stattfindet, und kennen die voraussichtlichen Kosten vor der Blutabnahme. Beim Blut-Check-up stehen die Werte fest; deshalb nennen wir seinen Betrag schon bei der Buchung.',
+        en: 'Because the GOÄ bills per service and does not allow flat rates. And because not everyone needs the same tests. That way you only pay for what takes place, and you know the expected costs before any blood is taken. With the blood check-up the values are fixed; that is why we state its amount when you book.',
       },
     },
     {
@@ -369,6 +409,12 @@ export interface Richtpreis {
 const r = ganz;
 
 export const richtpreise: Record<string, Richtpreis> = {
+  // Blut-Check-up: Zeile wie die Buchungskarte („inklusive Laborwerte“, kaufmännisch gerundet).
+  [CHECKUP_ART]: {
+    name: blutCheckupName,
+    kurz: { de: `${blutCheckupBetrag.bericht.de} inklusive Laborwerte`, en: `${blutCheckupBetrag.bericht.en} including lab values` },
+    lang: blutCheckupBetrag.zeile,
+  },
   'pv-v1': {
     name: { de: 'Gesundheitscheck', en: 'Health check-up' },
     kurz: { de: `ca. ${r(zweiTermineWeg.check)} € ${zzglLaborDe(laborCa.check)}`, en: `approx. €${r(zweiTermineWeg.check)} ${zzglLaborEn(laborCa.check)}` },
@@ -390,8 +436,17 @@ export const richtpreise: Record<string, Richtpreis> = {
     name: { de: 'Blutabnahme & Blutwerte', en: 'Blood tests' },
     kurz: { de: `ca. ${r(zweiTermineWeg.werte)} € ${zzglLaborDe()}`, en: `approx. €${r(zweiTermineWeg.werte)} ${zzglLaborEn()}` },
     lang: {
-      de: `ca. ${r(zweiTermineWeg.werte)} € für beide Termine, ${zzglLaborDe()}`,
-      en: `approx. €${r(zweiTermineWeg.werte)} for both appointments, ${zzglLaborEn()}`,
+      de: `ca. ${r(zweiTermineWeg.werte)} € für alle Termine, mit Beratung ca. ${r(zweiTermineWeg.werteMitBeratung)} €, ${zzglLaborDe()}`,
+      en: `approx. €${r(zweiTermineWeg.werte)} for all appointments, with advice approx. €${r(zweiTermineWeg.werteMitBeratung)}, ${zzglLaborEn()}`,
+    },
+  },
+  // Laborwerte-Check mit Beratung (seit 26.12.2026): ausführliches Telefonat zur Auswahl der Werte.
+  'pv-e2-beratung': {
+    name: { de: 'Laborwerte-Check mit Beratung', en: 'Lab value check with advice' },
+    kurz: { de: `ca. ${r(zweiTermineWeg.werteMitBeratung)} € ${zzglLaborDe()}`, en: `approx. €${r(zweiTermineWeg.werteMitBeratung)} ${zzglLaborEn()}` },
+    lang: {
+      de: `ca. ${r(zweiTermineWeg.werteMitBeratung)} € für alle Termine, ${zzglLaborDe()}`,
+      en: `approx. €${r(zweiTermineWeg.werteMitBeratung)} for all appointments, ${zzglLaborEn()}`,
     },
   },
   'pv-v4': {
@@ -409,9 +464,10 @@ export const richtpreise: Record<string, Richtpreis> = {
         [SPRECHSTUNDE_ART]: {
           name: sprechstundeName,
           kurz: { de: `${caDe(sprechstundePreis.gespraech)}, mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`, en: `${caEn(sprechstundePreis.gespraech)}, with examination ${caEn(sprechstundePreis.mitUntersuchung)}` },
+          // Seit 26.12.2026 wählbar: in der Praxis oder am Telefon (Buchungskarte: „15 Minuten · in der Praxis oder am Telefon · mit Untersuchung ca. 41 €“).
           lang: {
-            de: `Gespräch ${caDe(sprechstundePreis.gespraech)}, mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}`,
-            en: `Conversation ${caEn(sprechstundePreis.gespraech)}, with examination ${caEn(sprechstundePreis.mitUntersuchung)}`,
+            de: `Gespräch in der Praxis oder am Telefon ${caDe(sprechstundePreis.gespraech)} · mit Untersuchung in der Praxis ${caDe(sprechstundePreis.mitUntersuchung)}`,
+            en: `Conversation at the practice or by phone ${caEn(sprechstundePreis.gespraech)} · with examination at the practice ${caEn(sprechstundePreis.mitUntersuchung)}`,
           },
         },
       }

@@ -57,8 +57,8 @@ const andereWelt: Welt = welt === 'praevention' ? 'reise' : 'praevention';
 const weltHinweis =
   andereWelt === 'praevention'
     ? lang === 'de'
-      ? listeDe(['Gesundheitscheck', 'Laborwerte', 'Ernährung', ...(hatHaare ? ['Haare'] : [])])
-      : listeEn(['Health check-up', 'blood tests', 'nutrition', ...(hatHaare ? ['hair'] : [])])
+      ? listeDe(['Blut-Check-up', 'Gesundheitscheck', 'Laborwerte', 'Ernährung', ...(hatHaare ? ['Haare'] : [])])
+      : listeEn(['Blood check-up', 'health check-up', 'blood tests', 'nutrition', ...(hatHaare ? ['hair'] : [])])
     : lang === 'de'
       ? 'Reiseberatung, Reiseimpfungen und Gelbfieber'
       : 'Travel advice, travel vaccinations and yellow fever';
@@ -213,9 +213,11 @@ function isKern(item: NavItem, i: number): boolean {
                         </div>
                       ))}
                     </div>
-                    {/* Gruppe aus der Prävention: salbeigrünes Band unter den Spalten (05.12.2026). */}
+                    {/* Gruppe aus der Prävention: salbeigrünes Band unter den Spalten (05.12.2026).
+                        w-0 min-w-full: Die Zeile bestimmt die Breite des Menüs nicht mit, sie bricht innerhalb der Spalten um.
+                        Sonst ragt das Menü mit jedem weiteren Angebot weiter über den rechten Rand (27.12.2026, Blut-Check-up). */}
                     {item.groups.filter((group) => group.tone === 'praevention').map((group) => (
-                      <div class="flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-[#c9dbc4] bg-[#e1ebdd] px-4 py-3 text-sm">
+                      <div class="flex w-0 min-w-full flex-wrap items-center gap-x-1 gap-y-1 border-t border-[#c9dbc4] bg-[#e1ebdd] px-4 py-3 text-sm">
                         <a
                           href={getLocalizedPath(group.path ?? '/praevention', lang)}
                           class="mr-3 inline-flex items-center gap-2 whitespace-nowrap px-2.5 py-1.5 font-semibold text-[#29402c] transition-opacity hover:opacity-75"

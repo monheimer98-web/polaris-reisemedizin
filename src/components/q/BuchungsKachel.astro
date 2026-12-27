@@ -1,0 +1,49 @@
+---
+/**
+ * Buchungskachel mit Betrag (27.12.2026, Blut-Check-up): die buchbaren Möglichkeiten mit ihrem Betrag,
+ * ein Satz dazu, was enthalten ist, und der Knopf direkt in die Buchung. Ruhige Form wie die
+ * Angebotskacheln (weiße Fläche, feiner Rand, kein Schatten); der Betrag steht klein und ruhig neben
+ * dem Namen, nicht als Blickfang. Eigener Abschnitt mit <h2>, damit die Sprungmarken ihn finden.
+ */
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { site } from '../../config/site';
+import { bookingHref } from '../../config/nav';
+import { PREVENTION_BOOKING_PATH, preventionOnlineBooking } from '../../data/praevention';
+import type { PreventionOffer } from '../../data/praevention/types';
+
+interface Props {
+  offer: PreventionOffer;
+}
+
+const { offer } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const k = offer.buchungsKachel!;
+const href = bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), offer.bookingType, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention');
+---
+
+<section id="buchen" class="q-abschnitt">
+  <h2 class="q-h2">{k.titel[lang]}</h2>
+  {k.lead && <p class="mt-4 max-w-[42rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{k.lead[lang]}</p>}
+  <div class="mt-6 max-w-[42rem] overflow-hidden rounded-[6px] border border-line bg-white">
+    <ul class="divide-y divide-line">
+      {
+        k.wege.map((weg) => (
+          <li class="px-5 py-4 sm:px-6 sm:py-5">
+            {/* Handy: Betrag ruhig unter dem Namen, bei beiden Möglichkeiten gleich; ab Tablet rechts daneben. */}
+            <p class="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-6">
+              <span class="q-h3">{weg.name[lang]}</span>
+              <span class="whitespace-nowrap text-[0.9375rem] text-[#5a6b6a]">{weg.preis[lang]}</span>
+            </p>
+            <p class="mt-1.5 text-[1rem] leading-[1.65] text-ink-soft">{weg.text[lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="border-t border-line bg-cream/60 px-5 py-4 sm:px-6 sm:py-5">
+      <p class="text-[0.8125rem] leading-snug text-[#5a6b6a]">{k.hinweis[lang]}</p>
+      <p class="no-print mt-4">
+        <a href={href} class="q-btn">{k.knopf[lang]}</a>
+      </p>
+    </div>
+  </div>
+</section>

@@ -10,6 +10,7 @@ import { getLangFromUrl, getLocalizedPath, withBase } from '../../i18n/utils';
 import { PREVENTION_COSTS_PATH } from '../../data/praevention';
 import type { PreventionOffer } from '../../data/praevention/types';
 import WasBuchen from './WasBuchen.astro';
+import BuchungsKachel from './BuchungsKachel.astro';
 import WerteBesprechen from './WerteBesprechen.astro';
 
 interface Props {
@@ -31,6 +32,7 @@ const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
 
 {
   page.sections.map((section, i) => (
+    <>
     <section id={section.id} class:list={['q-abschnitt', i === 0 && !offer.wasBuchen && !offer.werteBesprechen && 'border-t-0 !pt-0']}>
       <h2 class="q-h2">{section.heading[lang]}</h2>
       <div class="q-text mt-5">
@@ -86,6 +88,8 @@ const kontakt = getLocalizedPath('/kontakt', lang) + '#anfahrt';
         </p>
       )}
     </section>
+    {offer.buchungsKachel?.nachAbschnitt === section.id && <BuchungsKachel offer={offer} />}
+    </>
   ))
 }
 

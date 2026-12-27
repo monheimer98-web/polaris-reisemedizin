@@ -6,6 +6,7 @@
 import type { Localized } from '../types';
 import type { PreventionGroup, PreventionOffer } from './types';
 import { praeventionsCheck } from './angebote/praeventions-check';
+import { blutCheckupSeite } from './angebote/blut-check-up';
 import { kompassMaenner } from './angebote/kompass-maenner';
 import { kompass60Plus } from './angebote/kompass-60-plus';
 import { muskelKompass } from './angebote/muskel-kompass';
@@ -34,6 +35,8 @@ export const preventionOnlineBooking = true;
 
 /** Alle vorbereiteten Angebote (auch Stufe 2). */
 export const allPreventionOffers: PreventionOffer[] = [
+  // Blut-Check-up vorn (Nicki 27.12.2026: „eine der besten Sachen“, möglichst mit am Anfang).
+  blutCheckupSeite,
   praeventionsCheck,
   werteEinordnen,
   gewichtUndStoffwechsel,
@@ -64,8 +67,8 @@ export const preventionDoctor: Localized = {
 
 /** Satz unter Karten und Terminliste statt fester Beträge (kosten-goae.md 4.3). */
 export const preventionCostNote: Localized = {
-  de: 'Kosten: je nach Leistung, abgerechnet nach der Gebührenordnung für Ärzte (GOÄ). Welche Werte für Sie sinnvoll sind, besprechen wir im Ersttermin. Vor der Blutabnahme erhalten Sie die voraussichtlichen Kosten schriftlich.',
-  en: 'Costs: depending on the service, billed under the German fee schedule for doctors (GOÄ). We discuss which tests make sense for you in the first appointment. You receive the expected costs in writing before any blood is taken.',
+  de: 'Kosten: je nach Leistung, abgerechnet nach der Gebührenordnung für Ärzte (GOÄ). Welche Werte für Sie sinnvoll sind, besprechen wir vorab mit Ihnen, im Ersttermin oder am Telefon. Vor der Blutabnahme erhalten Sie die voraussichtlichen Kosten schriftlich.',
+  en: 'Costs: depending on the service, billed under the German fee schedule for doctors (GOÄ). We discuss with you beforehand which tests make sense for you, in the first appointment or by phone. You receive the expected costs in writing before any blood is taken.',
 };
 
 export const preventionGroups: { id: PreventionGroup; title: Localized; lead: Localized }[] = [
@@ -97,6 +100,7 @@ export const preventionGroups: { id: PreventionGroup; title: Localized; lead: Lo
 
 /** „Wo fange ich an?" – Einstieg nach Lebenslage. */
 export const preventionEntryPoints: { label: Localized; slug: string }[] = [
+  { label: { de: 'Ich möchte einfach wissen, wie meine Blutwerte stehen', en: 'I simply want to know how my blood values are doing' }, slug: 'blut-check-up' },
   { label: { de: 'Ich möchte wissen, wo ich gesundheitlich stehe', en: 'I want to know where I stand with my health' }, slug: 'gesundheitscheck' },
   { label: { de: 'Ich möchte bestimmte Blutwerte prüfen lassen', en: 'I want specific blood values checked' }, slug: 'laborwerte-check' },
   { label: { de: 'Ich möchte Ernährung und Gewicht ärztlich angehen', en: 'I want medical support with nutrition and weight' }, slug: 'gewicht-und-stoffwechsel' },
@@ -110,13 +114,13 @@ export const preventionHub = {
   meta: {
     title: { de: 'Prävention in Langenfeld: Gesundheitscheck und Blutwerte', en: 'Prevention in Langenfeld: health check-up and blood values' },
     description: {
-      de: 'Gesundheitscheck, Blutwerte, Gewicht und Haarausfall: ärztliche Prävention in zwei Terminen, mit Befundbericht. In Langenfeld bei Düsseldorf.',
-      en: 'Health check-up, blood tests, weight and hair loss: medical prevention in two appointments, with a written report. In Langenfeld near Düsseldorf.',
+      de: 'Gesundheitscheck, Blut-Check-up, Blutwerte, Gewicht und Haarausfall: ärztliche Prävention mit schriftlichem Befundbericht. In Langenfeld bei Düsseldorf.',
+      en: 'Health check-up, blood check-up, blood tests, weight and hair loss: medical prevention with a written report. In Langenfeld near Düsseldorf.',
     },
     eyebrow: { de: 'Prävention bei Polaris', en: 'Prevention at Polaris' },
     lead: {
-      de: 'Wissen, wo Sie stehen: Im ersten Termin besprechen wir, was sinnvoll ist, und nehmen Blut ab. Im zweiten Termin bekommen Sie Ihre Ergebnisse erklärt und schriftlich zum Mitnehmen.',
-      en: 'Know where you stand: in the first appointment we discuss what makes sense and take a blood sample. In the second appointment we explain your results and give them to you in writing.',
+      de: 'Wissen, wo Sie stehen: Im ersten Termin besprechen wir, was sinnvoll ist, und nehmen Blut ab. Im zweiten Termin bekommen Sie Ihre Ergebnisse erklärt und schriftlich zum Mitnehmen. Oder Sie buchen direkt online den Blut-Check-up, ein festes Paket Ihrer wichtigen Blutwerte.',
+      en: 'Know where you stand: in the first appointment we discuss what makes sense and take a blood sample. In the second appointment we explain your results and give them to you in writing. Or you book the blood check-up directly online, a fixed panel of your important blood values.',
     },
   },
   principlesTitle: { de: 'So arbeiten wir', en: 'How we work' },
@@ -131,8 +135,8 @@ export const preventionHub = {
     {
       title: { de: 'Zwei Termine, ein klares Ergebnis', en: 'Two appointments, one clear result' },
       text: {
-        de: 'Im Ersttermin legen wir gemeinsam fest, welche Werte sinnvoll sind, und nehmen Blut ab. Wenn alle Werte vorliegen, besprechen wir sie im Befundtermin. Beim Gesundheitscheck untersuchen wir Sie schon im Ersttermin.',
-        en: 'In the first appointment we decide together which values make sense and take a blood sample. Once all results are ready we go through them in the results appointment. For the health check-up, the examination already takes place in the first appointment.',
+        de: 'Im Ersttermin legen wir gemeinsam fest, welche Werte sinnvoll sind, und nehmen Blut ab. Wenn alle Werte vorliegen, besprechen wir sie im Befundtermin. Beim Gesundheitscheck untersuchen wir Sie schon im Ersttermin. Der Laborwerte-Check beginnt mit einem kurzen Telefonat, der Blut-Check-up gleich mit der Blutabnahme.',
+        en: 'In the first appointment we decide together which values make sense and take a blood sample. Once all results are ready we go through them in the results appointment. For the health check-up, the examination already takes place in the first appointment. The blood test check starts with a short phone call, the blood check-up straight away with the blood sample.',
       },
     },
     {
@@ -145,8 +149,8 @@ export const preventionHub = {
     {
       title: { de: 'Kosten je nach Bedarf, vorher schriftlich', en: 'Costs as needed, in writing beforehand' },
       text: {
-        de: 'Jeder Termin wird einzeln nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet, ohne Festpreis und ohne Abo. Die voraussichtlichen Kosten erhalten Sie vor dem Termin schriftlich.',
-        en: 'Each appointment is billed individually under the German fee schedule for doctors (GOÄ), with no fixed price and no subscription. You receive the expected costs in writing before the appointment.',
+        de: 'Jeder Termin wird einzeln nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet, ohne Abo. Die voraussichtlichen Kosten erhalten Sie vor dem Termin schriftlich. Beim Blut-Check-up, einem festen Paket, sehen Sie den Betrag schon bei der Buchung.',
+        en: 'Each appointment is billed individually under the German fee schedule for doctors (GOÄ), with no subscription. You receive the expected costs in writing before the appointment. With the blood check-up, a fixed panel, you see the amount when you book.',
       },
     },
   ],
@@ -241,8 +245,8 @@ export const preventionHub = {
     {
       q: { de: 'Was buche ich zuerst?', en: 'What do I book first?' },
       a: {
-        de: 'Sie vereinbaren den Ersttermin des passenden Angebots. Den Befundtermin legen wir im Ersttermin mit Ihnen fest, etwa eine Woche später, wenn alle Werte vorliegen. Wer schon Blutwerte hat, bringt sie zum Ersttermin mit.',
-        en: 'Book the first appointment for the right service. We arrange the results appointment with you during the first appointment, about a week later when all results are in. If you already have blood results, bring them along.',
+        de: 'Sie vereinbaren den Ersttermin des passenden Angebots. Den Befundtermin legen wir im Ersttermin mit Ihnen fest, etwa eine Woche später, wenn alle Werte vorliegen. Wer schon Blutwerte hat, bringt sie zum Ersttermin mit. Den Blut-Check-up buchen Sie in einem Schritt online; beim Laborwerte-Check rufen wir Sie zuerst an, die weiteren Termine wählen Sie danach über Ihren persönlichen Link.',
+        en: 'Book the first appointment for the right service. We arrange the results appointment with you during the first appointment, about a week later when all results are in. If you already have blood results, bring them along. You book the blood check-up online in one step; for the blood test check we call you first, and you then choose the further appointments via your personal link.',
       },
     },
     {

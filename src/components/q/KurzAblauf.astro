@@ -15,13 +15,16 @@ interface Props {
   zweit?: { href: string; label: string };
   /** Überschrift (sonst „So läuft es ab“). */
   titel?: string;
+  /** Eigene Namen der drei Schritte, wenn die festen nicht passen (Blut-Check-up: Befundbericht statt Gespräch). */
+  namen?: string[];
   class?: string;
 }
 
-const { schritte, knopf, zweit, titel, class: klasse } = Astro.props;
+const { schritte, knopf, zweit, titel, namen: eigeneNamen, class: klasse } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
-const namen = de ? ['Termin wählen', 'Zu uns kommen', 'Ergebnis besprechen'] : ['Choose an appointment', 'Come to the practice', 'Discuss your results'];
+const festeNamen = de ? ['Termin wählen', 'Zu uns kommen', 'Ergebnis besprechen'] : ['Choose an appointment', 'Come to the practice', 'Discuss your results'];
+const namen = eigeneNamen && eigeneNamen.length >= 3 ? eigeneNamen : festeNamen;
 ---
 
 <section class:list={['no-print', klasse]} aria-labelledby="so-laeuft-es">
