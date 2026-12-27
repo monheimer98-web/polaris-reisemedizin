@@ -18,7 +18,7 @@ import { site, SITE_URL, type Locale } from '../../config/site';
 import { bookingHref, CHECKUP_ART } from '../../config/nav';
 import { preventionOffers, preventionOnlineBooking, preventionPath } from './index';
 import { haarePrp } from './angebote/haare';
-import { blutCheckupName, blutCheckupUnterzeile, blutCheckupWerte, blutCheckupBetrag } from './angebote/blut-check-up';
+import { blutCheckupName, blutCheckupUnterzeile, blutCheckupWerteImSatz, blutCheckupBetrag } from './angebote/blut-check-up';
 import { blutCheckup } from './preise';
 
 type Knoten = Record<string, unknown>;
@@ -131,8 +131,8 @@ export function praeventionZusatzSchema(slug: string, lang: Locale, zuUrl: (pfad
       alternateName: de ? 'Blutwerte checken lassen' : 'Blood test panel',
       serviceType: de ? 'Blutuntersuchung als festes Paket, ohne Überweisung' : 'Blood test as a fixed panel, without a referral',
       description: de
-        ? `${blutCheckupUnterzeile.de} Immer dabei: ${blutCheckupWerte.de}. Online buchen, Blutabnahme am Morgen in Langenfeld, etwa eine Woche später schriftlicher Befundbericht; auf Wunsch Befundbesprechung in der Praxis oder am Telefon.`
-        : `${blutCheckupUnterzeile.en} Always included: ${blutCheckupWerte.en}. Book online, blood sample in the morning in Langenfeld, written report about a week later; results discussion at the practice or by phone if you wish.`,
+        ? `${blutCheckupUnterzeile.de} Immer dabei: ${blutCheckupWerteImSatz.de}. Online buchen, Blutabnahme am Morgen in Langenfeld, etwa eine Woche später schriftlicher Befundbericht; auf Wunsch Befundbesprechung in der Praxis oder am Telefon.`
+        : `${blutCheckupUnterzeile.en} Always included: ${blutCheckupWerteImSatz.en}. Book online, blood sample in the morning in Langenfeld, written report about a week later; results discussion at the practice or by phone if you wish.`,
       url: seite,
       provider: { '@id': `${SITE_URL}/#practice` },
       areaServed: ['Langenfeld (Rheinland)', 'Monheim am Rhein', 'Hilden', 'Leverkusen', 'Solingen', 'Düsseldorf', 'Köln'].map((name) => ({ '@type': 'City', name })),

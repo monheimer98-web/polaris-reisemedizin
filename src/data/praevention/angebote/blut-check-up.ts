@@ -57,6 +57,12 @@ export const blutCheckupWerte: Localized = {
   en: 'Full blood count, blood sugar and long-term blood sugar (HbA1c), blood lipids, the kidney value creatinine, uric acid, liver values, potassium and calcium',
 };
 
+/** Dieselbe Aufzählung mitten im Satz, nach einem Doppelpunkt oder in Klammern (kleiner Anfang). */
+export const blutCheckupWerteImSatz: Localized = {
+  de: blutCheckupWerte.de.replace(/^Großes/, 'großes'),
+  en: blutCheckupWerte.en.replace(/^Full/, 'full'),
+};
+
 /**
  * Hinweis auf der Startseite und oben in der Prävention (Komponente q/BlutCheckupHinweis): ruhig,
  * einladend, mit dem Betrag als kleine Zeile, weil der Knopf direkt in die Buchung führt.
@@ -215,8 +221,8 @@ export const blutCheckupSeite: PreventionOffer = {
     nachAbschnitt: 'befundbesprechung',
     titel: { de: 'Blut-Check-up online buchen', en: 'Book your blood check-up online' },
     lead: {
-      de: 'Das Paket ist immer dasselbe. Sie entscheiden nur, wie Sie Ihr Ergebnis bekommen möchten.',
-      en: 'The panel is always the same. You only decide how you would like to receive your results.',
+      de: 'Das Paket steht fest. Sie entscheiden, ob Sie Zusätze möchten und wie Sie Ihr Ergebnis bekommen.',
+      en: 'The panel is fixed. You decide whether you want add-ons and how you receive your results.',
     },
     wege: [
       {
@@ -441,8 +447,8 @@ export const blutCheckupSeite: PreventionOffer = {
         id: 'welcher-check',
         heading: { de: 'Blut-Check-up, Laborwerte-Check oder Gesundheitscheck?', en: 'Blood check-up, lab value check or health check-up?' },
         body: {
-          de: ['Alle drei beginnen mit Ihrem Blut. Sie passen zu verschiedenen Fragen:'],
-          en: ['All three start with your blood. They suit different questions:'],
+          de: ['Bei allen drei Angeboten untersuchen wir Ihr Blut. Sie passen zu verschiedenen Fragen:'],
+          en: ['All three include a blood test. They suit different questions:'],
         },
         punkte: [
           {
@@ -498,8 +504,8 @@ export const blutCheckupSeite: PreventionOffer = {
       {
         q: { de: 'Was ist der Blut-Check-up?', en: 'What is the blood check-up?' },
         a: {
-          de: `Ein festes Paket wichtiger Blutwerte: ${blutCheckupWerte.de}. Sie buchen online, kommen morgens zur Blutabnahme und bekommen etwa eine Woche später Ihren schriftlichen Befundbericht.`,
-          en: `A fixed panel of important blood values: ${blutCheckupWerte.en}. You book online, come for the blood sample in the morning and receive your written report about a week later.`,
+          de: `Der Blut-Check-up ist ein festes Paket wichtiger Blutwerte: ${blutCheckupWerteImSatz.de}. Sie buchen online, kommen morgens zur Blutabnahme und bekommen etwa eine Woche später Ihren schriftlichen Befundbericht.`,
+          en: `The blood check-up is a fixed panel of important blood values: ${blutCheckupWerteImSatz.en}. You book online, come for the blood sample in the morning and receive your written report about a week later.`,
         },
       },
       {
@@ -519,8 +525,8 @@ export const blutCheckupSeite: PreventionOffer = {
       {
         q: { de: 'Was kostet der Blut-Check-up?', en: 'What does the blood check-up cost?' },
         a: {
-          de: `${b.bericht.de.replace('ca.', 'Ca.')}. Darin sind die Blutabnahme, alle Laborwerte des Pakets mit großem Blutbild und Ihr schriftlicher Befundbericht enthalten. Mit Befundbesprechung sind es ${b.mitBesprechung.de}. Zusätze berechnet das Labor gesondert.`,
-          en: `${b.bericht.en.replace('approx.', 'Approx.')}. This includes the blood sample, all lab values of the panel with the full blood count and your written report. With a results discussion it is ${b.mitBesprechung.en}. The laboratory bills add-ons separately.`,
+          de: `Der Blut-Check-up kostet ${b.bericht.de}. Darin sind die Blutabnahme, alle Laborwerte des Pakets mit großem Blutbild und Ihr schriftlicher Befundbericht enthalten. Mit Befundbesprechung sind es ${b.mitBesprechung.de}. Zusätze berechnet das Labor gesondert.`,
+          en: `The blood check-up costs ${b.bericht.en}. This includes the blood sample, all lab values of the panel with the full blood count and your written report. With a results discussion it is ${b.mitBesprechung.en}. The laboratory bills add-ons separately.`,
         },
       },
       {

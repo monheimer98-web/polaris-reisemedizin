@@ -14,7 +14,7 @@ import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
 import { bookingHref } from '../config/nav';
 import { zweiTermineWeg, caDe, prpPreis, sprechstundePreis, zuschlagWochenende } from '../data/praevention/preise';
 import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
-import { blutCheckupBetrag, blutCheckupWerte } from '../data/praevention/angebote/blut-check-up';
+import { blutCheckupBetrag, blutCheckupWerteImSatz } from '../data/praevention/angebote/blut-check-up';
 import { staedte, stadtPfad } from '../data/staedte';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
@@ -30,7 +30,7 @@ const buchenZeile = (slug: string) => {
 };
 const hatBlutCheckup = preventionOffers.some((o) => o.slug === 'blut-check-up');
 /** Blut-Check-up (27.12.2026): Inhalt, Ablauf, Ort und Buchungsweg in einer Zeile, damit KI-Dienste ihn richtig wiedergeben. */
-const blutCheckupZusatz = ` Immer dabei: ${blutCheckupWerte.de}. Dazu wählbar, mit eigener Rechnung des Labors: ${blutCheckupBetrag.zusaetze.de}. Blutabnahme am Morgen in ${site.contact.city}, ${site.contact.street}; der Befundbericht kommt als geschützte E-Mail; die Befundbesprechung (etwa 15 Minuten) gibt es auf Wunsch in der Praxis oder am Telefon. Ohne Überweisung, für Selbstzahler und Privatversicherte.`;
+const blutCheckupZusatz = ` Immer dabei: ${blutCheckupWerteImSatz.de}. Dazu wählbar, mit eigener Rechnung des Labors: ${blutCheckupBetrag.zusaetze.de}. Blutabnahme am Morgen in ${site.contact.city}, ${site.contact.street}; der Befundbericht kommt als geschützte E-Mail; die Befundbesprechung (etwa 15 Minuten) gibt es auf Wunsch in der Praxis oder am Telefon. Ohne Überweisung, für Selbstzahler und Privatversicherte.`;
 
 const praevention = [
   ...preventionOffers.map((o) =>
@@ -83,7 +83,7 @@ const reise = [
 const fragen = [
   ...(hatBlutCheckup
     ? [
-        `- Wo kann ich in Langenfeld meine Blutwerte checken lassen, und was kostet das? Bei Polaris mit dem Blut-Check-up: ein festes Paket (${blutCheckupWerte.de}), online gebucht, Blutabnahme am Morgen, etwa eine Woche später der schriftliche Befundbericht, in dem jeder Wert erklärt ist. Kosten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung in der Praxis oder am Telefon ${blutCheckupBetrag.mitBesprechung.de}. Ohne Überweisung. Die Praxis liegt in Langenfeld-Richrath, gut erreichbar auch aus Monheim, Hilden, Leverkusen, Solingen, dem Düsseldorfer Süden und dem Kölner Norden.${buchenZeile('blut-check-up')}`,
+        `- Wo kann ich in Langenfeld meine Blutwerte checken lassen, und was kostet das? Bei Polaris mit dem Blut-Check-up: ein festes Paket (${blutCheckupWerteImSatz.de}), online gebucht, Blutabnahme am Morgen, etwa eine Woche später der schriftliche Befundbericht, in dem jeder Wert erklärt ist. Kosten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung in der Praxis oder am Telefon ${blutCheckupBetrag.mitBesprechung.de}. Ohne Überweisung. Die Praxis liegt in Langenfeld-Richrath, gut erreichbar auch aus Monheim, Hilden, Leverkusen, Solingen, dem Düsseldorfer Süden und dem Kölner Norden.${buchenZeile('blut-check-up')}`,
         `- Was kostet ein großes Blutbild als Selbstzahler? Im Blut-Check-up ist das große Blutbild enthalten, zusammen mit Blutzucker, Langzeitzucker, Blutfetten, Leber- und Nierenwerten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte. Vitamin D, Eisenspeicher (Ferritin), Vitamin B12 mit Folsäure und Schilddrüse (TSH) lassen sich dazuwählen (${blutCheckupBetrag.zusaetze.de}; Rechnung des Labors).`,
       ]
     : []),

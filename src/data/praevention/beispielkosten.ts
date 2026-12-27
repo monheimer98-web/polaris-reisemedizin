@@ -9,7 +9,7 @@
 import type { Localized } from '../types';
 import { haarPreis, honorar, laborCa, termin, weg, zweiTermine, zweiTermineWeg, euroDe, euroEn, caDe, caEn, prpPreis, zzglLaborDe, zzglLaborEn, laborCaAus, laborwert, erstgespraechPraevention, sprechstundePreis, blutCheckup } from './preise';
 import { CHECKUP_ART } from '../../config/nav';
-import { blutCheckupBetrag, blutCheckupName, blutCheckupWerte } from './angebote/blut-check-up';
+import { blutCheckupBetrag, blutCheckupName, blutCheckupWerteImSatz } from './angebote/blut-check-up';
 import { SPRECHSTUNDE_ART, sprechstundeSichtbar, sprechstundeName, geraeteSatz } from './sprechstunde';
 import { laborprofileSichtbar } from '../labor/schalter';
 import { erstgespraechSichtbar } from './erstgespraech';
@@ -68,8 +68,8 @@ export const beispielrechnungen: Beispielrechnung[] = [
     praxis: blutCheckup.mitBesprechung,
     summe: { label: { de: 'Mit Befundbesprechung zusammen', en: 'Together with results discussion' }, text: blutCheckupBetrag.mitBesprechung },
     labor: {
-      de: `im Betrag enthalten: ${blutCheckupWerte.de}. Zusätze, die Sie dazuwählen, berechnet das Labor mit eigener Rechnung: ${blutCheckupBetrag.zusaetze.de}.`,
-      en: `included in the amount: ${blutCheckupWerte.en}. Add-ons you choose are billed by the laboratory with its own invoice: ${blutCheckupBetrag.zusaetze.en}.`,
+      de: `im Betrag enthalten: ${blutCheckupWerteImSatz.de}. Zusätze, die Sie dazuwählen, berechnet das Labor mit eigener Rechnung: ${blutCheckupBetrag.zusaetze.de}.`,
+      en: `included in the amount: ${blutCheckupWerteImSatz.en}. Add-ons you choose are billed by the laboratory with its own invoice: ${blutCheckupBetrag.zusaetze.en}.`,
     },
     typisch: {
       de: `${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung ${blutCheckupBetrag.mitBesprechung.de}`,
