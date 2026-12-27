@@ -208,7 +208,7 @@ export const preventionHub = {
     de: [
       'Jede Behandlung beginnt mit einem persönlichen ärztlichen Termin.',
       'Wir wählen mit Ihnen die Untersuchungen aus, die Ihre Frage beantworten, und sagen Ihnen vorher, was sie kosten.',
-      'Jedes Ergebnis erklären wir Ihnen im Gespräch, und Sie erhalten es schriftlich.',
+      'Jedes Ergebnis erklären wir Ihnen verständlich, und Sie erhalten es schriftlich.',
       'Wir empfehlen nur, was zu Ihrem Befund passt.',
       'Abgerechnet wird nach der Gebührenordnung für Ärzte, je Termin und nur für das, was stattfindet.',
     ],
@@ -245,8 +245,8 @@ export const preventionHub = {
     {
       q: { de: 'Was buche ich zuerst?', en: 'What do I book first?' },
       a: {
-        de: 'Sie vereinbaren den Ersttermin des passenden Angebots. Den Befundtermin legen wir im Ersttermin mit Ihnen fest, etwa eine Woche später, wenn alle Werte vorliegen. Wer schon Blutwerte hat, bringt sie zum Ersttermin mit. Den Blut-Check-up buchen Sie in einem Schritt online; beim Laborwerte-Check rufen wir Sie zuerst an, die weiteren Termine wählen Sie danach über Ihren persönlichen Link.',
-        en: 'Book the first appointment for the right service. We arrange the results appointment with you during the first appointment, about a week later when all results are in. If you already have blood results, bring them along. You book the blood check-up online in one step; for the blood test check we call you first, and you then choose the further appointments via your personal link.',
+        de: 'Sie vereinbaren den Ersttermin des passenden Angebots. Den Befundtermin legen wir im Ersttermin mit Ihnen fest, etwa eine Woche später, wenn alle Werte vorliegen. Wer schon Blutwerte hat, bringt sie zum Ersttermin mit. Den Blut-Check-up buchen Sie komplett online; beim Laborwerte-Check rufen wir Sie zuerst an, die weiteren Termine wählen Sie danach über Ihren persönlichen Link.',
+        en: 'Book the first appointment for the right service. We arrange the results appointment with you during the first appointment, about a week later when all results are in. If you already have blood results, bring them along. You book the blood check-up entirely online; for the blood test check we call you first, and you then choose the further appointments via your personal link.',
       },
     },
     {
