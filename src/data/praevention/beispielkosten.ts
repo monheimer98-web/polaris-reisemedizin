@@ -311,11 +311,11 @@ export const beispielkostenSeite = {
   laborTitle: { de: 'Laborkosten', en: 'Lab costs' },
   laborText: {
     de: [
-      'Die Blutwerte bestimmt ein ärztliches Labor. Die Laborkosten kommen zum ärztlichen Honorar dazu; beim Blut-Check-up sind die Laborwerte des Pakets im Betrag enthalten. Sie richten sich nach der Gebührenordnung für Ärzte (GOÄ) und danach, welche Werte wir gemeinsam auswählen; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich.',
+      'Die Blutwerte bestimmt ein ärztliches Labor. Die Laborkosten kommen zum ärztlichen Honorar dazu. Sie richten sich nach der Gebührenordnung für Ärzte (GOÄ) und danach, welche Werte wir gemeinsam auswählen; die voraussichtlichen Kosten erhalten Sie vor der Blutabnahme schriftlich. Beim Blut-Check-up sind die Laborwerte des Pakets schon im Betrag enthalten.',
       'Einfache Werte wie Blutfette, Blutzucker-Langzeitwert, Nierenwert oder kleines Blutbild rechnen wir über unsere Laborgemeinschaft auf unserer Rechnung ab. Für die übrigen Werte stellt Ihnen das Labor seine Rechnung selbst. Wir bestimmen gezielt die Werte, die für Ihre Frage etwas aussagen.',
     ],
     en: [
-      'Blood tests are carried out by a medical laboratory. Lab costs are added to the medical fee; with the blood check-up the lab values of the panel are included in the amount. They follow the German fee schedule for doctors (GOÄ) and depend on which tests we choose together; you receive the expected costs in writing before the blood sample.',
+      'Blood tests are carried out by a medical laboratory. Lab costs are added to the medical fee. They follow the German fee schedule for doctors (GOÄ) and depend on which tests we choose together; you receive the expected costs in writing before the blood sample. With the blood check-up the lab values of the panel are already included in the amount.',
       'Simple values such as blood lipids, long-term blood sugar, kidney value or basic blood count appear on our invoice via our laboratory association. For the other values the laboratory sends you its own invoice. We measure precisely the values that tell us something about your question.',
     ],
   },
@@ -352,7 +352,7 @@ export const beispielkostenSeite = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Im Blut-Check-up wählen Sie Vitamin D als Zusatz dazu (ca. ${blutCheckup.zusatz.vitaminD} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen.`,
+        de: `Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen. Im Blut-Check-up können Sie Vitamin D zum Paket dazuwählen, für ca. ${blutCheckup.zusatz.vitaminD} € zusätzlich.`,
         en: `The medical fee for all appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). In the blood check-up you can add vitamin D as an option (approx. €${blutCheckup.zusatz.vitaminD}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
       },
     },

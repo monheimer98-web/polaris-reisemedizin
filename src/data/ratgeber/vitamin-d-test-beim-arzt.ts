@@ -218,7 +218,7 @@ export const vitaminTestGuide: ClinicalPage = {
     {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
-        de: `Das ärztliche Honorar nach GOÄ für alle Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten für den Vitamin-D-Wert. Als Zusatz im Blut-Check-up kostet der Vitamin-D-Wert ca. ${blutCheckup.zusatz.vitaminD} €. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
+        de: `Das ärztliche Honorar nach GOÄ für alle Termine des Laborwerte-Checks beträgt bei uns ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten für den Vitamin-D-Wert. Im Blut-Check-up (${blutCheckupBetrag.bericht.de} inklusive Laborwerte) kommt der Vitamin-D-Wert als Zusatz mit ca. ${blutCheckup.zusatz.vitaminD} € dazu. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.`,
         en: `The medical fee under the GOÄ for all appointments of the lab value check is ${caEn(zweiTermineWeg.werte)} with us, plus lab costs for the vitamin D value. As an add-on in the blood check-up, the vitamin D value costs approx. €${blutCheckup.zusatz.vitaminD}. You receive the expected costs in writing beforehand.`,
       },
     },
