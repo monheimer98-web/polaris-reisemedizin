@@ -74,12 +74,12 @@ export const nuechternGuide: ClinicalPage = {
         de: [
           'Nüchternheit braucht vor allem der Nüchternzucker. Dafür essen Sie mindestens acht Stunden nichts. Wasser dürfen Sie trinken; Getränke mit Zucker oder Milch zählen wie Essen.',
           'Wenn wir einen Wert nüchtern bestimmen, vereinbaren wir dafür einen eigenen kurzen Termin zur Blutabnahme. Das sagen wir Ihnen im Telefonat des Laborwerte-Checks, bevor Sie die Blutabnahme buchen.',
-          'Der Blut-Check-up findet am Morgen statt, weil Blutzucker und Blutfette dazugehören. Was Sie dafür beachten, steht in Ihrer Buchung und in der Bestätigung.',
+          'Der Blut-Check-up findet am Morgen statt, weil der Blutzucker zum Paket gehört. Was Sie dafür beachten, steht in Ihrer Buchung und in der Bestätigung.',
         ],
         en: [
           'Fasting is mainly required for fasting blood sugar. For this you eat nothing for at least eight hours. You may drink water; drinks with sugar or milk count as food.',
           'If we measure a value with fasting, we arrange a separate short appointment for the blood sample. We tell you this during the phone call of the blood test check, before you book the blood sample.',
-          'The blood check-up takes place in the morning because blood sugar and blood lipids are part of it. What to bear in mind is in your booking and in the confirmation.',
+          'The blood check-up takes place in the morning because blood sugar is part of the panel. What to bear in mind is in your booking and in the confirmation.',
         ],
       },
     },

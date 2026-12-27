@@ -50,7 +50,7 @@ export const blutAbnehmenGuide: ClinicalPage = {
     },
     eyebrow: { de: 'Ratgeber Prävention', en: 'Prevention guide' },
     lead: {
-      de: 'Sie möchten Blut abnehmen und Werte bestimmen lassen, ohne vorher zur Hausarztpraxis zu gehen? In unserer Privatpraxis in Langenfeld geht das ohne Überweisung, als Selbstzahlerin, Selbstzahler oder privat versichert, auch am Abend und am Samstag. Direkt online buchen Sie dafür den Blut-Check-up, ein festes Paket Ihrer wichtigen Blutwerte. Hier lesen Sie, wo man Blut abnehmen lassen kann, wie es bei uns abläuft und was es kostet.',
+      de: 'Sie möchten Blut abnehmen und Werte bestimmen lassen, ohne vorher zur Hausarztpraxis zu gehen? In unserer Privatpraxis in Langenfeld geht das ohne Überweisung, als Selbstzahlerin, Selbstzahler oder privat versichert, auch am Abend und am Samstag. Den Blut-Check-up, ein festes Paket Ihrer wichtigen Blutwerte mit Blutabnahme am Morgen, buchen Sie direkt online. Hier lesen Sie, wo man Blut abnehmen lassen kann, wie es bei uns abläuft und was es kostet.',
       en: 'Would you like to have blood taken and values measured without going to your GP first? At our private practice in Langenfeld you can do so without a referral, as a self-paying or privately insured patient, also in the evening and on Saturdays. For this you can book the blood check-up directly online, a fixed panel of your important blood values. Here you can read where blood can be taken, how it works with us and what it costs.',
     },
   },
@@ -165,13 +165,13 @@ export const blutAbnehmenGuide: ClinicalPage = {
         de: [
           'Für die meisten Werte nicht, zum Beispiel für Blutbild, Eisenspeicher, Vitamin D, Schilddrüsenwert und Langzeitzucker. Deshalb können Sie auch am Abend oder am Samstag zur Blutabnahme kommen.',
           'Der Nüchternzucker braucht mindestens acht Stunden ohne Essen, Wasser ist erlaubt. Dafür vereinbaren wir einen eigenen kurzen Termin zur Blutabnahme.',
-          'Der Blut-Check-up findet am Morgen statt, weil Blutzucker und Blutfette dazugehören. Was Sie dafür beachten, steht in Ihrer Buchung und in der Bestätigung.',
+          'Der Blut-Check-up findet am Morgen statt, weil der Blutzucker zum Paket gehört. Was Sie dafür beachten, steht in Ihrer Buchung und in der Bestätigung.',
           biotinHinweis.de,
         ],
         en: [
           'Not for most values, for example blood count, iron stores, vitamin D, thyroid value and long-term blood sugar. That is why you can also come for a blood draw in the evening or on Saturday.',
           'Fasting blood sugar needs at least eight hours without food, water is allowed. For that we arrange a separate short appointment for the blood sample.',
-          'The blood check-up takes place in the morning because blood sugar and blood lipids are part of it. What to bear in mind is in your booking and in the confirmation.',
+          'The blood check-up takes place in the morning because blood sugar is part of the panel. What to bear in mind is in your booking and in the confirmation.',
           biotinHinweis.en,
         ],
       },
