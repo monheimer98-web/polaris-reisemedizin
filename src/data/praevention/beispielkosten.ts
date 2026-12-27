@@ -353,7 +353,7 @@ export const beispielkostenSeite = {
       q: { de: 'Was kostet ein Vitamin-D-Test beim Arzt?', en: 'What does a vitamin D test at the doctor cost?' },
       a: {
         de: `Das ärztliche Honorar für alle Termine des Laborwerte-Checks beträgt ca. ${ganz(zweiTermineWeg.werte)} €, zzgl. Laborkosten für den Vitamin-D-Wert (ca. ${laborCaAus(laborwert.vitaminD).von} €). Ob die Messung für Sie etwas ändert, klären wir vorher im Gespräch; mehr dazu in unserem Ratgeber zu Vitamin D, B12 und Eisen. Im Blut-Check-up können Sie Vitamin D zum Paket dazuwählen, für ca. ${blutCheckup.zusatz.vitaminD} € zusätzlich.`,
-        en: `The medical fee for all appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). In the blood check-up you can add vitamin D as an option (approx. €${blutCheckup.zusatz.vitaminD}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron.`,
+        en: `The medical fee for all appointments of the lab value check is approx. €${ganz(zweiTermineWeg.werte)}, plus lab costs for the vitamin D value (approx. €${laborCaAus(laborwert.vitaminD).von}). Whether testing makes a difference for you is something we clarify beforehand; see our guide on vitamin D, B12 and iron. In the blood check-up you can add vitamin D to the panel for an additional approx. €${blutCheckup.zusatz.vitaminD}.`,
       },
     },
     {

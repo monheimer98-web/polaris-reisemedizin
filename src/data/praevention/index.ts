@@ -215,7 +215,7 @@ export const preventionHub = {
     en: [
       'Every treatment starts with a personal appointment with a doctor.',
       'Together with you we choose the tests that answer your question, and tell you beforehand what they cost.',
-      'We explain every result to you in person, and you receive it in writing.',
+      'We explain every result to you in plain language, and you receive it in writing.',
       'We only recommend what fits your findings.',
       'We bill under the German fee schedule for doctors, per appointment and only for what takes place.',
     ],
