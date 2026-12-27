@@ -105,6 +105,7 @@ export const praeventionsCheck: PreventionOffer = {
       {
         titel: { de: 'Weitere Angebote', en: 'More services' },
         links: [
+          { label: { de: 'Blut-Check-up: nur die Blutwerte', en: 'Blood check-up: blood values only' }, path: '/praevention/blut-check-up' },
           { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
           { label: gewichtUndStoffwechsel.shortName, path: '/praevention/gewicht-und-stoffwechsel' },
           { label: { de: 'Kosten und Abrechnung', en: 'Fees and billing' }, path: '/kosten' },
@@ -274,12 +275,12 @@ export const praeventionsCheck: PreventionOffer = {
           de: [
             'Zum Gesundheitscheck gehören das Blutbild, die Blutfette, der Blutzucker-Langzeitwert (HbA1c), der Nierenwert, die Harnsäure und ein Leberwert. Blutfette, HbA1c und Nierenwert fließen in die Einschätzung Ihres Herz-Kreislauf-Risikos ein. Nüchtern müssen Sie dafür nicht sein.',
             'Lipoprotein(a), kurz Lp(a), ist ein Blutfett, dessen Höhe vor allem vererbt ist. Ein hoher Wert erhöht das Risiko für Herz-Kreislauf-Erkrankungen, auch wenn die übrigen Blutfette unauffällig sind. Die Europäische Atherosklerose-Gesellschaft empfiehlt, Lp(a) bei Erwachsenen mindestens einmal zu bestimmen. Wurde der Wert schon einmal gemessen, ist keine Wiederholung nötig.',
-            'Weitere Werte bestimmen wir nur, wenn sie für Ihre Frage etwas aussagen. Einzelne Werte auf Wunsch, etwa Eisenspeicher oder Vitamine, gibt es im Laborwerte-Check.',
+            'Weitere Werte bestimmen wir nur, wenn sie für Ihre Frage etwas aussagen. Einzelne Werte auf Wunsch, etwa Eisenspeicher oder Vitamine, gibt es im Laborwerte-Check, ein festes Paket ohne Untersuchung im Blut-Check-up.',
           ],
           en: [
             'The health check-up includes the blood count, blood lipids, long-term blood sugar (HbA1c), the kidney value, uric acid and a liver value. Blood lipids, HbA1c and the kidney value feed into the assessment of your cardiovascular risk. You do not need to fast for these.',
             'Lipoprotein(a), Lp(a) for short, is a blood lipid whose level is largely inherited. A high level increases the risk of cardiovascular disease even when other lipids are normal. The European Atherosclerosis Society recommends measuring Lp(a) at least once in adults. If it has been measured before, there is no need to repeat it.',
-            'We only measure further values if they are informative for your question. Single tests on request, such as iron stores or vitamins, are available in the blood test check.',
+            'We only measure further values if they are informative for your question. Single tests on request, such as iron stores or vitamins, are available in the blood test check, a fixed panel without an examination in the blood check-up.',
           ],
         },
         links: [
@@ -288,6 +289,7 @@ export const praeventionsCheck: PreventionOffer = {
       { label: { de: 'Lipoprotein(a): einmal im Leben messen', en: 'Lipoprotein(a): measure once in a lifetime' }, path: '/ratgeber/lipoprotein-a' },
       { label: { de: 'Langzeitzucker HbA1c', en: 'Long-term blood sugar HbA1c' }, path: '/ratgeber/langzeitzucker-hba1c' },
           { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+          { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
         ],
       },
       {
@@ -346,6 +348,7 @@ export const praeventionsCheck: PreventionOffer = {
     sourceIds: ['escPraevention2021', 'escEasLipide2019', 'easLpa2022', 'nvlHypertonie', 'gbaGesundheitsuntersuchung', 'whoBewegung2020', 'stikoImpfempfehlungen', 'goae'],
     lastReviewed: new Date('2026-11-20'),
     related: [
+      { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
       { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
       { label: gewichtUndStoffwechsel.shortName, path: '/praevention/gewicht-und-stoffwechsel' },
       { label: { de: 'Welche Blutwerte wofür?', en: 'Blood tests explained' }, path: '/ratgeber/blutwerte-erklaert' },

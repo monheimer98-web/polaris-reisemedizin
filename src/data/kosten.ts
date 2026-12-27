@@ -9,7 +9,7 @@
 import type { Localized } from './types';
 import { GUTSCHEIN_IM_ANGEBOT, NACHWEISE_IM_ANGEBOT } from './ausland/stand';
 import { sprechstundeSichtbar, sprechstundeName, geraeteSatz } from './praevention/sprechstunde';
-import { sprechstundePreis, caDe, caEn } from './praevention/preise';
+import { sprechstundePreis, caDe, caEn, zuschlagWochenende } from './praevention/preise';
 
 /** Eine Zeile in der Preisübersicht. */
 export interface PriceItem {
@@ -90,8 +90,8 @@ export const kostenPage: KostenPage = {
     },
     eyebrow: { de: 'Kosten & Abrechnung', en: 'Fees & billing' },
     lead: {
-      de: 'Reisemedizinische Beratung und Impfungen sind private Leistungen und werden nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet. Wir legen die Kosten transparent offen und besprechen sie vor jeder Behandlung mit Ihnen. Für Gesundheitscheck, Blutwerte, Ernährung und Gewicht und die Haarsprechstunde finden Sie eigene Beispielkosten weiter unten.',
-      en: 'Travel-medicine consultations and vaccinations are private-pay services billed under the German Medical Fee Schedule (GOÄ). We disclose costs transparently and discuss them with you before any treatment. For the health check-up, blood tests, nutrition and weight and the hair consultation you will find separate example fees further down.',
+      de: 'Reisemedizinische Beratung und Impfungen sind private Leistungen und werden nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet. Wir legen die Kosten transparent offen und besprechen sie vor jeder Behandlung mit Ihnen. Für Blut-Check-up, Gesundheitscheck, Blutwerte, Ernährung und Gewicht und die Haarsprechstunde finden Sie eigene Beispielkosten weiter unten.',
+      en: 'Travel-medicine consultations and vaccinations are private-pay services billed under the German Medical Fee Schedule (GOÄ). We disclose costs transparently and discuss them with you before any treatment. For the blood check-up, health check-up, blood tests, nutrition and weight and the hair consultation you will find separate example fees further down.',
     },
   },
 
@@ -389,18 +389,18 @@ export const kostenPage: KostenPage = {
             id: 'sprechstunde',
             heading: sprechstundeName,
             note: {
-              de: `Für Ihre Fragen zur Gesundheit, für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. ${geraeteSatz.de}`,
-              en: `For your questions about your health, for privately insured and self-paying patients, billed under the GOÄ at the standard rate. ${geraeteSatz.en}`,
+              de: `Für Ihre Fragen zur Gesundheit, für Privatversicherte und Selbstzahler, abgerechnet nach der GOÄ zum Regelsatz. ${geraeteSatz.de} ${zuschlagWochenende.de}`,
+              en: `For your questions about your health, for privately insured and self-paying patients, billed under the GOÄ at the standard rate. ${geraeteSatz.en} ${zuschlagWochenende.en}`,
             },
             items: [
               {
                 service: { de: 'Privatärztliche Sprechstunde, Gespräch', en: 'Private medical consultation, conversation' },
-                detail: { de: 'Etwa 15 Minuten für Ihre Fragen zur Gesundheit, ohne Überweisung.', en: 'About 15 minutes for your questions about your health, no referral needed.' },
+                detail: { de: 'Etwa 15 Minuten für Ihre Fragen zur Gesundheit, in der Praxis oder am Telefon, ohne Überweisung.', en: 'About 15 minutes for your questions about your health, at the practice or by phone, no referral needed.' },
                 price: { de: caDe(sprechstundePreis.gespraech), en: caEn(sprechstundePreis.gespraech) },
               },
               {
                 service: { de: 'Mit körperlicher Untersuchung', en: 'With physical examination' },
-                detail: { de: 'Wenn eine körperliche Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'If a physical examination is needed and fits into the appointment; we tell you beforehand.' },
+                detail: { de: 'Beim Termin in der Praxis, wenn eine körperliche Untersuchung nötig ist und in den Termin passt; wir sagen es vorher an.', en: 'At an appointment at the practice, if a physical examination is needed and fits into the appointment; we tell you beforehand.' },
                 price: { de: caDe(sprechstundePreis.mitUntersuchung), en: caEn(sprechstundePreis.mitUntersuchung) },
               },
             ],

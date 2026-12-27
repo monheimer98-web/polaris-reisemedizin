@@ -154,16 +154,16 @@ export const bookingPage: BookingPage = {
       en: 'Book an appointment online',
     },
     description: {
-      de: 'Buchen Sie Ihren Termin für reisemedizinische Beratung und Impfung online mit sofortiger Bestätigung. Auch Gesundheitscheck, Blutabnahme und Haarsprechstunde.',
-      en: 'Book your appointment for travel-medicine advice and vaccination online with instant confirmation. Also health check-up, blood tests and hair consultation.',
+      de: 'Buchen Sie Ihren Termin für reisemedizinische Beratung und Impfung online mit sofortiger Bestätigung. Auch Blut-Check-up, Gesundheitscheck und Haarsprechstunde.',
+      en: 'Book your appointment for travel-medicine advice and vaccination online with instant confirmation. Also blood check-up, health check-up and hair consultation.',
     },
     eyebrow: {
       de: 'Terminbuchung',
       en: 'Appointments',
     },
     lead: {
-      de: 'Buchen Sie Ihren Termin für Beratung und Impfung direkt online – mit sofortiger Bestätigung per E-Mail. Auch Gesundheitscheck, Blutabnahme und Haarsprechstunde buchen Sie hier. Lieber persönlich? Rufen Sie uns an oder schreiben Sie uns.',
-      en: 'Book your appointment for advice and vaccination directly online – with instant confirmation by email. You can also book the health check-up, blood tests and the hair consultation here. Prefer to talk? Call or write to us.',
+      de: 'Buchen Sie Ihren Termin für Beratung und Impfung direkt online – mit sofortiger Bestätigung per E-Mail. Auch Blut-Check-up, Gesundheitscheck, Blutabnahme und Haarsprechstunde buchen Sie hier. Lieber persönlich? Rufen Sie uns an oder schreiben Sie uns.',
+      en: 'Book your appointment for advice and vaccination directly online – with instant confirmation by email. You can also book the blood check-up, the health check-up, blood tests and the hair consultation here. Prefer to talk? Call or write to us.',
     },
   },
   intro: {

@@ -29,8 +29,8 @@ export const start = {
       en: 'Before your trip we advise you and vaccinate you in the same appointment. We usually have the common travel vaccines in stock. And as a state-approved centre, we vaccinate against yellow fever too.',
     },
     {
-      de: 'Blutwerte bestimmen wir ohne Überweisung und erklären Ihnen jedes Ergebnis. Für Haarausfall haben wir eine eigene Sprechstunde. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
-      en: 'We test your blood without a referral and explain every result to you. For hair loss we have a dedicated consultation. You book online, including evening and Saturday appointments.',
+      de: 'Blutwerte bestimmen wir ohne Überweisung und erklären Ihnen jedes Ergebnis. Im Blut-Check-up testen wir Ihre wichtigen Blutwerte als festes Paket. Für Haarausfall haben wir eine eigene Sprechstunde. Ihren Termin buchen Sie online, auch für den Abend oder den Samstag.',
+      en: 'We test your blood without a referral and explain every result to you. In the blood check-up we test your important blood values as a fixed panel. For hair loss we have a dedicated consultation. You book online, including evening and Saturday appointments.',
     },
   ],
   /**
@@ -47,7 +47,7 @@ export const start = {
     {
       welt: 'praevention',
       titel: { de: 'Prävention', en: 'Prevention' },
-      text: { de: 'Gesundheitscheck, Blutwerte, Ernährung und Haare', en: 'Health check-up, blood tests, nutrition and hair' },
+      text: { de: 'Blut-Check-up, Gesundheitscheck, Blutwerte, Ernährung und Haare', en: 'Blood check-up, health check-up, blood tests, nutrition and hair' },
       path: '/praevention',
     },
   ],
@@ -92,8 +92,8 @@ export const start = {
     {
       titel: { de: 'Blutabnahme und Prävention', en: 'Blood tests and preventive care' },
       text: {
-        de: 'Sie entscheiden mit uns, welche Blutwerte wir bestimmen. Im Gesundheitscheck kommt eine Untersuchung von Kopf bis Fuß dazu. Jedes Ergebnis gehen wir mit Ihnen durch, und Sie bekommen einen schriftlichen Befundbericht.',
-        en: 'You decide with us which blood values we measure. The health check-up adds a head-to-toe examination. We go through every result with you, and you receive a written results report.',
+        de: 'Mit dem Blut-Check-up buchen Sie Ihre wichtigen Blutwerte als festes Paket direkt online. Möchten Sie einzelne Werte, entscheiden Sie mit uns, welche wir bestimmen. Im Gesundheitscheck kommt eine Untersuchung von Kopf bis Fuß dazu. Jedes Ergebnis erklären wir Ihnen, und Sie bekommen einen schriftlichen Befundbericht.',
+        en: 'With the blood check-up you book your important blood values as a fixed panel directly online. If you would like individual values, you decide with us which ones we measure. The health check-up adds a head-to-toe examination. We explain every result to you, and you receive a written results report.',
       },
       bild: {
         src: '/images/praevention/blutabnahme-1600.webp',
@@ -103,6 +103,7 @@ export const start = {
         position: '50% 38%',
       } as StartBild,
       links: [
+        { label: { de: 'Blut-Check-up', en: 'Blood check-up' }, path: '/praevention/blut-check-up' },
         { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
         { label: { de: 'Gesundheitscheck', en: 'Health check-up' }, path: '/praevention/gesundheitscheck' },
         { label: { de: 'Ernährung, Gewicht und Stoffwechsel', en: 'Nutrition, weight and metabolism' }, path: '/praevention/gewicht-und-stoffwechsel' },

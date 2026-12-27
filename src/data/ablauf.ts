@@ -163,9 +163,11 @@ export const processPage: ClinicalPage = {
       body: {
         de: [
           'In der Prävention gibt es zwei Termine. Im Ersttermin besprechen wir Ihre Fragen und legen fest, welche Werte sinnvoll sind; dann nehmen wir Blut ab. Wenn alle Werte vorliegen, meist nach wenigen Tagen bis einer Woche, erklären wir Ihre Ergebnisse, und Sie bekommen sie schriftlich.',
+          'Zwei Angebote laufen etwas anders: Den Blut-Check-up, ein festes Paket Ihrer wichtigen Blutwerte, buchen Sie online und kommen morgens direkt zur Blutabnahme; etwa eine Woche später bekommen Sie Ihren schriftlichen Befundbericht. Der Laborwerte-Check beginnt mit einem kurzen Telefonat, danach buchen Sie die Blutabnahme und die Befundbesprechung über Ihren persönlichen Link.',
         ],
         en: [
           'Preventive care takes two appointments. At the first appointment we discuss your questions and decide which values make sense; then we take a blood sample. Once all results are in, usually after a few days to a week, we explain your results and give them to you in writing.',
+          'Two services work a little differently: you book the blood check-up, a fixed panel of your important blood values, online and come straight to the blood sample in the morning; about a week later you receive your written report. The blood test check starts with a short phone call, after which you book the blood sample and the results discussion via your personal link.',
         ],
       },
     },

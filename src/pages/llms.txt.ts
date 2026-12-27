@@ -12,20 +12,13 @@ import { haarePrp } from '../data/praevention/angebote/haare';
 import { PRP_PFAD, hatPrp } from '../data/praevention/schema';
 import { NACHWEISE_IM_ANGEBOT } from '../data/ausland/stand';
 import { bookingHref } from '../config/nav';
-import { zweiTermineWeg, caDe, prpPreis } from '../data/praevention/preise';
+import { zweiTermineWeg, caDe, prpPreis, sprechstundePreis, zuschlagWochenende } from '../data/praevention/preise';
+import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
+import { blutCheckupBetrag, blutCheckupWerte } from '../data/praevention/angebote/blut-check-up';
 import { staedte, stadtPfad } from '../data/staedte';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
 const zeile = (name: string, pfad: string, text: string) => `- [${name}](${url(pfad)}): ${text}`;
-
-const praevention = [
-  ...preventionOffers.map((o) => zeile(o.page.meta.title.de, preventionPath(o.slug), `${o.teaser.de} Kosten: ${richtpreise[o.bookingType]?.lang.de ?? 'nach GOÄ, siehe Beispielkosten'}.`)),
-  ...(hatPrp
-    ? [zeile(haarePrp.meta.title.de, PRP_PFAD, `Plasma aus dem eigenen Blut bei erblich bedingtem Haarausfall, ${caDe(prpPreis.sitzung)} je Sitzung, Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung. Direkt buchbar, ohne Haarsprechstunde davor; vor der ersten Behandlung Aufklärung, und passt PRP nicht, wird nicht behandelt.`)]
-    : []),
-  zeile('Beispielkosten Prävention', '/praevention/kosten', 'Richtwerte nach der Gebührenordnung für Ärzte (GOÄ), je Termin und mit Laborwerten.'),
-  zeile('Termin Prävention', '/praevention/termin', 'Ersttermine direkt über die Website buchen, auch am Abend und am Samstag.'),
-];
 
 /** Direkter Weg in die Buchung mit vorgewählter Terminart (wie die Knöpfe der Seiten). */
 const buchen = (art: string) => bookingHref(url('/praevention/termin'), art, site.booking.embedUrl, 'praevention');
@@ -35,6 +28,24 @@ const buchenZeile = (slug: string) => {
   const art = terminart(slug);
   return art ? ` Buchen: ${buchen(art)}` : '';
 };
+const hatBlutCheckup = preventionOffers.some((o) => o.slug === 'blut-check-up');
+/** Blut-Check-up (27.12.2026): Inhalt, Ablauf, Ort und Buchungsweg in einer Zeile, damit KI-Dienste ihn richtig wiedergeben. */
+const blutCheckupZusatz = ` Immer dabei: ${blutCheckupWerte.de}. Dazu wählbar, mit eigener Rechnung des Labors: ${blutCheckupBetrag.zusaetze.de}. Blutabnahme am Morgen in ${site.contact.city}, ${site.contact.street}; der Befundbericht kommt als geschützte E-Mail; die Befundbesprechung (etwa 15 Minuten) gibt es auf Wunsch in der Praxis oder am Telefon. Ohne Überweisung, für Selbstzahler und Privatversicherte.`;
+
+const praevention = [
+  ...preventionOffers.map((o) =>
+    zeile(
+      o.page.meta.title.de,
+      preventionPath(o.slug),
+      `${o.teaser.de}${o.slug === 'blut-check-up' ? blutCheckupZusatz : ''} Kosten: ${richtpreise[o.bookingType]?.lang.de ?? 'nach GOÄ, siehe Beispielkosten'}.${o.slug === 'blut-check-up' ? buchenZeile(o.slug) : ''}`,
+    ),
+  ),
+  ...(hatPrp
+    ? [zeile(haarePrp.meta.title.de, PRP_PFAD, `Plasma aus dem eigenen Blut bei erblich bedingtem Haarausfall, ${caDe(prpPreis.sitzung)} je Sitzung, Abrechnung nach GOÄ mit schriftlicher Honorarvereinbarung. Direkt buchbar, ohne Haarsprechstunde davor; vor der ersten Behandlung Aufklärung, und passt PRP nicht, wird nicht behandelt.`)]
+    : []),
+  zeile('Beispielkosten Prävention', '/praevention/kosten', 'Richtwerte nach der Gebührenordnung für Ärzte (GOÄ), je Termin und mit Laborwerten.'),
+  zeile('Termin Prävention', '/praevention/termin', `Termine direkt über die Website buchen, auch am Abend und am Samstag.${hatBlutCheckup ? ' Der Blut-Check-up hat eine eigene Buchungsseite.' : ''} Beim Laborwerte-Check ruft die Praxis zuerst an; Blutabnahme und Befundbesprechung bucht man danach über einen persönlichen Link.`),
+];
 
 const wissen = [
   zeile('Blut abnehmen lassen in Langenfeld', '/ratgeber/blut-abnehmen-lassen', 'Blutabnahme ohne Überweisung für Selbstzahler und Privatversicherte: wo das geht, Ablauf, Kosten, nüchtern oder nicht.'),
@@ -70,15 +81,26 @@ const reise = [
 ];
 
 const fragen = [
-  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert, auch am Abend und am Samstag. Zur Blutabnahme gehört ein kurzes ärztliches Gespräch; die Werte werden danach schriftlich eingeordnet. Ärztliches Honorar für Ersttermin mit Blutabnahme und Befundbesprechung zusammen ${caDe(zweiTermineWeg.werte)}, zzgl. Laborkosten je nach Wert.${buchenZeile('laborwerte-check')}`,
+  ...(hatBlutCheckup
+    ? [
+        `- Wo kann ich in Langenfeld meine Blutwerte checken lassen, und was kostet das? Bei Polaris mit dem Blut-Check-up: ein festes Paket (${blutCheckupWerte.de}), online gebucht, Blutabnahme am Morgen, etwa eine Woche später der schriftliche Befundbericht, in dem jeder Wert erklärt ist. Kosten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte, mit Befundbesprechung in der Praxis oder am Telefon ${blutCheckupBetrag.mitBesprechung.de}. Ohne Überweisung. Die Praxis liegt in Langenfeld-Richrath, gut erreichbar auch aus Monheim, Hilden, Leverkusen, Solingen, dem Düsseldorfer Süden und dem Kölner Norden.${buchenZeile('blut-check-up')}`,
+        `- Was kostet ein großes Blutbild als Selbstzahler? Im Blut-Check-up ist das große Blutbild enthalten, zusammen mit Blutzucker, Langzeitzucker, Blutfetten, Leber- und Nierenwerten: ${blutCheckupBetrag.bericht.de} inklusive Laborwerte. Vitamin D, Eisenspeicher (Ferritin), Vitamin B12 mit Folsäure und Schilddrüse (TSH) lassen sich dazuwählen (${blutCheckupBetrag.zusaetze.de}; Rechnung des Labors).`,
+      ]
+    : []),
+  `- Kann man in Langenfeld ohne Überweisung Blut abnehmen lassen? Ja, bei Polaris als Selbstzahler oder privat versichert.${hatBlutCheckup ? ' Wer ein festes Paket möchte, bucht den Blut-Check-up und kommt direkt zur Blutabnahme.' : ''} Für einzelne Werte nach Wahl gibt es den Laborwerte-Check: Die Praxis ruft zur gebuchten Zeit an und legt die Werte im Gespräch fest; Blutabnahme und Befundbesprechung in der Praxis bucht man danach über einen persönlichen Link, je nach Woche auch am Abend oder am Samstag. Die Werte werden schriftlich eingeordnet. Ärztliches Honorar für alle Termine zusammen ${caDe(zweiTermineWeg.werte)}, mit ausführlicher Beratung zur Auswahl ${caDe(zweiTermineWeg.werteMitBeratung)}, zzgl. Laborkosten je nach Wert.${buchenZeile('laborwerte-check')}`,
+  ...(sprechstundeSichtbar
+    ? [
+        `- Kann ich mit der Praxis auch am Telefon sprechen? Ja. Die Privatärztliche Sprechstunde (etwa 15 Minuten, ${caDe(sprechstundePreis.gespraech)}) gibt es in der Praxis oder am Telefon; die Praxis ruft zur gebuchten Zeit an. Telefontermine sind auch kurzfristig am selben Tag buchbar, bis 3 Stunden vor Beginn. Am Telefon geht es um Gespräch und Beratung; ist eine Untersuchung sinnvoll, kommt man in die Praxis (mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}).${buchenZeile('sprechstunde')}`,
+      ]
+    : []),
   '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können ebenfalls kommen und zahlen selbst; eine Überweisung ist nicht nötig.',
   `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet die Haarsprechstunde mit Untersuchung, Mikroskopie von Kopfhaut und Haaren, Blutwerten und persönlichem Plan; wer erst sprechen möchte, beginnt mit einem Erstgespräch Haarausfall (etwa 15 Minuten, nur das Gespräch).${buchenZeile('haare')}`,
-  '- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Ersttermine lassen sich direkt online buchen, telefonisch geht es ebenso.',
+  `- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Termine lassen sich direkt online buchen, telefonisch geht es ebenso. ${zuschlagWochenende.de}`,
 ];
 
 const text = `# ${site.brand.legalName}
 
-> Ärztliche Privatpraxis in ${site.contact.city} bei Düsseldorf für Prävention, Reisemedizin und Impfungen. Gesundheitscheck, Blutabnahme und Blutuntersuchung ohne Überweisung (Blutbild, Vitamin D, Eisen und weitere Blutwerte), Sprechstunde Ernährung, Gewicht und Stoffwechsel mit ärztlicher Beratung zu Ernährung, Haarsprechstunde bei Haarausfall${hatPrp ? ' und PRP' : ''}; dazu reisemedizinische Beratung und Reiseimpfungen als staatlich zugelassene Gelbfieberimpfstelle. Für Selbstzahler und Privatversicherte. Termine lassen sich direkt über die Website buchen, auch am Abend und am Samstag.
+> Ärztliche Privatpraxis in ${site.contact.city} bei Düsseldorf für Prävention, Reisemedizin und Impfungen. Gesundheitscheck, Blut-Check-up als festes Paket wichtiger Blutwerte (online buchbar), Blutabnahme und Blutuntersuchung ohne Überweisung (Blutbild, Vitamin D, Eisen und weitere Blutwerte), Sprechstunde Ernährung, Gewicht und Stoffwechsel mit ärztlicher Beratung zu Ernährung, Haarsprechstunde bei Haarausfall${hatPrp ? ' und PRP' : ''}; dazu reisemedizinische Beratung und Reiseimpfungen als staatlich zugelassene Gelbfieberimpfstelle. Für Selbstzahler und Privatversicherte. Termine lassen sich direkt über die Website buchen, auch am Abend und am Samstag.
 
 - Adresse: ${site.contact.street}, ${site.contact.zip} ${site.contact.city}
 - Telefon: ${site.contact.phone}

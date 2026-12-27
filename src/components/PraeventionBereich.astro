@@ -18,6 +18,7 @@ import CTA from './CTA.astro';
 import PraeventionAnfahrt from './PraeventionAnfahrt.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import OverviewCard from './OverviewCard.astro';
+import BlutCheckupHinweis from './q/BlutCheckupHinweis.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { SITE_URL, site } from '../config/site';
 import { bookingHref } from '../config/nav';
@@ -122,6 +123,9 @@ const angebotsListe = {
     </PageHero>
 
     <PraeventionNav />
+
+    {/* Nicki 27.12.2026: der Blut-Check-up oben in der Prävention. */}
+    <BlutCheckupHinweis />
 
     <section class="q-container py-12 sm:py-16" aria-labelledby="einstieg">
       <h2 id="einstieg" class="q-h2">{hub.entryTitle[lang]}</h2>

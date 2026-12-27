@@ -349,13 +349,13 @@ export const faqPage: FaqPage = {
           },
           a: {
             de: [
-              'Ja. Sie buchen den Ersttermin online oder am Telefon, eine Überweisung brauchen Sie nicht. Im Termin besprechen wir, welche Werte Ihre Frage beantworten, und nehmen direkt im Anschluss Blut ab.',
+              'Ja, eine Überweisung brauchen Sie nicht. Mit dem Blut-Check-up buchen Sie direkt online eine Blutabnahme am Morgen: ein festes Paket Ihrer wichtigen Blutwerte, mit schriftlichem Befundbericht. Möchten Sie einzelne Werte, buchen Sie den Laborwerte-Check: Wir rufen Sie zuerst an und wählen die Werte mit Ihnen aus, die Blutabnahme buchen Sie danach über Ihren persönlichen Link.',
             ],
             en: [
-              'Yes. You book the first appointment online or by phone; you do not need a referral. At the appointment we discuss which values answer your question and take the blood sample straight afterwards.',
+              'Yes, you do not need a referral. With the blood check-up you book a blood sample in the morning directly online: a fixed panel of your important blood values, with a written report. If you would like individual values, book the blood test check: we call you first and choose the values with you, and you then book the blood sample via your personal link.',
             ],
           },
-          link: { label: { de: 'Blutabnahme und Blutwerte', en: 'Blood tests' }, path: '/praevention/laborwerte-check' },
+          link: { label: { de: 'Zum Blut-Check-up', en: 'About the blood check-up' }, path: '/praevention/blut-check-up' },
         },
         {
           q: {

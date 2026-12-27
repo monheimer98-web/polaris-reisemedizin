@@ -26,7 +26,7 @@ const lang = getLangFromUrl(Astro.url);
         <h1 class="q-h1 mt-3">{page.meta.title[lang]}</h1>
         <p class="q-lead mt-5 sm:mt-6">{page.meta.lead[lang]}</p>
         <p class="theme-praevention mt-5 text-[0.9375rem] text-ink-soft">
-          {lang === 'de' ? 'Blutabnahme, Gesundheitscheck oder Haarsprechstunde? ' : 'Blood test, health check-up or hair consultation? '}
+          {lang === 'de' ? 'Blut-Check-up, Blutabnahme, Gesundheitscheck oder Haarsprechstunde? ' : 'Blood check-up, blood test, health check-up or hair consultation? '}
           <a href={getLocalizedPath(PREVENTION_BOOKING_PATH, lang)} class="q-link">
             {lang === 'de' ? 'Zu den Terminen der Prävention' : 'Go to prevention appointments'}
           </a>
