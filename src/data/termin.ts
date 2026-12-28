@@ -168,11 +168,11 @@ export const bookingPage: BookingPage = {
   },
   intro: {
     de: [
-      'Wählen Sie im Buchungstool Ihre Terminart und einen freien Termin. Sie erhalten sofort eine Bestätigung per E-Mail mit einem Link zum kostenlosen Absagen. Lieber telefonisch oder per E-Mail? Auch das ist jederzeit möglich.',
+      'Wählen Sie im Buchungstool Ihre Terminart und einen freien Termin. Sie erhalten sofort eine Bestätigung per E-Mail. Lieber telefonisch oder per E-Mail? Auch das ist jederzeit möglich.',
       'Bitte planen Sie ausreichend Vorlauf ein – einige Reiseimpfungen sollten rechtzeitig vor der Abreise erfolgen.',
     ],
     en: [
-      'Choose your appointment type and a free slot in the booking tool. You will receive an instant confirmation by email with a link to cancel free of charge. Prefer phone or email? That works just as well, any time.',
+      'Choose your appointment type and a free slot in the booking tool. You will receive an instant confirmation by email. Prefer phone or email? That works just as well, any time.',
       'Please allow enough lead time – some travel vaccinations should be given well before departure.',
     ],
   },

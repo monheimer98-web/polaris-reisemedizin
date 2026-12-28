@@ -253,8 +253,8 @@ export const blutCheckupSeite: PreventionOffer = {
     {
       title: { de: 'Online buchen: Paket, Zusätze, Morgentermin', en: 'Book online: panel, add-ons, morning slot' },
       text: {
-        de: 'In der Buchung sehen Sie das Paket, wählen auf Wunsch Zusätze und entscheiden, ob Sie den Befundbericht allein oder mit Befundbesprechung möchten. Dann suchen Sie sich einen Morgentermin für die Blutabnahme aus. Die Bestätigung kommt per E-Mail, mit Kalenderdatei und einem Link, über den Sie Ihre Termine ändern oder kostenlos absagen können.',
-        en: 'In the booking you see the panel, choose add-ons if you like and decide whether you want the report on its own or with a results discussion. Then you pick a morning slot for the blood sample. The confirmation arrives by e-mail, with a calendar file and a link to change your appointments or cancel them free of charge.',
+        de: 'In der Buchung sehen Sie das Paket, wählen auf Wunsch Zusätze und entscheiden, ob Sie den Befundbericht allein oder mit Befundbesprechung möchten. Dann suchen Sie sich einen Morgentermin für die Blutabnahme aus. Die Bestätigung kommt per E-Mail, mit Kalenderdatei und einem Link, über den Sie Ihre Termine ändern können.',
+        en: 'In the booking you see the panel, choose add-ons if you like and decide whether you want the report on its own or with a results discussion. Then you pick a morning slot for the blood sample. The confirmation arrives by e-mail, with a calendar file and a link to change your appointments.',
       },
     },
     {
