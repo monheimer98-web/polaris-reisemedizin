@@ -292,16 +292,17 @@ export const beispielkostenSeite = {
       en: 'What it costs depends on what you need. So that you can plan, we show typical examples here. The blood check-up is a fixed panel: you see its amount when you book.',
     },
   },
-  warumTitle: { de: 'Warum es keinen Festpreis gibt', en: 'Why there is no fixed price' },
+  // Nicki 28.12.2026: Mit dem Blut-Check-up gibt es ein Angebot mit festem Betrag, die alte Überschrift passte nicht mehr.
+  warumTitle: { de: 'So setzen sich die Kosten zusammen', en: 'How the costs are made up' },
   warum: {
     de: [
-      'Ärztliche Leistungen rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab, und zwar je Termin und nur für das, was stattfindet. Pauschalpreise erlaubt die GOÄ nicht.',
+      'Ärztliche Leistungen rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab, und zwar je Termin und nur für das, was stattfindet.',
       'Die meisten Angebote haben zwei Termine. Im Ersttermin legen wir gemeinsam fest, welche Werte bei Ihnen etwas aussagen, und nehmen Blut ab. Im zweiten Termin besprechen wir die Ergebnisse. Die voraussichtlichen Kosten erhalten Sie vorher schriftlich.',
       'Der Laborwerte-Check beginnt mit einem kurzen Telefonat; die Blutabnahme und die Befundbesprechung buchen Sie danach über Ihren persönlichen Link. Der Blut-Check-up ist ein festes Paket mit immer denselben Werten. Deshalb können wir seinen Betrag schon bei der Buchung nennen; abgerechnet wird auch er nach der GOÄ.',
       'Sie erhalten für jeden Termin eine eigene Rechnung, die Sie bei Ihrer Versicherung einreichen können.',
     ],
     en: [
-      'We bill medical services under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place. The GOÄ does not allow flat-rate prices.',
+      'We bill medical services under the German fee schedule for doctors (GOÄ), per appointment and only for what takes place.',
       'Most services have two appointments. In the first we decide together which tests tell us something in your case and take a blood sample. In the second we discuss the results. You receive the expected costs in writing beforehand.',
       'The lab value check starts with a short phone call; you then book the blood sample and the results discussion via your personal link. The blood check-up is a fixed panel with the same values every time. That is why we can state its amount when you book; it, too, is billed under the GOÄ.',
       'You receive a separate invoice for each appointment, which you can submit to your insurer.',
@@ -364,10 +365,10 @@ export const beispielkostenSeite = {
       },
     },
     {
-      q: { de: 'Warum nennen Sie keinen Festpreis?', en: 'Why do you not quote a fixed price?' },
+      q: { de: 'Warum hängen die Kosten davon ab, was ich brauche?', en: 'Why do the costs depend on what I need?' },
       a: {
-        de: 'Weil die GOÄ je Leistung abrechnet und Pauschalen nicht erlaubt. Und weil nicht jeder dieselben Werte braucht. So zahlen Sie nur, was bei Ihnen stattfindet, und kennen die voraussichtlichen Kosten vor der Blutabnahme. Beim Blut-Check-up stehen die Werte fest; deshalb nennen wir seinen Betrag schon bei der Buchung.',
-        en: 'Because the GOÄ bills per service and does not allow flat rates. And because not everyone needs the same tests. That way you only pay for what takes place, and you know the expected costs before any blood is taken. With the blood check-up the values are fixed; that is why we state its amount when you book.',
+        de: 'Weil wir nach der Gebührenordnung für Ärzte (GOÄ) jede Leistung einzeln abrechnen und nicht jeder dieselben Werte braucht. Die voraussichtlichen Kosten kennen Sie vor der Blutabnahme. Beim Blut-Check-up stehen die Werte fest, deshalb sehen Sie den Betrag schon bei der Buchung.',
+        en: 'Because under the German fee schedule for doctors (GOÄ) we bill each service individually, and not everyone needs the same tests. You know the expected costs before any blood is taken. With the blood check-up the values are fixed, so you see the amount when you book.',
       },
     },
     {

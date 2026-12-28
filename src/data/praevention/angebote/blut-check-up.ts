@@ -201,6 +201,7 @@ export const blutCheckupSeite: PreventionOffer = {
     { de: 'Morgens zur Blutabnahme', en: 'Blood sample in the morning' },
     { de: 'Befundbericht bekommen', en: 'Receive your report' },
   ],
+  kurzAblaufSymbole: ['kalender', 'tropfen', 'bericht'],
   kurzAblauf: [
     {
       de: 'Paket ansehen, auf Wunsch Zusätze wählen und online einen Morgentermin aussuchen. Eine Überweisung brauchen Sie nicht.',

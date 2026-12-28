@@ -154,6 +154,7 @@ export const werteEinordnen: PreventionOffer = {
     { de: 'Telefonat, dann Blutabnahme', en: 'Phone call, then blood sample' },
     { de: 'Ergebnis besprechen', en: 'Discuss your results' },
   ],
+  kurzAblaufSymbole: ['kalender', 'telefon', 'gespraech'],
   kurzAblauf: [
     {
       de: 'Buchen Sie online Ihren Telefontermin, auch kurzfristig am selben Tag. Eine Überweisung brauchen Sie nicht.',

@@ -57,6 +57,8 @@ interface Props {
   kurzAblaufTitel?: string;
   /** Eigene Namen der drei Schritte im Kurzablauf (sonst die festen). */
   kurzAblaufNamen?: string[];
+  /** Zeichen der drei Schritte: zeigt den Kurzablauf als Bildfolge. */
+  kurzAblaufSymbole?: string[];
   noindex?: boolean;
   /** Zeile unter dem Knopf im Kopf (bereits in der Seitensprache); ohne Angabe „Termine auch abends und samstags.“ */
   terminHinweis?: string;
@@ -64,7 +66,7 @@ interface Props {
   zusatzSchema?: Record<string, unknown>[];
 }
 
-const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, kurzAblaufTitel, kurzAblaufNamen, preisZeile, noindex, terminHinweis, zusatzSchema = [] } = Astro.props;
+const { title, description, kicker, kurz, lead, lastReviewed, sources, bild, fakten, weiter = [], faq = [], bookingType, bookingLabel, secondaryBooking, area, areaCurrent, about, abschluss, kurzAblauf, kurzAblaufTitel, kurzAblaufNamen, kurzAblaufSymbole, preisZeile, noindex, terminHinweis, zusatzSchema = [] } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const de = lang === 'de';
@@ -174,6 +176,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
             schritte={kurzAblauf}
             titel={kurzAblaufTitel}
             namen={kurzAblaufNamen}
+            symbole={kurzAblaufSymbole}
             knopf={{ href: bookingHref, label: knopf }}
             zweit={secondaryBooking ? { href: secondaryHref, label: secondaryBooking.label } : undefined}
             class="mb-10 lg:mb-12"

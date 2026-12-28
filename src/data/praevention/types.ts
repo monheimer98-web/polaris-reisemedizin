@@ -6,6 +6,9 @@
  */
 import type { ClinicalPage, Localized } from '../types';
 
+/** Zeichen im Kurzablauf (Bildfolge), siehe components/q/KurzAblauf.astro. */
+export type KurzAblaufSymbol = 'kalender' | 'telefon' | 'tropfen' | 'bericht' | 'gespraech';
+
 /** Gruppen der Bereichsseite (Kacheln) und der Bereichsnavigation. */
 export type PreventionGroup = 'checks' | 'begleitung' | 'einordnen';
 
@@ -59,6 +62,8 @@ export interface PreventionOffer {
   kurzAblauf?: [Localized, Localized, Localized];
   /** Eigene Namen der drei Schritte, wenn „Termin wählen, Zu uns kommen, Ergebnis besprechen“ nicht passt. */
   kurzAblaufNamen?: [Localized, Localized, Localized];
+  /** Zeichen der drei Schritte: Damit erscheint der Kurzablauf als Bildfolge „So einfach geht’s“ (28.12.2026). */
+  kurzAblaufSymbole?: [KurzAblaufSymbol, KurzAblaufSymbol, KurzAblaufSymbol];
   /** Block „Wir schauen uns Ihre Werte gemeinsam an“ mit Beispielbericht ganz oben im Lesetext (08.12.2026). */
   werteBesprechen?: boolean;
   /** Abschnitt „Was buche ich?“ ganz oben im Lesetext, mit einem Knopf je Weg (Blutwerte, 07.12.2026). */

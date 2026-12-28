@@ -98,7 +98,7 @@ const karte = 'flex flex-col border-t border-line py-6';
     </PageHero>
 
     <div class="u-container py-14 sm:py-16">
-      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} namen={kurzAblaufNamen} titel={de ? 'So läuft der Bluttest ab' : 'How the blood test works'} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
+      {kurzAblauf && <KurzAblauf schritte={kurzAblauf} namen={kurzAblaufNamen} symbole={beratungAngebot?.kurzAblaufSymbole} titel={de ? 'So läuft der Bluttest ab' : 'How the blood test works'} knopf={{ href: buchen, label: knopf }} zweit={erstgespraech} class="mb-12 max-w-4xl" />}
       {
         profil ? (
           <>

@@ -64,6 +64,7 @@ const weiter = (ruhig?.weiter ?? []).map((gruppe) => ({
       kurzAblauf={offer.kurzAblauf?.map((s) => s[lang])}
       kurzAblaufTitel={offer.kurzAblaufTitel?.[lang]}
       kurzAblaufNamen={offer.kurzAblaufNamen?.map((s) => s[lang])}
+      kurzAblaufSymbole={offer.kurzAblaufSymbole}
       preisZeile={offer.preisImKopf ? richtpreise[offer.bookingType]?.lang[lang] : undefined}
       terminHinweis={ruhig.terminHinweis?.[lang]}
       zusatzSchema={zusatzSchema}
