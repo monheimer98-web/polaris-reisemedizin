@@ -238,14 +238,14 @@ export const werteEinordnen: PreventionOffer = {
   },
   steps: [
     {
-      title: { de: 'Ersttermin: Ihre Frage, Ihre Werte', en: 'First appointment: your question, your values' },
+      title: { de: 'Telefonat: Ihre Frage, Ihre Werte', en: 'Phone call: your question, your values' },
       text: {
         de: 'Ihr erster Termin ist ein Telefonat: Wir rufen Sie zur gebuchten Zeit unter Ihrer Telefonnummer an. Sie sagen uns, was Sie wissen möchten. Wir legen mit Ihnen fest, welche Werte dazu etwas aussagen, und nennen Ihnen die Kosten.',
         en: 'Your first appointment is a phone call: we call you at the booked time on your phone number. You tell us what you would like to know. We decide with you which values are informative and tell you the costs.',
       },
     },
     {
-      title: { de: 'Blutabnahme im selben Termin', en: 'Blood sample in the same appointment' },
+      title: { de: 'Blutabnahme über Ihren Link', en: 'Blood sample via your link' },
       text: {
         de: 'Nach dem Telefonat erhalten Sie per E-Mail Ihren persönlichen Link. Darüber wählen Sie Ihren Termin für die Blutabnahme in der Praxis und gleich dazu den Termin für die Befundbesprechung. Wir bereiten Ihre Probe auf und lagern sie gekühlt, bis das Labor sie abholt.',
         en: 'After the phone call you receive your personal link by e-mail. With it you choose your appointment for the blood sample at the practice and, in the same step, the appointment for the results discussion. We prepare your sample and keep it refrigerated until the laboratory collects it.',
