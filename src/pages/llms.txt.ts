@@ -16,6 +16,7 @@ import { zweiTermineWeg, caDe, prpPreis, sprechstundePreis, zuschlagWochenende }
 import { sprechstundeSichtbar } from '../data/praevention/sprechstunde';
 import { blutCheckupBetrag, blutCheckupWerteImSatz } from '../data/praevention/angebote/blut-check-up';
 import { staedte, stadtPfad } from '../data/staedte';
+import { countryList } from '../data/reiseziele/laender';
 
 const url = (pfad: string) => new URL(pfad.endsWith('/') ? pfad : `${pfad}/`, SITE_URL).href;
 const zeile = (name: string, pfad: string, text: string) => `- [${name}](${url(pfad)}): ${text}`;
@@ -68,7 +69,7 @@ const wissen = [
 
 const reise = [
   zeile('Leistungen', '/leistungen', 'Reisemedizinische Beratung, Reiseimpfungen, Gelbfieberimpfung, Malaria- und Höhenberatung, Impfungen für Erwachsene.'),
-  zeile('Reiseziele', '/reiseziele', 'Impf- und Gesundheitshinweise nach Reiseland.'),
+  zeile('Reiseziele', '/reiseziele', `Impf- und Gesundheitshinweise nach Reiseland: ${countryList.map((c) => c.name.de).join(', ')}.`),
   zeile('Krankheitsbilder', '/krankheitsbilder', 'Reisekrankheiten und impfpräventable Erkrankungen erklärt.'),
   ...(NACHWEISE_IM_ANGEBOT
     ? [zeile('Ausland und Nachweise', '/ausland', 'Beratung vor Auslandsaufenthalten, Gesundheitsnachweise und Atteste.')]
@@ -93,6 +94,7 @@ const fragen = [
         `- Kann ich mit der Praxis auch am Telefon sprechen? Ja. Die Privatärztliche Sprechstunde (etwa 15 Minuten, ${caDe(sprechstundePreis.gespraech)}) gibt es in der Praxis oder am Telefon; die Praxis ruft zur gebuchten Zeit an. Telefontermine sind auch kurzfristig am selben Tag buchbar, bis 3 Stunden vor Beginn. Am Telefon geht es um Gespräch und Beratung; ist eine Untersuchung sinnvoll, kommt man in die Praxis (mit Untersuchung ${caDe(sprechstundePreis.mitUntersuchung)}).${buchenZeile('sprechstunde')}`,
       ]
     : []),
+  `- Wo kann ich mich zwischen Düsseldorf und Köln für eine Reise impfen lassen, zum Beispiel für Thailand? Bei Polaris in Langenfeld-Richrath: Beratung und Impfung in der Regel in einem Termin, ohne Überweisung, auch am Abend und am Samstag. Tag und Uhrzeit wählt man online: ${bookingHref(url('/termin'), 'vollberatung', site.booking.embedUrl)}`,
   '- Für wen ist die Praxis? Für Selbstzahler und Privatversicherte. Gesetzlich Versicherte können ebenfalls kommen und zahlen selbst; eine Überweisung ist nicht nötig.',
   `- Wer klärt Haarausfall in Langenfeld ab? Polaris bietet die Haarsprechstunde mit Untersuchung, Mikroskopie von Kopfhaut und Haaren, Blutwerten und persönlichem Plan; wer erst sprechen möchte, beginnt mit einem Erstgespräch Haarausfall (etwa 15 Minuten, nur das Gespräch).${buchenZeile('haare')}`,
   `- Wann gibt es Termine? Nach Vereinbarung, auch am Abend und am Samstag. Termine lassen sich direkt online buchen, telefonisch geht es ebenso. ${zuschlagWochenende.de}`,

@@ -186,6 +186,10 @@ export const staedte: Stadt[] = [
     lohnt: 'Aus Leverkusen lohnt sich der Weg vor allem, wenn Sie einen Termin am Abend oder am Samstag suchen oder Beratung und mehrere Impfungen in einem Besuch verbinden möchten.',
     faq: [
       {
+        q: 'Muss ich aus Leverkusen für eine Reiseimpfung in ein Impfzentrum?',
+        a: 'Nein. Für Thailand, Kenia oder ein anderes Reiseziel kommen Sie einfach zu uns in die Praxis: Sie wählen online Tag und Uhrzeit, wir sehen uns Ihren Impfpass an, beraten Sie und impfen in der Regel gleich mit. Aus Opladen sind Sie mit dem Auto in rund 15 Minuten da.',
+      },
+      {
         q: 'Wie komme ich ohne Auto aus Leverkusen zu Ihnen?',
         a: 'Mit der S6 ab Leverkusen Mitte nach Langenfeld und weiter mit dem Bus 790 bis Querstraße, ab dem Bahnhof 35 bis 45 Minuten. Aus Opladen fährt die 206 alle 20 Minuten nach Langenfeld, mit Umstieg in die 790 oder 785 rund 45 Minuten.',
       },
@@ -428,6 +432,10 @@ export const staedte: Stadt[] = [
       'Aus Hellerhof und Garath sind Sie für die Gelbfieberimpfung in rund zehn Minuten bei uns, aus Benrath, Urdenbach und Reisholz in rund einer Viertelstunde.',
     lohnt: 'Mit der S6 oder dem Bus 785 erreichen Sie Richrath aus dem Düsseldorfer Süden, ohne durch die Düsseldorfer Innenstadt zu müssen.',
     faq: [
+      {
+        q: 'Wo bekomme ich im Düsseldorfer Süden Reiseimpfungen, ohne in ein Impfzentrum in der Innenstadt zu fahren?',
+        a: 'In unserer Reisepraxis in Langenfeld-Richrath, direkt hinter der Stadtgrenze. Beratung und Impfung gehören bei uns zusammen, und die gängigen Reiseimpfstoffe sind in der Regel vorrätig. Den Termin suchen Sie sich online aus, auch am Abend oder am Samstag.',
+      },
       {
         q: 'Wie komme ich ohne Auto aus Benrath zu Ihnen?',
         a: 'Mit der S6 ab Benrath alle 20 Minuten nach Langenfeld (Rheinland) und dort mit der 790 bis Querstraße oder der 785 bis Bahnstraße. Ab dem S-Bahnhof Benrath sind Sie rund 40 Minuten unterwegs.',
