@@ -19,9 +19,10 @@ const weg = zielwahl.weg;
 <section id="weg-zum-termin" class="q-abschnitt no-print">
   <div class="rich-text">
     <h2>{weg.titel[lang]}</h2>
-    <ol>
+    <p>{weg.text[lang]}</p>
+    <ul>
       {weg.schritte.map((s) => <li>{s[lang]}</li>)}
-    </ol>
+    </ul>
   </div>
   <p class="mt-7">
     <a href={buchen} class="q-btn">{zielwahl.knopf[lang]}</a>

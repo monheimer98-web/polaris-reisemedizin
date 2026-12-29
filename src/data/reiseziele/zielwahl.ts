@@ -37,6 +37,10 @@ export const zielwahl = {
   /** Länderseiten: Ablauf in drei Schritten (Komponente WegZumTermin). */
   weg: {
     titel: { de: 'In drei Schritten zur Reiseimpfung', en: 'Three steps to your travel vaccinations' },
+    text: {
+      de: 'Unsere Praxis liegt in Langenfeld-Richrath, zwischen Düsseldorf und Köln. Eine Überweisung brauchen Sie nicht.',
+      en: 'Our practice is in Langenfeld-Richrath, between Düsseldorf and Cologne. You do not need a referral.',
+    } as Localized,
     schritte: [
       { de: 'Sie wählen online Tag und Uhrzeit, auch am Abend oder am Samstag.', en: 'You choose a day and time online, including evenings and Saturdays.' },
       { de: 'Wir sehen uns Ihren Impfpass an, beraten Sie zu Ihrer Route und impfen in der Regel gleich im selben Termin.', en: 'We look at your vaccination record, advise you on your route and can usually vaccinate you in the same appointment.' },
