@@ -27,8 +27,8 @@ export const zielwahl = {
   kopfLink: { de: 'Termin für Reiseimpfungen wählen', en: 'Choose a travel vaccination appointment' },
   titel: { de: 'Wohin geht Ihre Reise?', en: 'Where are you travelling?' },
   text: {
-    de: 'Tippen Sie auf Ihr Reiseziel und lesen Sie, welche Impfungen dafür empfohlen sind. Oder wählen Sie gleich Tag und Uhrzeit: Im Termin sehen wir uns Ihren Impfpass an, beraten Sie und impfen in der Regel gleich mit.',
-    en: 'Tap your destination to read which vaccinations are recommended for it. Or choose a day and time straight away: at your appointment we look at your vaccination record, advise you and can usually vaccinate you straight away.',
+    de: 'Lesen Sie, welche Impfungen empfohlen sind, oder wählen Sie gleich Ihren Termin.',
+    en: 'Read which vaccinations are recommended, or choose your appointment straight away.',
   },
   alle: { de: 'Alle Reiseziele', en: 'All destinations' },
   /** Übersicht /reiseziele: Sprung zur Länderliste. */
