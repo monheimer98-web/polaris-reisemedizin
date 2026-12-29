@@ -34,4 +34,13 @@ export const zielwahl = {
   /** Übersicht /reiseziele: Sprung zur Länderliste. */
   hubLink: { de: 'Direkt zu Ihrem Reiseland', en: 'Go straight to your destination' },
   knopf: { de: 'Tag und Uhrzeit wählen', en: 'Choose a day and time' },
-} satisfies Record<string, Localized>;
+  /** Länderseiten: Ablauf in drei Schritten (Komponente WegZumTermin). */
+  weg: {
+    titel: { de: 'In drei Schritten zur Reiseimpfung', en: 'Three steps to your travel vaccinations' },
+    schritte: [
+      { de: 'Sie wählen online Tag und Uhrzeit, auch am Abend oder am Samstag.', en: 'You choose a day and time online, including evenings and Saturdays.' },
+      { de: 'Wir sehen uns Ihren Impfpass an, beraten Sie zu Ihrer Route und impfen in der Regel gleich im selben Termin.', en: 'We look at your vaccination record, advise you on your route and can usually vaccinate you in the same appointment.' },
+      { de: 'Sie nehmen Ihren schriftlichen Impf- und Reiseplan mit nach Hause.', en: 'You take your written vaccination and travel plan home with you.' },
+    ] as Localized[],
+  },
+};

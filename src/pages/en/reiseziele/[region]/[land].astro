@@ -7,6 +7,7 @@
 import type { GetStaticPaths } from 'astro';
 import ContentLayout from '../../../../layouts/ContentLayout.astro';
 import ClinicalSections from '../../../../components/ClinicalSections.astro';
+import WegZumTermin from '../../../../components/WegZumTermin.astro';
 import { getLangFromUrl, getLocalizedPath } from '../../../../i18n/utils';
 import { getSources } from '../../../../data/sources';
 import { countryList, type DestinationCountry } from '../../../../data/reiseziele/laender';
@@ -49,4 +50,5 @@ const parent = region ? { label: region.name[lang], path: getLocalizedPath(`/rei
   cta={einladung.abschluss}
 >
   <ClinicalSections page={page} />
+  <WegZumTermin />
 </ContentLayout>

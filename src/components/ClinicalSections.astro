@@ -7,7 +7,7 @@
  * Ratgeber- und Länderseiten; Sprache wird aus der URL abgeleitet.
  */
 import Callout from './Callout.astro';
-import { getLangFromUrl, useTranslations, getLocalizedPath, withBase } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, getLocalizedPath, getLogicalPath, withBase } from '../i18n/utils';
 import { BOOKING_PATH, bookingHref } from '../config/nav';
 import { site } from '../config/site';
 import type { ClinicalPage } from '../data/types';
@@ -22,7 +22,10 @@ const t = useTranslations(lang);
 
 // Externe Quellen und PDFs öffnen in einem neuen Tab; PDFs tragen keinen Sprachpfad.
 const istExtern = (path: string) => path.startsWith('https://') || path.endsWith('.pdf');
+// 29.12.2026: „Termin buchen“ im Text der Länderseiten führt direkt in den Kalender statt über /termin.
+const direktBuchen = getLogicalPath(Astro.url.pathname).startsWith('/reiseziele/');
 const linkZiel = (path: string) =>
+  direktBuchen && path === BOOKING_PATH ? bookingHref(getLocalizedPath(BOOKING_PATH, lang), 'vollberatung', site.booking.embedUrl) :
   path.startsWith('https://') ? path : path.endsWith('.pdf') ? withBase(path) : getLocalizedPath(path, lang);
 ---
 

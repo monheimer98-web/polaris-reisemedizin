@@ -43,7 +43,7 @@ export function laenderEinladung(country: DestinationCountry, lang: Locale): Lae
   if (lang === 'de') {
     return {
       frage: `Sie reisen ${nach}?`,
-      text: `Wir besprechen mit Ihnen in Ruhe, welche Impfungen für Ihre Route sinnvoll sind und ob Sie überhaupt etwas brauchen. Dazu ${malaria}, Reiseapotheke und alles, was Sie sonst zur Reise wissen möchten. Ihren Termin buchen Sie direkt online, auch abends und samstags.`,
+      text: `Wir besprechen mit Ihnen in Ruhe, welche Impfungen für Ihre Route sinnvoll sind und ob Sie überhaupt etwas brauchen. Dazu ${malaria}, Reiseapotheke und alles, was Sie sonst zur Reise wissen möchten. Unsere Praxis liegt in Langenfeld-Richrath, zwischen Düsseldorf und Köln. Ihren Termin buchen Sie direkt online, auch abends und samstags.`,
       abschluss: {
         title: `Gut vorbereitet ${nach}`,
         lead: 'Wir besprechen mit Ihnen in Ruhe, was für Ihre Route sinnvoll ist, und nehmen uns Zeit für alle Fragen rund um die Reise. Buchen Sie online den Tag und die Uhrzeit, die Ihnen passen, auch abends oder samstags.',
@@ -52,7 +52,7 @@ export function laenderEinladung(country: DestinationCountry, lang: Locale): Lae
   }
   return {
     frage: `Travelling ${nach}?`,
-    text: `We take the time to discuss with you which vaccinations make sense for your route and whether you need any at all. Plus ${malaria}, your travel first-aid kit and anything else you would like to know about your trip. Book your appointment directly online, including evenings and Saturdays.`,
+    text: `We take the time to discuss with you which vaccinations make sense for your route and whether you need any at all. Plus ${malaria}, your travel first-aid kit and anything else you would like to know about your trip. Our practice is in Langenfeld-Richrath, between Düsseldorf and Cologne. Book your appointment directly online, including evenings and Saturdays.`,
     abschluss: {
       title: `Well prepared for your trip ${nach}`,
       lead: 'We take the time to discuss what makes sense for your route and to answer any questions about your trip. Book online on the day and at the time that suit you, including evenings and Saturdays.',

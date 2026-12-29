@@ -6,7 +6,7 @@
 import { primaryNav, preventionNav, ohnePfade, BOOKING_PATH, bookingHref as bookingLink } from '../config/nav';
 import { PREVENTION_BOOKING_PATH, preventionOffers, preventionOnlineBooking } from '../data/praevention';
 import { WELT_START, type Welt } from '../lib/welt';
-import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, getLocalizedPath, getLogicalPath } from '../i18n/utils';
 import { site } from '../config/site';
 import type { UiKey } from '../i18n/ui';
 import type { NavItem } from '../config/nav';
@@ -26,10 +26,12 @@ const t = useTranslations(lang);
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const homeHref = getLocalizedPath('/', lang);
 // Direkt in die Online-Buchung, im selben Tab (W1); in der Prävention mit geöffnetem Bereich.
+// 29.12.2026: Auf Reiseziel- und Reiseimpfseiten ist die Reiseberatung schon gewählt, wie beim Knopf im Text.
+const reiseArt = /^\/(reiseziele|leistungen\/reiseimpfung)/.test(getLogicalPath(Astro.url.pathname)) ? 'vollberatung' : undefined;
 const bookingHref =
   welt === 'praevention'
     ? bookingLink(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), undefined, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention')
-    : bookingLink(getLocalizedPath(BOOKING_PATH, lang), undefined, site.booking.embedUrl);
+    : bookingLink(getLocalizedPath(BOOKING_PATH, lang), reiseArt, site.booking.embedUrl);
 const hatHaare = preventionOffers.some((o) => o.slug === 'haare');
 const navItems = ohnePfade(welt === 'praevention' ? preventionNav(hatHaare) : primaryNav, ohneLinks);
 /* Feste Farben je Welt. Das jeweils andere Feld ist in seiner Farbe getönt und
