@@ -385,11 +385,16 @@
 
   /* Knöpfe des ruhigen Systems: ein gefüllter Hauptknopf, daneben ein Textlink. */
   .q-btn,
+  .q-btn-linie,
   .q-btn-hell {
     @apply inline-flex min-h-12 items-center justify-center rounded-[6px] px-6 text-[0.9375rem] font-semibold leading-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
   }
   .q-btn {
     @apply bg-petrol-800 text-cream hover:bg-petrol-700;
+  }
+  /* Zweiter Knopf neben dem Hauptknopf: nur eine Linie, keine Füllung. */
+  .q-btn-linie {
+    @apply gap-3 border border-petrol-300 text-petrol-800 hover:border-petrol-800 hover:bg-white/60;
   }
   .q-btn-hell {
     @apply bg-gold-400 text-petrol-900 hover:bg-gold-300;
