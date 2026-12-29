@@ -1,0 +1,30 @@
+---
+/**
+ * „Wohin geht Ihre Reise?“: gefragte Reiseländer als Textlinks und ein Knopf direkt in den
+ * Kalender (Terminart Reiseberatung). Texte und Auswahl in data/reiseziele/zielwahl.ts.
+ */
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/utils';
+import { BOOKING_PATH, bookingHref } from '../../config/nav';
+import { site } from '../../config/site';
+import { REISE_TERMINART, zielLaender, zielwahl } from '../../data/reiseziele/zielwahl';
+
+interface Props {
+  class?: string;
+}
+
+const { class: klasse } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const pfad = (p: string) => getLocalizedPath(p, lang);
+---
+
+<section class:list={['no-print', klasse]} aria-labelledby="zielwahl">
+  <h2 id="zielwahl" class="q-h2">{zielwahl.titel[lang]}</h2>
+  <p class="mt-4 max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-soft">{zielwahl.text[lang]}</p>
+  <ul class="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-[1.0625rem]">
+    {zielLaender.map((c) => <li><a href={pfad(`/reiseziele/${c.region}/${c.slug}`)} class="q-link">{c.name[lang]}</a></li>)}
+    <li><a href={pfad('/reiseziele')} class="q-link font-semibold">{zielwahl.alle[lang]}</a></li>
+  </ul>
+  <p class="mt-7">
+    <a href={bookingHref(pfad(BOOKING_PATH), REISE_TERMINART, site.booking.embedUrl)} class="q-btn">{zielwahl.knopf[lang]}</a>
+  </p>
+</section>

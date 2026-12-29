@@ -12,7 +12,9 @@ import { start } from '../../data/start';
 import { guides } from '../../data/ratgeber';
 import EinfachBuchen from './EinfachBuchen.astro';
 import BlutCheckupHinweis from './BlutCheckupHinweis.astro';
+import Zielwahl from './Zielwahl.astro';
 import { werbung } from '../../data/werbung';
+import { REISE_TERMINART, zielwahl } from '../../data/reiseziele/zielwahl';
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === 'de';
@@ -34,7 +36,18 @@ const ratgeber = start.ratgeberSlugs
       <p class="q-kicker">{start.kicker[lang]}</p>
       <h1 class="q-h1 mt-3">{start.titel[lang]}</h1>
       <div class="mt-5 space-y-3 sm:mt-6">
-        {start.lead.map((absatz) => <p class="q-lead [text-wrap:pretty]">{absatz[lang]}</p>)}
+        {
+          start.lead.map((absatz, i) => (
+            <>
+              <p class="q-lead [text-wrap:pretty]">{absatz[lang]}</p>
+              {i === 0 && (
+                <p>
+                  <a href={bookingHref(pfad(BOOKING_PATH), REISE_TERMINART, site.booking.embedUrl)} class="q-link text-[1.0625rem] font-semibold">{zielwahl.kopfLink[lang]}</a>
+                </p>
+              )}
+            </>
+          ))
+        }
       </div>
       <ul class="mt-7 grid gap-3 sm:grid-cols-2" aria-label={de ? 'Unsere zwei Bereiche' : 'Our two areas'}>
         {
@@ -99,6 +112,9 @@ const ratgeber = start.ratgeberSlugs
     </dl>
   </div>
 </section>
+
+{/* 29.12.2026: kurzer Weg vom Reiseziel zum Termin, gleich nach dem Kopf. */}
+<Zielwahl class="q-container border-b border-line py-12 sm:py-16" />
 
 {/* Nicki 10.12.2026: Kernbotschaften und zweiter Buchungsknopf gleich nach dem Kopf. */}
 <EinfachBuchen
