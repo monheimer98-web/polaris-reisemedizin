@@ -20,10 +20,17 @@ const weg = zielwahl.weg;
   <div class="rich-text">
     <h2>{weg.titel[lang]}</h2>
     <p>{weg.text[lang]}</p>
-    <ul>
-      {weg.schritte.map((s) => <li>{s[lang]}</li>)}
-    </ul>
   </div>
+  <ol class="mt-5 space-y-4 text-[1.0625rem] leading-[1.75] text-ink-soft" role="list">
+    {
+      weg.schritte.map((s, i) => (
+        <li class="flex gap-4">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-petrol-300 text-[0.9375rem] font-semibold leading-none text-petrol-800" aria-hidden="true">{i + 1}</span>
+          <span>{s[lang]}</span>
+        </li>
+      ))
+    }
+  </ol>
   <p class="mt-7">
     <a href={buchen} class="q-btn">{zielwahl.knopf[lang]}</a>
   </p>
