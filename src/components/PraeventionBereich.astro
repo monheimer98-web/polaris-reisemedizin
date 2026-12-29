@@ -117,7 +117,7 @@ const angebotsListe = {
       <Breadcrumbs slot="breadcrumb" items={crumbs} label={t('content.breadcrumb')} />
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
         <a href={bookingHref(getLocalizedPath(PREVENTION_BOOKING_PATH, lang), undefined, preventionOnlineBooking ? site.booking.embedUrl : '', 'praevention')} class="q-btn" aria-label={t('cta.bookAria')}>{t('cta.book')}</a>
-        <a href="#angebote" class="q-link text-[0.9375rem]">{lang === 'de' ? 'Angebote ansehen' : 'View services'}</a>
+        <a href="#angebote" class="q-tipp q-link text-[0.9375rem]">{lang === 'de' ? 'Angebote ansehen' : 'View services'}</a>
       </div>
       <p class="mt-6 text-[0.875rem] text-ink-soft">{preventionDoctor[lang]}</p>
     </PageHero>

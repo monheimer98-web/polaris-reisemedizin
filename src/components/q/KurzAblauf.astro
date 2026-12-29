@@ -104,7 +104,7 @@ const grafik = zeichen.length === 3 && zeichen.every(Boolean);
   }
   <div class:list={['flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-5', grafik ? 'mt-7' : 'mt-4']}>
     <a href={knopf.href} class="q-btn">{knopf.label}</a>
-    {zweit && <a href={zweit.href} class="q-link text-[0.9375rem]">{zweit.label}</a>}
+    {zweit && <a href={zweit.href} class="q-tipp q-link text-[0.9375rem]">{zweit.label}</a>}
   </div>
 </section>
 

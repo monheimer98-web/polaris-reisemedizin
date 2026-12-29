@@ -304,6 +304,16 @@
     @apply font-medium text-petrol-800 underline decoration-petrol-300 decoration-1 underline-offset-[5px] transition-colors hover:text-petrol-900 hover:decoration-gold-500;
   }
 
+  /* Tippfläche am Handy (29.12.2026): mindestens 44 px hoch, die Linie bleibt am Text.
+     q-tipp: einzelner Link, der Abstand zur Umgebung bleibt gleich.
+     q-reihe: mehrere Links neben- oder untereinander, ohne senkrechte Lücke. */
+  .q-tipp {
+    @apply -my-2.5 inline-flex min-h-11 items-center;
+  }
+  .q-reihe a {
+    @apply inline-flex min-h-11 items-center py-1.5;
+  }
+
   /* Abschnitt im Lesetext: Luft und eine feine Linie statt eines Kastens. */
   .q-abschnitt {
     @apply scroll-mt-36 border-t border-line pt-10 sm:pt-12;
@@ -394,7 +404,7 @@
   }
   /* Zweiter Knopf neben dem Hauptknopf: nur eine Linie, keine Füllung. */
   .q-btn-linie {
-    @apply gap-3 border border-petrol-300 text-petrol-800 hover:border-petrol-800 hover:bg-white/60;
+    @apply gap-2 border border-petrol-300 px-4 py-2 leading-snug sm:gap-3 sm:px-6 text-petrol-800 hover:border-petrol-800 hover:bg-white/60;
   }
   .q-btn-hell {
     @apply bg-gold-400 text-petrol-900 hover:bg-gold-300;

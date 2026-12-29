@@ -182,7 +182,7 @@ const labels = {
         </div>
       </div>
       {lang === 'de' && (
-        <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+        <p class="q-reihe mt-2 flex flex-wrap items-center gap-x-6 text-[0.9375rem]">
           <span class="text-ink-soft">Anfahrt aus den Nachbarstädten:</span>
           {staedte.map((s) => <a class="q-link" href={getLocalizedPath(stadtPfad(s.slug), lang)}>{s.langName}</a>)}
         </p>

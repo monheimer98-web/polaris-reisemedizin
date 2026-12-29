@@ -101,7 +101,7 @@ const sprungmarken = [
           <a
             href={`#${m.id}`}
             class:list={[
-              'inline-flex items-center gap-2 rounded-[6px] px-3 py-1.5 font-medium transition-colors',
+              'inline-flex min-h-11 items-center gap-2 rounded-[6px] px-3 py-1.5 font-medium transition-colors',
               m.gruen ? 'bg-[#e1ebdd] text-[#29402c] hover:bg-[#d3e2ce]' : 'text-petrol-800 hover:bg-white',
             ]}
           >
@@ -169,7 +169,7 @@ const sprungmarken = [
         ))}
       </ul>
       <p class="mt-8">
-        <a href={getLocalizedPath(PREVENTION_PATH, lang)} class="q-link">{de ? 'Alles zur Prävention' : 'All about preventive care'}</a>
+        <a href={getLocalizedPath(PREVENTION_PATH, lang)} class="q-tipp q-link">{de ? 'Alles zur Prävention' : 'All about preventive care'}</a>
       </p>
     </div>
   </section>
@@ -192,7 +192,7 @@ const sprungmarken = [
         }
       </ul>
       <p class="mt-6">
-        <a href={getLocalizedPath('/ausland', lang)} class="q-link">{t('home.servicesAbroadLink')}</a>
+        <a href={getLocalizedPath('/ausland', lang)} class="q-tipp q-link">{t('home.servicesAbroadLink')}</a>
       </p>
     </section>
   </div>

@@ -38,9 +38,9 @@ const weg = zielwahl.weg;
     de && (
       <>
         <p class="mt-8 text-[1rem] leading-[1.7] text-ink-soft">Ihr Weg zu uns nach Langenfeld:</p>
-        <p class="mt-1 flex flex-wrap gap-x-6 text-[1rem]">
+        <p class="q-reihe mt-1 flex flex-wrap gap-x-6 text-[1rem]">
           {staedte.map((s) => (
-            <a href={getLocalizedPath(stadtPfad(s.slug), lang)} class="inline-flex min-h-11 items-center"><span class="q-link">Reiseimpfung für {s.fuer ?? s.langName}</span></a>
+            <a href={getLocalizedPath(stadtPfad(s.slug), lang)} class="q-link">Reiseimpfung für {s.fuer ?? s.langName}</a>
           ))}
         </p>
       </>

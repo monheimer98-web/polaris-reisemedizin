@@ -223,7 +223,7 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
                   </a>
                 )}
                 {!noBooking && secondaryBooking && (
-                  <a href={secondaryHref} class="q-link text-[0.9375rem]">
+                  <a href={secondaryHref} class="q-tipp q-link text-[0.9375rem]">
                     {secondaryBooking.label}
                   </a>
                 )}
@@ -309,7 +309,7 @@ const hatSeitenleiste = Boolean(facts) || !noBooking || showToc;
           related.length > 0 && (
             <nav aria-label={t('content.relatedTitle')} class="q-abschnitt mt-10 sm:mt-12">
               <h2 class="q-h3">{t('content.relatedTitle')}</h2>
-              <ul class="mt-4 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+              <ul class="q-reihe mt-2 grid gap-x-10 sm:grid-cols-2">
                 {related.map((item) => (
                   <li>
                     <a href={item.path} class="q-link text-[1rem]">{item.label}</a>

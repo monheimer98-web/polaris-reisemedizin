@@ -53,7 +53,7 @@ const related = (page.related ?? []).map((item) => ({
             </Callout>
           )}
           {section.links && section.links.length > 0 && (
-            <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+            <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
               {section.links.map((link) => (
                 <a href={getLocalizedPath(link.path, lang)} class="q-link">
                   {link.label[lang]}

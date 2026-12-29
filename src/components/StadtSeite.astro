@@ -73,7 +73,7 @@ const sources: SourceWithId[] = [
         <h2>Aus {stadt.aus ?? stadt.langName} zu uns nach Langenfeld</h2>
         {stadt.einstieg.map((p) => <p>{p}</p>)}
       </div>
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+      <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
         <a class="q-link" href={L('/leistungen/reiseimpfungen')}>Reiseimpfungen</a>
         <a class="q-link" href={L('/leistungen/reiseberatung')}>Reisemedizinische Beratung</a>
         <a class="q-link" href={L('/leistungen/gelbfieberimpfung')}>Gelbfieberimpfung</a>
@@ -117,7 +117,7 @@ const sources: SourceWithId[] = [
           }
         </ul>
       </div>
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+      <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
         <a class="q-link" href={L('/kontakt')}>Haltestellen in der Nähe der Praxis</a>
       </p>
     </section>
@@ -131,7 +131,7 @@ const sources: SourceWithId[] = [
           dem zehnten Tag danach.
         </p>
       </div>
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+      <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
         <a class="q-link" href={gelbfieberBuchen}>Termin für die Gelbfieberimpfung</a>
         <a class="q-link" href={L('/leistungen/gelbfieberimpfung')}>Mehr zur Gelbfieberimpfung</a>
       </p>
@@ -146,7 +146,7 @@ const sources: SourceWithId[] = [
           {beratung && gelbfieber && ` Die reisemedizinische Beratung kostet ${beratung.price?.de}, die Gelbfieberimpfung ${gelbfieber.price?.de}.`}
         </p>
       </div>
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+      <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
         <a class="q-link" href={L('/kosten')}>Alle Kosten</a>
         <a class="q-link" href={L('/praevention/blut-check-up')}>Blut-Check-up</a>
         <a class="q-link" href={L('/praevention/laborwerte-check')}>Blutabnahme und Blutwerte</a>

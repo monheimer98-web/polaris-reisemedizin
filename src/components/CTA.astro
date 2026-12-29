@@ -48,10 +48,10 @@ const hinweis = note ?? (neutral ? undefined : t('home.ctaNote'));
     </div>
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
       <a href={bookingHref} class="q-btn-hell" aria-label={label ? undefined : t('cta.bookAria')}>{label ?? t('cta.book')}</a>
-      <a href={site.contact.phoneHref} class="text-center text-[0.9375rem] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:decoration-gold-300">
+      <a href={site.contact.phoneHref} class="q-tipp !-my-2 justify-center text-center text-[0.9375rem] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:decoration-gold-300">
         {de ? 'Telefon' : 'Phone'} {site.contact.phone}
       </a>
-      <a href={getLocalizedPath('/kontakt', lang)} class="text-center text-[0.875rem] text-cream/80 underline decoration-cream/30 underline-offset-[5px] hover:decoration-gold-300">
+      <a href={getLocalizedPath('/kontakt', lang)} class="q-tipp !-my-2 justify-center text-center text-[0.875rem] text-cream/80 underline decoration-cream/30 underline-offset-[5px] hover:decoration-gold-300">
         {t('nav.contact')}
       </a>
     </div>

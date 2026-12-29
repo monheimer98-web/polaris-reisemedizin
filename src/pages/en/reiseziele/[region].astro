@@ -71,7 +71,7 @@ const related = (page.related ?? []).map((item) => ({
             </Callout>
           )}
           {section.links && section.links.length > 0 && (
-            <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+            <p class="q-reihe mt-4 flex flex-wrap gap-x-6 text-[1rem]">
               {section.links.map((link) => (
                 <a href={getLocalizedPath(link.path, lang)} class="q-link">
                   {link.label[lang]}
@@ -88,7 +88,7 @@ const related = (page.related ?? []).map((item) => ({
           <div class="rich-text">
             <h2>{t('content.countriesHeading')}</h2>
           </div>
-          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[1rem]">
+          <p class="q-reihe mt-3 flex flex-wrap gap-x-6 text-[1rem]">
             {countries.map((c) => (
               <a href={getLocalizedPath(`/reiseziele/${c.region}/${c.slug}`, lang)} class="q-link">
                 {c.name[lang]}

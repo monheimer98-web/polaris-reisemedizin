@@ -142,7 +142,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
           <p class="q-lead mt-5 sm:mt-6">{lead}</p>
           <div class="no-print mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href={bookingHref} class="q-btn">{knopf}</a>
-            {secondaryBooking && <a href={secondaryHref} class="q-link text-[0.9375rem]">{secondaryBooking.label}</a>}
+            {secondaryBooking && <a href={secondaryHref} class="q-tipp q-link text-[0.9375rem]">{secondaryBooking.label}</a>}
           </div>
           <p class="mt-6 text-[0.875rem] leading-relaxed text-ink-soft">
             {terminHinweis ?? (de ? 'Termine auch abends und samstags.' : 'Appointments also in the evening and on Saturdays.')}
@@ -206,7 +206,7 @@ const bildKlein = bild.src.replace('-1600.', '-800.');
                 {weiter.map((gruppe) => (
                   <div>
                     <p class="text-[0.8125rem] font-semibold text-petrol-700">{gruppe.titel}</p>
-                    <ul class="mt-3 space-y-2.5">
+                    <ul class="q-reihe mt-1">
                       {gruppe.links.map((link) => (
                         <li>
                           <a href={link.path} class="q-link text-[1rem]">{link.label}</a>
