@@ -41,8 +41,8 @@ const ratgeber = start.ratgeberSlugs
             <>
               <p class="q-lead [text-wrap:pretty]">{absatz[lang]}</p>
               {i === 0 && (
-                <p>
-                  <a href={bookingHref(pfad(BOOKING_PATH), REISE_TERMINART, site.booking.embedUrl)} class="q-link text-[1.0625rem] font-semibold">{zielwahl.kopfLink[lang]}</a>
+                <p class="!-mb-2 !mt-1">
+                  <a href={bookingHref(pfad(BOOKING_PATH), REISE_TERMINART, site.booking.embedUrl)} class="inline-flex min-h-11 items-center"><span class="q-link text-[1.0625rem] font-semibold">{zielwahl.kopfLink[lang]}</span></a>
                 </p>
               )}
             </>

@@ -433,7 +433,7 @@ export const staedte: Stadt[] = [
     lohnt: 'Mit der S6 oder dem Bus 785 erreichen Sie Richrath aus dem Düsseldorfer Süden, ohne durch die Düsseldorfer Innenstadt zu müssen.',
     faq: [
       {
-        q: 'Wo bekomme ich im Düsseldorfer Süden Reiseimpfungen, ohne in ein Impfzentrum in der Innenstadt zu fahren?',
+        q: 'Wo bekomme ich im Düsseldorfer Süden Reiseimpfungen?',
         a: 'In unserer Reisepraxis in Langenfeld-Richrath, direkt hinter der Stadtgrenze. Beratung und Impfung gehören bei uns zusammen, und die gängigen Reiseimpfstoffe sind in der Regel vorrätig. Den Termin suchen Sie sich online aus, auch am Abend oder am Samstag.',
       },
       {
