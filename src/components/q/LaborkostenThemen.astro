@@ -32,7 +32,7 @@ const themen = laborprofileSichtbar
         {themen.map((th) => (
           <li class="flex items-baseline justify-between gap-6 border-t border-line py-3">
             <a href={th.pfad} class="q-link text-[1rem]">{th.name}</a>
-            <span class="shrink-0 text-[0.9375rem] text-ink-soft">{de ? zzglLaborDe({ von: th.ca }) : zzglLaborEn({ von: th.ca })}</span>
+            <span class="shrink-0 text-[0.9375rem] text-ink-soft max-[371px]:shrink max-[371px]:text-right">{de ? zzglLaborDe({ von: th.ca }) : zzglLaborEn({ von: th.ca })}</span>
           </li>
         ))}
       </ul>

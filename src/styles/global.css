@@ -84,6 +84,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.65;
+    /* Lange Wörter und Adressen brechen um, bevor sie über den Bildschirmrand ragen (29.12.2026). */
+    overflow-wrap: break-word;
+  }
+
+  /* Sehr schmale Handys: lange Wörter mit Trennstrich statt hart umbrochen. */
+  @media (max-width: 371px) {
+    h1, h2, h3, h4, li {
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
   }
 
   h1, h2, h3, h4 {
