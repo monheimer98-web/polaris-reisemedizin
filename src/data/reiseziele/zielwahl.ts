@@ -31,5 +31,7 @@ export const zielwahl = {
     en: 'Tap your destination to read which vaccinations are recommended for it. Or choose a day and time straight away: at your appointment we look at your vaccination record, advise you and can usually vaccinate you straight away.',
   },
   alle: { de: 'Alle Reiseziele', en: 'All destinations' },
+  /** Übersicht /reiseziele: Sprung zur Länderliste. */
+  hubLink: { de: 'Direkt zu Ihrem Reiseland', en: 'Go straight to your destination' },
   knopf: { de: 'Tag und Uhrzeit wählen', en: 'Choose a day and time' },
 } satisfies Record<string, Localized>;
